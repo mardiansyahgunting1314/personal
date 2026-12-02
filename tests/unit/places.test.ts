@@ -1,14 +1,16 @@
+import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { getSite } from "@/content";
-import { equatorY, MAP, PHOTO_PLACES, PLACES, project, type PlaceKey } from "@/content/places";
+import { COUNTRY_LABELS, LAND, PHOTO_PLACES, placePoint, PLACES, toWorld, WORLD, type PlaceKey } from "@/content/places";
 import { PHOTO_KEYS } from "@/content/shared";
-import { cluster, PIN_GAP } from "@/lib/mapCluster";
+import { cluster, splitZoom } from "@/lib/mapView";
 import { photoCount, placeLabel } from "@/lib/place";
 
-const counts = () => {
+const inside = (p: { x: number; y: number }) => p.x > WORLD.x0 && p.x < WORLD.x1 && p.y > WORLD.y0 && p.y < WORLD.y1;
+const pins = () => {
   const m = new Map<PlaceKey, number>();
   for (const k of Object.values(PHOTO_PLACES)) m.set(k, (m.get(k) ?? 0) + 1);
-  return m;
+  return [...m].map(([key, count]) => ({ key, count, point: placePoint(key) }));
 };
 
 describe("places", () => {
@@ -18,48 +20,45 @@ describe("places", () => {
   });
 
   test("photos per place, as given by the user", () => {
-    expect(Object.fromEntries(counts())).toEqual({
+    expect(Object.fromEntries(pins().map((p) => [p.key, p.count]))).toEqual({
       kampala: 1, denpasar: 1, kintamani: 3, kolar: 1, bengaluru: 1, "bandar-lampung": 2,
       "palangka-raya": 2, "gunung-mas": 5, sampit: 1, balikpapan: 1, maumere: 1, bali: 1,
     });
   });
 
-  test("every place lands inside its own map, on land-sized coordinates", () => {
-    for (const key of Object.keys(PLACES) as PlaceKey[]) {
-      const { frame, x, y } = project(key);
-      expect(x, key).toBeGreaterThan(0);
-      expect(x, key).toBeLessThan(MAP[frame].width);
-      expect(y, key).toBeGreaterThan(0);
-      expect(y, key).toBeLessThan(MAP[frame].height);
-    }
+  test("every place and country label lies inside the drawable world", () => {
+    for (const key of Object.keys(PLACES) as PlaceKey[]) expect(inside(placePoint(key)), key).toBe(true);
+    for (const [c, p] of Object.entries(COUNTRY_LABELS)) expect(inside(p), c).toBe(true);
   });
 
-  test("Indonesia is the highlighted country of the main map; insets show India and Uganda", () => {
-    expect(MAP.main.land.filter((l) => l.home).map((l) => l.name)).toEqual(["Indonesia"]);
-    expect(MAP.india.land.map((l) => l.name)).toEqual(["India"]);
-    expect(MAP.uganda.land.map((l) => l.name)).toEqual(["Uganda"]);
-    expect(equatorY("main")).not.toBeNull(); // Indonesia straddles the equator
-    expect(equatorY("india")).toBeNull();
+  test("Web Mercator: the equator is y = 0, north is up, and degrees of longitude are 10 units", () => {
+    expect(toWorld(0, 100).x).toBe(1000);
+    expect(toWorld(0, 100).y).toBeCloseTo(0, 9);
+    expect(toWorld(10, 0).y).toBeLessThan(0);
+    expect(toWorld(-10, 0).y).toBeCloseTo(-toWorld(10, 0).y);
   });
 
-  test("every outline has its own id (they are React keys)", () => {
-    for (const frame of Object.values(MAP)) {
-      const ids = frame.land.map((l) => l.id);
-      ids.forEach((id) => expect(typeof id).toBe("string"));
-      expect(new Set(ids).size).toBe(ids.length);
-    }
+  test("outlines: Indonesia, India and Uganda are highlighted and have close-up detail; ids are unique", () => {
+    expect(LAND.filter((l) => l.home).map((l) => l.name).sort()).toEqual(["India", "Indonesia", "Uganda"]);
+    for (const l of LAND.filter((x) => x.home)) expect(l.hi && l.hi.length > l.lo.length, l.name).toBe(true);
+    const ids = LAND.map((l) => l.id);
+    ids.forEach((id) => expect(typeof id).toBe("string"));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  test("pins split on a wide map and merge on a narrow one, never overlapping", () => {
-    const wide = cluster("main", counts(), 1);
-    const narrow = cluster("main", counts(), 0.34);
-    expect(wide.length).toBeGreaterThan(narrow.length);
-    for (const spots of [wide, narrow]) {
-      expect(spots.reduce((s, x) => s + x.count, 0)).toBe(17); // every Indonesian photo (20 minus India and Uganda), once
-      for (const a of spots) for (const b of spots) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y) * (spots === wide ? 1 : 0.34)).toBeGreaterThanOrEqual(PIN_GAP * 0.5);
-    }
-    // the three Bali places are a few kilometres apart: one pin even on a wide map
-    expect(wide.find((s) => s.keys.includes("kintamani"))!.keys.sort()).toEqual(["bali", "denpasar", "kintamani"]);
+  test("pins merge when zoomed out and split when zoomed in; every photo is counted once", () => {
+    const far = cluster(pins(), 0.3, 54);
+    const near = cluster(pins(), 8, 54);
+    expect(far.length).toBeLessThan(near.length);
+    for (const g of [far, near]) expect(g.reduce((s, x) => s + x.count, 0)).toBe(20);
+    // Gunung Mas and Palangka Raya are ~120 km apart: one pin at a glance, two once zoomed in
+    expect(cluster(pins(), 1, 54).find((g) => g.keys.includes("gunung-mas"))!.keys).toContain("palangka-raya");
+    const k = splitZoom([placePoint("gunung-mas"), placePoint("palangka-raya")], 54);
+    expect(cluster(pins(), k, 54).find((g) => g.keys.includes("gunung-mas"))!.keys).not.toContain("palangka-raya");
+  });
+
+  test("thumbnails exist for every photo pin", () => {
+    for (const a of getSite("en").artifacts) expect(existsSync(`public${a.thumb.replace(/^\/personal/, "")}`), a.thumb).toBe(true);
   });
 
   test("labels and counts read naturally in each language", () => {

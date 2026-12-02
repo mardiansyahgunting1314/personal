@@ -123,3 +123,8 @@ export const IconPin = ({ size, ...p }: P) => (
     <circle cx="12" cy="10" r="2.4" />
   </svg>
 );
+export const IconFit = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+  </svg>
+);

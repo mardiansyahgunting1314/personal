@@ -10,7 +10,7 @@ export type Seg = string | { text: string; href?: string; project?: string; expe
 /** Where a photo was taken: a town or regency, never an exact spot. */
 export type Place = { key: PlaceKey; name: string; region: string };
 /** `caption` is a one-line note on what the photo shows (lightbox, experience sheet, alt text). */
-export type Photo = { src: string; w: number; h: number; alt: string; caption: string; place: Place };
+export type Photo = { src: string; thumb: string; w: number; h: number; alt: string; caption: string; place: Place };
 export type Organization = { slug: string; name: string; note: string; href: string; logo: string };
 export type Project = {
   slug: string;
@@ -27,14 +27,26 @@ export type Project = {
 export type SkillRow = { title: string; text: string };
 /** `org` is an Organization.slug; body paragraphs may wrap one phrase in [[double brackets]] to highlight it. */
 export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; photos: Photo[] };
-export type Artifact = { title: string; kind: string; caption: string; place: Place; visual: Visual; ratio: number };
+/** A field photo in the gallery and on the map; `thumb` is a small square for map pins. */
+export type Artifact = { title: string; kind: string; caption: string; place: Place; thumb: string; visual: Visual; ratio: number };
 /** A short field-to-report story: numbered steps whose text may link to project sheets. */
 export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[] }[]; outcome: string };
 
 export type UiStrings = {
   sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "map" | "gallery", string>;
   /** Photo map: `photo` / `photos` hold "{n}". */
-  map: { hint: string; photo: string; photos: string; equator: string; countries: Record<"india" | "uganda", string> };
+  map: {
+    hint: string;
+    label: string;
+    photo: string;
+    photos: string;
+    equator: string;
+    zoomIn: string;
+    zoomOut: string;
+    reset: string;
+    viewLarger: string;
+    countries: Record<"indonesia" | "india" | "uganda", string>;
+  };
   readMore: string;
   visitSite: string;
   opensNewTab: string;

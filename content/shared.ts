@@ -64,7 +64,9 @@ export function photosFor(slug: string, captions: Record<string, string>, places
     if (!caption) throw new Error(`photosFor: no caption for ${p.src}`);
     const place = PHOTO_PLACES[key];
     if (!place) throw new Error(`photosFor: no place for ${p.src} (content/places.ts)`);
-    return { ...p, src: asset(p.src), alt: caption, caption, place: { key: place, ...places[place] } };
+    // square thumbnails for map pins sit next to the web copies (scripts/photos.mjs)
+    const thumb = asset(p.src.replace("/images/jobs-web/", "/images/jobs-thumb/"));
+    return { ...p, src: asset(p.src), thumb, alt: caption, caption, place: { key: place, ...places[place] } };
   });
 }
 
@@ -93,7 +95,7 @@ export function experience(
 
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
-    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
+    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
   );
 }
 

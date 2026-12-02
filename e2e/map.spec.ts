@@ -1,41 +1,92 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const total = Object.values(JSON.parse(readFileSync("content/photos.json", "utf8")) as Record<string, unknown[]>).flat().length;
+const pinCounts = (page: Page) =>
+  page.locator("#map .map-marker").evaluateAll((els) => els.map((el) => Number(/— (\d+)/.exec(el.getAttribute("aria-label") ?? "")?.[1] ?? 0)));
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/personal/");
+  await page.locator("#map .map-stage").scrollIntoViewIfNeeded();
+  await expect(page.locator("#map .map-stage")).toHaveClass(/is-ready/);
+});
 
 test("the map sits between the case study and the field notes", async ({ page }) => {
-  await page.goto("/personal/");
   const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
   expect(ids.indexOf("map")).toBe(ids.indexOf("case-study") + 1);
   expect(ids.indexOf("gallery")).toBe(ids.indexOf("map") + 1);
 });
 
-test("pins add up to every photo, on a wide and a narrow screen", async ({ page }) => {
-  for (const width of [1440, 375]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/personal/");
-    await page.locator("#map").scrollIntoViewIfNeeded();
-    const counts = await page.locator("#map .map-pin > span:first-child").allInnerTexts(); // the number, not the tooltip
-    expect(counts.map(Number).reduce((a, b) => a + b, 0), `${width}px`).toBe(total);
+test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {
+  expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(total);
+  await expect(page.locator("#map .map-chip")).toHaveCount(12);
+});
+
+test("pins are photo thumbnails that load", async ({ page }) => {
+  for (const img of await page.locator("#map .map-marker img").all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   }
 });
 
-test("a place opens the lightbox with just its photos; focus comes back", async ({ page }) => {
-  await page.goto("/personal/");
-  const chip = page.locator("#map .map-chip", { hasText: "Gunung Mas" });
-  await chip.click();
-  const box = page.getByRole("dialog");
-  await expect(box.locator("figcaption")).toContainText("Gunung Mas, Central Kalimantan");
-  await expect(box.locator("figcaption")).toContainText("1 / 5");
+test("a pin flies there and opens its photo; Escape closes the card and focus returns", async ({ page }) => {
+  const pin = page.locator("#map .map-marker[aria-label^='Kampala, Uganda']");
+  await pin.click();
+  const card = page.locator("#map .map-card");
+  await expect(card).toContainText("Kampala, Uganda");
   await page.keyboard.press("Escape");
-  await expect(box).toBeHidden();
-  await expect(chip).toBeFocused();
+  await expect(card).toHaveCount(0);
+  await expect(pin).toBeFocused();
 });
 
-test("an inset pin opens its photo, in Indonesian", async ({ page }) => {
+test("a merged pin zooms in until its places stand apart", async ({ page }) => {
+  await expect(page.locator("#map .map-marker[aria-label^='Gunung Mas, Central Kalimantan']")).toHaveCount(0);
+  await page.locator("#map .map-marker[aria-label^='Gunung Mas']").click();
+  await expect(page.locator("#map .map-marker[aria-label^='Gunung Mas, Central Kalimantan']")).toHaveCount(1);
+  await expect(page.locator("#map .map-card")).toHaveCount(0);
+});
+
+test("a place in the list opens its photos; the card steps through them and opens the lightbox", async ({ page }) => {
+  await page.locator("#map .map-chip", { hasText: "Gunung Mas" }).click();
+  const card = page.locator("#map .map-card");
+  await expect(card).toContainText("1 / 5");
+  await card.getByRole("button", { name: "Next" }).click();
+  await expect(card).toContainText("2 / 5");
+  await card.locator(".map-card-photo").click();
+  const box = page.getByRole("dialog", { name: "HPPS Project Coordinator Assistant" });
+  await expect(box.locator("figcaption")).toContainText("2 / 5");
+  await page.keyboard.press("Escape");
+  await expect(box).toBeHidden();
+  await expect(card).toBeVisible();
+});
+
+test("dragging moves the map; the buttons zoom and bring every place back", async ({ page }) => {
+  const svg = page.locator("#map .map-stage svg");
+  const start = await svg.getAttribute("viewBox");
+  const box = (await page.locator("#map .map-stage").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 200, box.y + box.height - 60, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(() => svg.getAttribute("viewBox")).not.toBe(start);
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await page.getByRole("button", { name: "Show all places" }).click();
+  await expect.poll(() => svg.getAttribute("viewBox")).toBe(start);
+});
+
+test.describe("small screen", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test("opens on Indonesia, with the photo card docked below the pin and no sideways scroll", async ({ page }) => {
+    expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(17);
+    await page.locator("#map .map-chip", { hasText: "Kintamani" }).click();
+    await expect(page.locator("#map .map-card.is-docked")).toContainText("Kintamani, Bali");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  });
+});
+
+test("translated in Indonesian", async ({ page }) => {
   await page.goto("/personal/id/");
-  await page.locator("#map .map-pin[aria-label^='Kampala, Uganda']").click();
-  const box = page.getByRole("dialog");
-  await expect(box.locator("figcaption")).toContainText("1 / 1");
   await expect(page.locator("#map h2")).toHaveText("Lokasi");
+  await expect(page.getByRole("button", { name: "Perbesar" })).toBeVisible();
+  await page.locator("#map .map-chip", { hasText: "Palangka Raya" }).click();
+  await expect(page.locator("#map .map-card")).toContainText("Palangka Raya, Kalimantan Tengah");
 });
