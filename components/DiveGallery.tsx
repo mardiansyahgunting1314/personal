@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Artifact } from "@/content/types";
+import { placeLabel } from "@/lib/place";
 import { useSite } from "./SiteProvider";
 import { useModal } from "./useModal";
 import { Visual } from "./visuals/Visual";
-import { IconArrow, IconClose } from "./Icons";
+import { IconArrow, IconClose, IconPin } from "./Icons";
 
 /**
  * "Dive" gallery — a pseudo-3D field of work you fly through by scrolling.
@@ -133,7 +134,7 @@ export function DiveGallery() {
     <section id="gallery" ref={sectionRef} className="section-gap relative" style={{ height: `${N * 16 + 120}vh` }} aria-label={ui.sections.gallery}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden" style={{ isolation: "isolate" }}>
         {items.map((it, i) => (
-          <button key={i} type="button" data-dive className="dive-item" aria-label={`${it.caption} — ${it.title}, ${it.kind}`} onClick={() => setLightbox(i)}>
+          <button key={i} type="button" data-dive className="dive-item" aria-label={`${it.caption} — ${it.title}, ${it.kind}, ${it.place.name}`} onClick={() => setLightbox(i)}>
             <Visual visual={it.visual} />
           </button>
         ))}
@@ -146,8 +147,10 @@ export function DiveGallery() {
   );
 }
 
-function Lightbox({ items, labels, index, onChange, onClose }: { items: Artifact[]; labels: { previous: string; next: string; close: string }; index: number; onChange: (i: number) => void; onClose: () => void }) {
+/** Full-screen photo viewer; also opened by the photo map with just one place's photos. */
+export function Lightbox({ items, labels, index, onChange, onClose }: { items: Artifact[]; labels: { previous: string; next: string; close: string }; index: number; onChange: (i: number) => void; onClose: () => void }) {
   const it = items[index];
+  const { lang } = useSite();
   const boxRef = useRef<HTMLDivElement>(null);
   useModal(boxRef, true);
   useEffect(() => boxRef.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true }), []);
@@ -183,9 +186,15 @@ function Lightbox({ items, labels, index, onChange, onClose }: { items: Artifact
         </div>
         <figcaption className="mt-4 max-w-[86vw] text-center text-[15px]">
           {it.caption}
-          <span className="mt-1 block text-muted">
-            {it.title} — {it.kind}
-            <span className="ml-3 tabular-nums">
+          <span className="mt-1 flex flex-wrap items-center justify-center gap-x-3 text-muted">
+            <span className="inline-flex items-center gap-1">
+              <IconPin size={14} />
+              {placeLabel(it.place, lang)}
+            </span>
+            <span>
+              {it.title} — {it.kind}
+            </span>
+            <span className="tabular-nums">
               {index + 1} / {items.length}
             </span>
           </span>

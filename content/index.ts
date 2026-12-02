@@ -5,7 +5,12 @@ import type { Lang, Site } from "./types";
 import { zh } from "./zh";
 
 /** Rich text gets its Chinese word breaks here, at build time, not in the browser. */
-const prepare = (site: Site): Site => ({ ...site, hero: presegment(site.hero), productsLine: presegment(site.productsLine) });
+const prepare = (site: Site): Site => ({
+  ...site,
+  hero: presegment(site.hero),
+  productsLine: presegment(site.productsLine),
+  caseStudy: { ...site.caseStudy, steps: site.caseStudy.steps.map((s) => ({ ...s, body: presegment(s.body) })) },
+});
 
 const sites: Record<Lang, Site> = { en: prepare(en), id: prepare(id), zh: prepare(zh) };
 

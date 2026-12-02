@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, parseHash, type SheetTarget } from "@/lib/sheet";
-import { IconClose, IconExternal } from "./Icons";
+import { placeLabel } from "@/lib/place";
+import { IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { useModal } from "./useModal";
 import { Visual } from "./visuals/Visual";
@@ -208,7 +209,7 @@ function ProjectSheet({ slug }: { slug: string }) {
 }
 
 function ExperienceSheet({ slug }: { slug: string }) {
-  const { experience, organizations, ui } = useSite();
+  const { experience, organizations, ui, lang } = useSite();
   const e = experience.find((x) => x.slug === slug);
   if (!e) return null;
   const org = organizations.find((o) => o.slug === e.org);
@@ -244,7 +245,13 @@ function ExperienceSheet({ slug }: { slug: string }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
               </div>
-              <figcaption className="mt-2 text-center text-[15px] text-muted">{p.caption}</figcaption>
+              <figcaption className="mt-2 text-center text-[15px] text-muted">
+                {p.caption}
+                <span className="mt-0.5 flex items-center justify-center gap-1 text-[14px]">
+                  <IconPin size={13} />
+                  {placeLabel(p.place, lang)}
+                </span>
+              </figcaption>
             </figure>
           ))}
         </div>

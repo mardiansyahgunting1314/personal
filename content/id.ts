@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -23,6 +23,22 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767470916699": "Meja kerja saya saat membangun aplikasi Android.",
   "1767470404965": "Menunjukkan cara memakai aplikasi kepada tim lapangan.",
   "1767469955052": "Di Carbon Digital Conference Indonesia 2023, Bali.",
+};
+
+/** Town or regency and its province or country, for each place in content/places.ts. */
+const PLACE_NAMES: PlaceNames = {
+  denpasar: { name: "Denpasar", region: "Bali" },
+  kintamani: { name: "Kintamani", region: "Bali" },
+  bali: { name: "Bali", region: "Indonesia" },
+  "bandar-lampung": { name: "Bandar Lampung", region: "Lampung" },
+  "palangka-raya": { name: "Palangka Raya", region: "Kalimantan Tengah" },
+  "gunung-mas": { name: "Gunung Mas", region: "Kalimantan Tengah" },
+  sampit: { name: "Sampit", region: "Kalimantan Tengah" },
+  balikpapan: { name: "Balikpapan", region: "Kalimantan Timur" },
+  maumere: { name: "Maumere", region: "Nusa Tenggara Timur" },
+  kolar: { name: "Kolar", region: "India" },
+  bengaluru: { name: "Bengaluru", region: "India" },
+  kampala: { name: "Kampala", region: "Uganda" },
 };
 
 const exps = experience([
@@ -114,7 +130,7 @@ const exps = experience([
       ),
     ],
   },
-], PHOTO_CAPTIONS);
+], PHOTO_CAPTIONS, PLACE_NAMES);
 
 export const id: Site = {
   lang: "id",
@@ -265,7 +281,15 @@ export const id: Site = {
       skills: "Keahlian",
       experience: "Pengalaman",
       caseStudy: "Studi Kasus",
+      map: "Lokasi",
       gallery: "Catatan Lapangan",
+    },
+    map: {
+      hint: "Tempat foto-foto catatan lapangan di bawah ini diambil. Ketuk penanda untuk melihat fotonya.",
+      photo: "{n} foto",
+      photos: "{n} foto",
+      equator: "Khatulistiwa",
+      countries: { india: "India", uganda: "Uganda" },
     },
     readMore: "Selengkapnya",
     visitSite: "Kunjungi website",

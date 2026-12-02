@@ -6,6 +6,7 @@ import { Experience } from "./Experience";
 import { Fog } from "./Fog";
 import { Footer } from "./Footer";
 import { Hero } from "./Hero";
+import { PhotoMap } from "./PhotoMap";
 import { Intro } from "./Intro";
 import { Projects } from "./Projects";
 import { SheetProvider } from "./SheetProvider";
@@ -25,6 +26,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <Skills />
             <Experience />
             <CaseStudy />
+            <PhotoMap />
             <DiveGallery />
             <Footer buildYear={new Date().getFullYear()} />
           </main>

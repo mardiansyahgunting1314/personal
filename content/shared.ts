@@ -4,6 +4,7 @@
  */
 import { asset } from "@/lib/asset";
 import photoManifest from "./photos.json";
+import { PHOTO_PLACES, type PlaceKey } from "./places";
 import type { Artifact, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
 import type { Visual } from "./visual";
 
@@ -53,11 +54,17 @@ export const photoKey = (src: string) => src.slice(src.lastIndexOf("/") + 1).rep
 /** Every job photo key — what a language's caption map must cover. */
 export const PHOTO_KEYS = Object.values(manifest).flat().map((p) => photoKey(p.src));
 
-export function photosFor(slug: string, captions: Record<string, string>): Photo[] {
+/** Localised place names: "Kintamani" + "Bali". */
+export type PlaceNames = Record<PlaceKey, { name: string; region: string }>;
+
+export function photosFor(slug: string, captions: Record<string, string>, places: PlaceNames): Photo[] {
   return (manifest[slug] ?? []).map((p) => {
-    const caption = captions[photoKey(p.src)];
+    const key = photoKey(p.src);
+    const caption = captions[key];
     if (!caption) throw new Error(`photosFor: no caption for ${p.src}`);
-    return { ...p, src: asset(p.src), alt: caption, caption };
+    const place = PHOTO_PLACES[key];
+    if (!place) throw new Error(`photosFor: no place for ${p.src} (content/places.ts)`);
+    return { ...p, src: asset(p.src), alt: caption, caption, place: { key: place, ...places[place] } };
   });
 }
 
@@ -70,20 +77,23 @@ export function highlight(text: string, phrase: string): string {
 export function experience(
   rows: { role: string; company: string; period: string; body: string[] }[],
   captions: Record<string, string>,
+  places: PlaceNames,
 ): Experience[] {
   if (rows.length !== EXPERIENCE_SLUGS.length) throw new Error("experience: expected one row per slug");
   const stale = Object.keys(captions).filter((k) => !PHOTO_KEYS.includes(k));
   if (stale.length) throw new Error(`experience: captions for photos that do not exist: ${stale.join(", ")}`);
+  const unplaced = Object.keys(PHOTO_PLACES).filter((k) => !PHOTO_KEYS.includes(k));
+  if (unplaced.length) throw new Error(`experience: places for photos that do not exist: ${unplaced.join(", ")}`);
   return rows.map((r, i) => {
     const org = EXPERIENCE_ORG[i];
     const file = org ? ORGS.find((o) => o.slug === org)!.logo : "konsultan-freelance.svg";
-    return { slug: EXPERIENCE_SLUGS[i], org, logo: logo(file), ...r, photos: photosFor(EXPERIENCE_SLUGS[i], captions) };
+    return { slug: EXPERIENCE_SLUGS[i], org, logo: logo(file), ...r, photos: photosFor(EXPERIENCE_SLUGS[i], captions, places) };
   });
 }
 
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
-    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
+    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
   );
 }
 

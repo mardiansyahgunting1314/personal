@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -23,6 +23,22 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767470916699": "开发 Android 应用时的工作台。",
   "1767470404965": "向田间团队演示如何使用应用。",
   "1767469955052": "在巴厘岛举行的 2023 印尼碳数字大会（Carbon Digital Conference Indonesia）。",
+};
+
+/** Town or regency and its province or country, for each place in content/places.ts. */
+const PLACE_NAMES: PlaceNames = {
+  denpasar: { name: "登巴萨", region: "巴厘岛" },
+  kintamani: { name: "京打马尼", region: "巴厘岛" },
+  bali: { name: "巴厘岛", region: "印度尼西亚" },
+  "bandar-lampung": { name: "班达楠榜", region: "楠榜省" },
+  "palangka-raya": { name: "帕朗卡拉亚", region: "中加里曼丹" },
+  "gunung-mas": { name: "Gunung Mas", region: "中加里曼丹" },
+  sampit: { name: "Sampit", region: "中加里曼丹" },
+  balikpapan: { name: "巴厘巴板", region: "东加里曼丹" },
+  maumere: { name: "毛梅雷", region: "东努沙登加拉" },
+  kolar: { name: "科拉尔", region: "印度" },
+  bengaluru: { name: "班加罗尔", region: "印度" },
+  kampala: { name: "坎帕拉", region: "乌干达" },
 };
 
 const exps = experience([
@@ -94,7 +110,7 @@ const exps = experience([
     period: "2018年7月 – 2018年12月",
     body: [highlight("为年度人口普查出版物设计封面，并制作海报与矢量图形等视觉素材，以支持发布活动。", "为年度人口普查出版物设计封面")],
   },
-], PHOTO_CAPTIONS);
+], PHOTO_CAPTIONS, PLACE_NAMES);
 
 export const zh: Site = {
   lang: "zh",
@@ -242,7 +258,15 @@ export const zh: Site = {
       skills: "技能",
       experience: "经历",
       caseStudy: "案例",
+      map: "足迹",
       gallery: "现场记录",
+    },
+    map: {
+      hint: "下方现场记录的拍摄地点。点击标记即可查看照片。",
+      photo: "{n} 张照片",
+      photos: "{n} 张照片",
+      equator: "赤道",
+      countries: { india: "印度", uganda: "乌干达" },
     },
     readMore: "阅读更多",
     visitSite: "访问网站",

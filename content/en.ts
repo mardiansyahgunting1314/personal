@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -23,6 +23,22 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767470916699": "My workstation while building Android apps.",
   "1767470404965": "Showing a field team how to use the app.",
   "1767469955052": "At Carbon Digital Conference Indonesia 2023 in Bali.",
+};
+
+/** Town or regency and its province or country, for each place in content/places.ts. */
+const PLACE_NAMES: PlaceNames = {
+  denpasar: { name: "Denpasar", region: "Bali" },
+  kintamani: { name: "Kintamani", region: "Bali" },
+  bali: { name: "Bali", region: "Indonesia" },
+  "bandar-lampung": { name: "Bandar Lampung", region: "Lampung" },
+  "palangka-raya": { name: "Palangka Raya", region: "Central Kalimantan" },
+  "gunung-mas": { name: "Gunung Mas", region: "Central Kalimantan" },
+  sampit: { name: "Sampit", region: "Central Kalimantan" },
+  balikpapan: { name: "Balikpapan", region: "East Kalimantan" },
+  maumere: { name: "Maumere", region: "East Nusa Tenggara" },
+  kolar: { name: "Kolar", region: "India" },
+  bengaluru: { name: "Bengaluru", region: "India" },
+  kampala: { name: "Kampala", region: "Uganda" },
 };
 
 const exps = experience([
@@ -114,7 +130,7 @@ const exps = experience([
       ),
     ],
   },
-], PHOTO_CAPTIONS);
+], PHOTO_CAPTIONS, PLACE_NAMES);
 
 export const en: Site = {
   lang: "en",
@@ -265,7 +281,15 @@ export const en: Site = {
       skills: "Skills",
       experience: "Experience",
       caseStudy: "Case study",
+      map: "Places",
       gallery: "Field notes",
+    },
+    map: {
+      hint: "Where the field notes below were taken. Tap a pin to see its photos.",
+      photo: "{n} photo",
+      photos: "{n} photos",
+      equator: "Equator",
+      countries: { india: "India", uganda: "Uganda" },
     },
     readMore: "Read more",
     visitSite: "Visit website",

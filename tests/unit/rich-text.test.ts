@@ -31,7 +31,7 @@ test("a list of links joined by Chinese punctuation can wrap between links", () 
 
 test("Chinese content arrives pre-segmented, so the browser never needs Intl.Segmenter", () => {
   const zh = getSite("zh");
-  const strings = [...zh.hero, ...zh.productsLine].filter((s): s is string => typeof s === "string" && /\p{Script=Han}/u.test(s));
+  const strings = [...zh.hero, ...zh.productsLine, ...zh.caseStudy.steps.flatMap((s) => s.body)].filter((s): s is string => typeof s === "string" && /\p{Script=Han}/u.test(s));
   expect(strings.length).toBeGreaterThan(0);
   for (const s of strings.filter((x) => (x.match(/\p{Script=Han}/gu) ?? []).length > 2)) expect(s, s).toContain(WORD_BREAK);
 

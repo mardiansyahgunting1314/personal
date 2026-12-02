@@ -468,6 +468,116 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
+   11b. PHOTO MAP — inked outlines, numbered pins, a place list
+------------------------------------------------------------------- */
+.map-home {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.map-land {
+  fill: var(--tile);
+  stroke: var(--faint);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.map-equator {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+.map-pin {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+.map-pin:hover,
+.map-pin:focus-visible,
+.map-pin.is-hot {
+  z-index: 2;
+  background: var(--ink);
+  color: var(--bg);
+}
+.map-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out);
+}
+.map-pin[data-tip="start"] .map-tip {
+  left: -4px;
+  translate: 0 4px;
+}
+.map-pin[data-tip="end"] .map-tip {
+  left: auto;
+  right: -4px;
+  translate: 0 4px;
+}
+.map-pin:hover .map-tip,
+.map-pin:focus-visible .map-tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+.map-pin[data-tip="start"]:hover .map-tip,
+.map-pin[data-tip="start"]:focus-visible .map-tip,
+.map-pin[data-tip="end"]:hover .map-tip,
+.map-pin[data-tip="end"]:focus-visible .map-tip {
+  translate: 0 0;
+}
+.map-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--tile);
+  font-size: 16px;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+.map-chip:hover,
+.map-chip.is-hot {
+  background: var(--ink);
+  color: var(--bg);
+}
+.map-chip:hover span,
+.map-chip.is-hot span {
+  color: inherit;
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------
    12. FOOTER SIGNATURE
 ------------------------------------------------------------------- */
 .signature {
