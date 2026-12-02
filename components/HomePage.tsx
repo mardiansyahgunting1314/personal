@@ -1,5 +1,6 @@
 import { getSite } from "@/content";
 import type { Lang } from "@/content/types";
+import { CaseStudy } from "./CaseStudy";
 import { DiveGallery } from "./DiveGallery";
 import { Experience } from "./Experience";
 import { Fog } from "./Fog";
@@ -23,6 +24,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <Projects />
             <Skills />
             <Experience />
+            <CaseStudy />
             <DiveGallery />
             <Footer buildYear={new Date().getFullYear()} />
           </main>

@@ -1,6 +1,30 @@
 import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
+/** What each field photo shows, keyed by file name (content/photos.json). */
+const PHOTO_CAPTIONS: Record<string, string> = {
+  "1767448192604": "Mapping out the app's data flow on a whiteboard.",
+  "1767448015071": "Walking a full room through the app.",
+  "1767470111411": "Field visit: explaining how trees are monitored.",
+  "1776178418132": "Training session with a partner team.",
+  "1776178632321": "With a partner field team on site.",
+  "WhatsApp_Image_2026-07-15_at_12.21.00": "Sharing TREEO's work with a visiting group.",
+  "WhatsApp_Image_2026-07-15_at_12.21.01": "A walk-through with visiting guests.",
+  "1767450272259": "Product promotion in a shopping mall.",
+  "1767450462000": "At the Quick exhibition stand.",
+  "1767449744249": "Handing over supplies at the workshop.",
+  "1767449865596": "Handing over an operational motorbike, with the paperwork.",
+  "1767448633670": "Safety gear on at the timber yard.",
+  "1767449049378": "Working on data right in the field.",
+  "1767449198151": "Measuring tree diameter (DBH) with a tape.",
+  "1767449413255": "Sorting seedlings into crates.",
+  "1767450018751": "Team briefing at the field base.",
+  "1767450619913": "With the BPS team and fellow interns.",
+  "1767470916699": "My workstation while building Android apps.",
+  "1767470404965": "Showing a field team how to use the app.",
+  "1767469955052": "At Carbon Digital Conference Indonesia 2023 in Bali.",
+};
+
 const exps = experience([
   {
     role: "Technology & Customer Success Manager",
@@ -90,7 +114,7 @@ const exps = experience([
       ),
     ],
   },
-]);
+], PHOTO_CAPTIONS);
 
 export const en: Site = {
   lang: "en",
@@ -146,6 +170,37 @@ export const en: Site = {
           "Contributed to the TREEO Indonesia website development by optimizing animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         captions: ["Smoother, optimised animations.", "A responsive layout built for phones."],
       },
+      udiners: {
+        title: "Udiners",
+        kind: "Android app",
+        summary:
+          "A lightweight Android app that measures tree height with the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry — no climbing needed. Built for TREEO Indonesia's environmental volunteers, bilingual (ID/EN) and light enough for low-RAM phones.",
+        captions: ["The two-angle clinometer method: one distance, two sighting angles.", "Enter the numbers in the field and the app works out the height."],
+      },
+      "tree-monitoring": {
+        title: "Tree Monitoring",
+        kind: "Android app",
+        summary:
+          "Built a bilingual (ID/EN) native Android app for farmers and field officers. Facilitates plant species identification, tree health assessment, DBH measurement recording, and GPS-walk land mapping.",
+        body: [
+          "Currently at the UI-prototype stage; backend integration is handled separately.",
+        ],
+        captions: ["Species identification and tree health, right in the field.", "DBH measurements and GPS-walk land mapping."],
+      },
+      "ops-toolkit": {
+        title: "Office Automation Toolkit",
+        kind: "Python tools",
+        summary:
+          "Small Python tools for the admin chores that quietly eat up a day: backing up only the documents that matter, merging folders without overwriting anything, password-protecting PDFs, turning plot IDs into TREEO Cloud links, and sending one message to a whole contact list.",
+        body: [
+          "folder-compress — archives only the file types you choose (zip, tar.xz or 7z).",
+          "folder-mover — merges folders safely, never overwrites a file, then clears out the empty ones.",
+          "PDF-password — makes a password-protected copy of a PDF.",
+          "merge-link — adds a TREEO Cloud link for every plot ID in a CSV.",
+          "wa-broadcast — sends one WhatsApp message to a list of contacts.",
+        ],
+        captions: ["Five small tools, one for each repetitive chore.", "Run it once from the terminal; the repetitive part is done."],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Python tool",
@@ -181,6 +236,25 @@ export const en: Site = {
     },
   ),
   experience: exps,
+  caseStudy: {
+    title: "From a tree in the field to a report people can trust",
+    lead: "At TREEO Indonesia, the data behind every report starts with someone standing next to a tree. My work is to make the path from the field, through the platform, to the report run smoothly for everyone on it.",
+    steps: [
+      {
+        title: "In the field",
+        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck. For TREEO Indonesia's environmental volunteers I built ", { text: "Udiners", project: "udiners" }, ", a light Android app that turns one distance and two clinometer angles into a tree height."],
+      },
+      {
+        title: "On the platform",
+        body: ["Data from five Tree Planting Partners flows into the platform. I monitor daily system activity and keep an eye on data quality before anything reaches a report."],
+      },
+      {
+        title: "Into the report",
+        body: ["The repetitive clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
+      },
+    ],
+    outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
+  },
   artifacts: toArtifacts(exps),
   contact: contact("en"),
   social: SOCIAL,
@@ -190,6 +264,7 @@ export const en: Site = {
       projects: "Projects",
       skills: "Skills",
       experience: "Experience",
+      caseStudy: "Case study",
       gallery: "Field notes",
     },
     readMore: "Read more",

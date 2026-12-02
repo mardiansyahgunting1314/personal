@@ -6,7 +6,8 @@ export type Lang = "en" | "id" | "zh";
 /** Rich text: a plain string, or a link that gets the hand-drawn underline. */
 export type Seg = string | { text: string; href?: string; project?: string; experience?: string };
 
-export type Photo = { src: string; w: number; h: number; alt: string };
+/** `caption` is a one-line note on what the photo shows (lightbox, experience sheet, alt text). */
+export type Photo = { src: string; w: number; h: number; alt: string; caption: string };
 export type Organization = { slug: string; name: string; note: string; href: string; logo: string };
 export type Project = {
   slug: string;
@@ -23,10 +24,12 @@ export type Project = {
 export type SkillRow = { title: string; text: string };
 /** `org` is an Organization.slug; body paragraphs may wrap one phrase in [[double brackets]] to highlight it. */
 export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; photos: Photo[] };
-export type Artifact = { title: string; kind: string; visual: Visual; ratio: number };
+export type Artifact = { title: string; kind: string; caption: string; visual: Visual; ratio: number };
+/** A short field-to-report story: numbered steps whose text may link to project sheets. */
+export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[] }[]; outcome: string };
 
 export type UiStrings = {
-  sections: Record<"now" | "projects" | "skills" | "experience" | "gallery", string>;
+  sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "gallery", string>;
   readMore: string;
   visitSite: string;
   opensNewTab: string;
@@ -58,6 +61,7 @@ export type Site = {
   moreProjectsHref: string;
   skills: SkillRow[];
   experience: Experience[];
+  caseStudy: CaseStudy;
   artifacts: Artifact[];
   contact: { email: string; cv: string; endpoint: string };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];

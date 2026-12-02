@@ -36,6 +36,16 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <Notebook bare={bare} />;
     case "map":
       return <GisMap bare={bare} />;
+    case "clinometer":
+      return <Clinometer bare={bare} />;
+    case "heightapp":
+      return <HeightApp bare={bare} />;
+    case "gpswalk":
+      return <GpsWalk bare={bare} />;
+    case "toolkit":
+      return <Toolkit bare={bare} />;
+    case "toolrun":
+      return <ToolRun bare={bare} />;
   }
 }
 
@@ -571,6 +581,286 @@ function GisMap({ bare }: { bare: boolean }) {
             </div>
           </div>
         </div>
+      </div>
+    </Stage>
+  );
+}
+
+/* ───────────── shared phone frame ───────────── */
+
+function PhoneShell({ bare, children }: { bare: boolean; children: ReactNode }) {
+  return (
+    <Stage bare={bare}>
+      <div style={{ height: "86cqh", aspectRatio: "9 / 19", borderRadius: "7cqh", background: "#141414", padding: "1.1cqh", boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)" }}>
+        <div
+          style={{
+            height: "100%",
+            borderRadius: "6cqh",
+            background: "#f7f7f5",
+            color: "#181818",
+            padding: "6cqh 2.6cqh 2.4cqh",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.4cqh",
+            fontSize: "2.1cqh",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <i style={{ position: "absolute", top: "1.6cqh", left: "50%", translate: "-50% 0", width: "9cqh", height: "2.6cqh", borderRadius: 99, background: "#141414" }} />
+          {children}
+        </div>
+      </div>
+    </Stage>
+  );
+}
+const Chip = ({ on, children }: { on?: boolean; children: ReactNode }) => (
+  <span style={{ background: on ? "#e4ede1" : "#eeeeec", color: on ? "#36603a" : "#181818", borderRadius: 99, padding: "0.5cqh 1.4cqh", fontSize: "1.7cqh" }}>{children}</span>
+);
+
+/* ───────────── clinometer: the two-angle method, drawn to scale ───────────── */
+
+// Eye E(112, 300), tree base B(640, 262), tree top T(640, 40); 44 px ≈ 1 m.
+// d = 12 m, α = atan(260/528) ≈ 26°, β = atan(38/528) ≈ 4° → H = 12 × (tan 26° − tan 4°) ≈ 5.0 m.
+function Clinometer({ bare }: { bare: boolean }) {
+  return (
+    <Stage bare={bare} bg="#e9efe6">
+      <svg
+        viewBox="0 0 860 420"
+        style={{ width: "94cqw", height: "88cqh" }}
+        role="img"
+        aria-label="Two-angle clinometer method: distance 12 m, top angle 26°, bottom angle 4°, tree height about 5 m"
+      >
+        <defs>
+          <pattern id="clino-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#e1e8de" strokeWidth={0.8} />
+          </pattern>
+          <marker id="clino-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" fill="#5c5c58" />
+          </marker>
+        </defs>
+        <rect width="860" height="420" fill="url(#clino-grid)" opacity={bare ? 0 : 0.9} />
+
+        {/* the slope: the observer stands lower than the tree, so both angles are sighted upward */}
+        <path d="M0 384L110 366 640 262 860 240V420H0Z" fill="#dbe7d8" />
+        <path d="M0 384L110 366 640 262 860 240" fill="none" stroke="#9fb79f" strokeWidth={2} />
+
+        {/* tree */}
+        <rect x={634} y={150} width={12} height={114} rx={3} fill="#7a5a3a" />
+        <circle cx={604} cy={128} r={40} fill="#3d8a60" />
+        <circle cx={678} cy={126} r={42} fill="#3d8a60" />
+        <circle cx={640} cy={100} r={60} fill={GREEN} />
+
+        {/* observer with a clinometer at eye level */}
+        <g stroke="#181818" strokeWidth={3} strokeLinecap="round" fill="none">
+          <circle cx={102} cy={300} r={10} fill="#fafaf9" />
+          <path d="M102 310V342M102 342 94 366M102 342 110 364M102 318 116 304" />
+        </g>
+        <rect x={113} y={296} width={14} height={8} rx={2} fill="#181818" />
+
+        {/* sight lines and the level reference */}
+        <path d="M120 300H640" fill="none" stroke="#a3a3a0" strokeWidth={1.4} strokeDasharray="3 5" />
+        <path d="M120 296L640 40M120 299L640 262" fill="none" stroke="#5c5c58" strokeWidth={1.6} strokeDasharray="7 6" />
+
+        {/* angles */}
+        <path d="M202 300A90 90 0 0 0 192.7 260.3" fill="none" stroke="#181818" strokeWidth={1.8} />
+        <path d="M262 300A150 150 0 0 0 261.6 289.3" fill="none" stroke="#181818" strokeWidth={1.8} />
+        <text x={206} y={276} fontSize={17} fill="#181818">
+          α 26°
+        </text>
+        <text x={270} y={322} fontSize={17} fill="#181818">
+          β 4°
+        </text>
+
+        {/* horizontal distance d */}
+        <path d="M112 370V410M640 266V410" fill="none" stroke="#a3a3a0" strokeWidth={1.2} strokeDasharray="3 4" />
+        <path d="M116 398H636" fill="none" stroke="#5c5c58" strokeWidth={1.6} markerStart="url(#clino-arrow)" markerEnd="url(#clino-arrow)" />
+        <rect x={334} y={372} width={92} height={22} rx={11} fill="#fff" />
+        <text x={380} y={388} fontSize={15} fill="#181818" textAnchor="middle">
+          d = 12 m
+        </text>
+
+        {/* tree height H */}
+        <path d="M646 40H740M646 262H740" fill="none" stroke="#a3a3a0" strokeWidth={1.2} strokeDasharray="3 4" />
+        <path d="M730 44V258" fill="none" stroke="#5c5c58" strokeWidth={1.6} markerStart="url(#clino-arrow)" markerEnd="url(#clino-arrow)" />
+        <text x={744} y={156} fontSize={17} fontWeight={700} fill={GREEN}>
+          H ≈ 5.0 m
+        </text>
+
+        {/* the formula */}
+        <rect x={24} y={24} width={318} height={104} rx={10} fill="#fff" stroke="#bdbdb9" strokeWidth={1.2} />
+        <text x={42} y={58} fontSize={18} fontWeight={700} fill="#181818">
+          H = d × (tan α − tan β)
+        </text>
+        <text x={42} y={86} fontSize={14} fill="#5c5c58">
+          12 × (tan 26° − tan 4°)
+        </text>
+        <text x={42} y={110} fontSize={14} fontWeight={700} fill={GREEN}>
+          = 12 × 0.418 ≈ 5.0 m
+        </text>
+      </svg>
+    </Stage>
+  );
+}
+
+/* ───────────── height app: Udiners on a phone ───────────── */
+
+function HeightApp({ bare }: { bare: boolean }) {
+  const fields = [
+    ["Distance (m)", "12"],
+    ["Top angle (°)", "26"],
+    ["Bottom angle (°)", "4"],
+  ];
+  return (
+    <PhoneShell bare={bare}>
+      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>Udiners</span>
+        <span style={{ display: "flex", gap: "0.6cqh" }}>
+          <Chip on>ID</Chip>
+          <Chip>EN</Chip>
+        </span>
+      </span>
+      <span style={{ fontSize: "3.4cqh", fontWeight: 700, lineHeight: 1.05 }}>Tree height</span>
+      {fields.map(([label, value]) => (
+        <span key={label} style={{ display: "grid", gap: "0.5cqh" }}>
+          <span style={{ fontSize: "1.8cqh", color: "#6f6f6c" }}>{label}</span>
+          <span style={{ background: "#fff", border: "0.2cqh solid #e3e3e0", borderRadius: "1.2cqh", padding: "0.8cqh 1.4cqh" }}>{value}</span>
+        </span>
+      ))}
+      <span style={{ alignSelf: "stretch", textAlign: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1cqh 0", fontSize: "1.9cqh" }}>Calculate</span>
+      <span style={{ background: "#e4ede1", borderRadius: "1.6cqh", padding: "1.2cqh 1.6cqh", display: "grid", gap: "0.2cqh" }}>
+        <span style={{ fontSize: "1.7cqh", color: "#36603a" }}>Height</span>
+        <span style={{ fontSize: "3.6cqh", fontWeight: 700, color: GREEN, lineHeight: 1 }}>5.0 m</span>
+      </span>
+      <span style={{ marginTop: "auto", alignSelf: "center", fontSize: "1.7cqh", color: "#8a8a86" }}>How the formula works ›</span>
+    </PhoneShell>
+  );
+}
+
+/* ───────────── GPS walk: recording a plot boundary on a phone ───────────── */
+
+function GpsWalk({ bare }: { bare: boolean }) {
+  const walk: [number, number][] = [
+    [22, 30], [40, 18], [62, 16], [80, 26], [86, 48], [78, 70], [60, 84], [38, 82], [20, 66], [16, 46],
+  ];
+  const path = walk.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+  const stats = [
+    ["Area", "0.42 ha"],
+    ["Perimeter", "268 m"],
+    ["Points", "38"],
+    ["Accuracy", "± 4 m"],
+  ];
+  return (
+    <PhoneShell bare={bare}>
+      <span style={{ display: "flex", alignItems: "center", gap: "0.8cqh", color: "#8a8a86", fontSize: "1.8cqh" }}>
+        <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: "#c0392b" }} />
+        Recording
+      </span>
+      <span style={{ fontSize: "3.2cqh", fontWeight: 700, lineHeight: 1.05 }}>GPS walk</span>
+      <span style={{ position: "relative", aspectRatio: "1", borderRadius: "1.8cqh", overflow: "hidden", background: "#eef4ef" }}>
+        <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} aria-hidden>
+          <path d="M0 74C24 66 44 88 70 80S92 60 100 64V100H0Z" fill="#dbe9df" />
+          <path d={`${path} Z`} fill={GREEN} fillOpacity={0.16} stroke={GREEN} strokeWidth={1.6} strokeLinejoin="round" />
+          {walk.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill="#fff" stroke={GREEN} strokeWidth={1} />
+          ))}
+          <circle cx={16} cy={46} r={5} fill="#c0392b" fillOpacity={0.2} />
+          <circle cx={16} cy={46} r={2.4} fill="#c0392b" />
+        </svg>
+      </span>
+      <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1cqh" }}>
+        {stats.map(([k, v]) => (
+          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "grid" }}>
+            <span style={{ fontSize: "1.6cqh", color: "#8a8a86" }}>{k}</span>
+            <span style={{ fontSize: "2.2cqh", fontWeight: 700 }}>{v}</span>
+          </span>
+        ))}
+      </span>
+      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>Finish plot</span>
+    </PhoneShell>
+  );
+}
+
+/* ───────────── toolkit: five small tools, one per chore ───────────── */
+
+const TOOLS = [
+  ["folder-compress", "only the files a backup needs", "#d5e4d8", "⇣"],
+  ["folder-mover", "merge folders, never overwrite", "#ece3cc", "⇄"],
+  ["PDF-password", "lock a copy with a password", "#e2dcef", "✱"],
+  ["merge-link", "plot ID → TREEO Cloud link", "#d4e2ee", "↗"],
+  ["wa-broadcast", "one message, many contacts", "#d9ecd9", "✉"],
+] as const;
+
+function Toolkit({ bare }: { bare: boolean }) {
+  return (
+    <Stage bare={bare} bg="#ecebe7">
+      <div style={{ width: "90cqw", height: "80cqh", display: "grid", gridTemplateRows: "auto 1fr 1fr", gap: "2.4cqmin" }}>
+        <span style={{ justifySelf: "center", background: "#161616", color: "#e9e9e7", borderRadius: 99, padding: "0.8cqmin 2.4cqmin", fontSize: "2.1cqmin" }}>
+          python · 5 tools · one chore each
+        </span>
+        {[TOOLS.slice(0, 3), TOOLS.slice(3)].map((row, r) => (
+          <div key={r} style={{ display: "flex", justifyContent: "center", gap: "2.4cqmin", minHeight: 0 }}>
+            {row.map(([name, what, tone, glyph]) => (
+              <Card key={name} style={{ width: "27cqw", justifyContent: "center" }}>
+                <span style={{ width: "6cqmin", height: "6cqmin", borderRadius: "1.4cqmin", background: tone, display: "grid", placeItems: "center", fontSize: "3cqmin" }}>{glyph}</span>
+                <span style={{ fontSize: "2.5cqmin", fontWeight: 700 }}>{name}</span>
+                <span style={{ fontSize: "2cqmin", color: "#6f6f6c", lineHeight: 1.3 }}>{what}</span>
+              </Card>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Stage>
+  );
+}
+
+/* ───────────── tool run: a terminal session ───────────── */
+
+function ToolRun({ bare }: { bare: boolean }) {
+  const runs: [string, string[]][] = [
+    ["python folder-mover/main.py", ["✓ 128 files moved · 4 already there, skipped", "✓ 9 empty folders removed"]],
+    ["python PDF-password/main.py report.pdf", ["password: ••••••••", "✓ saved → report_protected.pdf"]],
+    ["python merge-link/main.py plots.csv", ["✓ 312 plots → plot_urls.csv"]],
+  ];
+  return (
+    <Stage bare={bare} bg="#e4e4e1">
+      <div
+        style={{
+          width: "84cqw",
+          height: "80cqh",
+          background: "#161616",
+          color: "#e9e9e7",
+          borderRadius: "1.8cqmin",
+          boxShadow: "0 3cqmin 9cqmin -2cqmin rgb(0 0 0 / .45)",
+          padding: "2.4cqmin 3cqmin",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.9cqmin",
+          fontSize: "2.3cqmin",
+          overflow: "hidden",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.9cqmin", color: "#8b8b88", marginBottom: "1.2cqmin" }}>
+          {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+            <i key={c} style={{ width: "1.5cqmin", height: "1.5cqmin", borderRadius: 99, background: c }} />
+          ))}
+          <span style={{ marginLeft: "1.4cqmin" }}>~/tools</span>
+        </div>
+        {runs.map(([cmd, out]) => (
+          <div key={cmd} style={{ display: "grid", gap: "0.5cqmin", marginBottom: "1.2cqmin" }}>
+            <span>
+              <span style={{ color: "#7fc79a" }}>$</span> {cmd}
+            </span>
+            {out.map((o) => (
+              <span key={o} style={{ color: o.startsWith("✓") ? "#9d9d9a" : "#bdbdba", paddingLeft: "2.4cqmin" }}>
+                {o}
+              </span>
+            ))}
+          </div>
+        ))}
+        <span>
+          <span style={{ color: "#7fc79a" }}>$</span> <span style={{ display: "inline-block", width: "1.2cqmin", height: "2.4cqmin", background: "#e9e9e7", verticalAlign: "middle" }} />
+        </span>
       </div>
     </Stage>
   );

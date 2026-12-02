@@ -133,7 +133,7 @@ export function DiveGallery() {
     <section id="gallery" ref={sectionRef} className="section-gap relative" style={{ height: `${N * 16 + 120}vh` }} aria-label={ui.sections.gallery}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden" style={{ isolation: "isolate" }}>
         {items.map((it, i) => (
-          <button key={i} type="button" data-dive className="dive-item" aria-label={`${it.title} — ${it.kind}`} onClick={() => setLightbox(i)}>
+          <button key={i} type="button" data-dive className="dive-item" aria-label={`${it.caption} — ${it.title}, ${it.kind}`} onClick={() => setLightbox(i)}>
             <Visual visual={it.visual} />
           </button>
         ))}
@@ -181,10 +181,13 @@ function Lightbox({ items, labels, index, onChange, onClose }: { items: Artifact
         <div className="relative overflow-hidden rounded-xl bg-tile shadow-[var(--shadow-float)]" style={{ width: `min(86vw, ${72 * it.ratio}vh)`, aspectRatio: String(it.ratio) }}>
           <Visual visual={it.visual} />
         </div>
-        <figcaption className="mt-4 text-center text-[15px]">
-          {it.title} <span className="text-muted">— {it.kind}</span>
-          <span className="ml-3 tabular-nums text-muted">
-            {index + 1} / {items.length}
+        <figcaption className="mt-4 max-w-[86vw] text-center text-[15px]">
+          {it.caption}
+          <span className="mt-1 block text-muted">
+            {it.title} — {it.kind}
+            <span className="ml-3 tabular-nums">
+              {index + 1} / {items.length}
+            </span>
           </span>
         </figcaption>
       </figure>

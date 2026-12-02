@@ -47,8 +47,18 @@ const EXPERIENCE_ORG: (OrgSlug | undefined)[] = [
 
 const manifest = photoManifest as Record<string, { src: string; w: number; h: number }[]>;
 
-export function photosFor(slug: string, alt: string): Photo[] {
-  return (manifest[slug] ?? []).map((p) => ({ ...p, src: asset(p.src), alt }));
+/** Photo file name without folder or extension: the key of a caption map. */
+export const photoKey = (src: string) => src.slice(src.lastIndexOf("/") + 1).replace(/\.[^.]+$/, "");
+
+/** Every job photo key — what a language's caption map must cover. */
+export const PHOTO_KEYS = Object.values(manifest).flat().map((p) => photoKey(p.src));
+
+export function photosFor(slug: string, captions: Record<string, string>): Photo[] {
+  return (manifest[slug] ?? []).map((p) => {
+    const caption = captions[photoKey(p.src)];
+    if (!caption) throw new Error(`photosFor: no caption for ${p.src}`);
+    return { ...p, src: asset(p.src), alt: caption, caption };
+  });
 }
 
 /** Wraps `phrase` (must occur in `text`) in [[ ]] for the yellow highlight. */
@@ -57,34 +67,44 @@ export function highlight(text: string, phrase: string): string {
   return text.replace(phrase, `[[${phrase}]]`);
 }
 
-export function experience(rows: { role: string; company: string; period: string; body: string[] }[]): Experience[] {
+export function experience(
+  rows: { role: string; company: string; period: string; body: string[] }[],
+  captions: Record<string, string>,
+): Experience[] {
   if (rows.length !== EXPERIENCE_SLUGS.length) throw new Error("experience: expected one row per slug");
+  const stale = Object.keys(captions).filter((k) => !PHOTO_KEYS.includes(k));
+  if (stale.length) throw new Error(`experience: captions for photos that do not exist: ${stale.join(", ")}`);
   return rows.map((r, i) => {
     const org = EXPERIENCE_ORG[i];
     const file = org ? ORGS.find((o) => o.slug === org)!.logo : "konsultan-freelance.svg";
-    return { slug: EXPERIENCE_SLUGS[i], org, logo: logo(file), ...r, photos: photosFor(EXPERIENCE_SLUGS[i], `${r.role}, ${r.company}`) };
+    return { slug: EXPERIENCE_SLUGS[i], org, logo: logo(file), ...r, photos: photosFor(EXPERIENCE_SLUGS[i], captions) };
   });
 }
 
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
-    e.photos.map((p) => ({ title: e.role, kind: e.company, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
+    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
   );
 }
 
+export const MORE_PROJECTS = "https://github.com/mardiansyah-gunting?tab=repositories";
+
 const PROJECTS = [
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
+  { slug: "udiners", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyah-gunting/udin-converter" },
   { slug: "treeo-website", tags: ["Web Development", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
+  { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyah-gunting/tree-monitoring" },
+  { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyah-gunting/audio_transkript" },
   { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyah-gunting/CAD-converter" },
 ] as const satisfies readonly {
   slug: string; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; github?: string;
+  website?: string; github?: string; portrait?: boolean;
 }[];
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; captions: string[] }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: string[]; captions: string[] }>,
   labels: { github: string; website: string },
 ): Project[] {
   return PROJECTS.map((p) => {
@@ -95,17 +115,16 @@ export function projects(
       slug: p.slug,
       title: tr.title,
       kind: tr.kind,
+      ...("portrait" in p ? { portrait: p.portrait } : {}),
       cover: p.cover,
       summary: tr.summary,
-      body: [],
+      body: tr.body ?? [],
       tags: [...p.tags],
       cta,
       gallery: p.gallery.map((visual, i) => ({ visual, caption: tr.captions[i] })),
     };
   });
 }
-
-export const MORE_PROJECTS = "https://github.com/mardiansyah-gunting?tab=repositories";
 
 const SKILL_TAGS = [
   ["Python", "Kotlin", "Java", "Android Development", "Android Studio", "Debugging & Troubleshooting", "Scripting & Automation", "Data Pipeline & Processing", "Database & Data Validation"],

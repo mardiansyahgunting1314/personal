@@ -53,11 +53,40 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "workflow-automation", "treeo-website", "audio-transkript", "cad-converter",
+        "workflow-automation", "udiners", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter",
       ]);
-      const titles = [J["projects.automation.title"], J["projects.1.title"], "Audio Transkript", J["projects.4.title"]];
-      expect(site.projects.map((p) => p.title)).toEqual(titles);
+      const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
+      expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
+      expect(title("treeo-website")).toBe(J["projects.1.title"]);
+      expect(title("tree-monitoring")).toBe(J["projects.5.title"]);
+      expect(title("cad-converter")).toBe(J["projects.4.title"]);
+      expect(title("audio-transkript")).toBe("Audio Transkript");
+      expect(title("udiners")).toBe("Udiners");
       site.projects.forEach((p) => expect(p.gallery.length, p.slug).toBeGreaterThan(0));
+    });
+
+    test("tree monitoring keeps its own summary and says it is a prototype", () => {
+      const tm = site.projects.find((p) => p.slug === "tree-monitoring")!;
+      expect(tm.summary).toBe(J["projects.5.desc"]);
+      expect(tm.body).toHaveLength(1);
+    });
+
+    test("every field photo has its own caption, used as alt text", () => {
+      const photos = site.experience.flatMap((e) => e.photos);
+      expect(photos).toHaveLength(totalPhotos);
+      photos.forEach((p) => expect(p.alt, p.src).toBe(p.caption));
+      expect(new Set(photos.map((p) => p.caption)).size).toBe(totalPhotos);
+      expect(site.artifacts.map((a) => a.caption)).toEqual(photos.map((p) => p.caption));
+    });
+
+    test("case study: three steps that link to projects, one highlighted outcome", () => {
+      expect(site.caseStudy.steps).toHaveLength(3);
+      const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
+      expect(linked).toEqual(["udiners", "workflow-automation", "ops-toolkit"]);
+      for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
+        expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
+      }
+      expect(site.caseStudy.outcome.match(/\[\[[^\]]+\]\]/g)).toHaveLength(1);
     });
 
     test("organisations link to the official sites, in order", () => {
@@ -66,7 +95,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     });
 
     test("rich-text links point at things that exist", () => {
-      for (const s of linkTargets([...site.hero, ...site.productsLine])) {
+      for (const s of linkTargets([...site.hero, ...site.productsLine, ...site.caseStudy.steps.flatMap((x) => x.body)])) {
         if (s.project) expect(site.projects.some((p) => p.slug === s.project), s.project).toBe(true);
         if (s.experience) expect(site.experience.some((e) => e.slug === s.experience), s.experience).toBe(true);
       }

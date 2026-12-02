@@ -1,6 +1,30 @@
 import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
+/** What each field photo shows, keyed by file name (content/photos.json). */
+const PHOTO_CAPTIONS: Record<string, string> = {
+  "1767448192604": "Memetakan alur data aplikasi di papan tulis.",
+  "1767448015071": "Memandu satu ruangan penuh mengenal aplikasi.",
+  "1767470111411": "Kunjungan lapangan: menjelaskan cara pohon dipantau.",
+  "1776178418132": "Sesi pelatihan bersama tim mitra.",
+  "1776178632321": "Bersama tim lapangan mitra di lokasi.",
+  "WhatsApp_Image_2026-07-15_at_12.21.00": "Berbagi tentang kerja TREEO dengan rombongan tamu.",
+  "WhatsApp_Image_2026-07-15_at_12.21.01": "Mendampingi tamu berkeliling.",
+  "1767450272259": "Promosi produk di pusat perbelanjaan.",
+  "1767450462000": "Di stan pameran Quick.",
+  "1767449744249": "Serah terima perlengkapan di bengkel.",
+  "1767449865596": "Serah terima motor operasional beserta dokumennya.",
+  "1767448633670": "Lengkap dengan perlengkapan keselamatan di tempat penimbunan kayu.",
+  "1767449049378": "Mengolah data langsung di lapangan.",
+  "1767449198151": "Mengukur diameter pohon (DBH) dengan pita ukur.",
+  "1767449413255": "Memilah bibit ke dalam keranjang.",
+  "1767450018751": "Briefing tim di basecamp lapangan.",
+  "1767450619913": "Bersama tim BPS dan rekan-rekan magang.",
+  "1767470916699": "Meja kerja saya saat membangun aplikasi Android.",
+  "1767470404965": "Menunjukkan cara memakai aplikasi kepada tim lapangan.",
+  "1767469955052": "Di Carbon Digital Conference Indonesia 2023, Bali.",
+};
+
 const exps = experience([
   {
     role: "Technology & Customer Success Manager",
@@ -90,7 +114,7 @@ const exps = experience([
       ),
     ],
   },
-]);
+], PHOTO_CAPTIONS);
 
 export const id: Site = {
   lang: "id",
@@ -146,6 +170,37 @@ export const id: Site = {
           "Berkontribusi dalam pengembangan website TREEO Indonesia dengan mengoptimalkan animasi dan merancang tata letak seluler yang responsif untuk meningkatkan performa serta pengalaman pengguna di perangkat seluler.",
         captions: ["Animasi yang lebih halus dan teroptimasi.", "Tata letak responsif yang dirancang untuk ponsel."],
       },
+      udiners: {
+        title: "Udiners",
+        kind: "Aplikasi Android",
+        summary:
+          "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
+        captions: ["Metode klinometer dua sudut: satu jarak, dua sudut bidik.", "Masukkan angkanya di lapangan, aplikasi langsung menghitung tingginya."],
+      },
+      "tree-monitoring": {
+        title: "Tree Monitoring",
+        kind: "Aplikasi Android",
+        summary:
+          "Mengembangkan aplikasi Android native dwibahasa (ID/EN) untuk membantu petani dan petugas lapangan. Memfasilitasi identifikasi spesies tanaman, penilaian kesehatan pohon, pencatatan pengukuran DBH, serta pemetaan lahan berbasis GPS walk.",
+        body: [
+          "Saat ini masih dalam tahap prototipe UI; integrasi backend ditangani terpisah.",
+        ],
+        captions: ["Identifikasi spesies dan kesehatan pohon, langsung di lapangan.", "Pengukuran DBH dan pemetaan lahan dengan GPS walk."],
+      },
+      "ops-toolkit": {
+        title: "Alat Otomatisasi Kantor",
+        kind: "Alat Python",
+        summary:
+          "Kumpulan alat Python kecil untuk pekerjaan administrasi yang diam-diam menyita waktu: mencadangkan hanya dokumen yang penting, menggabungkan folder tanpa menimpa file, mengunci PDF dengan kata sandi, membuat tautan TREEO Cloud dari ID plot, dan mengirim satu pesan ke banyak kontak sekaligus.",
+        body: [
+          "folder-compress — mengarsipkan hanya jenis file yang dipilih (zip, tar.xz, atau 7z).",
+          "folder-mover — menggabungkan folder dengan aman, tidak pernah menimpa file, lalu membersihkan folder yang kosong.",
+          "PDF-password — membuat salinan PDF yang terkunci kata sandi.",
+          "merge-link — menambahkan tautan TREEO Cloud untuk setiap ID plot dalam file CSV.",
+          "wa-broadcast — mengirim satu pesan WhatsApp ke daftar kontak.",
+        ],
+        captions: ["Lima alat kecil, satu untuk setiap pekerjaan rutin.", "Cukup dijalankan sekali dari terminal; bagian yang berulang sudah beres."],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Alat Python",
@@ -181,6 +236,25 @@ export const id: Site = {
     },
   ),
   experience: exps,
+  caseStudy: {
+    title: "Dari pohon di lapangan sampai laporan yang bisa dipercaya",
+    lead: "Di TREEO Indonesia, data di balik setiap laporan berawal dari seseorang yang berdiri di samping pohon. Tugas saya adalah memastikan jalur dari lapangan, ke platform, hingga menjadi laporan berjalan lancar bagi semua yang terlibat.",
+    steps: [
+      {
+        title: "Di lapangan",
+        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Udiners", project: "udiners" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon."],
+      },
+      {
+        title: "Di platform",
+        body: ["Data dari lima Mitra Penanaman Pohon masuk ke platform. Saya memantau aktivitas sistem harian dan menjaga kualitas data sebelum sampai ke laporan."],
+      },
+      {
+        title: "Menjadi laporan",
+        body: ["Pekerjaan merapikan data yang berulang saya pindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan merapikan format file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya membuat tautan TREEO Cloud dari ID plot."],
+      },
+    ],
+    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
+  },
   artifacts: toArtifacts(exps),
   contact: contact("id"),
   social: SOCIAL,
@@ -190,6 +264,7 @@ export const id: Site = {
       projects: "Proyek",
       skills: "Keahlian",
       experience: "Pengalaman",
+      caseStudy: "Studi Kasus",
       gallery: "Catatan Lapangan",
     },
     readMore: "Selengkapnya",

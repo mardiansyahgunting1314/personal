@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 const cards = "#projects [data-rail-card]";
 
-test("rail lists four projects plus a link to all of them", async ({ page }) => {
+test("rail lists seven projects plus a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(5);
+  await expect(page.locator(cards)).toHaveCount(8);
   await expect(page.locator(cards).last()).toHaveAttribute("aria-label", /GitHub/);
 });
 
@@ -62,4 +62,12 @@ test("the last card opens all repositories on GitHub", async ({ page }) => {
   await page.waitForTimeout(900);
   const [popup] = await Promise.all([page.waitForEvent("popup"), last.click()]);
   await expect(popup).toHaveURL(/github\.com\/mardiansyah-gunting\?tab=repositories/);
+});
+
+test("Udiners deep link shows the clinometer method and links its repository", async ({ page }) => {
+  await page.goto("/personal/#/work/udiners");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Udiners" })).toBeVisible();
+  await expect(dialog.getByRole("img", { name: /clinometer/ }).first()).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyah-gunting/udin-converter");
 });

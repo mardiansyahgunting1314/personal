@@ -18,6 +18,8 @@ test("opening a role shows its photos and links the organisation", async ({ page
   const dialog = page.getByRole("dialog");
   const imgs = dialog.locator("figure img");
   await expect(imgs).toHaveCount(photos["customer-success-manager-2026"].length);
+  await expect(dialog.locator("figure figcaption")).toHaveCount(photos["customer-success-manager-2026"].length);
+  await expect(dialog.locator("figure figcaption").first()).not.toBeEmpty();
   for (const img of await imgs.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);

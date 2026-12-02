@@ -239,9 +239,12 @@ function ExperienceSheet({ slug }: { slug: string }) {
       {e.photos.length > 0 && (
         <div className="mx-auto mt-16 grid w-[min(1000px,92vw)] gap-4 sm:grid-cols-2">
           {e.photos.map((p) => (
-            <figure key={p.src} className="overflow-hidden rounded-xl bg-tile">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
+            <figure key={p.src} className="flex flex-col">
+              <div className="flex-1 overflow-hidden rounded-xl bg-tile">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="mt-2 text-center text-[15px] text-muted">{p.caption}</figcaption>
             </figure>
           ))}
         </div>

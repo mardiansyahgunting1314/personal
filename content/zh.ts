@@ -1,6 +1,30 @@
 import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
+/** What each field photo shows, keyed by file name (content/photos.json). */
+const PHOTO_CAPTIONS: Record<string, string> = {
+  "1767448192604": "在白板上梳理应用的数据流程。",
+  "1767448015071": "向满场听众讲解应用。",
+  "1767470111411": "田间考察：讲解树木如何被监测。",
+  "1776178418132": "与合作伙伴团队的培训课。",
+  "1776178632321": "与合作伙伴的田间团队在现场。",
+  "WhatsApp_Image_2026-07-15_at_12.21.00": "向来访团体介绍 TREEO 的工作。",
+  "WhatsApp_Image_2026-07-15_at_12.21.01": "陪同来访嘉宾参观。",
+  "1767450272259": "在商场进行产品推广。",
+  "1767450462000": "在 Quick 展位。",
+  "1767449744249": "在车间交接物资。",
+  "1767449865596": "交接运营用摩托车及相关文件。",
+  "1767448633670": "在木材堆场，安全装备齐全。",
+  "1767449049378": "在田间直接处理数据。",
+  "1767449198151": "用卷尺测量树木胸径（DBH）。",
+  "1767449413255": "将树苗分拣装箱。",
+  "1767450018751": "在野外基地召开团队简报会。",
+  "1767450619913": "与 BPS 团队及实习伙伴合影。",
+  "1767470916699": "开发 Android 应用时的工作台。",
+  "1767470404965": "向田间团队演示如何使用应用。",
+  "1767469955052": "在巴厘岛举行的 2023 印尼碳数字大会（Carbon Digital Conference Indonesia）。",
+};
+
 const exps = experience([
   {
     role: "技术与客户成功经理",
@@ -70,7 +94,7 @@ const exps = experience([
     period: "2018年7月 – 2018年12月",
     body: [highlight("为年度人口普查出版物设计封面，并制作海报与矢量图形等视觉素材，以支持发布活动。", "为年度人口普查出版物设计封面")],
   },
-]);
+], PHOTO_CAPTIONS);
 
 export const zh: Site = {
   lang: "zh",
@@ -123,6 +147,37 @@ export const zh: Site = {
         summary: "参与 TREEO Indonesia 网站的开发，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
         captions: ["更流畅、经过优化的动画。", "为手机打造的响应式布局。"],
       },
+      udiners: {
+        title: "Udiners",
+        kind: "Android 应用",
+        summary:
+          "一款轻量级 Android 应用，用双角测高仪（clinometer）法测量树高：输入到树的水平距离和两个仰角，应用即可算出树高——无需爬树。专为 TREEO Indonesia 的环保志愿者打造，支持印尼语/英语，在低内存手机上也能流畅运行。",
+        captions: ["双角测高法：一个距离，两个仰角。", "在现场输入数据，应用立即算出树高。"],
+      },
+      "tree-monitoring": {
+        title: "Tree Monitoring",
+        kind: "Android 应用",
+        summary:
+          "开发双语（印尼语/英语）原生 Android 应用，帮助农民和田间技术人员识别植物物种、评估树木健康、记录胸径（DBH）测量，并通过 GPS 步测进行土地测绘。",
+        body: [
+          "目前处于 UI 原型阶段，后端集成另行开发。",
+        ],
+        captions: ["在田间直接识别物种、评估树木健康。", "胸径（DBH）测量与 GPS 步测土地测绘。"],
+      },
+      "ops-toolkit": {
+        title: "办公自动化工具集",
+        kind: "Python 工具",
+        summary:
+          "一组小巧的 Python 工具，专门处理那些悄悄占用一整天的行政杂务：只备份真正需要的文档、安全合并文件夹而不覆盖任何文件、为 PDF 加密码、根据地块 ID 生成 TREEO Cloud 链接，以及一次把消息发给整个联系人列表。",
+        body: [
+          "folder-compress — 只归档你选定的文件类型（zip、tar.xz 或 7z）。",
+          "folder-mover — 安全合并文件夹，绝不覆盖文件，并清理空文件夹。",
+          "PDF-password — 生成带密码保护的 PDF 副本。",
+          "merge-link — 为 CSV 中的每个地块 ID 添加 TREEO Cloud 链接。",
+          "wa-broadcast — 把一条 WhatsApp 消息发给整个联系人列表。",
+        ],
+        captions: ["五个小工具，各管一项重复性杂务。", "在终端运行一次，重复的部分就完成了。"],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Python 工具",
@@ -158,6 +213,25 @@ export const zh: Site = {
     },
   ),
   experience: exps,
+  caseStudy: {
+    title: "从田间的一棵树，到值得信赖的报告",
+    lead: "在 TREEO Indonesia，每份报告背后的数据，都始于有人站在一棵树旁。我的工作，是让数据从田间、经过平台、最终成为报告的整条路径，对每个参与者都顺畅无阻。",
+    steps: [
+      {
+        title: "在田间",
+        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住。我为 TREEO Indonesia 的环保志愿者开发了 ", { text: "Udiners", project: "udiners" }, "，一款轻量级 Android 应用，用一个距离和两个测高仪角度算出树高。"],
+      },
+      {
+        title: "在平台上",
+        body: ["来自五个种树合作伙伴的数据汇入平台。我监控系统每日活动，并在数据进入报告前把好质量关。"],
+      },
+      {
+        title: "进入报告",
+        body: ["重复性的数据清理交给了", { text: "工作流自动化", project: "workflow-automation" }, "：按计划自动抽取、校验并重新整理原始文件的 Python 脚本。其他零碎工作则交给", { text: "办公自动化工具集", project: "ops-toolkit" }, "，例如根据地块 ID 生成 TREEO Cloud 链接。"],
+      },
+    ],
+    outcome: "结果：[[田间与报告之间的手工工作大大减少]]——合作伙伴在现场得到支持，团队得到可靠的数据。",
+  },
   artifacts: toArtifacts(exps),
   contact: contact("zh"),
   social: SOCIAL,
@@ -167,6 +241,7 @@ export const zh: Site = {
       projects: "项目",
       skills: "技能",
       experience: "经历",
+      caseStudy: "案例",
       gallery: "现场记录",
     },
     readMore: "阅读更多",

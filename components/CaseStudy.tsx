@@ -1,0 +1,41 @@
+"use client";
+
+import { Reveal } from "./Reveal";
+import { RichText } from "./RichText";
+import { SectionHeader } from "./SectionHeader";
+import { Highlighted } from "./SheetProvider";
+import { useSite } from "./SiteProvider";
+
+/** A short field-to-report story: numbered steps (styled like the Skills rows) whose text links to project sheets. */
+export function CaseStudy() {
+  const { caseStudy, ui } = useSite();
+  return (
+    <section id="case-study" className="content-width section-gap">
+      <SectionHeader title={ui.sections.caseStudy} id="case-study" />
+      <Reveal>
+        <h3 className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">{caseStudy.title}</h3>
+        <p className="mt-5 text-muted">{caseStudy.lead}</p>
+      </Reveal>
+      <ol className="mt-10 border-b border-line">
+        {caseStudy.steps.map((s, i) => (
+          <li key={s.title} className="border-t border-line">
+            <Reveal delay={i * 70} className="grid grid-cols-[54px_1fr] py-5">
+              <span className="text-[15px] leading-[1.75] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h4 className="text-[18px] leading-[1.3]">{s.title}</h4>
+                <p className="mt-2 max-w-[480px] text-muted">
+                  <RichText segs={s.body} />
+                </p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+      <Reveal>
+        <p className="mt-8 max-w-[540px]">
+          <Highlighted text={caseStudy.outcome} />
+        </p>
+      </Reveal>
+    </section>
+  );
+}
