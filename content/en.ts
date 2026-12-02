@@ -1,4 +1,4 @@
-import { contact, education, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
 const exps = experience([
@@ -8,7 +8,7 @@ const exps = experience([
     period: "May 2026 – Present",
     body: [
       highlight(
-        "Lead TREEO's Technology and Customer Success end-to-end — partnering closely with teams in the field to understand their needs, analyzing field and platform data to support data-driven decisions, building practical digital tools to streamline their workflows, and equipping partners with hands-on training and documentation.",
+        "Lead TREEO's Technology and Customer Success end-to-end across five project sites in Indonesia — partnering closely with teams in the field to understand their needs, analyzing field and platform data to support data-driven decisions, building practical digital tools to streamline their workflows, and equipping partners with hands-on training and documentation.",
         "Lead TREEO's Technology and Customer Success end-to-end",
       ),
     ],
@@ -19,7 +19,7 @@ const exps = experience([
     period: "May 2024 – May 2026",
     body: [
       highlight(
-        "Ran daily operations across five Tree Planting Partners — planning and monitoring planting programs, acting as the single point of contact for each partner, and safeguarding data quality and reporting — while owning customer success in the field: assessing TREEO user experience, monitoring daily system activity, and refining the app's UI/UX.",
+        "Ran daily operations across five Tree Planting Partners in five Indonesian regions (NTT, Belitung, Central Java, West Java and Southeast Sulawesi) — planning and monitoring planting programs, acting as the single point of contact for each partner, and safeguarding data quality and reporting — while owning customer success in the field: assessing TREEO user experience, monitoring daily system activity, and refining the app's UI/UX.",
         "five Tree Planting Partners",
       ),
     ],
@@ -100,8 +100,8 @@ export const en: Site = {
       "Building tools that make operations run smoother across project management, data automation and operations — bridging teams and clearing away repetitive work.",
   },
   name: "Mardiansyah Gunting",
-  role: "Building tools that make operations run smoother",
-  status: { label: "Available", note: "Open to new collaborations" },
+  role: "Technology & Customer Success Manager · Operations & Automation",
+  status: { label: "Get in touch", note: "Click to copy my email" },
   hero: [
     "I work where operations, technology and strategy meet — bridging teams, building ",
     { text: "the tools they need", href: "#projects" },
@@ -115,7 +115,7 @@ export const en: Site = {
     rest: "I visit partners in the field, analyze operational data to support data-driven decisions, build practical digital tools to streamline workflows, and prepare the training and documentation partners rely on.",
     about: [
       "I build applications that help people do their work with less friction — automating data requests with the programming language that best fits each project's context, helping teams simplify the workflows behind data collection, and turning repetitive manual processes into reliable tools. Whether I'm coordinating tree-planting programmes across Indonesia or shipping an Android app, the aim stays the same: something measurable, useful, and built to last.",
-      "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm open to new roles and collaborations, and I'd be glad to talk.",
+      "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
     ],
   },
   organizations: organizations({
@@ -150,7 +150,7 @@ export const en: Site = {
         title: "Audio Transkript",
         kind: "Python tool",
         summary:
-          "A small Python utility that turns audio recordings into a Word transcript. pydub reads the file, long recordings are split into 45-second chunks, each chunk goes to a cloud speech recognizer (Indonesian by default, other languages via --language), and the text is written to a .docx with python-docx.",
+          "A Python tool that turns long audio recordings, such as interviews and meetings, into a ready-to-edit Word transcript. Built to cut hours of manual typing; Indonesian by default, with other languages supported.",
         captions: ["Audio in, 45-second chunks, speech recognition, a Word document out.", "Running it from a Jupyter notebook."],
       },
       "cad-converter": {
@@ -181,12 +181,6 @@ export const en: Site = {
     },
   ),
   experience: exps,
-  education: education([
-    { school: "Universitas Terbuka", programme: "Bachelor of Business Administration - BBA, Business/Managerial Economics", period: "2024 – Present" },
-    { school: "Binar Academy", programme: "Data Science Bootcamp", period: "Jun 2023 – Nov 2023" },
-    { school: "Binar Academy", programme: "Mobile Development Bootcamp", period: "Dec 2022 – May 2023" },
-    { school: "SMKN 1 Sampit", programme: "Information Technology Engineering", period: "Jul 2017 – Aug 2019" },
-  ]),
   artifacts: toArtifacts(exps),
   contact: contact("en"),
   social: SOCIAL,
@@ -196,7 +190,6 @@ export const en: Site = {
       projects: "Projects",
       skills: "Skills",
       experience: "Experience",
-      education: "Education",
       gallery: "Field notes",
     },
     readMore: "Read more",

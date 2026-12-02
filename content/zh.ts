@@ -1,4 +1,4 @@
-import { contact, education, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
 const exps = experience([
@@ -8,8 +8,8 @@ const exps = experience([
     period: "2026年5月 – 至今",
     body: [
       highlight(
-        "端到端统筹 TREEO 的技术与客户成功——深入实地与合作伙伴紧密协作，理解他们的需求，分析现场与平台数据以支持数据驱动决策，构建实用的数字化工具来优化日常工作流程，并为合作伙伴提供实用的培训与文档支持。",
-        "端到端统筹 TREEO 的技术与客户成功",
+        "端到端统筹 TREEO 在印尼五个项目地点的技术与客户成功——深入实地与合作伙伴紧密协作，理解他们的需求，分析现场与平台数据以支持数据驱动决策，构建实用的数字化工具来优化日常工作流程，并为合作伙伴提供实用的培训与文档支持。",
+        "端到端统筹 TREEO 在印尼五个项目地点的技术与客户成功",
       ),
     ],
   },
@@ -19,7 +19,7 @@ const exps = experience([
     period: "2024年5月 – 2026年5月",
     body: [
       highlight(
-        "与五个种树合作伙伴（Tree Planting Partners）共同开展日常运营——种植项目的规划与监控、担任每位合作伙伴的主要联系人、维护数据质量与报告——同时在实地负责客户成功：评估 TREEO 用户体验、监控系统每日活动，并优化应用 UI/UX。",
+        "与分布在印尼五个地区（东努沙登加拉、勿里洞、中爪哇、西爪哇和东南苏拉威西）的五个种树合作伙伴（Tree Planting Partners）共同开展日常运营——种植项目的规划与监控、担任每位合作伙伴的主要联系人、维护数据质量与报告——同时在实地负责客户成功：评估 TREEO 用户体验、监控系统每日活动，并优化应用 UI/UX。",
         "五个种树合作伙伴",
       ),
     ],
@@ -79,8 +79,8 @@ export const zh: Site = {
     description: "打造让运营运转更顺畅的工具，专注项目管理、数据自动化与运营——连接团队，清除重复性工作。",
   },
   name: "吗尔迪按夏",
-  role: "打造让运营运转更顺畅的工具",
-  status: { label: "可联系", note: "欢迎新的合作" },
+  role: "技术与客户成功经理 · 运营与自动化",
+  status: { label: "联系我", note: "点击复制我的邮箱" },
   hero: [
     "我的工作落在运营、技术与战略的交汇处——连接团队，构建",
     { text: "他们真正需要的工具", href: "#projects" },
@@ -94,7 +94,7 @@ export const zh: Site = {
     rest: "我实地走访合作伙伴，分析运营数据以支持数据驱动决策，构建实用的数字化工具来优化工作流程，并为合作伙伴准备他们依赖的培训与文档。",
     about: [
       "我打造帮助人们减少不必要阻力的应用——根据每个项目的具体情境选用最合适的编程语言来实现数据请求自动化，帮助团队简化数据采集的工作流程，并将重复的手工流程变成可靠的工具。无论是在印度尼西亚各地协调植树项目，还是发布一款 Android 应用，目标始终一致：可衡量、有用、能长久延续。",
-      "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我目前对新职位与合作持开放态度，也很乐意与您交流。",
+      "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我始终乐意交流新的想法与合作。",
     ],
   },
   organizations: organizations({
@@ -127,7 +127,7 @@ export const zh: Site = {
         title: "Audio Transkript",
         kind: "Python 工具",
         summary:
-          "一个小型 Python 工具，把录音转成 Word 文字稿：用 pydub 读取音频，长录音按 45 秒切段，每段交给云端语音识别（默认印尼语，可用 --language 切换其他语言），再用 python-docx 写入 .docx。",
+          "一个 Python 工具，把访谈、会议等长录音转成可直接编辑的 Word 文字稿，省去数小时的手动打字；默认支持印尼语，也支持其他语言。",
         captions: ["输入音频，按 45 秒切段，语音识别，输出 Word 文档。", "在 Jupyter Notebook 中运行。"],
       },
       "cad-converter": {
@@ -158,12 +158,6 @@ export const zh: Site = {
     },
   ),
   experience: exps,
-  education: education([
-    { school: "Universitas Terbuka", programme: "工商管理学士（BBA），商业/管理经济学", period: "2024年 – 至今" },
-    { school: "Binar Academy", programme: "数据科学训练营", period: "2023年6月 – 2023年11月" },
-    { school: "Binar Academy", programme: "移动开发训练营", period: "2022年12月 – 2023年5月" },
-    { school: "SMKN 1 Sampit", programme: "信息技术工程", period: "2017年7月 – 2019年8月" },
-  ]),
   artifacts: toArtifacts(exps),
   contact: contact("zh"),
   social: SOCIAL,
@@ -173,7 +167,6 @@ export const zh: Site = {
       projects: "项目",
       skills: "技能",
       experience: "经历",
-      education: "教育",
       gallery: "现场记录",
     },
     readMore: "阅读更多",

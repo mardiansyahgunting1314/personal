@@ -1,4 +1,4 @@
-import { contact, education, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
+import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts } from "./shared";
 import type { Site } from "./types";
 
 const exps = experience([
@@ -8,7 +8,7 @@ const exps = experience([
     period: "Mei 2026 – Sekarang",
     body: [
       highlight(
-        "Mengelola fungsi Technology dan Customer Success TREEO secara menyeluruh — bekerja dekat dengan mitra di lapangan untuk memahami kebutuhan mereka, menganalisis data lapangan dan platform untuk mendukung keputusan berbasis data, mengembangkan solusi digital yang praktis untuk memperlancar alur kerja, serta membekali mitra dengan pelatihan dan dokumentasi yang aplikatif.",
+        "Mengelola fungsi Technology dan Customer Success TREEO secara menyeluruh di lima lokasi proyek di Indonesia — bekerja dekat dengan mitra di lapangan untuk memahami kebutuhan mereka, menganalisis data lapangan dan platform untuk mendukung keputusan berbasis data, mengembangkan solusi digital yang praktis untuk memperlancar alur kerja, serta membekali mitra dengan pelatihan dan dokumentasi yang aplikatif.",
         "Mengelola fungsi Technology dan Customer Success TREEO secara menyeluruh",
       ),
     ],
@@ -19,7 +19,7 @@ const exps = experience([
     period: "Mei 2024 – Mei 2026",
     body: [
       highlight(
-        "Menjalankan operasional harian di lima Mitra Penanaman Pohon — merencanakan dan memantau program penanaman, menjadi narahubung utama bagi setiap mitra, serta menjaga kualitas data dan pelaporan — sekaligus bertanggung jawab atas customer success di lapangan: menilai pengalaman pengguna TREEO, memantau aktivitas sistem harian, dan menyempurnakan UI/UX aplikasi.",
+        "Menjalankan operasional harian di lima Mitra Penanaman Pohon yang tersebar di lima wilayah Indonesia (NTT, Belitung, Jawa Tengah, Jawa Barat, dan Sulawesi Tenggara) — merencanakan dan memantau program penanaman, menjadi narahubung utama bagi setiap mitra, serta menjaga kualitas data dan pelaporan — sekaligus bertanggung jawab atas customer success di lapangan: menilai pengalaman pengguna TREEO, memantau aktivitas sistem harian, dan menyempurnakan UI/UX aplikasi.",
         "lima Mitra Penanaman Pohon",
       ),
     ],
@@ -100,8 +100,8 @@ export const id: Site = {
       "Membangun solusi yang membuat operasional berjalan lebih lancar di bidang manajemen proyek, otomatisasi data, dan operasional — menjembatani tim serta menghilangkan pekerjaan yang berulang.",
   },
   name: "Mardiansyah Gunting",
-  role: "Membangun solusi yang membuat operasional berjalan lebih lancar",
-  status: { label: "Tersedia", note: "Terbuka untuk kolaborasi baru" },
+  role: "Technology & Customer Success Manager · Operasional & Otomasi",
+  status: { label: "Hubungi saya", note: "Klik untuk menyalin email saya" },
   hero: [
     "Saya bekerja di titik temu antara operasional, teknologi, dan strategi — menjembatani tim, membangun ",
     { text: "alat yang mereka butuhkan", href: "#projects" },
@@ -115,7 +115,7 @@ export const id: Site = {
     rest: "Saya mengunjungi mitra di lapangan, menganalisis data operasional untuk mendukung keputusan berbasis data, mengembangkan solusi digital yang praktis untuk memperlancar alur kerja, serta menyiapkan pelatihan dan dokumentasi yang menjadi pegangan para mitra.",
     about: [
       "Saya membangun aplikasi yang membantu orang menyelesaikan pekerjaannya dengan lebih mudah — mengotomatiskan permintaan data menggunakan bahasa pemrograman yang paling sesuai dengan konteks setiap proyek, membantu tim menyederhanakan alur kerja di balik pengumpulan data, serta mengubah proses manual yang berulang menjadi alat yang andal. Baik saat mengoordinasikan program penanaman pohon di berbagai wilayah Indonesia maupun saat merilis aplikasi Android, tujuan saya tetap sama: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
-      "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya terbuka untuk peran maupun kolaborasi baru, dan dengan senang hati siap berdiskusi lebih lanjut.",
+      "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya selalu senang berdiskusi tentang ide dan kolaborasi baru.",
     ],
   },
   organizations: organizations({
@@ -150,7 +150,7 @@ export const id: Site = {
         title: "Audio Transkript",
         kind: "Alat Python",
         summary:
-          "Utilitas Python sederhana yang mengubah rekaman audio menjadi transkrip Word. pydub membaca berkas audio, rekaman yang panjang dipecah menjadi potongan berdurasi 45 detik, lalu setiap potongan dikirim ke layanan pengenalan suara berbasis cloud (bahasa Indonesia secara bawaan, bahasa lain melalui --language), dan hasil teksnya ditulis ke berkas .docx menggunakan python-docx.",
+          "Alat Python yang mengubah rekaman audio panjang, seperti wawancara dan rapat, menjadi transkrip Word yang siap disunting. Dibuat untuk memangkas waktu mengetik ulang secara manual; mendukung bahasa Indonesia secara bawaan dan bahasa lainnya.",
         captions: ["Audio masuk, dipecah per 45 detik, dikenali melalui speech recognition, lalu menjadi dokumen Word.", "Dijalankan melalui Jupyter Notebook."],
       },
       "cad-converter": {
@@ -181,12 +181,6 @@ export const id: Site = {
     },
   ),
   experience: exps,
-  education: education([
-    { school: "Universitas Terbuka", programme: "S1 Administrasi Bisnis — Ekonomi Bisnis/Manajerial", period: "2024 – Sekarang" },
-    { school: "Binar Academy", programme: "Data Science Bootcamp", period: "Jun 2023 – Nov 2023" },
-    { school: "Binar Academy", programme: "Mobile Development Bootcamp", period: "Des 2022 – Mei 2023" },
-    { school: "SMKN 1 Sampit", programme: "Teknik Teknologi Informasi", period: "Jul 2017 – Agu 2019" },
-  ]),
   artifacts: toArtifacts(exps),
   contact: contact("id"),
   social: SOCIAL,
@@ -196,7 +190,6 @@ export const id: Site = {
       projects: "Proyek",
       skills: "Keahlian",
       experience: "Pengalaman",
-      education: "Pendidikan",
       gallery: "Catatan Lapangan",
     },
     readMore: "Selengkapnya",

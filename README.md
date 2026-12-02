@@ -35,7 +35,7 @@ app/
   (en)/           English root layout + page at /
   (intl)/[lang]/  Indonesian and Chinese pages at /id/ and /zh/
   globals.css     design tokens and component CSS (fonts, tiles, rails, sheets, gallery, board)
-components/       Hero, Intro (Now + Organizations), Projects, Skills, Experience, Education,
+components/       Hero, Intro (Now + Organizations), Projects, Skills, Experience,
                   DiveGallery, Footer, SheetProvider (project / experience / contact sheets)
 lib/              asset() base-path helper, language routes, metadata, sheet deep links, rich-text tokenizer
 public/images/    logos, schools, job photos (originals in jobs/, web copies in jobs-web/)

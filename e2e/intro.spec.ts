@@ -6,8 +6,8 @@ test("identity, status and language switch are in the first viewport", async ({ 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mardiansyah Gunting");
   await expect(page.locator("#about").getByRole("navigation", { name: "Language" })).toBeInViewport();
 
-  const badge = page.getByRole("button", { name: /^Available/ });
-  await expect(badge).toContainText("Open to new collaborations");
+  const badge = page.getByRole("button", { name: /^Get in touch/ });
+  await expect(badge).toContainText("Click to copy my email");
   await badge.click();
   await expect(badge).toContainText("Copied to clipboard");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyah.gunting@yahoo.com");

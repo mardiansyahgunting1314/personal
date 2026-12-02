@@ -175,9 +175,9 @@ function ProjectSheet({ slug }: { slug: string }) {
       <div className="content-width mt-16">
         <h3 className="text-[30px] leading-tight">{p.title}</h3>
         <p className="text-muted">{p.kind}</p>
-        <p className="mt-8">{p.summary}</p>
+        <p className="mt-8 font-read text-[16px] leading-[1.7]">{p.summary}</p>
         {p.body.map((b, i) => (
-          <p key={i} className="mt-4 text-muted">
+          <p key={i} className="mt-4 font-read text-[16px] leading-[1.7] text-muted">
             {b}
           </p>
         ))}
@@ -228,7 +228,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
           )}{" "}
           · {e.period}
         </p>
-        <div className="mt-10 space-y-4 leading-[1.65]">
+        <div className="mt-10 space-y-4 font-read text-[16px] leading-[1.7]">
           {e.body.map((b, i) => (
             <p key={i}>
               <Highlighted text={b} />

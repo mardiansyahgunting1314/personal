@@ -42,16 +42,6 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       site.experience.forEach((e) => expect(e.photos.length, e.slug).toBe(photos[e.slug].length));
     });
 
-    test("education is verbatim", () => {
-      expect(site.education).toHaveLength(4);
-      site.education.forEach((ed, i) => {
-        expect(ed.school).toBe(J[`edu.${i}.school`]);
-        expect(ed.programme).toBe(J[`edu.${i}.major`]);
-        expect(ed.period).toBe(J[`edu.${i}.period`]);
-        expect(ed.grade).toBe(J[`edu.${i}.grade`]);
-      });
-    });
-
     test("skills: five groups verbatim, then languages and strengths", () => {
       expect(site.skills).toHaveLength(7);
       expect(site.skills.slice(0, 5).map((s) => s.title)).toEqual(

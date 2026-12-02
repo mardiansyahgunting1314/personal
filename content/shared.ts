@@ -4,7 +4,7 @@
  */
 import { asset } from "@/lib/asset";
 import photoManifest from "./photos.json";
-import type { Artifact, Education, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
+import type { Artifact, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
 import type { Visual } from "./visual";
 
 export const ORGS = [
@@ -136,10 +136,6 @@ export function skills(
     { title: languages.title, text: languages.items.join(" · ") },
     { title: strengths.title, text: STRENGTHS.map((s) => `${strengths.labels[s.key]} — ${strengths.of(s.count, TOTAL_ROLES)}`).join(" · ") },
   ];
-}
-
-export function education(rows: Education[]): Education[] {
-  return rows;
 }
 
 export const CV: Record<Lang, string> = {

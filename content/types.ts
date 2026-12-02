@@ -23,11 +23,10 @@ export type Project = {
 export type SkillRow = { title: string; text: string };
 /** `org` is an Organization.slug; body paragraphs may wrap one phrase in [[double brackets]] to highlight it. */
 export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; photos: Photo[] };
-export type Education = { school: string; programme: string; period: string; grade?: string };
 export type Artifact = { title: string; kind: string; visual: Visual; ratio: number };
 
 export type UiStrings = {
-  sections: Record<"now" | "projects" | "skills" | "experience" | "education" | "gallery", string>;
+  sections: Record<"now" | "projects" | "skills" | "experience" | "gallery", string>;
   readMore: string;
   visitSite: string;
   opensNewTab: string;
@@ -59,7 +58,6 @@ export type Site = {
   moreProjectsHref: string;
   skills: SkillRow[];
   experience: Experience[];
-  education: Education[];
   artifacts: Artifact[];
   contact: { email: string; cv: string; endpoint: string };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
