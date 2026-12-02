@@ -88,7 +88,8 @@ for (const [name, f] of Object.entries(FRAMES)) {
       if (pts.length < 3 || area(pts) < f.minArea) continue;
       paths.push("M" + pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join("L") + "Z");
     }
-    if (paths.length) land.push({ id: c.id, name: c.properties.name, home, d: paths.join("") });
+    // a few Natural Earth shapes (e.g. "Indian Ocean Ter.") have no ISO code: fall back to the name, so every id is set
+    if (paths.length) land.push({ id: c.id ?? c.properties.name, name: c.properties.name, home, d: paths.join("") });
   }
   land.sort((a, b) => Number(a.home) - Number(b.home)); // context first, home country on top
   out[name] = { width: f.width, height, projection: { west, north, kx, ky }, land };

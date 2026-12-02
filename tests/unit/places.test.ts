@@ -42,6 +42,14 @@ describe("places", () => {
     expect(equatorY("india")).toBeNull();
   });
 
+  test("every outline has its own id (they are React keys)", () => {
+    for (const frame of Object.values(MAP)) {
+      const ids = frame.land.map((l) => l.id);
+      ids.forEach((id) => expect(typeof id).toBe("string"));
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
   test("pins split on a wide map and merge on a narrow one, never overlapping", () => {
     const wide = cluster("main", counts(), 1);
     const narrow = cluster("main", counts(), 0.34);
