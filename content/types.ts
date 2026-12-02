@@ -45,7 +45,7 @@ export type UiStrings = {
     zoomOut: string;
     reset: string;
     viewLarger: string;
-    countries: Record<"indonesia" | "india" | "uganda", string>;
+    countries: Record<"indonesia" | "india", string>;
   };
   readMore: string;
   visitSite: string;

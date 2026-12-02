@@ -4,10 +4,18 @@ import type { Site } from "./types";
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
   "1767448192604": "在白板上梳理应用的数据流程。",
+  "IMG_20231004_103159": "向合作伙伴团队介绍网页平台。",
+  "DSC03273": "向合作伙伴演示应用的使用方法。",
+  "DSC03284": "与合作伙伴边吃点心边轻松交流。",
   "1767448015071": "向满场听众讲解应用。",
   "1767470111411": "田间考察：讲解树木如何被监测。",
   "1776178418132": "与合作伙伴团队的培训课。",
   "1776178632321": "与合作伙伴的田间团队在现场。",
+  "20260323_050719554_iOS": "与合作伙伴团队一起观看实时地图演示。",
+  "20260325_044654049_iOS": "与合作伙伴团队讨论现场遇到的问题。",
+  "20260325_044700303_iOS": "讲解 GPS 定位缓慢时的应对技巧。",
+  "20260325_054100388_iOS": "与合作伙伴团队合影。",
+  "20260324_051618365_iOS": "与合作伙伴团队在田间查看幼树。",
   "WhatsApp_Image_2026-07-15_at_12.21.00": "向来访团体介绍 TREEO 的工作。",
   "WhatsApp_Image_2026-07-15_at_12.21.01": "陪同来访嘉宾参观。",
   "1767450272259": "在商场进行产品推广。",
@@ -22,7 +30,19 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767450619913": "与 BPS 团队及实习伙伴合影。",
   "1767470916699": "开发 Android 应用时的工作台。",
   "1767470404965": "向田间团队演示如何使用应用。",
+  "IMG_20250813_085717": "实地走访时与农户一起喝咖啡。",
   "1767469955052": "在巴厘岛举行的 2023 印尼碳数字大会（Carbon Digital Conference Indonesia）。",
+  "IMG_0835": "在 TREEO 壁画前合影。",
+  "DSC02001": "与同事们共进晚餐。",
+  "IMG-20250429-WA0007": "一起在应用中查看树木记录。",
+  "IMG-20250429-WA0008": "与合作伙伴一起查看幼树。",
+  "IMG-20250429-WA0005": "给树挂上 TREEO 标签。",
+  "DSC03948": "在雾中眺望山坡。",
+  "DSC03958": "应用中的 Go/No-Go 区域地图，旁边是树木照片。",
+  "DSC04045": "与田间团队一起使用应用。",
+  "DSC04067": "与田间团队在小路上休息。",
+  "IMG-20250206-WA0010": "在线上线下结合的会议中介绍 TREEO 的解决方案。",
+  "PXL_20240517_043744399": "与当地团队一起喝新鲜椰子。",
 };
 
 /** Town or regency and its province or country, for each place in content/places.ts. */
@@ -31,14 +51,19 @@ const PLACE_NAMES: PlaceNames = {
   kintamani: { name: "京打马尼", region: "巴厘岛" },
   bali: { name: "巴厘岛", region: "印度尼西亚" },
   "bandar-lampung": { name: "班达楠榜", region: "楠榜省" },
+  sekincau: { name: "Sekincau", region: "楠榜省" },
+  yogyakarta: { name: "日惹", region: "日惹特区" },
+  jakarta: { name: "雅加达", region: "印度尼西亚" },
+  "samboja-lestari": { name: "Samboja Lestari", region: "东加里曼丹" },
+  cimaung: { name: "Cimaung", region: "西爪哇" },
+  flores: { name: "弗洛勒斯岛", region: "东努沙登加拉" },
+  solok: { name: "索洛克", region: "西苏门答腊" },
   "palangka-raya": { name: "帕朗卡拉亚", region: "中加里曼丹" },
   "gunung-mas": { name: "Gunung Mas", region: "中加里曼丹" },
   sampit: { name: "Sampit", region: "中加里曼丹" },
   balikpapan: { name: "巴厘巴板", region: "东加里曼丹" },
   maumere: { name: "毛梅雷", region: "东努沙登加拉" },
-  kolar: { name: "科拉尔", region: "印度" },
   bengaluru: { name: "班加罗尔", region: "印度" },
-  kampala: { name: "坎帕拉", region: "乌干达" },
 };
 
 const exps = experience([
@@ -163,8 +188,8 @@ export const zh: Site = {
         summary: "参与 TREEO Indonesia 网站的开发，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
         captions: ["更流畅、经过优化的动画。", "为手机打造的响应式布局。"],
       },
-      udiners: {
-        title: "Udiners",
+      "clino-converter": {
+        title: "Clino-Converter",
         kind: "Android 应用",
         summary:
           "一款轻量级 Android 应用，用双角测高仪（clinometer）法测量树高：输入到树的水平距离和两个仰角，应用即可算出树高——无需爬树。专为 TREEO Indonesia 的环保志愿者打造，支持印尼语/英语，在低内存手机上也能流畅运行。",
@@ -235,7 +260,7 @@ export const zh: Site = {
     steps: [
       {
         title: "在田间",
-        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住。我为 TREEO Indonesia 的环保志愿者开发了 ", { text: "Udiners", project: "udiners" }, "，一款轻量级 Android 应用，用一个距离和两个测高仪角度算出树高。"],
+        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住。我为 TREEO Indonesia 的环保志愿者开发了 ", { text: "Clino-Converter", project: "clino-converter" }, "，一款轻量级 Android 应用，用一个距离和两个测高仪角度算出树高。"],
       },
       {
         title: "在平台上",
@@ -271,7 +296,7 @@ export const zh: Site = {
       zoomOut: "缩小",
       reset: "显示所有地点",
       viewLarger: "查看大图",
-      countries: { indonesia: "印度尼西亚", india: "印度", uganda: "乌干达" },
+      countries: { indonesia: "印度尼西亚", india: "印度" },
     },
     readMore: "阅读更多",
     visitSite: "访问网站",

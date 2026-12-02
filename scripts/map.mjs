@@ -16,7 +16,7 @@ const countries = feature(topo, topo.objects.countries).features;
 /** The part of the world the map can show: East Africa to Papua. Keep in sync with WORLD in content/places.ts. */
 const BOX = { west: 20, east: 155, south: -25, north: 40 };
 /** Countries with photos: drawn tinted, and in two levels of detail. */
-const HOME = ["360", "356", "800"]; // Indonesia, India, Uganda
+const HOME = ["360", "356"]; // Indonesia, India
 /** World units: 10 per degree of longitude; y is Web Mercator, north up (same scale). */
 const U = 10;
 const mercY = (lat) => -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * (180 / Math.PI) * U;

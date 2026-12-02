@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { openGalleryPhoto } from "./gallery-helpers";
 
 const total = Object.values(JSON.parse(readFileSync("content/photos.json", "utf8")) as Record<string, unknown[]>).flat().length;
 
@@ -8,11 +9,7 @@ test("field-notes gallery holds every job photo and opens a lightbox", async ({ 
   const items = page.locator("#gallery [data-dive]");
   await expect(items).toHaveCount(total);
   await expect(page.locator("#gallery h2")).toHaveCount(0);
-  await page.locator("#gallery").scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollBy(0, innerHeight * 0.6));
-  await page.waitForTimeout(800);
-  const visible = items.filter({ visible: true });
-  await visible.first().click({ force: true });
+  await openGalleryPhoto(page);
   const box = page.getByRole("dialog");
   await expect(box).toBeVisible();
   const first = await box.locator("figcaption").innerText();

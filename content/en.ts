@@ -4,10 +4,18 @@ import type { Site } from "./types";
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
   "1767448192604": "Mapping out the app's data flow on a whiteboard.",
+  "IMG_20231004_103159": "Walking a partner team through the web dashboard.",
+  "DSC03273": "Showing a partner how the app works.",
+  "DSC03284": "A relaxed chat with partners over snacks.",
   "1767448015071": "Walking a full room through the app.",
   "1767470111411": "Field visit: explaining how trees are monitored.",
   "1776178418132": "Training session with a partner team.",
   "1776178632321": "With a partner field team on site.",
+  "20260323_050719554_iOS": "Watching the Real-time Map demo with the partner team.",
+  "20260325_044654049_iOS": "Talking through field challenges with the partner team.",
+  "20260325_044700303_iOS": "Walking through tips for slow GPS fixes.",
+  "20260325_054100388_iOS": "Group photo with the partner team.",
+  "20260324_051618365_iOS": "Checking a young tree in the field with the partner team.",
   "WhatsApp_Image_2026-07-15_at_12.21.00": "Sharing TREEO's work with a visiting group.",
   "WhatsApp_Image_2026-07-15_at_12.21.01": "A walk-through with visiting guests.",
   "1767450272259": "Product promotion in a shopping mall.",
@@ -22,7 +30,19 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767450619913": "With the BPS team and fellow interns.",
   "1767470916699": "My workstation while building Android apps.",
   "1767470404965": "Showing a field team how to use the app.",
+  "IMG_20250813_085717": "Coffee with farmers on a field visit.",
   "1767469955052": "At Carbon Digital Conference Indonesia 2023 in Bali.",
+  "IMG_0835": "Group photo in front of the TREEO mural.",
+  "DSC02001": "Team dinner with colleagues.",
+  "IMG-20250429-WA0007": "Checking a tree record in the app together.",
+  "IMG-20250429-WA0008": "Looking at a young tree with a partner.",
+  "IMG-20250429-WA0005": "Tagging a tree with a TREEO label.",
+  "DSC03948": "Looking out over the hills in the fog.",
+  "DSC03958": "The app's go/no-go zone map, next to a tree photo.",
+  "DSC04045": "Going through the app with the field team.",
+  "DSC04067": "A break on the trail with the field team.",
+  "IMG-20250206-WA0010": "Presenting TREEO's solutions in a hybrid meeting.",
+  "PXL_20240517_043744399": "Fresh coconuts with the local team.",
 };
 
 /** Town or regency and its province or country, for each place in content/places.ts. */
@@ -31,14 +51,19 @@ const PLACE_NAMES: PlaceNames = {
   kintamani: { name: "Kintamani", region: "Bali" },
   bali: { name: "Bali", region: "Indonesia" },
   "bandar-lampung": { name: "Bandar Lampung", region: "Lampung" },
+  sekincau: { name: "Sekincau", region: "Lampung" },
+  yogyakarta: { name: "Yogyakarta", region: "Special Region of Yogyakarta" },
+  jakarta: { name: "Jakarta", region: "Indonesia" },
+  "samboja-lestari": { name: "Samboja Lestari", region: "East Kalimantan" },
+  cimaung: { name: "Cimaung", region: "West Java" },
+  flores: { name: "Flores", region: "East Nusa Tenggara" },
+  solok: { name: "Solok", region: "West Sumatra" },
   "palangka-raya": { name: "Palangka Raya", region: "Central Kalimantan" },
   "gunung-mas": { name: "Gunung Mas", region: "Central Kalimantan" },
   sampit: { name: "Sampit", region: "Central Kalimantan" },
   balikpapan: { name: "Balikpapan", region: "East Kalimantan" },
   maumere: { name: "Maumere", region: "East Nusa Tenggara" },
-  kolar: { name: "Kolar", region: "India" },
   bengaluru: { name: "Bengaluru", region: "India" },
-  kampala: { name: "Kampala", region: "Uganda" },
 };
 
 const exps = experience([
@@ -186,8 +211,8 @@ export const en: Site = {
           "Contributed to the TREEO Indonesia website development by optimizing animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         captions: ["Smoother, optimised animations.", "A responsive layout built for phones."],
       },
-      udiners: {
-        title: "Udiners",
+      "clino-converter": {
+        title: "Clino-Converter",
         kind: "Android app",
         summary:
           "A lightweight Android app that measures tree height with the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry — no climbing needed. Built for TREEO Indonesia's environmental volunteers, bilingual (ID/EN) and light enough for low-RAM phones.",
@@ -258,7 +283,7 @@ export const en: Site = {
     steps: [
       {
         title: "In the field",
-        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck. For TREEO Indonesia's environmental volunteers I built ", { text: "Udiners", project: "udiners" }, ", a light Android app that turns one distance and two clinometer angles into a tree height."],
+        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck. For TREEO Indonesia's environmental volunteers I built ", { text: "Clino-Converter", project: "clino-converter" }, ", a light Android app that turns one distance and two clinometer angles into a tree height."],
       },
       {
         title: "On the platform",
@@ -294,7 +319,7 @@ export const en: Site = {
       zoomOut: "Zoom out",
       reset: "Show all places",
       viewLarger: "View larger",
-      countries: { indonesia: "Indonesia", india: "India", uganda: "Uganda" },
+      countries: { indonesia: "Indonesia", india: "India" },
     },
     readMore: "Read more",
     visitSite: "Visit website",

@@ -180,8 +180,10 @@ export function PhotoMap() {
     (g: Group<PlaceKey>, el: HTMLElement) => {
       touched.current = true;
       if (g.keys.length > 1) {
-        const need = splitZoom(g.keys.map((k) => byKey.get(k)!.point), GAP);
-        if (need <= K_MAX && need > viewRef.current.k * 1.02) {
+        // zoom until every pair that can stand apart does; pairs too close even at K_MAX (Samboja Lestari and Balikpapan) stay merged
+        const pts = g.keys.map((k) => byKey.get(k)!.point);
+        const need = Math.max(0, ...pts.flatMap((a, i) => pts.slice(i + 1).map((b) => splitZoom([a, b], GAP))).filter((k) => k <= K_MAX));
+        if (need > viewRef.current.k * 1.02) {
           const s = sizeRef.current;
           setOpen(null);
           setCardShown(false);

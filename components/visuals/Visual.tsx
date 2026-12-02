@@ -703,7 +703,7 @@ function Clinometer({ bare }: { bare: boolean }) {
   );
 }
 
-/* ───────────── height app: Udiners on a phone ───────────── */
+/* ───────────── height app: Clino-Converter on a phone ───────────── */
 
 function HeightApp({ bare }: { bare: boolean }) {
   const fields = [
@@ -714,7 +714,7 @@ function HeightApp({ bare }: { bare: boolean }) {
   return (
     <PhoneShell bare={bare}>
       <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>Udiners</span>
+        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>Clino-Converter</span>
         <span style={{ display: "flex", gap: "0.6cqh" }}>
           <Chip on>ID</Chip>
           <Chip>EN</Chip>

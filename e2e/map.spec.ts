@@ -19,7 +19,7 @@ test("the map sits between the case study and the field notes", async ({ page })
 
 test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {
   expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(total);
-  await expect(page.locator("#map .map-chip")).toHaveCount(12);
+  await expect(page.locator("#map .map-chip")).toHaveCount(17);
 });
 
 test("pins are photo thumbnails that load", async ({ page }) => {
@@ -29,10 +29,10 @@ test("pins are photo thumbnails that load", async ({ page }) => {
 });
 
 test("a pin flies there and opens its photo; Escape closes the card and focus returns", async ({ page }) => {
-  const pin = page.locator("#map .map-marker[aria-label^='Kampala, Uganda']");
+  const pin = page.locator("#map .map-marker[aria-label^='Solok, West Sumatra']");
   await pin.click();
   const card = page.locator("#map .map-card");
-  await expect(card).toContainText("Kampala, Uganda");
+  await expect(card).toContainText("Solok, West Sumatra");
   await page.keyboard.press("Escape");
   await expect(card).toHaveCount(0);
   await expect(pin).toBeFocused();
@@ -60,7 +60,7 @@ test("a place in the list opens its photos; the card steps through them and open
 });
 
 test("dragging moves the map; the buttons zoom and bring every place back", async ({ page }) => {
-  const svg = page.locator("#map .map-stage svg");
+  const svg = page.locator("#map .map-stage > svg");
   const start = await svg.getAttribute("viewBox");
   const box = (await page.locator("#map .map-stage").boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height - 60);
@@ -76,7 +76,7 @@ test("dragging moves the map; the buttons zoom and bring every place back", asyn
 test.describe("small screen", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   test("opens on Indonesia, with the photo card docked below the pin and no sideways scroll", async ({ page }) => {
-    expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(17);
+    expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(33);
     await page.locator("#map .map-chip", { hasText: "Kintamani" }).click();
     await expect(page.locator("#map .map-card.is-docked")).toContainText("Kintamani, Bali");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);

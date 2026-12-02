@@ -64,10 +64,10 @@ test("the last card opens all repositories on GitHub", async ({ page }) => {
   await expect(popup).toHaveURL(/github\.com\/mardiansyah-gunting\?tab=repositories/);
 });
 
-test("Udiners deep link shows the clinometer method and links its repository", async ({ page }) => {
-  await page.goto("/personal/#/work/udiners");
+test("Clino-Converter deep link shows the clinometer method and links its repository", async ({ page }) => {
+  await page.goto("/personal/#/work/clino-converter");
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Udiners" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Clino-Converter" })).toBeVisible();
   await expect(dialog.getByRole("img", { name: /clinometer/ }).first()).toBeVisible();
-  await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyah-gunting/udin-converter");
+  await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyah-gunting/clino-converter");
 });

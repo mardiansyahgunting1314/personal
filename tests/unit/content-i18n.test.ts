@@ -46,7 +46,7 @@ describe.each(["id", "zh"] as const)("%s mirrors English structure", (lang) => {
   });
 
   test("every UI string is translated", () => {
-    const allow = new Set(["GitHub", "LinkedIn", "Email", "Indonesia", "India", "Uganda"]); // names that read the same in Indonesian
+    const allow = new Set(["GitHub", "LinkedIn", "Email", "Indonesia", "India"]); // names that read the same in Indonesian
     const enUi = new Map(strings(en.ui));
     const same = strings(site.ui).filter(([p, v]) => enUi.get(p) === v && !allow.has(v)).map(([p]) => p);
     expect(same).toEqual([]);

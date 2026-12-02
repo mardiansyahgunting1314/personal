@@ -10,6 +10,9 @@ const OUT = "public/images/jobs-web";
 const THUMB = "public/images/jobs-thumb";
 /** Map pins show photos at 56 px; twice that for sharp screens. */
 const THUMB_PX = 120;
+/** Web copies stay under this size (tests/unit/photos.test.ts checks it). */
+const MAX_BYTES = 400 * 1024;
+const QUALITIES = [70, 62, 55];
 const IMG = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
 const manifest = {};
@@ -23,11 +26,17 @@ for (const slug of (await readdir(SRC)).sort((a, b) => a.localeCompare(b))) {
   manifest[slug] = [];
   for (const f of files) {
     const name = `${basename(f, extname(f))}.webp`;
-    const info = await sharp(join(SRC, slug, f))
-      .rotate()
-      .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 70, effort: 6 })
-      .toFile(join(OUT, slug, name));
+    // busy scenes (foliage, woven mats) can run large at q70: step the quality down until the copy fits
+    let info;
+    for (const quality of QUALITIES) {
+      info = await sharp(join(SRC, slug, f))
+        .rotate()
+        .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+        .webp({ quality, effort: 6 })
+        .toFile(join(OUT, slug, name));
+      if (info.size < MAX_BYTES) break;
+    }
+    if (info.size >= MAX_BYTES) throw new Error(`${slug}/${f}: still ${info.size} bytes at the lowest quality`);
     await sharp(join(SRC, slug, f))
       .rotate()
       .resize({ width: THUMB_PX, height: THUMB_PX, fit: "cover", position: "attention" })

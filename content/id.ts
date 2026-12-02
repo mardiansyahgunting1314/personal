@@ -4,10 +4,18 @@ import type { Site } from "./types";
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
   "1767448192604": "Memetakan alur data aplikasi di papan tulis.",
+  "IMG_20231004_103159": "Mengenalkan dasbor web kepada tim mitra.",
+  "DSC03273": "Menunjukkan cara kerja aplikasi kepada mitra.",
+  "DSC03284": "Ngobrol santai bersama mitra sambil menikmati camilan.",
   "1767448015071": "Memandu satu ruangan penuh mengenal aplikasi.",
   "1767470111411": "Kunjungan lapangan: menjelaskan cara pohon dipantau.",
   "1776178418132": "Sesi pelatihan bersama tim mitra.",
   "1776178632321": "Bersama tim lapangan mitra di lokasi.",
+  "20260323_050719554_iOS": "Menyimak demo Real-time Map bersama tim mitra.",
+  "20260325_044654049_iOS": "Membahas kendala di lapangan bersama tim mitra.",
+  "20260325_044700303_iOS": "Menjelaskan tips saat GPS lama mengunci lokasi.",
+  "20260325_054100388_iOS": "Foto bersama tim mitra.",
+  "20260324_051618365_iOS": "Memeriksa pohon muda di lapangan bersama tim mitra.",
   "WhatsApp_Image_2026-07-15_at_12.21.00": "Berbagi tentang kerja TREEO dengan rombongan tamu.",
   "WhatsApp_Image_2026-07-15_at_12.21.01": "Mendampingi tamu berkeliling.",
   "1767450272259": "Promosi produk di pusat perbelanjaan.",
@@ -22,7 +30,19 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767450619913": "Bersama tim BPS dan rekan-rekan magang.",
   "1767470916699": "Meja kerja saya saat membangun aplikasi Android.",
   "1767470404965": "Menunjukkan cara memakai aplikasi kepada tim lapangan.",
+  "IMG_20250813_085717": "Ngopi bersama petani saat kunjungan lapangan.",
   "1767469955052": "Di Carbon Digital Conference Indonesia 2023, Bali.",
+  "IMG_0835": "Foto bersama di depan mural TREEO.",
+  "DSC02001": "Makan malam bersama rekan tim.",
+  "IMG-20250429-WA0007": "Memeriksa data pohon di aplikasi bersama.",
+  "IMG-20250429-WA0008": "Melihat pohon muda bersama mitra.",
+  "IMG-20250429-WA0005": "Memasang label TREEO di pohon.",
+  "DSC03948": "Memandang perbukitan di tengah kabut.",
+  "DSC03958": "Peta zona go/no-go di aplikasi, di samping foto pohon.",
+  "DSC04045": "Mencoba aplikasi bersama tim lapangan.",
+  "DSC04067": "Istirahat di jalur bersama tim lapangan.",
+  "IMG-20250206-WA0010": "Mempresentasikan solusi TREEO dalam rapat hybrid.",
+  "PXL_20240517_043744399": "Kelapa muda bersama tim setempat.",
 };
 
 /** Town or regency and its province or country, for each place in content/places.ts. */
@@ -31,14 +51,19 @@ const PLACE_NAMES: PlaceNames = {
   kintamani: { name: "Kintamani", region: "Bali" },
   bali: { name: "Bali", region: "Indonesia" },
   "bandar-lampung": { name: "Bandar Lampung", region: "Lampung" },
+  sekincau: { name: "Sekincau", region: "Lampung" },
+  yogyakarta: { name: "Yogyakarta", region: "DI Yogyakarta" },
+  jakarta: { name: "Jakarta", region: "Indonesia" },
+  "samboja-lestari": { name: "Samboja Lestari", region: "Kalimantan Timur" },
+  cimaung: { name: "Cimaung", region: "Jawa Barat" },
+  flores: { name: "Flores", region: "Nusa Tenggara Timur" },
+  solok: { name: "Solok", region: "Sumatera Barat" },
   "palangka-raya": { name: "Palangka Raya", region: "Kalimantan Tengah" },
   "gunung-mas": { name: "Gunung Mas", region: "Kalimantan Tengah" },
   sampit: { name: "Sampit", region: "Kalimantan Tengah" },
   balikpapan: { name: "Balikpapan", region: "Kalimantan Timur" },
   maumere: { name: "Maumere", region: "Nusa Tenggara Timur" },
-  kolar: { name: "Kolar", region: "India" },
   bengaluru: { name: "Bengaluru", region: "India" },
-  kampala: { name: "Kampala", region: "Uganda" },
 };
 
 const exps = experience([
@@ -186,8 +211,8 @@ export const id: Site = {
           "Berkontribusi dalam pengembangan website TREEO Indonesia dengan mengoptimalkan animasi dan merancang tata letak seluler yang responsif untuk meningkatkan performa serta pengalaman pengguna di perangkat seluler.",
         captions: ["Animasi yang lebih halus dan teroptimasi.", "Tata letak responsif yang dirancang untuk ponsel."],
       },
-      udiners: {
-        title: "Udiners",
+      "clino-converter": {
+        title: "Clino-Converter",
         kind: "Aplikasi Android",
         summary:
           "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
@@ -258,7 +283,7 @@ export const id: Site = {
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Udiners", project: "udiners" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon."],
+        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Clino-Converter", project: "clino-converter" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon."],
       },
       {
         title: "Di platform",
@@ -294,7 +319,7 @@ export const id: Site = {
       zoomOut: "Perkecil",
       reset: "Tampilkan semua lokasi",
       viewLarger: "Lihat lebih besar",
-      countries: { indonesia: "Indonesia", india: "India", uganda: "Uganda" },
+      countries: { indonesia: "Indonesia", india: "India" },
     },
     readMore: "Selengkapnya",
     visitSite: "Kunjungi website",

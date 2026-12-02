@@ -53,7 +53,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "workflow-automation", "udiners", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter",
+        "workflow-automation", "clino-converter", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter",
       ]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
@@ -61,7 +61,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(title("tree-monitoring")).toBe(J["projects.5.title"]);
       expect(title("cad-converter")).toBe(J["projects.4.title"]);
       expect(title("audio-transkript")).toBe("Audio Transkript");
-      expect(title("udiners")).toBe("Udiners");
+      expect(title("clino-converter")).toBe("Clino-Converter");
       site.projects.forEach((p) => expect(p.gallery.length, p.slug).toBeGreaterThan(0));
     });
 
@@ -82,7 +82,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: three steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(3);
       const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["udiners", "workflow-automation", "ops-toolkit"]);
+      expect(linked).toEqual(["clino-converter", "workflow-automation", "ops-toolkit"]);
       for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }

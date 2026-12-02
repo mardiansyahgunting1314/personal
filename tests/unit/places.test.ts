@@ -21,8 +21,9 @@ describe("places", () => {
 
   test("photos per place, as given by the user", () => {
     expect(Object.fromEntries(pins().map((p) => [p.key, p.count]))).toEqual({
-      kampala: 1, denpasar: 1, kintamani: 3, kolar: 1, bengaluru: 1, "bandar-lampung": 2,
-      "palangka-raya": 2, "gunung-mas": 5, sampit: 1, balikpapan: 1, maumere: 1, bali: 1,
+      denpasar: 3, kintamani: 2, bengaluru: 7, "bandar-lampung": 2,
+      "palangka-raya": 3, "gunung-mas": 5, sampit: 1, balikpapan: 1, maumere: 1, bali: 1, solok: 1, sekincau: 1, yogyakarta: 1,
+      jakarta: 1, "samboja-lestari": 3, cimaung: 6, flores: 1,
     });
   });
 
@@ -38,8 +39,8 @@ describe("places", () => {
     expect(toWorld(-10, 0).y).toBeCloseTo(-toWorld(10, 0).y);
   });
 
-  test("outlines: Indonesia, India and Uganda are highlighted and have close-up detail; ids are unique", () => {
-    expect(LAND.filter((l) => l.home).map((l) => l.name).sort()).toEqual(["India", "Indonesia", "Uganda"]);
+  test("outlines: Indonesia and India are highlighted and have close-up detail; ids are unique", () => {
+    expect(LAND.filter((l) => l.home).map((l) => l.name).sort()).toEqual(["India", "Indonesia"]);
     for (const l of LAND.filter((x) => x.home)) expect(l.hi && l.hi.length > l.lo.length, l.name).toBe(true);
     const ids = LAND.map((l) => l.id);
     ids.forEach((id) => expect(typeof id).toBe("string"));
@@ -50,7 +51,7 @@ describe("places", () => {
     const far = cluster(pins(), 0.3, 54);
     const near = cluster(pins(), 8, 54);
     expect(far.length).toBeLessThan(near.length);
-    for (const g of [far, near]) expect(g.reduce((s, x) => s + x.count, 0)).toBe(20);
+    for (const g of [far, near]) expect(g.reduce((s, x) => s + x.count, 0)).toBe(40);
     // Gunung Mas and Palangka Raya are ~120 km apart: one pin at a glance, two once zoomed in
     expect(cluster(pins(), 1, 54).find((g) => g.keys.includes("gunung-mas"))!.keys).toContain("palangka-raya");
     const k = splitZoom([placePoint("gunung-mas"), placePoint("palangka-raya")], 54);

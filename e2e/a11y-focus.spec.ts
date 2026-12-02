@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openGalleryPhoto } from "./gallery-helpers";
 
 test("Tab never leaves an open sheet", async ({ page }) => {
   await page.goto("/personal/#/work/audio-transkript");
@@ -12,10 +13,7 @@ test("Tab never leaves an open sheet", async ({ page }) => {
 
 test("Tab never leaves the gallery lightbox", async ({ page }) => {
   await page.goto("/personal/");
-  await page.locator("#gallery").scrollIntoViewIfNeeded();
-  await page.evaluate(() => scrollBy(0, innerHeight * 0.6));
-  await page.waitForTimeout(800);
-  await page.locator("#gallery [data-dive]").filter({ visible: true }).first().click({ force: true });
+  await openGalleryPhoto(page);
   const box = page.getByRole("dialog");
   await expect(box).toBeVisible();
   for (let i = 0; i < 5; i++) {
