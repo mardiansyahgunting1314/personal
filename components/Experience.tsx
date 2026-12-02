@@ -31,7 +31,7 @@ export function Experience() {
                     <span className="block text-[22px] leading-[1.15]">{e.role}</span>
                     <span className="mt-2 block text-[14px] text-[#666]">{e.period}</span>
                     <span className="block text-[14px] text-[#666]">{e.company}</span>
-                    <span className="mt-6 block space-y-3 font-read text-[14px] leading-[1.6]">
+                    <span className="mt-6 block space-y-3">
                       {e.body.map((b, i) => (
                         <span key={i} className={`block ${i ? "text-[#666]" : ""}`}>
                           <Highlighted text={b} />

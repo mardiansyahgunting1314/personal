@@ -32,7 +32,7 @@ export function Skills() {
                 </button>
                 <div id={`skill-${i}`} className="service-panel" role="region" aria-label={s.title}>
                   <div className="overflow-hidden">
-                    <p className="max-w-[440px] pb-5 pl-[54px] font-read text-[15px] leading-[1.7] text-muted">{s.text}</p>
+                    <p className="max-w-[440px] pb-5 pl-[54px] text-muted">{s.text}</p>
                   </div>
                 </div>
               </div>

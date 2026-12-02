@@ -45,7 +45,6 @@
 @theme inline {
   --font-sans: "Kalam", "LXGW WenKai Screen", "Kaiti SC", "STKaiti", "KaiTi", cursive;
   --font-sign: "Mrs Saint Delafield", cursive;
-  --font-read: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 
   --color-bg: var(--bg);
   --color-ink: var(--ink);
