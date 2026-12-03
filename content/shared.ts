@@ -177,9 +177,9 @@ export const CV: Record<Lang, string> = {
 
 export function contact(lang: Lang) {
   return {
-    email: "mardiansyah.gunting@yahoo.com",
+    email: "mardiansyahgunting168@gmail.com",
     cv: CV[lang],
-    endpoint: "https://formsubmit.co/ajax/mardiansyah.gunting@yahoo.com",
+    endpoint: "https://formsubmit.co/ajax/mardiansyahgunting168@gmail.com",
   };
 }
 

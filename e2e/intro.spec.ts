@@ -10,7 +10,7 @@ test("identity, status and language switch are in the first viewport", async ({ 
   await expect(badge).toContainText("Click to copy my email");
   await badge.click();
   await expect(badge).toContainText("Copied to clipboard");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyah.gunting@yahoo.com");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyahgunting168@gmail.com");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("#now")).toContainText("Technology & Customer Success Manager");
 });

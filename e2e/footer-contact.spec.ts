@@ -26,9 +26,9 @@ test("email copies to the clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/personal/");
   await toFooter(page);
-  await page.locator("#contact").getByRole("button", { name: "mardiansyah.gunting@yahoo.com" }).click();
+  await page.locator("#contact").getByRole("button", { name: "mardiansyahgunting168@gmail.com" }).click();
   await expect(page.locator("#contact")).toContainText("Copied to clipboard");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyah.gunting@yahoo.com");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyahgunting168@gmail.com");
 });
 
 test("CV link follows the language", async ({ page }) => {
@@ -49,7 +49,7 @@ test("contact sheet: no references, validation and a successful (intercepted) se
   await page.locator("#contact").getByRole("button", { name: "Send a message" }).click();
   await expect(page).toHaveURL(/#\/contact$/);
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("mardiansyah.gunting@yahoo.com");
+  await expect(dialog).toContainText("mardiansyahgunting168@gmail.com");
   await expect(dialog.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(dialog).not.toContainText("Sebastian Lenz");
   await expect(dialog).not.toContainText("Owen James");

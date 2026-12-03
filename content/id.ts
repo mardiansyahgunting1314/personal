@@ -31,6 +31,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "1767470916699": "Meja kerja saya saat membangun aplikasi Android.",
   "1767470404965": "Menunjukkan cara memakai aplikasi kepada tim lapangan.",
   "IMG_20250813_085717": "Ngopi bersama petani saat kunjungan lapangan.",
+  "IMG-20250812-WA0007": "Membuka sesi pelatihan bersama tim lapangan.",
   "1767469955052": "Di Carbon Digital Conference Indonesia 2023, Bali.",
   "IMG_0835": "Foto bersama di depan mural TREEO.",
   "DSC02001": "Makan malam bersama rekan tim.",

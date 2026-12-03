@@ -84,6 +84,7 @@ export const PHOTO_PLACES: Record<string, PlaceKey> = {
   "1767470916699": "balikpapan",
   "1767470404965": "maumere",
   "IMG_20250813_085717": "sekincau",
+  "IMG-20250812-WA0007": "sekincau",
   "1767469955052": "bali",
   "IMG_0835": "denpasar",
   "DSC02001": "jakarta",
