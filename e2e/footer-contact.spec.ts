@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const CV = {
-  en: "https://ap.wps.com/cms/docs/d/cbPaes8mwZdX9lII",
-  id: "https://ap.wps.com/cms/docs/d/cbPaeocVk7PaNV6q",
+  en: "https://ap.wps.com/cms/docs/d/cbPaemJp5Xal4fvU?platform=pc&refer=copylink",
+  id: "https://ap.wps.com/cms/docs/d/cbPaemJp5Xal4fvU?platform=pc&refer=copylink",
 };
 const toFooter = async (page: Page) => {
   await page.locator("#contact").scrollIntoViewIfNeeded();

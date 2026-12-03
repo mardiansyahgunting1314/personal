@@ -8,8 +8,25 @@ export type Pad = { top: number; right: number; bottom: number; left: number };
 export const toScreen = (p: Point, v: View, s: Size): Point => ({ x: (p.x - v.x) * v.k + s.w / 2, y: (p.y - v.y) * v.k + s.h / 2 });
 export const toWorld = (p: Point, v: View, s: Size): Point => ({ x: (p.x - s.w / 2) / v.k + v.x, y: (p.y - s.h / 2) / v.k + v.y });
 
+/** Thousandths of a world unit are far below a pixel; rounding keeps the server's and the browser's text identical. */
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
 /** The SVG viewBox that shows exactly what the camera sees. */
-export const viewBox = (v: View, s: Size) => `${v.x - s.w / 2 / v.k} ${v.y - s.h / 2 / v.k} ${s.w / v.k} ${s.h / v.k}`;
+export const viewBox = (v: View, s: Size) => `${r3(v.x - s.w / 2 / v.k)} ${r3(v.y - s.h / 2 / v.k)} ${r3(s.w / v.k)} ${r3(s.h / v.k)}`;
+
+/**
+ * Where a photo card goes next to its pin (whose tip is at `pin`): above it, else below it,
+ * else beside it (right, or left near the right edge). Always fully inside the stage.
+ */
+export function placeCard(at: Point, card: Size, s: Size, pin: Size, gap = 14, margin = 12): { left: number; top: number } {
+  const within = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  const centred = within(at.x - card.w / 2, margin, s.w - card.w - margin);
+  const above = at.y - pin.h - gap - card.h;
+  if (above >= margin) return { left: centred, top: above };
+  if (at.y + gap + card.h <= s.h - margin) return { left: centred, top: at.y + gap };
+  const right = at.x + pin.w / 2 + gap;
+  const left = right + card.w <= s.w - margin ? right : within(at.x - pin.w / 2 - gap - card.w, margin, s.w - card.w - margin);
+  return { left, top: within(at.y - pin.h / 2 - card.h / 2, margin, s.h - card.h - margin) };
+}
 
 export function boundsOf(points: Point[]): Bounds {
   return {

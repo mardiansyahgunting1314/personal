@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { WORLD } from "@/content/places";
-import { boundsOf, clampView, easeInOut, fit, flight, placeAt, toScreen, toWorld, zoomAround } from "@/lib/mapView";
+import { boundsOf, clampView, easeInOut, fit, flight, placeAt, placeCard, toScreen, toWorld, viewBox, zoomAround } from "@/lib/mapView";
 
 const s = { w: 1000, h: 600 };
 const close = (a: { x: number; y: number }, b: { x: number; y: number }) => {
@@ -56,4 +56,47 @@ test("a flight starts and ends on the two views, and long trips zoom out on the 
   expect(f.duration).toBeGreaterThan(0);
   expect(easeInOut(0)).toBe(0);
   expect(easeInOut(1)).toBe(1);
+});
+
+describe("the photo card stays inside the map, never on its pin", () => {
+  const pin = { w: 46, h: 56 };
+  const card = { w: 300, h: 340 };
+  const inside = (c: { left: number; top: number }, st: { w: number; h: number }) => {
+    expect(c.left).toBeGreaterThanOrEqual(12);
+    expect(c.top).toBeGreaterThanOrEqual(12);
+    expect(c.left + card.w).toBeLessThanOrEqual(st.w - 12);
+    expect(c.top + card.h).toBeLessThanOrEqual(st.h - 12);
+  };
+  test("above the pin when there is room", () => {
+    const st = { w: 1040, h: 594 };
+    const c = placeCard({ x: 520, y: 475 }, card, st, pin);
+    expect(c.top + card.h).toBeLessThanOrEqual(475 - pin.h);
+    inside(c, st);
+  });
+  test("below the pin when it sits near the top", () => {
+    const st = { w: 1040, h: 594 };
+    const c = placeCard({ x: 520, y: 120 }, card, st, pin);
+    expect(c.top).toBeGreaterThanOrEqual(120);
+    inside(c, st);
+  });
+  // a 1366 × 768 laptop: the map is ~507 px tall, too short for the card above or below a pin
+  test.each([[507], [475], [420]])("beside the pin on a short map (%i px)", (h) => {
+    const st = { w: 1040, h };
+    const at = { x: 520, y: h / 2 + pin.h / 2 };
+    const c = placeCard(at, card, st, pin);
+    inside(c, st);
+    expect(c.left).toBeGreaterThanOrEqual(at.x + pin.w / 2);
+  });
+  test("to the left when the pin is near the right edge", () => {
+    const st = { w: 1040, h: 507 };
+    const at = { x: 900, y: 280 };
+    const c = placeCard(at, card, st, pin);
+    inside(c, st);
+    expect(c.left + card.w).toBeLessThanOrEqual(at.x - pin.w / 2);
+  });
+});
+
+test("the viewBox is rounded, so server and browser render the same text", () => {
+  const vb = viewBox({ x: 1012.183449700000001, y: -40.0000000000000071, k: 1.8199999999999998 }, { w: 1040, h: 594 });
+  for (const n of vb.split(" ")) expect(n).toMatch(/^-?\d+(\.\d{1,3})?$/);
 });

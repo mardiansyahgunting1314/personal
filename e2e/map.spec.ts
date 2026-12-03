@@ -19,7 +19,7 @@ test("the map sits between the case study and the field notes", async ({ page })
 
 test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {
   expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(total);
-  await expect(page.locator("#map .map-chip")).toHaveCount(17);
+  await expect(page.locator("#map .map-chip")).toHaveCount(27);
 });
 
 test("pins are photo thumbnails that load", async ({ page }) => {
@@ -39,21 +39,23 @@ test("a pin flies there and opens its photo; Escape closes the card and focus re
 });
 
 test("a merged pin zooms in until its places stand apart", async ({ page }) => {
-  await expect(page.locator("#map .map-marker[aria-label^='Gunung Mas, Central Kalimantan']")).toHaveCount(0);
+  await expect(page.locator("#map .map-marker[aria-label^='Palangka Raya, Central Kalimantan']")).toHaveCount(0);
   await page.locator("#map .map-marker[aria-label^='Gunung Mas']").click();
-  await expect(page.locator("#map .map-marker[aria-label^='Gunung Mas, Central Kalimantan']")).toHaveCount(1);
+  await expect(page.locator("#map .map-marker[aria-label^='Palangka Raya, Central Kalimantan']")).toHaveCount(1);
+  // Malahoi is a village beside Gunung Mas: too close to stand apart even fully zoomed in, so they keep one pin
+  await expect(page.locator("#map .map-marker[aria-label^='Gunung Mas · Malahoi']")).toHaveCount(1);
   await expect(page.locator("#map .map-card")).toHaveCount(0);
 });
 
 test("a place in the list opens its photos; the card steps through them and opens the lightbox", async ({ page }) => {
   await page.locator("#map .map-chip", { hasText: "Gunung Mas" }).click();
   const card = page.locator("#map .map-card");
-  await expect(card).toContainText("1 / 5");
+  await expect(card).toContainText("1 / 7");
   await card.getByRole("button", { name: "Next" }).click();
-  await expect(card).toContainText("2 / 5");
+  await expect(card).toContainText("2 / 7");
   await card.locator(".map-card-photo").click();
   const box = page.getByRole("dialog", { name: "HPPS Project Coordinator Assistant" });
-  await expect(box.locator("figcaption")).toContainText("2 / 5");
+  await expect(box.locator("figcaption")).toContainText("2 / 7");
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();
   await expect(card).toBeVisible();
@@ -73,10 +75,38 @@ test("dragging moves the map; the buttons zoom and bring every place back", asyn
   await expect.poll(() => svg.getAttribute("viewBox")).toBe(start);
 });
 
+// laptops: a map 475–530 px tall once had the card drop below its pin, cut off by the map's bottom edge
+for (const viewport of [{ width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 1440, height: 900 }]) {
+  test.describe(`${viewport.width} × ${viewport.height}`, () => {
+    test.use({ viewport });
+    test("the photo card opens whole, inside the map and clear of its pin", async ({ page }) => {
+      for (const place of ["Medan, North Sumatra", "Solok, West Sumatra"]) {
+        await page.locator(`#map .map-marker[aria-label^='${place}']`).click();
+        const card = page.locator("#map .map-card");
+        await expect(card).toContainText(place);
+        await expect(card).not.toHaveClass(/is-docked/);
+        await page.waitForTimeout(450); // the card's entrance
+        const stage = (await page.locator("#map .map-stage").boundingBox())!;
+        const box = (await card.boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(stage.y);
+        expect(box.y + box.height).toBeLessThanOrEqual(stage.y + stage.height);
+        expect(box.x).toBeGreaterThanOrEqual(stage.x);
+        expect(box.x + box.width).toBeLessThanOrEqual(stage.x + stage.width);
+        const pin = (await page.locator("#map .map-marker.is-active").boundingBox())!;
+        const overlap = Math.max(0, Math.min(box.x + box.width, pin.x + pin.width) - Math.max(box.x, pin.x)) * Math.max(0, Math.min(box.y + box.height, pin.y + pin.height) - Math.max(box.y, pin.y));
+        expect(overlap).toBe(0);
+        await page.keyboard.press("Escape");
+        await page.getByRole("button", { name: "Show all places" }).click();
+        await page.waitForTimeout(700);
+      }
+    });
+  });
+}
+
 test.describe("small screen", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   test("opens on Indonesia, with the photo card docked below the pin and no sideways scroll", async ({ page }) => {
-    expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(33);
+    expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(total - 7); // all but Bengaluru's 7
     await page.locator("#map .map-chip", { hasText: "Kintamani" }).click();
     await expect(page.locator("#map .map-card.is-docked")).toContainText("Kintamani, Bali");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);

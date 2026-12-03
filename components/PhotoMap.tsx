@@ -1,9 +1,9 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { COUNTRY_LABELS, LAND, placePoint, WORLD, type CountryKey, type PlaceKey, type Point } from "@/content/places";
 import type { Artifact } from "@/content/types";
-import { boundsOf, clampView, cluster, easeInOut, fit, flight, placeAt, splitZoom, toScreen, viewBox, zoomAround, type Group, type Size, type View } from "@/lib/mapView";
+import { boundsOf, clampView, cluster, easeInOut, fit, flight, placeAt, placeCard, splitZoom, toScreen, viewBox, zoomAround, type Group, type Size, type View } from "@/lib/mapView";
 import { photoCount, placeLabel } from "@/lib/place";
 import { Lightbox } from "./DiveGallery";
 import { IconArrow, IconClose, IconFit, IconPin } from "./Icons";
@@ -12,6 +12,7 @@ import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
 const PIN_H = 56; // a pin's height: its tip sits on the place
+const PIN_W = 46;
 const GAP = 54; // pins closer than this (px) share one
 const K_MAX = 18; // deepest zoom: 180 px per degree
 const K_OPEN = 3; // opening a place zooms in at least this far…
@@ -20,7 +21,8 @@ const K_DETAIL = 1.4; // detailed coastlines from here on
 const K_LABELS = 2.4; // country names fade out past this
 const PAD = { top: PIN_H + 28, right: 90, bottom: 40, left: 90 }; // room for pins, labels and the zoom buttons
 const CARD_W = 300;
-const CARD_H = 330; // roughly, for deciding whether the card fits above its pin
+const CARD_H = 350; // a first guess at the card's height; the card is measured once shown
+const CARD_GAP = 14; // between a pin and its card
 
 type PlaceInfo = { key: PlaceKey; point: Point; count: number; photos: Artifact[] };
 type Open = { keys: PlaceKey[]; index: number };
@@ -31,8 +33,10 @@ const kMin = (s: Size) => Math.max(s.w / (WORLD.x1 - WORLD.x0), s.h / (WORLD.y1 
 const clamp = (v: View, s: Size) => clampView(v, s, WORLD, kMin(s), K_MAX);
 /** Where the word "Equator" is written: the open Indian Ocean (world x of 66° E). */
 const EQUATOR_LABEL_X = 660;
-/** The photo card docks to the bottom of the map on small screens. */
-const docked = (s: Size) => s.w < 600 || s.h < 480;
+/** The photo card docks to the bottom of the map on narrow screens; wider ones keep it beside its pin. */
+const docked = (s: Size) => s.w < 600;
+/** Screen positions to the hundredth of a pixel, so the server's HTML and the browser's first render agree. */
+const r2 = (p: Point): Point => ({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 });
 
 /**
  * "Places": an interactive map of where the field photos were taken. Pins show a photo from
@@ -80,6 +84,8 @@ export function PhotoMap() {
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<Open | null>(null);
   const [cardShown, setCardShown] = useState(false);
+  const [cardH, setCardH] = useState(CARD_H);
+  const cardHRef = useRef(CARD_H);
   const [big, setBig] = useState<number | null>(null);
   const [hot, setHot] = useState<PlaceKey | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -169,7 +175,12 @@ export function PhotoMap() {
       openerRef.current = opener;
       setCardShown(false);
       setOpen({ keys: group.keys, index: Math.max(0, photos.findIndex((a) => a.place.key === key)) });
-      const at = docked(s) ? { x: s.w / 2, y: Math.max(PIN_H + 16, s.h * 0.34) } : { x: s.w / 2, y: s.h * 0.8 };
+      // where the pin should land: docked card below it; room above it for the card; or, on a short map, the card beside it (the pair centred)
+      const at = docked(s)
+        ? { x: s.w / 2, y: Math.max(PIN_H + 16, s.h * 0.34) }
+        : s.h * 0.8 - PIN_H - CARD_GAP - cardHRef.current >= 12
+          ? { x: s.w / 2, y: s.h * 0.8 }
+          : { x: s.w / 2 - (CARD_GAP + CARD_W) / 2, y: s.h / 2 + PIN_H / 2 };
       flyTo(placeAt(centre(group.keys), at, k, s), () => setCardShown(true), 600);
     },
     [byKey, places, pins, photosOf, centre, flyTo],
@@ -234,6 +245,20 @@ export function PhotoMap() {
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [open, big, closeCard]);
+
+  // measure the card before it is painted (and again when a longer caption grows it), so it is placed by its real height
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!cardShown || !el) return;
+    const measure = () => {
+      cardHRef.current = el.offsetHeight;
+      setCardH(el.offsetHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [cardShown]);
 
   // the card takes focus when it appears, so keyboard users land on its photo
   useEffect(() => {
@@ -315,11 +340,9 @@ export function PhotoMap() {
   const cardStyle = (): CSSProperties | undefined => {
     if (isDocked || !anchor) return undefined;
     const w = Math.min(CARD_W, size.w - 24);
-    const left = Math.min(size.w - w - 12, Math.max(12, anchor.x - w / 2));
-    const above = anchor.y - PIN_H - 14 - CARD_H > 8;
-    return above ? { left, width: w, top: anchor.y - PIN_H - 14, translate: "0 -100%" } : { left, width: w, top: anchor.y + 14 };
+    return { ...placeCard(anchor, { w, h: cardH }, size, { w: PIN_W, h: PIN_H }, CARD_GAP), width: w };
   };
-  const equator = toScreen({ x: EQUATOR_LABEL_X, y: 0 }, view, size);
+  const equator = r2(toScreen({ x: EQUATOR_LABEL_X, y: 0 }, view, size));
   const equatorX = equator.x > 12 && equator.x < size.w - 150 ? equator.x : 14;
   const label = (g: Group<PlaceKey>) =>
     `${g.keys.map((k) => (g.keys.length > 1 ? byKey.get(k)!.photos[0].place.name : placeLabel(byKey.get(k)!.photos[0].place, lang))).join(" · ")} — ${photoCount(t, g.count)}`;
@@ -356,7 +379,7 @@ export function PhotoMap() {
             </span>
           )}
           {(Object.keys(COUNTRY_LABELS) as CountryKey[]).map((c) => {
-            const p = toScreen(COUNTRY_LABELS[c], view, size);
+            const p = r2(toScreen(COUNTRY_LABELS[c], view, size));
             return (
               <span key={c} className="map-country" style={{ left: p.x, top: p.y, opacity: view.k < K_LABELS ? 1 : 0 }} aria-hidden>
                 {t.countries[c]}
@@ -365,7 +388,7 @@ export function PhotoMap() {
           })}
 
           {groups.map((g) => {
-            const p = toScreen(g.point, view, size);
+            const p = r2(toScreen(g.point, view, size));
             if (p.x < -40 || p.x > size.w + 40 || p.y < 0 || p.y > size.h + PIN_H) return null;
             const isOpen = !!open && g.keys.some((k) => open.keys.includes(k));
             return (
@@ -459,7 +482,11 @@ export function PhotoMap() {
                 onMouseLeave={() => setHot(null)}
                 onFocus={() => setHot(p.key)}
                 onBlur={() => setHot(null)}
-                onClick={(e) => openPlace(p.key, e.currentTarget)}
+                onClick={(e) => {
+                  // the chips sit below the map: bring the map into view, or the card would open off screen
+                  stageRef.current?.scrollIntoView({ block: "nearest", behavior: reduce.current ? "auto" : "smooth" });
+                  openPlace(p.key, e.currentTarget);
+                }}
               >
                 {p.photos[0].place.name}
                 <span className="tabular-nums text-muted">{p.count}</span>
