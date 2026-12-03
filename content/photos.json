@@ -29,6 +29,16 @@
       "src": "/images/jobs-web/customer-success-engineer/IMG_20231004_103159.webp",
       "w": 1600,
       "h": 1200
+    },
+    {
+      "src": "/images/jobs-web/customer-success-engineer/ojang-app-field-test.webp",
+      "w": 900,
+      "h": 1340
+    },
+    {
+      "src": "/images/jobs-web/customer-success-engineer/WhatsApp_Image_2026-12-03_at_23.02.24_1.webp",
+      "w": 900,
+      "h": 1600
     }
   ],
   "customer-success-manager-2026": [
@@ -86,6 +96,26 @@
       "src": "/images/jobs-web/customer-success-manager-2026/WhatsApp_Image_2026-07-15_at_12.21.01.webp",
       "w": 1200,
       "h": 1600
+    },
+    {
+      "src": "/images/jobs-web/customer-success-manager-2026/WhatsApp_Image_2026-12-03_at_22.39.55_1.webp",
+      "w": 1071,
+      "h": 1428
+    },
+    {
+      "src": "/images/jobs-web/customer-success-manager-2026/WhatsApp_Image_2026-12-03_at_22.39.55.webp",
+      "w": 1071,
+      "h": 1428
+    },
+    {
+      "src": "/images/jobs-web/customer-success-manager-2026/WhatsApp_Image_2026-12-03_at_22.54.15.webp",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "src": "/images/jobs-web/customer-success-manager-2026/WhatsApp_Image_2026-12-03_at_22.54.16.webp",
+      "w": 1200,
+      "h": 1600
     }
   ],
   "demonstration-officer": [
@@ -98,6 +128,26 @@
       "src": "/images/jobs-web/demonstration-officer/1767450462000.webp",
       "w": 1080,
       "h": 810
+    },
+    {
+      "src": "/images/jobs-web/demonstration-officer/quick-truck-banner-makassar.webp",
+      "w": 1280,
+      "h": 960
+    },
+    {
+      "src": "/images/jobs-web/demonstration-officer/WhatsApp_Image_2026-12-03_at_22.39.56_1.webp",
+      "w": 1280,
+      "h": 960
+    },
+    {
+      "src": "/images/jobs-web/demonstration-officer/WhatsApp_Image_2026-12-03_at_22.39.56.webp",
+      "w": 1280,
+      "h": 960
+    },
+    {
+      "src": "/images/jobs-web/demonstration-officer/WhatsApp_Image_2026-12-03_at_22.39.57.webp",
+      "w": 1280,
+      "h": 960
     }
   ],
   "general-affairs-officer": [
@@ -110,6 +160,16 @@
       "src": "/images/jobs-web/general-affairs-officer/1767449865596.webp",
       "w": 1504,
       "h": 1128
+    },
+    {
+      "src": "/images/jobs-web/general-affairs-officer/WhatsApp_Image_2026-12-03_at_23.02.21_2.webp",
+      "w": 720,
+      "h": 480
+    },
+    {
+      "src": "/images/jobs-web/general-affairs-officer/WhatsApp_Image_2026-12-03_at_23.02.21_3.webp",
+      "w": 1280,
+      "h": 960
     }
   ],
   "hpps-coordinator-assistant": [
@@ -144,13 +204,21 @@
       "src": "/images/jobs-web/intern-bps/1767450619913.webp",
       "w": 720,
       "h": 479
-    }
-  ],
-  "mobile-developer": [
+    },
     {
-      "src": "/images/jobs-web/mobile-developer/1767470916699.webp",
-      "w": 1600,
-      "h": 1200
+      "src": "/images/jobs-web/intern-bps/WhatsApp_Image_2026-12-03_at_22.39.55_2.webp",
+      "w": 1187,
+      "h": 890
+    },
+    {
+      "src": "/images/jobs-web/intern-bps/WhatsApp_Image_2026-12-03_at_22.39.56_2.webp",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "src": "/images/jobs-web/intern-bps/WhatsApp_Image_2026-12-03_at_23.02.21_1.webp",
+      "w": 780,
+      "h": 1040
     }
   ],
   "operations-manager": [
@@ -218,6 +286,33 @@
       "src": "/images/jobs-web/operations-manager/PXL_20240517_043744399.webp",
       "w": 1600,
       "h": 1200
+    },
+    {
+      "src": "/images/jobs-web/operations-manager/WhatsApp_Image_2026-12-03_at_23.02.24.webp",
+      "w": 900,
+      "h": 1600
+    }
+  ],
+  "software-engineer": [
+    {
+      "src": "/images/jobs-web/software-engineer/1767470916699.webp",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "src": "/images/jobs-web/software-engineer/changi-airport-coding.webp",
+      "w": 360,
+      "h": 640
+    },
+    {
+      "src": "/images/jobs-web/software-engineer/palembang-remote-work.webp",
+      "w": 360,
+      "h": 640
+    },
+    {
+      "src": "/images/jobs-web/software-engineer/WhatsApp_Image_2026-12-03_at_23.02.25.webp",
+      "w": 900,
+      "h": 1600
     }
   ]
 }

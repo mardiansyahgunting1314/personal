@@ -30,9 +30,9 @@ test("opening a role shows its photos and links the organisation", async ({ page
 });
 
 test("freelance role has no organisation link", async ({ page }) => {
-  await page.goto("/personal/#/experience/mobile-developer");
+  await page.goto("/personal/#/experience/software-engineer");
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Mobile Developer" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Software Engineer" })).toBeVisible();
   await expect(dialog.locator("a[href^='http']")).toHaveCount(0);
 });
 

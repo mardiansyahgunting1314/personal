@@ -30,6 +30,7 @@ export const PLACES = {
   bali: { lat: -8.74, lon: 115.17 }, // the conference banner names the island only
   "bandar-lampung": { lat: -5.3971, lon: 105.2668 },
   sekincau: { lat: -5.0808, lon: 104.3034 }, // West Lampung highlands
+  "batu-brak": { lat: -5.05, lon: 104.15 }, // West Lampung, between Liwa and Sekincau
   yogyakarta: { lat: -7.7956, lon: 110.3695 },
   jakarta: { lat: -6.2088, lon: 106.8456 },
   "samboja-lestari": { lat: -1.0447, lon: 116.9844 }, // Kutai Kartanegara
@@ -38,9 +39,18 @@ export const PLACES = {
   solok: { lat: -0.7997, lon: 100.6563 },
   "palangka-raya": { lat: -2.2161, lon: 113.9135 },
   "gunung-mas": { lat: -1.1101, lon: 113.8758 }, // Kuala Kurun, the regency seat
+  malahoi: { lat: -1.02, lon: 113.74 }, // village near Tewah, Gunung Mas regency
   sampit: { lat: -2.5333, lon: 112.95 },
   balikpapan: { lat: -1.2654, lon: 116.8312 },
   maumere: { lat: -8.6199, lon: 122.2111 },
+  ojang: { lat: -8.55, lon: 122.5 }, // village in Sikka regency, Flores (approximate)
+  changi: { lat: 1.3644, lon: 103.9915 }, // Changi Airport, Singapore
+  palembang: { lat: -2.9761, lon: 104.7754 },
+  medan: { lat: 3.5952, lon: 98.6722 },
+  malang: { lat: -7.9666, lon: 112.6326 },
+  morowali: { lat: -2.5528, lon: 121.9675 }, // Bungku, the regency seat
+  manado: { lat: 1.4748, lon: 124.8421 },
+  makassar: { lat: -5.1477, lon: 119.4327 },
   bengaluru: { lat: 12.9716, lon: 77.5946 },
 } as const satisfies Record<string, { lat: number; lon: number }>;
 export type PlaceKey = keyof typeof PLACES;
@@ -71,20 +81,39 @@ export const PHOTO_PLACES: Record<string, PlaceKey> = {
   "20260324_051618365_iOS": "bengaluru",
   "WhatsApp_Image_2026-07-15_at_12.21.00": "kintamani",
   "WhatsApp_Image_2026-07-15_at_12.21.01": "kintamani",
+  "WhatsApp_Image_2026-12-03_at_22.39.55": "sekincau",
+  "WhatsApp_Image_2026-12-03_at_22.39.55_1": "sekincau",
+  "WhatsApp_Image_2026-12-03_at_22.54.15": "batu-brak",
+  "WhatsApp_Image_2026-12-03_at_22.54.16": "batu-brak",
   "1767450272259": "bandar-lampung",
   "1767450462000": "bandar-lampung",
+  "WhatsApp_Image_2026-12-03_at_22.39.56": "morowali",
+  "WhatsApp_Image_2026-12-03_at_22.39.57": "morowali",
+  "WhatsApp_Image_2026-12-03_at_22.39.56_1": "manado",
+  "quick-truck-banner-makassar": "makassar",
   "1767449744249": "palangka-raya",
   "1767449865596": "palangka-raya",
   "1767448633670": "gunung-mas",
   "1767449049378": "gunung-mas",
   "1767449198151": "gunung-mas",
+  "WhatsApp_Image_2026-12-03_at_23.02.21_3": "malahoi",
+  "WhatsApp_Image_2026-12-03_at_23.02.21_2": "malahoi",
   "1767449413255": "gunung-mas",
   "1767450018751": "gunung-mas",
   "1767450619913": "sampit",
+  "WhatsApp_Image_2026-12-03_at_22.39.56_2": "sampit",
+  "WhatsApp_Image_2026-12-03_at_22.39.55_2": "sampit",
+  "WhatsApp_Image_2026-12-03_at_23.02.21_1": "sampit",
   "1767470916699": "balikpapan",
+  "ojang-app-field-test": "ojang",
+  "WhatsApp_Image_2026-12-03_at_23.02.24_1": "bali",
+  "changi-airport-coding": "changi",
+  "palembang-remote-work": "palembang",
+  "WhatsApp_Image_2026-12-03_at_23.02.25": "medan",
   "1767470404965": "maumere",
   "IMG_20250813_085717": "sekincau",
   "IMG-20250812-WA0007": "sekincau",
+  "WhatsApp_Image_2026-12-03_at_23.02.24": "malang",
   "1767469955052": "bali",
   "IMG_0835": "denpasar",
   "DSC02001": "jakarta",

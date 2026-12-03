@@ -22,7 +22,7 @@ describe("places", () => {
   test("photos per place, as given by the user", () => {
     expect(Object.fromEntries(pins().map((p) => [p.key, p.count]))).toEqual({
       denpasar: 3, kintamani: 2, bengaluru: 7, "bandar-lampung": 2,
-      "palangka-raya": 3, "gunung-mas": 5, sampit: 1, balikpapan: 1, maumere: 1, bali: 1, solok: 1, sekincau: 2, yogyakarta: 1,
+      "palangka-raya": 3, "gunung-mas": 5, malahoi: 2, sampit: 4, balikpapan: 1, maumere: 1, ojang: 1, changi: 1, palembang: 1, medan: 1, malang: 1, morowali: 2, manado: 1, makassar: 1, bali: 2, solok: 1, sekincau: 4, "batu-brak": 2, yogyakarta: 1,
       jakarta: 1, "samboja-lestari": 3, cimaung: 6, flores: 1,
     });
   });
@@ -51,7 +51,7 @@ describe("places", () => {
     const far = cluster(pins(), 0.3, 54);
     const near = cluster(pins(), 8, 54);
     expect(far.length).toBeLessThan(near.length);
-    for (const g of [far, near]) expect(g.reduce((s, x) => s + x.count, 0)).toBe(41);
+    for (const g of [far, near]) expect(g.reduce((s, x) => s + x.count, 0)).toBe(60);
     // Gunung Mas and Palangka Raya are ~120 km apart: one pin at a glance, two once zoomed in
     expect(cluster(pins(), 1, 54).find((g) => g.keys.includes("gunung-mas"))!.keys).toContain("palangka-raya");
     const k = splitZoom([placePoint("gunung-mas"), placePoint("palangka-raya")], 54);

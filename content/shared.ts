@@ -28,7 +28,7 @@ export const EXPERIENCE_SLUGS = [
   "customer-success-manager-2026",
   "operations-manager",
   "customer-success-engineer",
-  "mobile-developer",
+  "software-engineer",
   "hpps-coordinator-assistant",
   "general-affairs-officer",
   "demonstration-officer",
