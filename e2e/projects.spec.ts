@@ -36,7 +36,7 @@ test("deep link opens the sheet in Chinese with a GitHub call to action", async 
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Audio Transkript" })).toBeVisible();
   const cta = dialog.getByRole("link", { name: /在 GitHub 查看/ });
-  await expect(cta).toHaveAttribute("href", "https://github.com/mardiansyah-gunting/audio_transkript");
+  await expect(cta).toHaveAttribute("href", "https://github.com/mardiansyahgunting168/audio_transkript");
   await expect(cta).toHaveAttribute("target", "_blank");
 });
 
@@ -61,7 +61,7 @@ test("the last card opens all repositories on GitHub", async ({ page }) => {
   await last.click();
   await page.waitForTimeout(900);
   const [popup] = await Promise.all([page.waitForEvent("popup"), last.click()]);
-  await expect(popup).toHaveURL(/github\.com\/mardiansyah-gunting\?tab=repositories/);
+  await expect(popup).toHaveURL(/github\.com\/mardiansyahgunting168\?tab=repositories/);
 });
 
 test("Clino-Converter deep link shows the clinometer method and links its repository", async ({ page }) => {
@@ -69,5 +69,5 @@ test("Clino-Converter deep link shows the clinometer method and links its reposi
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Clino-Converter" })).toBeVisible();
   await expect(dialog.getByRole("img", { name: /clinometer/ }).first()).toBeVisible();
-  await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyah-gunting/clino-converter");
+  await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting168/clino-converter");
 });

@@ -19,7 +19,7 @@ test("the map sits between the case study and the field notes", async ({ page })
 
 test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {
   expect((await pinCounts(page)).reduce((a, b) => a + b, 0)).toBe(total);
-  await expect(page.locator("#map .map-chip")).toHaveCount(27);
+  await expect(page.locator("#map .map-chip")).toHaveCount(26);
 });
 
 test("pins are photo thumbnails that load", async ({ page }) => {

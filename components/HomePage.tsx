@@ -1,5 +1,6 @@
 import { getSite } from "@/content";
 import type { Lang } from "@/content/types";
+import { BackToTop } from "./BackToTop";
 import { CaseStudy } from "./CaseStudy";
 import { DiveGallery } from "./DiveGallery";
 import { Experience } from "./Experience";
@@ -30,6 +31,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <DiveGallery />
             <Footer buildYear={new Date().getFullYear()} />
           </main>
+          <BackToTop />
       </SheetProvider>
     </SiteProvider>
   );

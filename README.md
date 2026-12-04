@@ -1,6 +1,6 @@
 # Portfolio Web
 
-Mardiansyah Gunting's one-page portfolio, live at <https://mardiansyah-gunting.github.io/personal/> in English, Indonesian (`/id/`) and Chinese (`/zh/`).
+Mardiansyah Gunting's one-page portfolio, live at <https://mardiansyahgunting168.github.io/personal/> in English, Indonesian (`/id/`) and Chinese (`/zh/`).
 
 The design follows the "folio" template: one quiet column, hand-drawn underlines, card rails that grow into detail sheets, a 3D "dive" photo gallery, and a footer that turns the page dark. Every piece of text is set in handwriting: **Kalam** for Latin, **LXGW WenKai Screen** for Chinese, **Mrs Saint Delafield** for the signature. Contact is email-only — the Available badge and footer email copy the address to the clipboard; there is no phone number.
 

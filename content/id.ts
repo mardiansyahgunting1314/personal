@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -327,7 +327,7 @@ export const id: Site = {
     outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
   },
   artifacts: toArtifacts(exps),
-  contact: contact("id"),
+  contact: CONTACT,
   social: SOCIAL,
   ui: {
     sections: {
@@ -360,6 +360,7 @@ export const id: Site = {
     next: "Berikutnya",
     copied: "Disalin ke papan klip",
     downloadCv: "Unduh CV",
+    backToTop: "Kembali ke atas",
     sendMessage: "Kirim pesan",
     emailLabel: "Email",
     rights: "Hak cipta dilindungi undang-undang.",

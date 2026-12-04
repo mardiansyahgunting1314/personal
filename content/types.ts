@@ -56,6 +56,7 @@ export type UiStrings = {
   next: string;
   copied: string;
   downloadCv: string;
+  backToTop: string;
   sendMessage: string;
   emailLabel: string;
   rights: string;
@@ -80,7 +81,7 @@ export type Site = {
   experience: Experience[];
   caseStudy: CaseStudy;
   artifacts: Artifact[];
-  contact: { email: string; cv: string; endpoint: string };
+  contact: { email: string; cv: Record<Lang, string>; endpoint: string };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
   ui: UiStrings;
 };

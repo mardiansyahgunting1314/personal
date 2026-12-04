@@ -99,16 +99,16 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
   );
 }
 
-export const MORE_PROJECTS = "https://github.com/mardiansyah-gunting?tab=repositories";
+export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
 
 const PROJECTS = [
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
-  { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyah-gunting/clino-converter" },
+  { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "treeo-website", tags: ["Web Development", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
-  { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyah-gunting/tree-monitoring" },
+  { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyahgunting168/tree-monitoring" },
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
-  { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyah-gunting/audio_transkript" },
-  { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyah-gunting/CAD-converter" },
+  { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
+  { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
 ] as const satisfies readonly {
   slug: string; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; github?: string; portrait?: boolean;
@@ -169,21 +169,20 @@ export function skills(
   ];
 }
 
+/** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {
-  en: "https://ap.wps.com/cms/docs/d/cbPaemJp5Xal4fvU?platform=pc&refer=copylink",
-  id: "https://ap.wps.com/cms/docs/d/cbPaemJp5Xal4fvU?platform=pc&refer=copylink",
-  zh: "https://ap.wps.com/cms/docs/d/cbPaemJp5Xal4fvU?platform=pc&refer=copylink",
+  en: "https://ap.wps.com/cms/docs/d/cbPaesJb7BHx9sfz?platform=pc&refer=copylink&sa=601.1360",
+  id: "https://ap.wps.com/cms/docs/d/cbPaerDjyYensOpo?platform=pc&refer=copylink&sa=601.1360",
+  zh: "https://ap.wps.com/cms/docs/d/cbPaeekNjFETYdrQ?platform=pc&refer=copylink&sa=601.1360",
 };
 
-export function contact(lang: Lang) {
-  return {
-    email: "mardiansyahgunting168@gmail.com",
-    cv: CV[lang],
-    endpoint: "https://formsubmit.co/ajax/mardiansyahgunting168@gmail.com",
-  };
-}
+export const CONTACT = {
+  email: "mardiansyahgunting168@gmail.com",
+  cv: CV,
+  endpoint: "https://formsubmit.co/ajax/mardiansyahgunting168@gmail.com",
+};
 
 export const SOCIAL = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/mardiansyah-gunting", icon: "linkedin" as const },
-  { label: "GitHub", href: "https://github.com/mardiansyah-gunting", icon: "github" as const },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/mardiansyahgunting168/", icon: "linkedin" as const },
+  { label: "GitHub", href: "https://github.com/mardiansyahgunting168", icon: "github" as const },
 ];

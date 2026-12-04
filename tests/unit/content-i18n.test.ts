@@ -32,11 +32,12 @@ describe.each(["id", "zh"] as const)("%s mirrors English structure", (lang) => {
     );
   });
 
-  test("same list lengths, contact and social; own CV", () => {
+  test("same list lengths, contact and social; every page offers all three CVs", () => {
     expect(site.skills).toHaveLength(en.skills.length);
     expect(site.social).toEqual(en.social);
-    expect({ ...site.contact, cv: undefined }).toEqual({ ...en.contact, cv: undefined });
-    expect(site.contact.cv).toBe(CV[lang]);
+    expect(site.contact).toEqual(en.contact);
+    expect(site.contact.cv).toEqual(CV);
+    expect(new Set(Object.values(CV)).size).toBe(3);
     expect(site.moreProjectsHref).toBe(en.moreProjectsHref);
   });
 

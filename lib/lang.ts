@@ -2,8 +2,10 @@ import type { Lang } from "@/content/types";
 import { asset } from "./asset";
 
 export const LANGS = ["en", "id", "zh"] as const satisfies readonly Lang[];
-export const SITE_URL = "https://mardiansyah-gunting.github.io/personal";
+export const SITE_URL = "https://mardiansyahgunting168.github.io/personal";
 export const LANG_LABEL: Record<Lang, string> = { en: "EN", id: "ID", zh: "中文" };
+/** Each language named in itself. */
+export const LANG_NAME: Record<Lang, string> = { en: "English", id: "Bahasa Indonesia", zh: "中文" };
 
 export function isLang(v: string): v is Lang {
   return (LANGS as readonly string[]).includes(v);

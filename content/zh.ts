@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -170,10 +170,10 @@ const exps = experience([
 export const zh: Site = {
   lang: "zh",
   meta: {
-    title: "Mardiansyah Gunting（吗尔迪按夏）— 技术与客户成功经理",
+    title: "Mardiansyah Gunting（马尔迪安夏）— 技术与客户成功经理",
     description: "打造让运营运转更顺畅的工具，专注项目管理、数据自动化与运营——连接团队，清除重复性工作。",
   },
-  name: "吗尔迪按夏",
+  name: "马尔迪安夏",
   role: "技术与客户成功经理 · 运营与自动化",
   status: { label: "联系我", note: "点击复制我的邮箱" },
   hero: [
@@ -304,7 +304,7 @@ export const zh: Site = {
     outcome: "结果：[[田间与报告之间的手工工作大大减少]]——合作伙伴在现场得到支持，团队得到可靠的数据。",
   },
   artifacts: toArtifacts(exps),
-  contact: contact("zh"),
+  contact: CONTACT,
   social: SOCIAL,
   ui: {
     sections: {
@@ -337,6 +337,7 @@ export const zh: Site = {
     next: "下一张",
     copied: "已复制到剪贴板",
     downloadCv: "下载简历",
+    backToTop: "回到顶部",
     sendMessage: "发送消息",
     emailLabel: "邮箱",
     rights: "版权所有。",

@@ -20,7 +20,7 @@ const schema = {
       image: `${SITE_URL}/profile.jpg`,
       jobTitle: "Technology & Customer Success Manager",
       worksFor: { "@type": "Organization", name: "TREEO Indonesia", url: "https://treeo.id/" },
-      sameAs: ["https://github.com/mardiansyah-gunting", "https://linkedin.com/in/mardiansyah-gunting"],
+      sameAs: ["https://github.com/mardiansyahgunting168", "https://www.linkedin.com/in/mardiansyahgunting168/"],
       knowsAbout: ["Operations", "Customer Success", "Python Automation", "Data Pipelines", "Android Development"],
     },
   ],

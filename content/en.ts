@@ -1,4 +1,4 @@
-import { contact, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -327,7 +327,7 @@ export const en: Site = {
     outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
   },
   artifacts: toArtifacts(exps),
-  contact: contact("en"),
+  contact: CONTACT,
   social: SOCIAL,
   ui: {
     sections: {
@@ -360,6 +360,7 @@ export const en: Site = {
     next: "Next",
     copied: "Copied to clipboard",
     downloadCv: "Download CV",
+    backToTop: "Back to top",
     sendMessage: "Send a message",
     emailLabel: "Email",
     rights: "All rights reserved.",

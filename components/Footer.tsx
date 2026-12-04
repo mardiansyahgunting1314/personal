@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/asset";
+import { CvMenu } from "./CvMenu";
 import { IconSocial } from "./Icons";
 import { LangSwitch } from "./LangSwitch";
 import { useSheet } from "./SheetProvider";
@@ -85,14 +86,12 @@ export function Footer({ buildYear }: { buildYear: number }) {
           </button>
         </p>
 
-        <p className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>
-          <a href={contact.cv} target="_blank" rel="noopener noreferrer" aria-label={`${ui.downloadCv} (${ui.opensNewTab})`} className="transition-colors hover:text-ink">
-            {ui.downloadCv}
-          </a>
+        <div className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>
+          <CvMenu />
           <button type="button" onClick={(e) => open({ type: "contact" }, e.currentTarget)} className="transition-colors hover:text-ink">
             {ui.sendMessage}
           </button>
-        </p>
+        </div>
 
         <p className="footer-in mt-5 flex items-center gap-5 text-muted" style={d(900)}>
           {social.map((s) => (

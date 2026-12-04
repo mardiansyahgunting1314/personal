@@ -26,7 +26,7 @@ test("products line points to GitHub, without project names or AI", async ({ pag
   const line = page.getByText("Outside my day-to-day role", { exact: false });
   await expect(line).not.toContainText("AI");
   await expect(line).not.toContainText("CAD Converter");
-  await expect(line.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/mardiansyah-gunting?tab=repositories");
+  await expect(line.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/mardiansyahgunting168?tab=repositories");
   await expect(page.locator("#now")).toContainText("data-driven");
   await expect(page.locator("#now")).not.toContainText("TREEO cloud");
 });
