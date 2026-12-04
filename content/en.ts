@@ -293,8 +293,10 @@ export const en: Site = {
         title: "Exam Practice",
         kind: "Web app · Astro",
         summary:
-          "A study and practice site I built to prepare for my own university exams. Each course has session-by-session summaries (key points, formulas and video links) and a bank of 100 multiple-choice questions; a wrong answer immediately shows a hint and the reasoning behind the right one.",
+          "I built this when my university exams were close and study time was short. Rereading slides felt productive but did not stick, so I studied the way learning research says works: answer questions, get feedback straight away, and go back to the ones I got wrong.",
         body: [
+          "The method rests on four findings. Retrieval practice: recalling an answer strengthens memory more than rereading it (Roediger & Karpicke, 2006). Immediate feedback with an explanation corrects a mistake before it sets and helps the idea carry over to new questions (Butler, Godbole & Marsh, 2013). Interleaving: questions are shuffled across sessions, so I must recognise which concept applies instead of following the slide order (Rohrer & Taylor, 2007). Relearning: missed questions come back until I answer them right. Practice testing is one of the two study techniques Dunlosky et al. (2013) rated most effective.",
+          "All I do is gather a course's material: slides, modules and tutorial assignments. It is compiled into one file per course, with session summaries, key points, formulas and 100 questions, and the site builds the course page and the quiz from that file automatically. No page is written by hand.",
           "Questions I got wrong can be practised again on their own, and the last score for each course is kept in the browser.",
           "Each course is a single JSON file, checked by a validation script before every build; a GitHub Actions workflow validates, builds and deploys the site to GitHub Pages. Designed for phone screens first.",
         ],

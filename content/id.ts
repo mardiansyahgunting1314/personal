@@ -293,8 +293,10 @@ export const id: Site = {
         title: "Latihan Ujian",
         kind: "Aplikasi web · Astro",
         summary:
-          "Situs belajar dan latihan soal yang saya bangun untuk mempersiapkan ujian kuliah saya sendiri. Setiap mata kuliah berisi ringkasan materi per sesi (poin penting, rumus, dan tautan video) serta 100 soal pilihan ganda; jika jawaban salah, hint dan logika jawaban yang benar langsung muncul.",
+          "Saya membuat ini saat ujian kuliah sudah dekat dan waktu belajar sangat mepet. Membaca ulang slide terasa produktif tapi tidak menempel, jadi saya belajar dengan cara yang terbukti lewat riset pembelajaran: menjawab soal, langsung mendapat umpan balik, lalu mengulang soal yang salah.",
         body: [
+          "Metodenya berdiri di atas empat temuan riset. Retrieval practice: mengingat kembali jawaban memperkuat memori lebih baik daripada membaca ulang (Roediger & Karpicke, 2006). Umpan balik langsung beserta penjelasannya membetulkan kesalahan sebelum terlanjur melekat dan membantu konsep terbawa ke soal baru (Butler, Godbole & Marsh, 2013). Interleaving: soal diacak lintas sesi, sehingga saya harus mengenali konsep mana yang berlaku, bukan sekadar mengikuti urutan slide (Rohrer & Taylor, 2007). Relearning: soal yang salah muncul lagi sampai bisa saya jawab dengan benar. Latihan soal adalah salah satu dari dua teknik belajar yang dinilai paling efektif oleh Dunlosky dkk. (2013).",
+          "Yang saya lakukan hanya mengumpulkan materi kuliah: slide, modul, dan soal tugas tutorial. Materi itu dikompilasi menjadi satu file per mata kuliah, berisi ringkasan per sesi, poin penting, rumus, dan 100 soal, lalu situs otomatis membangun halaman materi dan kuisnya dari file tersebut. Tidak ada halaman yang ditulis manual.",
           "Soal yang pernah salah bisa diulang secara khusus, dan skor terakhir tiap mata kuliah tersimpan di browser.",
           "Setiap mata kuliah cukup satu file JSON yang dicek oleh skrip validasi sebelum build; workflow GitHub Actions memvalidasi, membangun, dan men-deploy situs ke GitHub Pages. Dirancang untuk layar HP terlebih dahulu.",
         ],
