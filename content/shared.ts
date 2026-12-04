@@ -101,7 +101,10 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
 
 export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
 
+const shot = (file: string) => ({ kind: "image" as const, src: asset(`/images/projects/${file}`), alt: "" });
+
 const PROJECTS = [
+  { slug: "practice-test", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: shot("practice-test/home.webp"), gallery: [shot("practice-test/quiz.webp"), shot("practice-test/materi.webp"), shot("practice-test/home.webp")], website: "https://mardiansyahgunting168.github.io/practice-test/" },
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "treeo-website", tags: ["Web Development", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
@@ -115,6 +118,9 @@ const PROJECTS = [
 }[];
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
+/** Screenshots get their alt text from the translated title or caption. */
+const withAlt = (v: Visual, alt: string): Visual => (v.kind === "image" ? { ...v, alt } : v);
+
 export function projects(
   t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: string[]; captions: string[] }>,
   labels: { github: string; website: string },
@@ -122,18 +128,18 @@ export function projects(
   return PROJECTS.map((p) => {
     const tr = t[p.slug];
     if (tr.captions.length !== p.gallery.length) throw new Error(`projects: ${p.slug} needs ${p.gallery.length} captions`);
-    const cta = "github" in p ? { label: labels.github, href: p.github } : "website" in p ? { label: labels.website, href: p.website } : undefined;
+    const cta = "website" in p ? { label: labels.website, href: p.website } : "github" in p ? { label: labels.github, href: p.github } : undefined;
     return {
       slug: p.slug,
       title: tr.title,
       kind: tr.kind,
       ...("portrait" in p ? { portrait: p.portrait } : {}),
-      cover: p.cover,
+      cover: withAlt(p.cover, tr.title),
       summary: tr.summary,
       body: tr.body ?? [],
       tags: [...p.tags],
       cta,
-      gallery: p.gallery.map((visual, i) => ({ visual, caption: tr.captions[i] })),
+      gallery: p.gallery.map((visual, i) => ({ visual: withAlt(visual, tr.captions[i]), caption: tr.captions[i] })),
     };
   });
 }

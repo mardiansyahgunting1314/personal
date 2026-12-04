@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 const cards = "#projects [data-rail-card]";
 
-test("rail lists seven projects plus a link to all of them", async ({ page }) => {
+test("rail lists eight projects plus a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(8);
+  await expect(page.locator(cards)).toHaveCount(9);
   await expect(page.locator(cards).last()).toHaveAttribute("aria-label", /GitHub/);
 });
 
@@ -12,9 +12,9 @@ test("opening a card shows its sheet and deep link; Escape closes it", async ({ 
   await page.goto("/personal/");
   await page.locator(cards).first().click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Workflow Automation" })).toBeVisible();
-  await expect(page).toHaveURL(/#\/work\/workflow-automation$/);
-  await expect(dialog).toContainText("ETL");
+  await expect(dialog.getByRole("heading", { name: "Exam Practice" })).toBeVisible();
+  await expect(page).toHaveURL(/#\/work\/practice-test$/);
+  await expect(dialog).toContainText("100 multiple-choice questions");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page).not.toHaveURL(/#\/work/);

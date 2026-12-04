@@ -227,6 +227,17 @@ export const id: Site = {
   ],
   projects: projects(
     {
+      "practice-test": {
+        title: "Latihan Ujian",
+        kind: "Aplikasi web · Astro",
+        summary:
+          "Situs belajar dan latihan soal yang saya bangun untuk mempersiapkan ujian kuliah saya sendiri. Setiap mata kuliah berisi ringkasan materi per sesi (poin penting, rumus, dan tautan video) serta 100 soal pilihan ganda; jika jawaban salah, hint dan logika jawaban yang benar langsung muncul.",
+        body: [
+          "Soal yang pernah salah bisa diulang secara khusus, dan skor terakhir tiap mata kuliah tersimpan di browser.",
+          "Setiap mata kuliah cukup satu file JSON yang dicek oleh skrip validasi sebelum build; workflow GitHub Actions memvalidasi, membangun, dan men-deploy situs ke GitHub Pages. Dirancang untuk layar HP terlebih dahulu.",
+        ],
+        captions: ["Jawaban salah langsung menampilkan jawaban yang benar, lengkap dengan hint dan logikanya.", "Ringkasan materi kuliah per sesi.", "Empat mata kuliah, masing-masing 8 sesi dan 100 soal."],
+      },
       "workflow-automation": {
         title: "Otomatisasi Alur Kerja",
         kind: "Internal · Python",

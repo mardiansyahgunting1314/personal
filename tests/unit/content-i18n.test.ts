@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { getSite } from "@/content";
 import { CV } from "@/content/shared";
-import type { Seg, Site } from "@/content/types";
+import type { Seg, Site, Visual } from "@/content/types";
 import { strings, verbatimSuite } from "./content-suite";
 
 verbatimSuite("id");
@@ -23,7 +23,9 @@ describe.each(["id", "zh"] as const)("%s mirrors English structure", (lang) => {
 
   test("same organisations, projects, experience and photos", () => {
     expect(site.organizations.map((o) => [o.slug, o.href, o.logo])).toEqual(en.organizations.map((o) => [o.slug, o.href, o.logo]));
-    expect(site.projects.map((p) => [p.slug, p.cta?.href, p.tags, p.cover])).toEqual(en.projects.map((p) => [p.slug, p.cta?.href, p.tags, p.cover]));
+    // screenshot alt text is translated, so compare covers without it
+    const cover = (v: Visual) => (v.kind === "image" ? { ...v, alt: undefined } : v);
+    expect(site.projects.map((p) => [p.slug, p.cta?.href, p.tags, cover(p.cover)])).toEqual(en.projects.map((p) => [p.slug, p.cta?.href, p.tags, cover(p.cover)]));
     expect(site.experience.map((e) => [e.slug, e.org, e.logo, e.photos.map((p) => p.src)])).toEqual(
       en.experience.map((e) => [e.slug, e.org, e.logo, e.photos.map((p) => p.src)]),
     );
