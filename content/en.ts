@@ -238,7 +238,10 @@ export const en: Site = {
         title: "TREEO Indonesia Website",
         kind: "Website",
         summary:
-          "Contributed to the TREEO Indonesia website development by optimizing animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
+          "Built and contributed to the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
+        body: [
+          "Also contributed to the development of TREEO Indonesia's AKAR app: helped with the AKAR website (treeo.id/app) and helped build the AKAR dMRV (digital Measurement, Reporting & Verification).",
+        ],
         captions: ["Smoother, optimised animations.", "A responsive layout built for phones."],
       },
       "clino-converter": {

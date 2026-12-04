@@ -238,7 +238,10 @@ export const id: Site = {
         title: "Website TREEO Indonesia",
         kind: "Website",
         summary:
-          "Berkontribusi dalam pengembangan website TREEO Indonesia dengan mengoptimalkan animasi dan merancang tata letak seluler yang responsif untuk meningkatkan performa serta pengalaman pengguna di perangkat seluler.",
+          "Membangun dan berkontribusi dalam pengembangan website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
+        body: [
+          "Juga berkontribusi dalam pengembangan aplikasi AKAR dari TREEO Indonesia: membantu website AKAR (treeo.id/app) dan ikut membangun dMRV (digital Measurement, Reporting & Verification) AKAR.",
+        ],
         captions: ["Animasi yang lebih halus dan teroptimasi.", "Tata letak responsif yang dirancang untuk ponsel."],
       },
       "clino-converter": {

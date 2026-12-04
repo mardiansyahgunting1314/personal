@@ -215,7 +215,8 @@ export const zh: Site = {
       "treeo-website": {
         title: "TREEO Indonesia 网站",
         kind: "网站",
-        summary: "参与 TREEO Indonesia 网站的开发，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
+        summary: "构建并参与开发 TREEO Indonesia 网站，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
+        body: ["此外，参与开发 TREEO Indonesia 的 AKAR 应用：协助建设 AKAR 网站（treeo.id/app），并参与构建 AKAR 的 dMRV（数字化测量、报告与核查）。"],
         captions: ["更流畅、经过优化的动画。", "为手机打造的响应式布局。"],
       },
       "clino-converter": {
