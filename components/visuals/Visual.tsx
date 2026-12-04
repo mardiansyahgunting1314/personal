@@ -46,6 +46,12 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <Toolkit bare={bare} />;
     case "toolrun":
       return <ToolRun bare={bare} />;
+    case "examquiz":
+      return <ExamQuiz bare={bare} />;
+    case "examcourse":
+      return <ExamCourse bare={bare} />;
+    case "examcourses":
+      return <ExamCourses bare={bare} />;
   }
 }
 
@@ -863,5 +869,159 @@ function ToolRun({ bare }: { bare: boolean }) {
         </span>
       </div>
     </Stage>
+  );
+}
+
+/* ───────────── exam practice: a wrong answer on a phone ───────────── */
+
+function ExamQuiz({ bare }: { bare: boolean }) {
+  const options: [string, string, "wrong" | "right" | ""][] = [
+    ["A", "Sanctioning staff who break the rules", "wrong"],
+    ["B", "Gathering and evaluating evidence against set criteria", "right"],
+    ["C", "Recording every transaction in order", ""],
+    ["D", "Drafting the yearly budget", ""],
+  ];
+  return (
+    <PhoneShell bare={bare}>
+      <span style={{ display: "flex", justifyContent: "space-between", fontSize: "1.6cqh", color: "#8a8a86" }}>
+        <span>Question 1 of 100</span>
+        <span>0 correct</span>
+      </span>
+      <span style={{ height: "0.6cqh", borderRadius: 99, background: "#e8e8e5" }}>
+        <span style={{ display: "block", width: "4%", height: "100%", borderRadius: 99, background: "#181818" }} />
+      </span>
+      <span style={{ fontSize: "2.1cqh", fontWeight: 700, lineHeight: 1.2 }}>According to Arens et al. (2008), an audit is best defined as …</span>
+      {options.map(([letter, text, state]) => (
+        <span
+          key={letter}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "auto 1fr",
+            gap: "1cqh",
+            alignItems: "start",
+            padding: "0.9cqh 1.1cqh",
+            borderRadius: "1.2cqh",
+            fontSize: "1.6cqh",
+            lineHeight: 1.25,
+            background: state === "right" ? "#181818" : state === "wrong" ? "#efefed" : "#fff",
+            color: state === "right" ? "#fff" : state === "wrong" ? "#181818" : "#9a9a96",
+            border: state === "wrong" ? "0.2cqh dashed #181818" : state === "right" ? "0.2cqh solid #181818" : "0.2cqh solid #ececea",
+          }}
+        >
+          <span style={{ width: "2.3cqh", height: "2.3cqh", borderRadius: 99, border: "0.2cqh solid currentColor", display: "grid", placeItems: "center", fontSize: "1.3cqh" }}>
+            {state === "right" ? "✓" : state === "wrong" ? "✕" : letter}
+          </span>
+          {text}
+        </span>
+      ))}
+      <span style={{ fontSize: "1.8cqh", fontWeight: 700 }}>✕ Not quite. Correct answer: B</span>
+      <span style={{ background: "#efefed", borderRadius: "1.2cqh", padding: "1cqh 1.2cqh", display: "grid", gap: "0.3cqh", fontSize: "1.55cqh", lineHeight: 1.3 }}>
+        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#6f6f6c" }}>HINT</span>
+        Evidence, criteria, and a report on how well they match.
+      </span>
+      <span style={{ background: "#efefed", borderRadius: "1.2cqh", padding: "1cqh 1.2cqh", display: "grid", gap: "0.3cqh", fontSize: "1.55cqh", lineHeight: 1.3 }}>
+        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#6f6f6c" }}>REASONING</span>
+        Only B gathers evidence and compares it with criteria; the rest are sanctions, bookkeeping or planning.
+      </span>
+    </PhoneShell>
+  );
+}
+
+/* ───────────── exam practice: browser frame for the course pages ───────────── */
+
+function ExamWindow({ bare, url, children }: { bare: boolean; url: string; children: ReactNode }) {
+  return (
+    <Stage bare={bare} bg="#e9e9e6">
+      <div
+        style={{
+          width: "86cqw",
+          height: "82cqh",
+          background: "#fff",
+          borderRadius: "1.6cqmin",
+          boxShadow: "0 0 0 0.2cqmin rgb(0 0 0 / .06), 0 3cqmin 8cqmin -2cqmin rgb(0 0 0 / .2)",
+          display: "grid",
+          gridTemplateRows: "auto auto 1fr",
+          overflow: "hidden",
+          color: "#181818",
+          fontSize: "2.2cqmin",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.9cqmin", padding: "1.4cqmin 1.8cqmin", borderBottom: "0.2cqmin solid #efefed" }}>
+          {[0, 1, 2].map((i) => (
+            <i key={i} style={{ width: "1.4cqmin", height: "1.4cqmin", borderRadius: 99, background: "#ececea" }} />
+          ))}
+          <span style={{ margin: "0 auto", background: "#f4f4f2", borderRadius: 99, padding: "0.4cqmin 4cqmin", color: "#9a9a96", fontSize: "1.8cqmin" }}>{url}</span>
+        </div>
+        <span style={{ padding: "1.6cqmin 4cqmin", borderBottom: "0.2cqmin solid #efefed", fontWeight: 700 }}>Latihan Ujian</span>
+        <div style={{ padding: "2.6cqmin 4cqmin", display: "flex", flexDirection: "column", gap: "1.8cqmin", minHeight: 0, overflow: "hidden" }}>{children}</div>
+      </div>
+    </Stage>
+  );
+}
+const Code = ({ children }: { children: ReactNode }) => (
+  <span style={{ alignSelf: "flex-start", border: "0.2cqmin solid #e3e3e0", borderRadius: 99, padding: "0.3cqmin 1.4cqmin", fontSize: "1.7cqmin", color: "#5c5c58" }}>{children}</span>
+);
+
+/* ───────────── exam practice: one course, summarised session by session ───────────── */
+
+function ExamCourse({ bare }: { bare: boolean }) {
+  const sessions = [
+    "Audit basics and competency-based HR audit",
+    "Compatibility, planning and recruitment audit",
+    "Development, competency and culture audit",
+    "Research models and instruments for HR audit",
+  ];
+  return (
+    <ExamWindow bare={bare} url="practice-test / audit-sdm">
+      <Code>EMBS4322</Code>
+      <span style={{ fontSize: "4cqmin", fontWeight: 700, lineHeight: 1 }}>Audit SDM</span>
+      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", border: "0.2cqmin solid #e3e3e0", borderRadius: "1.4cqmin", padding: "1.4cqmin 2cqmin" }}>
+        <span style={{ display: "grid", gap: "0.3cqmin" }}>
+          <span style={{ fontWeight: 700 }}>100 practice questions</span>
+          <span style={{ fontSize: "1.8cqmin", color: "#6f6f6c" }}>Wrong? A hint and the reasoning appear at once.</span>
+        </span>
+        <span style={{ background: "#181818", color: "#fff", borderRadius: 99, padding: "0.8cqmin 2.2cqmin", fontSize: "1.9cqmin", flexShrink: 0 }}>Start</span>
+      </span>
+      <span style={{ fontWeight: 700, marginTop: "0.6cqmin" }}>Material by session</span>
+      <div style={{ display: "grid" }}>
+        {sessions.map((t, i) => (
+          <span key={t} style={{ display: "grid", gridTemplateColumns: "9cqmin 1fr auto", alignItems: "center", padding: "1.1cqmin 0", borderTop: "0.2cqmin solid #efefed" }}>
+            <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>Session {i + 1}</span>
+            <span style={{ fontWeight: 600 }}>{t}</span>
+            <span style={{ fontSize: "2.6cqmin" }}>{i === 0 ? "−" : "+"}</span>
+          </span>
+        ))}
+      </div>
+    </ExamWindow>
+  );
+}
+
+/* ───────────── exam practice: four courses on the home page ───────────── */
+
+function ExamCourses({ bare }: { bare: boolean }) {
+  const courses = [
+    ["EMBS4326", "Akuntansi Manajemen"],
+    ["EMBS4322", "Audit SDM"],
+    ["EKMA4371", "Manajemen Rantai Pasokan"],
+  ];
+  return (
+    <ExamWindow bare={bare} url="practice-test">
+      <span style={{ fontSize: "3.6cqmin", fontWeight: 700, lineHeight: 1 }}>Study & exam practice</span>
+      <span style={{ fontSize: "1.9cqmin", color: "#6f6f6c" }}>Pick a course, read the summaries, then practise.</span>
+      {courses.map(([code, name]) => (
+        <span key={code} style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "center", gap: "2cqmin", border: "0.2cqmin solid #e3e3e0", borderRadius: "1.4cqmin", padding: "1.4cqmin 2cqmin" }}>
+          <span style={{ display: "flex", flexDirection: "column", gap: "0.6cqmin" }}>
+            <Code>{code}</Code>
+            <span style={{ fontWeight: 700, fontSize: "2.5cqmin" }}>{name}</span>
+            <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>8 sessions · 100 questions</span>
+          </span>
+          <span style={{ display: "flex", gap: "1cqmin", fontSize: "1.9cqmin" }}>
+            <span style={{ border: "0.2cqmin solid #181818", borderRadius: 99, padding: "0.7cqmin 2cqmin" }}>Material</span>
+            <span style={{ background: "#181818", color: "#fff", borderRadius: 99, padding: "0.7cqmin 2cqmin" }}>Practice</span>
+          </span>
+        </span>
+      ))}
+      <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>+ 1 more course</span>
+    </ExamWindow>
   );
 }
