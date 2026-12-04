@@ -45,7 +45,6 @@ export const PLACES = {
   maumere: { lat: -8.6199, lon: 122.2111 },
   ojang: { lat: -8.55, lon: 122.5 }, // village in Sikka regency, Flores (approximate)
   changi: { lat: 1.3644, lon: 103.9915 }, // Changi Airport, Singapore
-  palembang: { lat: -2.9761, lon: 104.7754 },
   medan: { lat: 3.5952, lon: 98.6722 },
   malang: { lat: -7.9666, lon: 112.6326 },
   morowali: { lat: -2.5528, lon: 121.9675 }, // Bungku, the regency seat
@@ -108,11 +107,12 @@ export const PHOTO_PLACES: Record<string, PlaceKey> = {
   "ojang-app-field-test": "ojang",
   "WhatsApp_Image_2026-12-03_at_23.02.24_1": "bali",
   "changi-airport-coding": "changi",
-  "palembang-remote-work": "palembang",
+  "in-flight-coding": "changi", // same trip: the story carried the Changi location sticker
   "WhatsApp_Image_2026-12-03_at_23.02.25": "medan",
   "1767470404965": "maumere",
   "IMG_20250813_085717": "sekincau",
   "IMG-20250812-WA0007": "sekincau",
+  "bali-remote-work": "bali",
   "WhatsApp_Image_2026-12-03_at_23.02.24": "malang",
   "1767469955052": "bali",
   "IMG_0835": "denpasar",
