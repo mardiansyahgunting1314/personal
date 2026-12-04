@@ -104,7 +104,6 @@ export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repos
 const shot = (file: string) => ({ kind: "image" as const, src: asset(`/images/projects/${file}`), alt: "" });
 
 const PROJECTS = [
-  { slug: "practice-test", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: shot("practice-test/home.webp"), gallery: [shot("practice-test/quiz.webp"), shot("practice-test/materi.webp"), shot("practice-test/home.webp")], website: "https://mardiansyahgunting168.github.io/practice-test/" },
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "treeo-website", tags: ["Web Development", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
@@ -112,6 +111,7 @@ const PROJECTS = [
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
   { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
+  { slug: "practice-test", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: shot("practice-test/home.webp"), gallery: [shot("practice-test/quiz.webp"), shot("practice-test/materi.webp"), shot("practice-test/home.webp")], website: "https://mardiansyahgunting168.github.io/practice-test/" },
 ] as const satisfies readonly {
   slug: string; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; github?: string; portrait?: boolean;

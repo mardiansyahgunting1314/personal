@@ -12,9 +12,9 @@ test("opening a card shows its sheet and deep link; Escape closes it", async ({ 
   await page.goto("/personal/");
   await page.locator(cards).first().click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Exam Practice" })).toBeVisible();
-  await expect(page).toHaveURL(/#\/work\/practice-test$/);
-  await expect(dialog).toContainText("100 multiple-choice questions");
+  await expect(dialog.getByRole("heading", { name: "Workflow Automation" })).toBeVisible();
+  await expect(page).toHaveURL(/#\/work\/workflow-automation$/);
+  await expect(dialog).toContainText("ETL");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page).not.toHaveURL(/#\/work/);
@@ -70,4 +70,14 @@ test("Clino-Converter deep link shows the clinometer method and links its reposi
   await expect(dialog.getByRole("heading", { name: "Clino-Converter" })).toBeVisible();
   await expect(dialog.getByRole("img", { name: /clinometer/ }).first()).toBeVisible();
   await expect(dialog.getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting168/clino-converter");
+});
+
+test("Exam Practice is the last project and links its live website", async ({ page }) => {
+  await page.goto("/personal/");
+  await expect(page.locator(cards).nth(-2)).toContainText("Exam Practice");
+  await page.goto("/personal/#/work/practice-test");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Exam Practice" })).toBeVisible();
+  await expect(dialog).toContainText("100 multiple-choice questions");
+  await expect(dialog.getByRole("link", { name: /website/i })).toHaveAttribute("href", "https://mardiansyahgunting168.github.io/practice-test/");
 });

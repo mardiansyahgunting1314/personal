@@ -227,17 +227,6 @@ export const en: Site = {
   ],
   projects: projects(
     {
-      "practice-test": {
-        title: "Exam Practice",
-        kind: "Web app · Astro",
-        summary:
-          "A study and practice site I built to prepare for my own university exams. Each course has session-by-session summaries (key points, formulas and video links) and a bank of 100 multiple-choice questions; a wrong answer immediately shows a hint and the reasoning behind the right one.",
-        body: [
-          "Questions I got wrong can be practised again on their own, and the last score for each course is kept in the browser.",
-          "Each course is a single JSON file, checked by a validation script before every build; a GitHub Actions workflow validates, builds and deploys the site to GitHub Pages. Designed for phone screens first.",
-        ],
-        captions: ["A wrong answer shows the right one straight away, with a hint and the reasoning.", "Course material summarised session by session.", "Four courses, each with 8 sessions and 100 questions."],
-      },
       "workflow-automation": {
         title: "Workflow Automation",
         kind: "Internal · Python",
@@ -299,6 +288,17 @@ export const en: Site = {
         summary:
           "Built a Python utility using GDAL and GeoPandas to convert CAD formats (DWG/DXF) to GIS (Esri Shapefile/GeoJSON). Facilitated API integration and prepared spatial data structures for GIS analysis needs.",
         captions: ["DWG/DXF in, Esri Shapefile or GeoJSON out.", "Converted layers, ready for GIS mapping and analysis."],
+      },
+      "practice-test": {
+        title: "Exam Practice",
+        kind: "Web app · Astro",
+        summary:
+          "A study and practice site I built to prepare for my own university exams. Each course has session-by-session summaries (key points, formulas and video links) and a bank of 100 multiple-choice questions; a wrong answer immediately shows a hint and the reasoning behind the right one.",
+        body: [
+          "Questions I got wrong can be practised again on their own, and the last score for each course is kept in the browser.",
+          "Each course is a single JSON file, checked by a validation script before every build; a GitHub Actions workflow validates, builds and deploys the site to GitHub Pages. Designed for phone screens first.",
+        ],
+        captions: ["A wrong answer shows the right one straight away, with a hint and the reasoning.", "Course material summarised session by session.", "Four courses, each with 8 sessions and 100 questions."],
       },
     },
     { github: "View on GitHub", website: "Visit website" },

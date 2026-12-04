@@ -206,16 +206,6 @@ export const zh: Site = {
   ],
   projects: projects(
     {
-      "practice-test": {
-        title: "考试练习",
-        kind: "Web 应用 · Astro",
-        summary: "为准备自己的大学考试而开发的学习与练习网站。每门课程都有按课次整理的要点总结（重点、公式和视频链接），以及 100 道选择题；答错时会立即显示提示和正确答案的推理过程。",
-        body: [
-          "答错的题目可以单独重练，每门课程的最近一次成绩会保存在浏览器中。",
-          "每门课程只是一个 JSON 文件，每次构建前由校验脚本检查；GitHub Actions 工作流负责校验、构建并部署到 GitHub Pages。以手机屏幕优先设计。",
-        ],
-        captions: ["答错后立即显示正确答案，并附上提示和推理过程。", "按课次整理的课程要点。", "四门课程，每门 8 个课次、100 道题。"],
-      },
       "workflow-automation": {
         title: "工作流自动化",
         kind: "内部项目 · Python",
@@ -273,6 +263,16 @@ export const zh: Site = {
         summary:
           "使用 GDAL 和 GeoPandas 构建 Python 工具，将 CAD 格式（DWG/DXF）转换为 GIS 格式（Esri Shapefile/GeoJSON），支持 API 集成，并准备空间数据结构以满足 GIS 分析需求。",
         captions: ["输入 DWG/DXF，输出 Esri Shapefile 或 GeoJSON。", "转换后的图层，可直接用于 GIS 制图与分析。"],
+      },
+      "practice-test": {
+        title: "考试练习",
+        kind: "Web 应用 · Astro",
+        summary: "为准备自己的大学考试而开发的学习与练习网站。每门课程都有按课次整理的要点总结（重点、公式和视频链接），以及 100 道选择题；答错时会立即显示提示和正确答案的推理过程。",
+        body: [
+          "答错的题目可以单独重练，每门课程的最近一次成绩会保存在浏览器中。",
+          "每门课程只是一个 JSON 文件，每次构建前由校验脚本检查；GitHub Actions 工作流负责校验、构建并部署到 GitHub Pages。以手机屏幕优先设计。",
+        ],
+        captions: ["答错后立即显示正确答案，并附上提示和推理过程。", "按课次整理的课程要点。", "四门课程，每门 8 个课次、100 道题。"],
       },
     },
     { github: "在 GitHub 查看", website: "访问网站" },

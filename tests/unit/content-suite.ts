@@ -53,7 +53,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "practice-test", "workflow-automation", "clino-converter", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter",
+        "workflow-automation", "clino-converter", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
       ]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
