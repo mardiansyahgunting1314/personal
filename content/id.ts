@@ -57,7 +57,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "DSC02001": "Makan malam bersama rekan tim.",
   "IMG-20250429-WA0007": "Memeriksa data pohon di aplikasi bersama.",
   "IMG-20250429-WA0008": "Melihat pohon muda bersama mitra.",
-  "IMG-20250429-WA0005": "Memasang label TREEO di pohon.",
+  "IMG-20250429-WA0005": "Melatih tim lapangan dan menunjukkan cara kerja aplikasi TREEO.",
   "DSC03948": "Memandang perbukitan di tengah kabut.",
   "DSC03958": "Peta zona go/no-go di aplikasi, di samping foto pohon.",
   "DSC04045": "Mencoba aplikasi bersama tim lapangan.",

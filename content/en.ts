@@ -57,7 +57,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "DSC02001": "Team dinner with colleagues.",
   "IMG-20250429-WA0007": "Checking a tree record in the app together.",
   "IMG-20250429-WA0008": "Looking at a young tree with a partner.",
-  "IMG-20250429-WA0005": "Tagging a tree with a TREEO label.",
+  "IMG-20250429-WA0005": "Training a field team member and showing how the TREEO app works.",
   "DSC03948": "Looking out over the hills in the fog.",
   "DSC03958": "The app's go/no-go zone map, next to a tree photo.",
   "DSC04045": "Going through the app with the field team.",
