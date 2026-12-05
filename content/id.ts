@@ -180,8 +180,8 @@ const exps = experience([
     period: "Jul 2018 – Des 2018",
     body: [
       highlight(
-        "Merancang sampul publikasi sensus tahunan serta membuat aset visual seperti poster dan grafis vektor untuk mendukung kegiatan peluncurannya.",
-        "sampul publikasi sensus tahunan",
+        "Menginput dan memeriksa data dari dokumen survei BPS Kotawaringin Timur secara teliti, lalu mengolahnya menjadi visualisasi data berupa grafik dan tabel untuk mendukung penyajian informasi statistik yang akurat dan mudah dipahami.",
+        "visualisasi data berupa grafik dan tabel",
       ),
     ],
   },

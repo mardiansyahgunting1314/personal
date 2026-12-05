@@ -163,7 +163,7 @@ const exps = experience([
     role: "实习生",
     company: "Indonesia Central Bureau of Statistics",
     period: "2018年7月 – 2018年12月",
-    body: [highlight("为年度人口普查出版物设计封面，并制作海报与矢量图形等视觉素材，以支持发布活动。", "为年度人口普查出版物设计封面")],
+    body: [highlight("细致地录入并核对东哥打瓦林因县统计局调查文件中的数据，并将其整理为图表、表格等数据可视化成果，为准确、易懂的统计信息呈现提供支持。", "图表、表格等数据可视化成果")],
   },
 ], PHOTO_CAPTIONS, PLACE_NAMES);
 

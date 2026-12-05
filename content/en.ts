@@ -180,8 +180,8 @@ const exps = experience([
     period: "Jul 2018 – Dec 2018",
     body: [
       highlight(
-        "Designed the cover for the annual census publication and created visual assets such as posters and vector graphics to support the launch activities.",
-        "the cover for the annual census publication",
+        "Entered and checked data from BPS Kotawaringin Timur survey documents with care, then processed it into data visualizations such as charts and tables to support accurate, easy-to-understand statistical reporting.",
+        "data visualizations such as charts and tables",
       ),
     ],
   },
