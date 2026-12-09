@@ -3,6 +3,7 @@
  * tags, photos — plus small builders that join it with translated text.
  */
 import { asset } from "@/lib/asset";
+import commits from "./commits.json";
 import photoManifest from "./photos.json";
 import { PHOTO_PLACES, type PlaceKey } from "./places";
 import type { Artifact, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
@@ -101,10 +102,12 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
 
 export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
 
+/** Work for TREEO first, then personal projects. */
 const PROJECTS = [
+  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: { kind: "dmrv" }, gallery: [{ kind: "dmrv" }, { kind: "gpswalk" }, { kind: "plotmap" }], website: "https://treeo.id/app" },
+  { slug: "treeo-website", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
-  { slug: "treeo-website", tags: ["Web Development", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
   { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyahgunting168/tree-monitoring" },
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
@@ -143,8 +146,9 @@ export function projects(
 }
 
 const SKILL_TAGS = [
-  ["Python", "Kotlin", "Java", "Android Development", "Android Studio", "Debugging & Troubleshooting", "Scripting & Automation", "Data Pipeline & Processing", "Database & Data Validation"],
-  ["Communication", "Client Onboarding", "Customer Relationship Management", "Field Visits & Feedback", "User Training & Documentation", "Product & Process Improvement", "B2B Communication", "Technical Support"],
+  ["Product Ownership", "Backlog Refinement & Sprint Planning", "Roadmapping", "PRD & Prototyping", "Carbon MRV", "Carbon Methodology", "Allometry & Biomass", "DBH & Plot Validation", "EUDR Readiness", "GIS & Remote Sensing"],
+  ["Flutter", "Dart", "TypeScript", "Next.js", "Wagtail CMS", "Python", "Kotlin", "Java", "Android Development", "Android Studio", "Self-hosted Nextcloud", "Debugging & Troubleshooting", "Scripting & Automation", "Data Pipeline & Processing", "Database & Data Validation"],
+  ["Communication", "Client Onboarding", "Customer Relationship Management", "Field Visits & Feedback", "User Training & Documentation", "Tableau Dashboards", "Product & Process Improvement", "B2B Communication", "Technical Support"],
   ["Project Management", "Operations Management", "Partner Relationship Management", "Program Planning & Scheduling", "Stakeholder Coordination", "Data Quality & Reporting", "Time Management", "Team Leadership"],
   ["Field Research", "Data Collection & Processing", "Statistical Data Processing", "Data Management", "Agroforestry & Reforestation", "Safety Compliance", "Project Reporting"],
   ["Logistics Management", "Procurement", "Contract & Office Administration", "Asset Management", "Facility Management", "Office Operations Coordination"],
@@ -162,7 +166,7 @@ export type StrengthKey = (typeof STRENGTHS)[number]["key"];
 export const TOTAL_ROLES = 8;
 
 export function skills(
-  groupTitles: [string, string, string, string, string],
+  groupTitles: [string, string, string, string, string, string],
   languages: { title: string; items: string[] },
   strengths: { title: string; labels: Record<StrengthKey, string>; of: (count: number, total: number) => string },
 ): SkillRow[] {
@@ -171,6 +175,20 @@ export function skills(
     { title: languages.title, text: languages.items.join(" · ") },
     { title: strengths.title, text: STRENGTHS.map((s) => `${strengths.labels[s.key]} — ${strengths.of(s.count, TOTAL_ROLES)}`).join(" · ") },
   ];
+}
+
+/**
+ * Commits pushed to GitLab and GitHub since `commits.since`. scripts/commits.mjs refreshes
+ * content/commits.json before every deploy and once a day (.github/workflows/deploy.yml).
+ * Plain digits, so the figure reads the same in every language.
+ */
+export const COMMITS = { total: String(commits.github + commits.gitlab), since: commits.since };
+
+const DATE_LOCALE: Record<Lang, string> = { en: "en-GB", id: "id-ID", zh: "zh-CN" };
+
+/** The day the commit count was last refreshed, written out in `lang`. */
+export function commitsUpdated(lang: Lang): string {
+  return new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${commits.updated}T00:00:00Z`));
 }
 
 /** One CV per language; every page offers all three (footer "Download CV" menu). */

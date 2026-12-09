@@ -11,7 +11,8 @@ const ICON_VERSION = "?v=20261203";
 export function metadataFor(lang: Lang): Metadata {
   const site = getSite(lang);
   const url = SITE_URL + pathFor(lang);
-  const image = `${SITE_URL}/apple-touch-icon.png`;
+  // 1200×630 card for link previews (scripts/og.mjs)
+  const image = { url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: site.meta.title };
   return {
     title: site.meta.title,
     description: site.meta.description,
@@ -30,7 +31,7 @@ export function metadataFor(lang: Lang): Metadata {
       locale: OG_LOCALE[lang],
       images: [image],
     },
-    twitter: { card: "summary", title: site.meta.title, description: site.meta.description, images: [image] },
+    twitter: { card: "summary_large_image", title: site.meta.title, description: site.meta.description, images: [image] },
     icons: {
       icon: [
         { url: asset(`/favicon.svg${ICON_VERSION}`), type: "image/svg+xml" },

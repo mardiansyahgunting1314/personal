@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -51,7 +51,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "IMG_20250813_085717": "Ngopi bersama petani saat kunjungan lapangan.",
   "IMG-20250812-WA0007": "Membuka sesi pelatihan bersama tim lapangan.",
   "bali-remote-work": "Bekerja secara remote dari Bali.",
-  "WhatsApp_Image_2026-12-03_at_23.02.24": "Bekerja di kantor T4T di Malang.",
+  "WhatsApp_Image_2026-12-03_at_23.02.24": "Bekerja di kantor mitra di Malang.",
   "1767469955052": "Di Carbon Digital Conference Indonesia 2023, Bali.",
   "IMG_0835": "Foto bersama di depan mural TREEO.",
   "DSC02001": "Makan malam bersama rekan tim.",
@@ -192,26 +192,36 @@ export const id: Site = {
   meta: {
     title: "Mardiansyah Gunting — Technology & Customer Success Manager",
     description:
-      "Membangun solusi yang membuat operasional berjalan lebih lancar di bidang manajemen proyek, otomatisasi data, dan operasional — menjembatani tim serta menghilangkan pekerjaan yang berulang.",
+      "Produk dan teknologi untuk carbon MRV di TREEO Indonesia — menjaga data pohon dan karbon tetap dapat dipercaya dari lapangan hingga laporan, serta membangun aplikasi, platform web, dan otomasi di baliknya.",
   },
   name: "Mardiansyah Gunting",
-  role: "Technology & Customer Success Manager · Operasional & Otomasi",
+  role: "Technology & Customer Success Manager · Produk & Carbon MRV",
   status: { label: "Hubungi saya", note: "Klik untuk menyalin email saya" },
   hero: [
-    "Saya bekerja di titik temu antara operasional, teknologi, dan strategi — menjembatani tim, membangun ",
-    { text: "alat yang mereka butuhkan", href: "#projects" },
-    ", serta menyingkirkan pekerjaan berulang yang diam-diam memperlambat laju bisnis. Saat ini, saya melakukannya di ",
+    "Saya menjaga data pohon dan karbon agar dapat dipercaya, dari lapangan hingga laporan — dan membangun ",
+    { text: "alat untuk mewujudkannya", href: "#projects" },
+    ". Saat ini, saya melakukannya di ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
   now: {
     lead: "Saat ini saya menjabat sebagai Technology & Customer Success Manager di",
     company: "TREEO Indonesia",
-    rest: "Saya mengunjungi mitra di lapangan, menganalisis data operasional untuk mendukung keputusan berbasis data, mengembangkan solusi digital yang praktis untuk memperlancar alur kerja, serta menyiapkan pelatihan dan dokumentasi yang menjadi pegangan para mitra.",
+    rest: "Saya ikut menentukan prioritas produk melalui backlog refinement dan sprint planning, menulis kode untuk aplikasi dMRV dan platform web, mengunjungi mitra di lapangan, serta menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data.",
     about: [
-      "Saya membangun aplikasi yang membantu orang menyelesaikan pekerjaannya dengan lebih mudah — mengotomatiskan permintaan data menggunakan bahasa pemrograman yang paling sesuai dengan konteks setiap proyek, membantu tim menyederhanakan alur kerja di balik pengumpulan data, serta mengubah proses manual yang berulang menjadi alat yang andal. Baik saat mengoordinasikan program penanaman pohon di berbagai wilayah Indonesia maupun saat merilis aplikasi Android, tujuan saya tetap sama: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
+      "Saya bergabung dengan TREEO pada 2023 dari sisi data: membersihkan data plot, menyiapkan perangkat GPS, dan melatih tim lapangan. Peran itu berkembang ke customer success dan validasi data, lalu ke delivery proyek karbon untuk klien, dan sejak 2026 ke produk dan kode. Bidangnya tidak pernah berubah — data pohon dan karbon yang tetap benar saat diperiksa — begitu pula tujuannya: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
       "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya selalu senang berdiskusi tentang ide dan kolaborasi baru.",
     ],
+  },
+  stats: {
+    title: "Dalam angka",
+    items: [
+      { value: "27", label: "proyek klien dan mitra yang didukung sejak 2023" },
+      { value: COMMITS.total, label: "commit yang di-push ke GitLab dan GitHub sejak Juni 2026" },
+      { value: "80", label: "sprint review sejak 2023" },
+      { value: "4", label: "negara asal tim yang bekerja bersama saya: Indonesia, Jerman, Uganda, dan India" },
+    ],
+    note: `Proyek dan sprint review dihitung dari kalender kerja saya, 2023 – Desember 2026. Commit diperbarui otomatis dari GitLab dan GitHub; pembaruan terakhir ${commitsUpdated("id")}.`,
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – sekarang" },
@@ -221,12 +231,23 @@ export const id: Site = {
     bps: { name: "Badan Pusat Statistik", note: "BPS · 2018" },
   }),
   productsLine: [
-    "Di luar pekerjaan sehari-hari, saya juga mengembangkan proyek pribadi — beberapa di antaranya dapat dilihat secara terbuka di ",
+    "Saya membangun produk di tempat kerja dan proyek pribadi — beberapa proyek pribadi dapat dilihat secara terbuka di ",
     { text: "GitHub", href: MORE_PROJECTS },
     ".",
   ],
   projects: projects(
     {
+      "akar-dmrv": {
+        title: "AKAR dMRV",
+        kind: "Aplikasi seluler · Flutter",
+        summary:
+          "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya bekerja di kedua sisinya — ikut menyusun backlog bersama tim, dan menulis sendiri kode Flutter-nya.",
+        body: [
+          "Bagian kode yang saya kerjakan, Juli–November 2026: 232 commit yang mencakup routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
+          "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia; tampilan di sini adalah gambar yang disederhanakan, bukan tangkapan layar.",
+        ],
+        captions: ["Plot karbon sekilas pandang: apa yang sudah diukur dan apa yang masih perlu diverifikasi.", "Pemetaan lahan: berjalan mengelilingi batas, dan aplikasi merekam plotnya.", "Peta plot, dengan batas yang sudah diperiksa untuk EUDR."],
+      },
       "workflow-automation": {
         title: "Otomatisasi Alur Kerja",
         kind: "Internal · Python",
@@ -236,11 +257,12 @@ export const id: Site = {
       },
       "treeo-website": {
         title: "Website TREEO Indonesia",
-        kind: "Website",
+        kind: "Website · Next.js",
         summary:
           "Membangun dan berkontribusi dalam pengembangan website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
         body: [
-          "Juga berkontribusi dalam pengembangan aplikasi AKAR dari TREEO Indonesia: membantu website AKAR (treeo.id/app) dan ikut membangun dMRV (digital Measurement, Reporting & Verification) AKAR.",
+          "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer — 489 commit di repositori frontend dan backend, Juni–Oktober 2026.",
+          "Juga membantu website AKAR (treeo.id/app).",
         ],
         captions: ["Animasi yang lebih halus dan teroptimasi.", "Tata letak responsif yang dirancang untuk ponsel."],
       },
@@ -307,7 +329,7 @@ export const id: Site = {
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
-    ["Rekayasa Perangkat Lunak", "Customer Success & Hubungan Klien", "Operasional & Manajemen Proyek", "Lapangan, Riset & Data", "Logistik & Urusan Umum"],
+    ["Produk & Carbon MRV", "Rekayasa Perangkat Lunak", "Customer Success & Hubungan Klien", "Operasional & Manajemen Proyek", "Lapangan, Riset & Data", "Logistik & Urusan Umum"],
     { title: "Bahasa", items: ["Inggris (Profesional)", "Indonesia (Bahasa Ibu)", "Mandarin (Pemula)"] },
     {
       title: "Penerapan Keahlian di Seluruh Peran Saya",
@@ -329,18 +351,18 @@ export const id: Site = {
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Clino-Converter", project: "clino-converter" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon."],
+        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat: sinyal GPS yang lambat, plot yang perlu digabung, pengukuran yang tidak cocok. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Clino-Converter", project: "clino-converter" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon. Di ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", saya menulis fitur yang dipakai tim lapangan untuk pekerjaan yang sama: pemetaan lahan dengan GPS walk dan peta plot."],
       },
       {
         title: "Di platform",
-        body: ["Data dari lima Mitra Penanaman Pohon masuk ke platform. Saya memantau aktivitas sistem harian dan menjaga kualitas data sebelum sampai ke laporan."],
+        body: ["Data dari lima Mitra Penanaman Pohon masuk ke platform. Sebelum sampai ke laporan, saya memeriksanya: konfigurasi plot, keselarasan DBH, koreksi spesies, serta kecocokan angka pohon dan karbon. Sejak 2024, itu berarti lebih dari 50 sesi khusus validasi data, ditambah 23 sesi bersama badan persetujuan metodologi sejak September 2024."],
       },
       {
         title: "Menjadi laporan",
         body: ["Pekerjaan merapikan data yang berulang saya pindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan merapikan format file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya membuat tautan TREEO Cloud dari ID plot."],
       },
     ],
-    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
+    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — di 27 proyek klien dan mitra sejak 2023, mitra mendapat dukungan langsung di lapangan dan tim mendapat data yang bisa diandalkan.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

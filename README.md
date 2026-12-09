@@ -20,6 +20,8 @@ npm run build      # static export to out/
 npm run test:e2e   # serves out/ at http://localhost:4321/personal/ and runs Playwright
 npm run photos     # regenerate web-sized job photos + content/photos.json
 npm run map        # regenerate the photo-map outlines (content/map.json), see scripts/map.mjs
+npm run commits    # refresh the commit count (content/commits.json) from GitLab and GitHub, see scripts/commits.mjs
+npm run og         # redraw the 1200×630 link-preview card (public/og.png), see scripts/og.mjs
 ```
 
 `npm run test:e2e` needs a fresh `npm run build` first. The contact form is never really submitted in tests (the request is intercepted).
@@ -39,7 +41,7 @@ app/
   (en)/           English root layout + page at /
   (intl)/[lang]/  Indonesian and Chinese pages at /id/ and /zh/
   globals.css     design tokens and component CSS (fonts, tiles, rails, sheets, gallery, board)
-components/       Hero, Intro (Now + Organizations), Projects, Skills, Experience, CaseStudy,
+components/       Hero, Intro (Now + numbers), Projects, Skills, Experience, CaseStudy,
                   PhotoMap, DiveGallery, Footer, SheetProvider (project / experience / contact sheets)
 lib/              asset() base-path helper, language routes, metadata, sheet deep links, rich-text tokenizer
 public/images/    logos, schools, job photos (originals in jobs/, web copies in jobs-web/)
@@ -51,6 +53,8 @@ e2e/              Playwright specs
 
 - Change wording in `content/en.ts`, `content/id.ts` and `content/zh.ts`. `npm test` checks that the three languages keep the same structure and that job titles, periods, descriptions and education stay identical to `tests/fixtures/i18n/`.
 - Organisation websites, project links and the CV links are in `content/shared.ts`.
+- The numbers under the Now statement are `stats` in each language file. Working hours and client names are deliberately left off the site.
+- The commit count is live: `scripts/commits.mjs` adds the commits pushed since June 2026 on GitHub (public repositories) and on GitLab (push events of the account behind the `GITLAB_TOKEN` repository secret, a personal access token with the `read_user` scope only). The deploy workflow runs it on every push and once a day. Without the secret the GitLab part stays at the value committed in `content/commits.json`. GitHub switches scheduled workflows off after 60 days without repository activity; re-enable it under Actions if that happens.
 - New job photos: add them to `public/images/jobs/<role-slug>/`, run `npm run photos`, give each new photo a caption in `PHOTO_CAPTIONS` in `content/en.ts`, `id.ts` and `zh.ts` and a place in `PHOTO_PLACES` in `content/places.ts` (the build stops on a photo without either), then commit the generated files. A new place also needs coordinates in `PLACES` and a name in each `PLACE_NAMES`.
 
 ### Deep links

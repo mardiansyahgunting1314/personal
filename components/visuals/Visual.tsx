@@ -52,6 +52,10 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <ExamCourse bare={bare} />;
     case "examcourses":
       return <ExamCourses bare={bare} />;
+    case "dmrv":
+      return <Dmrv bare={bare} />;
+    case "plotmap":
+      return <PlotMap bare={bare} />;
   }
 }
 
@@ -746,9 +750,13 @@ function HeightApp({ bare }: { bare: boolean }) {
 /* ───────────── GPS walk: recording a plot boundary on a phone ───────────── */
 
 function GpsWalk({ bare }: { bare: boolean }) {
+  // A typical land parcel, not a circle: long straight sides, square-ish corners and one stepped
+  // corner where a neighbour's plot cuts in. GPS points fall along each side; the last one is
+  // where the walker stands now, on the way back to the start.
   const walk: [number, number][] = [
-    [22, 30], [40, 18], [62, 16], [80, 26], [86, 48], [78, 70], [60, 84], [38, 82], [20, 66], [16, 46],
+    [14, 30], [37, 25], [61, 21], [84, 16], [86, 37], [88, 58], [73, 61], [58, 64], [56, 75], [54, 86], [36, 83], [18, 80], [16, 55],
   ];
+  const [nowX, nowY] = walk[walk.length - 1];
   const path = walk.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
   const stats = [
     ["Area", "0.42 ha"],
@@ -770,8 +778,8 @@ function GpsWalk({ bare }: { bare: boolean }) {
           {walk.map(([x, y]) => (
             <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill="#fff" stroke={GREEN} strokeWidth={1} />
           ))}
-          <circle cx={16} cy={46} r={5} fill="#c0392b" fillOpacity={0.2} />
-          <circle cx={16} cy={46} r={2.4} fill="#c0392b" />
+          <circle cx={nowX} cy={nowY} r={5} fill="#c0392b" fillOpacity={0.2} />
+          <circle cx={nowX} cy={nowY} r={2.4} fill="#c0392b" />
         </svg>
       </span>
       <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1cqh" }}>
@@ -783,6 +791,99 @@ function GpsWalk({ bare }: { bare: boolean }) {
         ))}
       </span>
       <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>Finish plot</span>
+    </PhoneShell>
+  );
+}
+
+/* ───────────── dMRV: carbon plots dashboard on a phone (illustrative figures) ───────────── */
+
+const AMBER = "#b7791f";
+
+function Dmrv({ bare }: { bare: boolean }) {
+  const tiles = [
+    ["Plots", "24"],
+    ["Trees", "1,280"],
+    ["Measured", "92%"],
+    ["To verify", "3"],
+  ];
+  const plots: [string, string, boolean][] = [
+    ["Plot A-12", "0.42 ha", true],
+    ["Plot A-13", "0.38 ha", false],
+    ["Plot B-02", "0.51 ha", true],
+  ];
+  return (
+    <PhoneShell bare={bare}>
+      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>AKAR dMRV</span>
+        <Chip on>Synced</Chip>
+      </span>
+      <span style={{ fontSize: "3.4cqh", fontWeight: 700, lineHeight: 1.05 }}>Carbon plots</span>
+      <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1cqh" }}>
+        {tiles.map(([k, v]) => (
+          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "grid" }}>
+            <span style={{ fontSize: "1.6cqh", color: "#8a8a86" }}>{k}</span>
+            <span style={{ fontSize: "2.4cqh", fontWeight: 700 }}>{v}</span>
+          </span>
+        ))}
+      </span>
+      <span style={{ display: "grid", gap: "0.9cqh", marginTop: "0.6cqh" }}>
+        {plots.map(([name, area, ok]) => (
+          <span key={name} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.9cqh 1.2cqh", display: "flex", alignItems: "center", gap: "1cqh" }}>
+            <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: ok ? GREEN : AMBER, flexShrink: 0 }} />
+            <span style={{ display: "grid", lineHeight: 1.2 }}>
+              <span style={{ fontSize: "1.9cqh" }}>{name}</span>
+              <span style={{ fontSize: "1.5cqh", color: "#8a8a86" }}>{area}</span>
+            </span>
+            <span style={{ marginLeft: "auto", fontSize: "1.5cqh", color: ok ? "#36603a" : AMBER }}>{ok ? "Verified" : "Review"}</span>
+          </span>
+        ))}
+      </span>
+      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>New measurement</span>
+    </PhoneShell>
+  );
+}
+
+/* ───────────── plot map: plot boundaries checked on a phone ───────────── */
+
+function PlotMap({ bare }: { bare: boolean }) {
+  const plots: [string, boolean][] = [
+    ["M14 22 40 16 46 40 18 46Z", true],
+    ["M46 14 78 18 80 42 50 40Z", true],
+    ["M18 52 46 46 50 74 22 80Z", true],
+    ["M54 46 84 48 86 76 56 78Z", false],
+  ];
+  const legend: [string, string, string][] = [
+    ["Boundary checked", "21", GREEN],
+    ["Needs review", "3", AMBER],
+  ];
+  return (
+    <PhoneShell bare={bare}>
+      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>AKAR dMRV</span>
+        <Chip on>EUDR</Chip>
+      </span>
+      <span style={{ fontSize: "3.2cqh", fontWeight: 700, lineHeight: 1.05 }}>Plot map</span>
+      <span style={{ position: "relative", aspectRatio: "1", borderRadius: "1.8cqh", overflow: "hidden", background: "#eef4ef" }}>
+        <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} aria-hidden>
+          <path d="M0 84C22 78 46 94 72 88S92 80 100 82V100H0Z" fill="#dbe9df" />
+          <path d="M0 8C30 16 54 2 100 10" fill="none" stroke="#b9d3e6" strokeWidth={4} strokeLinecap="round" />
+          {plots.map(([d, ok]) => (
+            <path key={d} d={d} fill={ok ? GREEN : AMBER} fillOpacity={0.16} stroke={ok ? GREEN : AMBER} strokeWidth={1.4} strokeLinejoin="round" strokeDasharray={ok ? undefined : "3 2"} />
+          ))}
+          <circle cx={70} cy={62} r={5} fill={AMBER} fillOpacity={0.2} />
+          <circle cx={70} cy={62} r={2.2} fill={AMBER} />
+        </svg>
+      </span>
+      <span style={{ display: "grid", gap: "0.9cqh" }}>
+        {legend.map(([k, v, c]) => (
+          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "flex", alignItems: "center", gap: "1cqh", fontSize: "1.8cqh" }}>
+            <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: c }} />
+            {k}
+            <span style={{ marginLeft: "auto", fontWeight: 700 }}>{v}</span>
+          </span>
+        ))}
+      </span>
+      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>Open plot</span>
     </PhoneShell>
   );
 }

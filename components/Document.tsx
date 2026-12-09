@@ -21,7 +21,7 @@ const schema = {
       jobTitle: "Technology & Customer Success Manager",
       worksFor: { "@type": "Organization", name: "TREEO Indonesia", url: "https://treeo.id/" },
       sameAs: ["https://github.com/mardiansyahgunting168", "https://www.linkedin.com/in/mardiansyahgunting168/"],
-      knowsAbout: ["Operations", "Customer Success", "Python Automation", "Data Pipelines", "Android Development"],
+      knowsAbout: ["Carbon MRV", "Product Management", "Customer Success", "Data Validation", "Flutter", "Next.js", "Python Automation", "Android Development"],
     },
   ],
 };

@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -51,7 +51,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "IMG_20250813_085717": "实地走访时与农户一起喝咖啡。",
   "IMG-20250812-WA0007": "与实地团队一起开启培训课程。",
   "bali-remote-work": "在巴厘岛远程办公。",
-  "WhatsApp_Image_2026-12-03_at_23.02.24": "在玛琅的 T4T 办公室工作。",
+  "WhatsApp_Image_2026-12-03_at_23.02.24": "在玛琅的合作伙伴办公室工作。",
   "1767469955052": "在巴厘岛举行的 2023 印尼碳数字大会（Carbon Digital Conference Indonesia）。",
   "IMG_0835": "在 TREEO 壁画前合影。",
   "DSC02001": "与同事们共进晚餐。",
@@ -171,26 +171,36 @@ export const zh: Site = {
   lang: "zh",
   meta: {
     title: "Mardiansyah Gunting（马尔迪安夏）— 技术与客户成功经理",
-    description: "打造让运营运转更顺畅的工具，专注项目管理、数据自动化与运营——连接团队，清除重复性工作。",
+    description: "在 TREEO Indonesia 负责碳 MRV 的产品与技术——让树木与碳数据从田间到报告都值得信赖，并构建其背后的应用、网站平台与自动化。",
   },
   name: "马尔迪安夏",
-  role: "技术与客户成功经理 · 运营与自动化",
+  role: "技术与客户成功经理 · 产品与碳 MRV",
   status: { label: "联系我", note: "点击复制我的邮箱" },
   hero: [
-    "我的工作落在运营、技术与战略的交汇处——连接团队，构建",
-    { text: "他们真正需要的工具", href: "#projects" },
-    "，并清除那些悄悄拖慢业务的重复性工作。目前我在 ",
+    "我让树木与碳数据从田间到报告都值得信赖——并构建",
+    { text: "把数据送到那里的工具", href: "#projects" },
+    "。目前我在 ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     " 做这件事。",
   ],
   now: {
     lead: "目前我担任技术与客户成功经理，就职于",
     company: "TREEO Indonesia",
-    rest: "我实地走访合作伙伴，分析运营数据以支持数据驱动决策，构建实用的数字化工具来优化工作流程，并为合作伙伴准备他们依赖的培训与文档。",
+    rest: "我通过需求梳理（backlog refinement）和迭代计划参与确定产品优先级，为 dMRV 应用和网站平台编写代码，实地走访合作伙伴，并确保树木与碳数据足够可靠，以支持数据驱动决策。",
     about: [
-      "我打造帮助人们减少不必要阻力的应用——根据每个项目的具体情境选用最合适的编程语言来实现数据请求自动化，帮助团队简化数据采集的工作流程，并将重复的手工流程变成可靠的工具。无论是在印度尼西亚各地协调植树项目，还是发布一款 Android 应用，目标始终一致：可衡量、有用、能长久延续。",
+      "2023 年我从数据工作起步加入 TREEO：清理地块数据、配置 GPS 设备、培训现场团队。之后逐步转向客户成功与数据验证，再到为客户交付碳项目，自 2026 年起又投入产品与代码。领域始终没有变——经得起核查的树木与碳数据；目标也没有变：可衡量、有用、能长久延续。",
       "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我始终乐意交流新的想法与合作。",
     ],
+  },
+  stats: {
+    title: "数字一览",
+    items: [
+      { value: "27", label: "自 2023 年以来支持的客户与合作伙伴项目" },
+      { value: COMMITS.total, label: "自 2026 年 6 月以来推送到 GitLab 和 GitHub 的提交次数" },
+      { value: "80", label: "自 2023 年以来的迭代评审（Sprint Review）" },
+      { value: "4", label: "共事团队所在的国家：印度尼西亚、德国、乌干达和印度" },
+    ],
+    note: `项目与迭代评审根据我的工作日历统计，2023 年 – 2026 年 12 月。提交次数自动从 GitLab 和 GitHub 更新；最近更新：${commitsUpdated("zh")}。`,
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – 至今" },
@@ -200,12 +210,23 @@ export const zh: Site = {
     bps: { name: "Badan Pusat Statistik", note: "印尼中央统计局 · 2018" },
   }),
   productsLine: [
-    "工作之余，我也开发了一些自己的项目，部分可以在 ",
+    "我在工作中构建产品，也开发自己的项目，其中部分个人项目可以在 ",
     { text: "GitHub", href: MORE_PROJECTS },
     " 上查看。",
   ],
   projects: projects(
     {
+      "akar-dmrv": {
+        title: "AKAR dMRV",
+        kind: "移动应用 · Flutter",
+        summary:
+          "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。我同时参与两端的工作——与团队一起梳理需求，并亲自编写 Flutter 代码。",
+        body: [
+          "2026 年 7 月至 11 月我负责的代码部分：232 次提交，涵盖应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
+          "源代码属于 TREEO Indonesia 且保密；此处展示的界面为简化示意图，并非实际截图。",
+        ],
+        captions: ["碳地块一目了然：哪些已测量，哪些仍待核查。", "土地测绘：沿边界走一圈，应用即可记录地块。", "地块地图，边界已按 EUDR 要求核对。"],
+      },
       "workflow-automation": {
         title: "工作流自动化",
         kind: "内部项目 · Python",
@@ -214,9 +235,12 @@ export const zh: Site = {
       },
       "treeo-website": {
         title: "TREEO Indonesia 网站",
-        kind: "网站",
+        kind: "网站 · Next.js",
         summary: "构建并参与开发 TREEO Indonesia 网站，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
-        body: ["此外，参与开发 TREEO Indonesia 的 AKAR 应用：协助建设 AKAR 网站（treeo.id/app），并参与构建 AKAR 的 dMRV（数字化测量、报告与核查）。"],
+        body: [
+          "2026 年的重建采用 Next.js 与 Wagtail CMS：我负责 CMS 内容区块及其渲染器、网页动画和页脚——2026 年 6 月至 10 月，在前端与后端仓库共提交 489 次。",
+          "此外，协助建设 AKAR 网站（treeo.id/app）。",
+        ],
         captions: ["更流畅、经过优化的动画。", "为手机打造的响应式布局。"],
       },
       "clino-converter": {
@@ -281,7 +305,7 @@ export const zh: Site = {
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
-    ["软件工程", "客户成功与客户关系", "运营与项目管理", "外勤、调研与数据", "物流与行政总务"],
+    ["产品与碳 MRV", "软件工程", "客户成功与客户关系", "运营与项目管理", "外勤、调研与数据", "物流与行政总务"],
     { title: "语言", items: ["英语（专业工作水平）", "印尼语（母语）", "中文（初级）"] },
     {
       title: "各技能在岗位中的使用频率",
@@ -303,18 +327,18 @@ export const zh: Site = {
     steps: [
       {
         title: "在田间",
-        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住。我为 TREEO Indonesia 的环保志愿者开发了 ", { text: "Clino-Converter", project: "clino-converter" }, "，一款轻量级 Android 应用，用一个距离和两个测高仪角度算出树高。"],
+        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住：GPS 定位缓慢、地块需要合并、测量数据对不上。我为 TREEO Indonesia 的环保志愿者开发了 ", { text: "Clino-Converter", project: "clino-converter" }, "，一款轻量级 Android 应用，用一个距离和两个测高仪角度算出树高。在 ", { text: "AKAR dMRV", project: "akar-dmrv" }, " 中，我编写现场团队完成同类工作所用的功能：GPS 步测土地测绘和地块地图。"],
       },
       {
         title: "在平台上",
-        body: ["来自五个种树合作伙伴的数据汇入平台。我监控系统每日活动，并在数据进入报告前把好质量关。"],
+        body: ["来自五个种树合作伙伴的数据汇入平台。在数据进入报告之前，我会逐项检查：地块配置、胸径（DBH）校准、树种修正，以及树木与碳数据是否一致。自 2024 年以来，这意味着 50 多场专门的数据验证会议，以及自 2024 年 9 月以来与方法学审批机构的 23 场会议。"],
       },
       {
         title: "进入报告",
         body: ["重复性的数据清理交给了", { text: "工作流自动化", project: "workflow-automation" }, "：按计划自动抽取、校验并重新整理原始文件的 Python 脚本。其他零碎工作则交给", { text: "办公自动化工具集", project: "ops-toolkit" }, "，例如根据地块 ID 生成 TREEO Cloud 链接。"],
       },
     ],
-    outcome: "结果：[[田间与报告之间的手工工作大大减少]]——合作伙伴在现场得到支持，团队得到可靠的数据。",
+    outcome: "结果：[[田间与报告之间的手工工作大大减少]]——自 2023 年以来的 27 个客户与合作伙伴项目中，合作伙伴在现场得到支持，团队得到可靠的数据。",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

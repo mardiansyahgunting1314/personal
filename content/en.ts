@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -51,7 +51,7 @@ const PHOTO_CAPTIONS: Record<string, string> = {
   "IMG_20250813_085717": "Coffee with farmers on a field visit.",
   "IMG-20250812-WA0007": "Opening a training session with the field team.",
   "bali-remote-work": "Working remotely from Bali.",
-  "WhatsApp_Image_2026-12-03_at_23.02.24": "At work in the T4T office in Malang.",
+  "WhatsApp_Image_2026-12-03_at_23.02.24": "At work in a partner's office in Malang.",
   "1767469955052": "At Carbon Digital Conference Indonesia 2023 in Bali.",
   "IMG_0835": "Group photo in front of the TREEO mural.",
   "DSC02001": "Team dinner with colleagues.",
@@ -192,26 +192,36 @@ export const en: Site = {
   meta: {
     title: "Mardiansyah Gunting — Technology & Customer Success Manager",
     description:
-      "Building tools that make operations run smoother across project management, data automation and operations — bridging teams and clearing away repetitive work.",
+      "Product and technology for carbon MRV at TREEO Indonesia — keeping tree and carbon data trustworthy from the field to the report, and building the apps, web platform and automation behind it.",
   },
   name: "Mardiansyah Gunting",
-  role: "Technology & Customer Success Manager · Operations & Automation",
+  role: "Technology & Customer Success Manager · Product & Carbon MRV",
   status: { label: "Get in touch", note: "Click to copy my email" },
   hero: [
-    "I work where operations, technology and strategy meet — bridging teams, building ",
-    { text: "the tools they need", href: "#projects" },
-    ", and clearing away the repetitive work that quietly slows a business down. Today I do that at ",
+    "I make tree and carbon data trustworthy, from the field to the report — and build ",
+    { text: "the tools that get it there", href: "#projects" },
+    ". Today I do that at ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
   now: {
     lead: "Right now I'm Technology & Customer Success Manager at",
     company: "TREEO Indonesia",
-    rest: "I visit partners in the field, analyze operational data to support data-driven decisions, build practical digital tools to streamline workflows, and prepare the training and documentation partners rely on.",
+    rest: "I help set product priorities through backlog refinement and sprint planning, write code for the dMRV app and the web platform, visit partners in the field, and keep tree and carbon data reliable enough to support data-driven decisions.",
     about: [
-      "I build applications that help people do their work with less friction — automating data requests with the programming language that best fits each project's context, helping teams simplify the workflows behind data collection, and turning repetitive manual processes into reliable tools. Whether I'm coordinating tree-planting programmes across Indonesia or shipping an Android app, the aim stays the same: something measurable, useful, and built to last.",
+      "I joined TREEO in 2023 on the data side: cleaning plot data, setting up GPS devices and training field teams. That grew into customer success and data validation, then into delivering carbon projects for clients, and since 2026 into product and code. The domain has stayed the same throughout — tree and carbon data that holds up when someone checks it — and so has the aim: something measurable, useful, and built to last.",
       "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
     ],
+  },
+  stats: {
+    title: "In numbers",
+    items: [
+      { value: "27", label: "client and partner projects supported since 2023" },
+      { value: COMMITS.total, label: "commits pushed to GitLab and GitHub since June 2026" },
+      { value: "80", label: "sprint reviews since 2023" },
+      { value: "4", label: "countries on the teams I work with: Indonesia, Germany, Uganda and India" },
+    ],
+    note: `Projects and sprint reviews are counted from my work calendar, 2023 – December 2026. Commits update automatically from GitLab and GitHub; last update ${commitsUpdated("en")}.`,
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – now" },
@@ -221,12 +231,23 @@ export const en: Site = {
     bps: { name: "Badan Pusat Statistik", note: "Statistics Indonesia · 2018" },
   }),
   productsLine: [
-    "Outside my day-to-day role, I build projects of my own — several of them are open on ",
+    "I build products at work and projects of my own — several of the personal ones are open on ",
     { text: "GitHub", href: MORE_PROJECTS },
     ".",
   ],
   projects: projects(
     {
+      "akar-dmrv": {
+        title: "AKAR dMRV",
+        kind: "Mobile app · Flutter",
+        summary:
+          "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I work on both sides of it — shaping the backlog with the team, and writing the Flutter code myself.",
+        body: [
+          "My part of the code, July–November 2026: 232 commits covering app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
+          "The source code is confidential and belongs to TREEO Indonesia; the screens shown here are simplified drawings, not screenshots.",
+        ],
+        captions: ["Carbon plots at a glance: what is measured, and what still needs verifying.", "Land plotting: walk the boundary and the app records the plot.", "The plot map, with boundaries checked for EUDR."],
+      },
       "workflow-automation": {
         title: "Workflow Automation",
         kind: "Internal · Python",
@@ -236,11 +257,12 @@ export const en: Site = {
       },
       "treeo-website": {
         title: "TREEO Indonesia Website",
-        kind: "Website",
+        kind: "Website · Next.js",
         summary:
           "Built and contributed to the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         body: [
-          "Also contributed to the development of TREEO Indonesia's AKAR app: helped with the AKAR website (treeo.id/app) and helped build the AKAR dMRV (digital Measurement, Reporting & Verification).",
+          "The 2026 rebuild runs on Next.js with a Wagtail CMS: I worked on the CMS content blocks and their renderer, the web animations and the footer — 489 commits across the frontend and backend repositories, June–October 2026.",
+          "Also helped with the AKAR website (treeo.id/app).",
         ],
         captions: ["Smoother, optimised animations.", "A responsive layout built for phones."],
       },
@@ -307,7 +329,7 @@ export const en: Site = {
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
-    ["Software Engineering", "Customer Success & Client Relations", "Operations & Project Management", "Field, Research & Data", "Logistics & General Affairs"],
+    ["Product & Carbon MRV", "Software Engineering", "Customer Success & Client Relations", "Operations & Project Management", "Field, Research & Data", "Logistics & General Affairs"],
     { title: "Languages", items: ["English (Professional)", "Indonesian (Native)", "Mandarin (Beginner)"] },
     {
       title: "Skill use across my roles",
@@ -329,18 +351,18 @@ export const en: Site = {
     steps: [
       {
         title: "In the field",
-        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck. For TREEO Indonesia's environmental volunteers I built ", { text: "Clino-Converter", project: "clino-converter" }, ", a light Android app that turns one distance and two clinometer angles into a tree height."],
+        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. For TREEO Indonesia's environmental volunteers I built ", { text: "Clino-Converter", project: "clino-converter" }, ", a light Android app that turns one distance and two clinometer angles into a tree height. In ", { text: "AKAR dMRV", project: "akar-dmrv" }, " I write the features field teams use for the same job: land plotting by GPS walk and the plot map."],
       },
       {
         title: "On the platform",
-        body: ["Data from five Tree Planting Partners flows into the platform. I monitor daily system activity and keep an eye on data quality before anything reaches a report."],
+        body: ["Data from five Tree Planting Partners flows into the platform. Before anything reaches a report I check it: plot configuration, DBH alignment, species corrections, and whether tree and carbon figures agree. Since 2024 that has meant more than 50 dedicated data-validation sessions, plus 23 sessions with the methodology approval body since September 2024."],
       },
       {
         title: "Into the report",
         body: ["The repetitive clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
       },
     ],
-    outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
+    outcome: "The result: [[less manual work between the field and the report]] — across 27 client and partner projects since 2023, partners get support on the ground and the team gets data it can rely on.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

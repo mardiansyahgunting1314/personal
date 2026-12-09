@@ -2,9 +2,11 @@ import { expect, test } from "@playwright/test";
 
 const cards = "#projects [data-rail-card]";
 
-test("rail lists eight projects plus a link to all of them", async ({ page }) => {
+test("rail lists nine projects, work for TREEO first, plus a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(9);
+  await expect(page.locator(cards)).toHaveCount(10);
+  await expect(page.locator(cards).first()).toContainText("AKAR dMRV");
+  await expect(page.locator(cards).nth(1)).toContainText("TREEO Indonesia Website");
   await expect(page.locator(cards).last()).toHaveAttribute("aria-label", /GitHub/);
 });
 
@@ -12,9 +14,11 @@ test("opening a card shows its sheet and deep link; Escape closes it", async ({ 
   await page.goto("/personal/");
   await page.locator(cards).first().click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "Workflow Automation" })).toBeVisible();
-  await expect(page).toHaveURL(/#\/work\/workflow-automation$/);
-  await expect(dialog).toContainText("ETL");
+  await expect(dialog.getByRole("heading", { name: "AKAR dMRV" })).toBeVisible();
+  await expect(page).toHaveURL(/#\/work\/akar-dmrv$/);
+  await expect(dialog).toContainText("232 commits");
+  await expect(dialog).toContainText("confidential");
+  await expect(dialog.getByRole("link", { name: /website/i })).toHaveAttribute("href", "https://treeo.id/app");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page).not.toHaveURL(/#\/work/);
@@ -78,6 +82,6 @@ test("Exam Practice is the last project and links its live website", async ({ pa
   await page.goto("/personal/#/work/practice-test");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Exam Practice" })).toBeVisible();
-  await expect(dialog).toContainText("100 multiple-choice questions");
+  await expect(dialog).toContainText("100 questions");
   await expect(dialog.getByRole("link", { name: /website/i })).toHaveAttribute("href", "https://mardiansyahgunting168.github.io/practice-test/");
 });

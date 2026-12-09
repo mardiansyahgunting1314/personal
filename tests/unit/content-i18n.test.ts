@@ -36,6 +36,7 @@ describe.each(["id", "zh"] as const)("%s mirrors English structure", (lang) => {
 
   test("same list lengths, contact and social; every page offers all three CVs", () => {
     expect(site.skills).toHaveLength(en.skills.length);
+    expect(site.stats.items.map((s) => s.value)).toEqual(en.stats.items.map((s) => s.value));
     expect(site.social).toEqual(en.social);
     expect(site.contact).toEqual(en.contact);
     expect(site.contact.cv).toEqual(CV);

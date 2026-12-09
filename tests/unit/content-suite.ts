@@ -5,6 +5,7 @@ import { ORGS } from "@/content/shared";
 import type { Seg, Site } from "@/content/types";
 
 const photos: Record<string, unknown[]> = JSON.parse(readFileSync("content/photos.json", "utf8"));
+const commits: { github: number; gitlab: number; updated: string } = JSON.parse(readFileSync("content/commits.json", "utf8"));
 const totalPhotos = Object.values(photos).flat().length;
 
 /** Every string reachable from `v` (deep walk). */
@@ -42,24 +43,33 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       site.experience.forEach((e) => expect(e.photos.length, e.slug).toBe(photos[e.slug].length));
     });
 
-    test("skills: five groups verbatim, then languages and strengths", () => {
-      expect(site.skills).toHaveLength(7);
-      expect(site.skills.slice(0, 5).map((s) => s.title)).toEqual(
+    test("skills: product and carbon first, five groups verbatim, then languages and strengths", () => {
+      expect(site.skills).toHaveLength(8);
+      expect(site.skills[0].text).toContain("Carbon MRV");
+      expect(site.skills.slice(1, 6).map((s) => s.title)).toEqual(
         ["eng", "css", "ops", "field", "log"].map((k) => J[`skills.cat.${k}`]),
       );
-      expect(site.skills[5].title).toBe(J["skills.languages"]);
-      expect(site.skills[6].title).toBe(J["skills.chart_title"]);
+      expect(site.skills[6].title).toBe(J["skills.languages"]);
+      expect(site.skills[7].title).toBe(J["skills.chart_title"]);
+    });
+
+    test("numbers: four counts with their source, the commit count from commits.json, never working hours", () => {
+      expect(site.stats.items.map((s) => s.value)).toEqual(["27", String(commits.github + commits.gitlab), "80", "4"]);
+      expect(commits.github + commits.gitlab).toBeGreaterThan(0);
+      expect(site.stats.note).toContain(String(new Date(commits.updated).getUTCFullYear()));
+      for (const [path, text] of strings(site.stats)) expect(text, path).not.toMatch(/\bhours?\b|\bjam\b|小时/i);
     });
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "workflow-automation", "clino-converter", "treeo-website", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
+        "akar-dmrv", "treeo-website", "workflow-automation", "clino-converter", "tree-monitoring", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
       ]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
       expect(title("treeo-website")).toBe(J["projects.1.title"]);
       expect(title("tree-monitoring")).toBe(J["projects.5.title"]);
       expect(title("cad-converter")).toBe(J["projects.4.title"]);
+      expect(title("akar-dmrv")).toBe("AKAR dMRV");
       expect(title("audio-transkript")).toBe("Audio Transkript");
       expect(title("clino-converter")).toBe("Clino-Converter");
       site.projects.forEach((p) => expect(p.gallery.length, p.slug).toBeGreaterThan(0));
@@ -79,10 +89,16 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.artifacts.map((a) => a.caption)).toEqual(photos.map((p) => p.caption));
     });
 
+    test("AKAR dMRV says its source is confidential and links the public app page", () => {
+      const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
+      expect(akar.body).toHaveLength(2);
+      expect(akar.cta?.href).toBe("https://treeo.id/app");
+    });
+
     test("case study: three steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(3);
       const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["clino-converter", "workflow-automation", "ops-toolkit"]);
+      expect(linked).toEqual(["clino-converter", "akar-dmrv", "workflow-automation", "ops-toolkit"]);
       for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }
