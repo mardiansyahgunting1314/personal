@@ -184,13 +184,6 @@ export function skills(
  */
 export const COMMITS = { total: String(commits.github + commits.gitlab), since: commits.since };
 
-const DATE_LOCALE: Record<Lang, string> = { en: "en-GB", id: "id-ID", zh: "zh-CN" };
-
-/** The day the commit count was last refreshed, written out in `lang`. */
-export function commitsUpdated(lang: Lang): string {
-  return new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${commits.updated}T00:00:00Z`));
-}
-
 /** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {
   en: "https://ap.wps.com/cms/docs/d/cbPaesJb7BHx9sfz?platform=pc&refer=copylink&sa=601.1360",

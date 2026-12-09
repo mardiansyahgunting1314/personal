@@ -1,4 +1,4 @@
-import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -216,12 +216,12 @@ export const en: Site = {
   stats: {
     title: "In numbers",
     items: [
-      { value: "27", label: "client and partner projects supported since 2023" },
+      { value: "27", label: "client and partner projects supported since 2022" },
       { value: COMMITS.total, label: "commits pushed to GitLab and GitHub since June 2026" },
-      { value: "80", label: "sprint reviews since 2023" },
-      { value: "4", label: "countries on the teams I work with: Indonesia, Germany, Uganda and India" },
+      { value: "80", label: "sprint reviews since 2022" },
+      { value: "6", label: "countries and regions on the teams I have worked with: Indonesia, Germany, Uganda, India, Hong Kong and China" },
     ],
-    note: `Projects and sprint reviews are counted from my work calendar, 2023 – December 2026. Commits update automatically from GitLab and GitHub; last update ${commitsUpdated("en")}.`,
+    note: "Projects and sprint reviews are counted from October 2022, when I started as a Software Engineer. Commits update automatically from GitLab and GitHub.",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – now" },
@@ -362,7 +362,7 @@ export const en: Site = {
         body: ["The repetitive clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
       },
     ],
-    outcome: "The result: [[less manual work between the field and the report]] — across 27 client and partner projects since 2023, partners get support on the ground and the team gets data it can rely on.",
+    outcome: "The result: [[less manual work between the field and the report]] — across 27 client and partner projects since 2022, partners get support on the ground and the team gets data it can rely on.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

@@ -35,7 +35,7 @@ test("numbers sit under the Now statement: four counts, their source, no working
   await page.goto("/personal/");
   const numbers = page.locator("#numbers");
   await expect(numbers.locator("dl > div")).toHaveCount(4);
-  await expect(numbers.locator("dd")).toHaveText(["27", /^\d+$/, "80", "4"]);
+  await expect(numbers.locator("dd")).toHaveText(["27", /^\d+$/, "80", "6"]);
   await expect(numbers).toContainText("Commits update automatically from GitLab and GitHub");
   await expect(numbers).not.toContainText(/hours?/i);
   await page.goto("/personal/id/");

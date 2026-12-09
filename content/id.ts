@@ -1,4 +1,4 @@
-import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -216,12 +216,12 @@ export const id: Site = {
   stats: {
     title: "Dalam angka",
     items: [
-      { value: "27", label: "proyek klien dan mitra yang didukung sejak 2023" },
+      { value: "27", label: "proyek klien dan mitra yang didukung sejak 2022" },
       { value: COMMITS.total, label: "commit yang di-push ke GitLab dan GitHub sejak Juni 2026" },
-      { value: "80", label: "sprint review sejak 2023" },
-      { value: "4", label: "negara asal tim yang bekerja bersama saya: Indonesia, Jerman, Uganda, dan India" },
+      { value: "80", label: "sprint review sejak 2022" },
+      { value: "6", label: "negara dan wilayah asal tim yang pernah bekerja bersama saya: Indonesia, Jerman, Uganda, India, Hong Kong, dan Tiongkok" },
     ],
-    note: `Proyek dan sprint review dihitung dari kalender kerja saya, 2023 – Desember 2026. Commit diperbarui otomatis dari GitLab dan GitHub; pembaruan terakhir ${commitsUpdated("id")}.`,
+    note: "Proyek dan sprint review dihitung sejak Oktober 2022, saat saya mulai bekerja sebagai Software Engineer. Commit diperbarui otomatis dari GitLab dan GitHub.",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – sekarang" },
@@ -362,7 +362,7 @@ export const id: Site = {
         body: ["Pekerjaan merapikan data yang berulang saya pindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan merapikan format file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya membuat tautan TREEO Cloud dari ID plot."],
       },
     ],
-    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — di 27 proyek klien dan mitra sejak 2023, mitra mendapat dukungan langsung di lapangan dan tim mendapat data yang bisa diandalkan.",
+    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — di 27 proyek klien dan mitra sejak 2022, mitra mendapat dukungan langsung di lapangan dan tim mendapat data yang bisa diandalkan.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

@@ -1,4 +1,4 @@
-import { COMMITS, commitsUpdated, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { COMMITS, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -195,12 +195,12 @@ export const zh: Site = {
   stats: {
     title: "数字一览",
     items: [
-      { value: "27", label: "自 2023 年以来支持的客户与合作伙伴项目" },
+      { value: "27", label: "自 2022 年以来支持的客户与合作伙伴项目" },
       { value: COMMITS.total, label: "自 2026 年 6 月以来推送到 GitLab 和 GitHub 的提交次数" },
-      { value: "80", label: "自 2023 年以来的迭代评审（Sprint Review）" },
-      { value: "4", label: "共事团队所在的国家：印度尼西亚、德国、乌干达和印度" },
+      { value: "80", label: "自 2022 年以来的迭代评审（Sprint Review）" },
+      { value: "6", label: "共事过的团队所在的国家和地区：印度尼西亚、德国、乌干达、印度、中国香港和中国内地" },
     ],
-    note: `项目与迭代评审根据我的工作日历统计，2023 年 – 2026 年 12 月。提交次数自动从 GitLab 和 GitHub 更新；最近更新：${commitsUpdated("zh")}。`,
+    note: "项目与迭代评审自 2022 年 10 月我开始担任软件工程师起统计。提交次数自动从 GitLab 和 GitHub 更新。",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – 至今" },
@@ -338,7 +338,7 @@ export const zh: Site = {
         body: ["重复性的数据清理交给了", { text: "工作流自动化", project: "workflow-automation" }, "：按计划自动抽取、校验并重新整理原始文件的 Python 脚本。其他零碎工作则交给", { text: "办公自动化工具集", project: "ops-toolkit" }, "，例如根据地块 ID 生成 TREEO Cloud 链接。"],
       },
     ],
-    outcome: "结果：[[田间与报告之间的手工工作大大减少]]——自 2023 年以来的 27 个客户与合作伙伴项目中，合作伙伴在现场得到支持，团队得到可靠的数据。",
+    outcome: "结果：[[田间与报告之间的手工工作大大减少]]——自 2022 年以来的 27 个客户与合作伙伴项目中，合作伙伴在现场得到支持，团队得到可靠的数据。",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,
