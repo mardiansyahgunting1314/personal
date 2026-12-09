@@ -182,7 +182,7 @@ export function skills(
  * content/commits.json before every deploy and once a day (.github/workflows/deploy.yml).
  * Plain digits, so the figure reads the same in every language.
  */
-export const COMMITS = { total: String(commits.github + commits.gitlab), since: commits.since };
+export const COMMITS = { total: String(commits.github + commits.gitlab) };
 
 /** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {

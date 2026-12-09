@@ -136,7 +136,7 @@ const exps = experience([
     period: "Okt 2022 – Apr 2023",
     body: [
       highlight(
-        "Membangun dan merilis aplikasi Android dengan Kotlin dan Java untuk klien, mulai dari wireframe dan mockup high-fidelity hingga produk dirilis. Bekerja erat dengan pemangku kepentingan untuk menerjemahkan kebutuhan bisnis menjadi antarmuka yang jelas dan mudah digunakan, termasuk kuesioner pengumpulan data yang dapat dikonfigurasi untuk tim lapangan. Mengerjakan proyek secara remote dan menjaganya tetap sesuai jadwal, bahkan saat sedang bepergian.",
+        "Membangun dan merilis aplikasi Android dengan Kotlin dan Java untuk tiga klien, mulai dari wireframe dan mockup high-fidelity hingga produk dirilis. Bekerja erat dengan pemangku kepentingan untuk menerjemahkan kebutuhan bisnis menjadi antarmuka yang jelas dan mudah digunakan, termasuk kuesioner pengumpulan data yang dapat dikonfigurasi untuk tim lapangan. Mengerjakan proyek secara remote dan menjaganya tetap sesuai jadwal, bahkan saat sedang bepergian.",
         "aplikasi Android dengan Kotlin dan Java",
       ),
     ],
@@ -216,12 +216,10 @@ export const id: Site = {
   stats: {
     title: "Dalam angka",
     items: [
-      { value: "27", label: "proyek klien dan mitra yang didukung sejak 2022" },
-      { value: COMMITS.total, label: "commit yang di-push ke GitLab dan GitHub sejak Juni 2026" },
-      { value: "80", label: "sprint review sejak 2022" },
+      { value: COMMITS.total, label: "commit yang di-push ke GitLab dan GitHub sejak 2022" },
       { value: "6", label: "negara dan wilayah asal tim yang pernah bekerja bersama saya: Indonesia, Jerman, Uganda, India, Hong Kong, dan Tiongkok" },
     ],
-    note: "Proyek dan sprint review dihitung sejak Oktober 2022, saat saya mulai bekerja sebagai Software Engineer. Commit diperbarui otomatis dari GitLab dan GitHub.",
+    note: "Dihitung sejak Oktober 2022, saat saya mulai bekerja sebagai Software Engineer. Commit diperbarui otomatis dari GitLab dan GitHub.",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – sekarang" },
@@ -362,7 +360,7 @@ export const id: Site = {
         body: ["Pekerjaan merapikan data yang berulang saya pindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan merapikan format file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya membuat tautan TREEO Cloud dari ID plot."],
       },
     ],
-    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — di 27 proyek klien dan mitra sejak 2022, mitra mendapat dukungan langsung di lapangan dan tim mendapat data yang bisa diandalkan.",
+    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

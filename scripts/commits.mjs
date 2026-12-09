@@ -10,8 +10,12 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const FILE = "content/commits.json";
-/** First day counted. GitLab drops activity older than 3 years, so this must move before June 2029. */
-export const SINCE = "2026-06-01";
+/**
+ * First day counted: the start of the Software Engineer role, which the labels call "since 2022".
+ * GitLab drops activity older than 3 years. The GitLab pushes begin in June 2026, so nothing is
+ * lost before June 2029; after that the GitLab part needs a stored baseline.
+ */
+export const SINCE = "2022-10-01";
 const GITHUB_USER = "mardiansyahgunting168";
 const GITLAB_API = "https://gitlab.com/api/v4";
 const MAX_PAGES = 400;
@@ -59,7 +63,7 @@ async function gitlab(token) {
     total += countPushed(await res.json());
     url = nextLink(res.headers.get("link"));
   }
-  // no pushes at all since SINCE means the token sees nothing, not that nothing was pushed
+  // no pushes at all means the token sees nothing, not that nothing was pushed
   if (total === 0) throw new Error("GitLab events: no pushes found");
   return total;
 }

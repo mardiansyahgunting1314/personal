@@ -17,14 +17,14 @@ test("follows the next page of a Link header, and stops on the last one", () => 
 });
 
 test("GitLab's `after` excludes the day it names, so the query starts one day earlier", () => {
-  expect(dayBefore("2026-06-01")).toBe("2026-05-31");
+  expect(dayBefore("2022-10-01")).toBe("2022-09-30");
   expect(dayBefore("2027-01-01")).toBe("2026-12-31");
 });
 
-test("the committed counts start on the day the script counts from, which the labels call June 2026", () => {
+test("the committed counts start on the day the script counts from, which the labels call 2022", () => {
   const data = JSON.parse(readFileSync("content/commits.json", "utf8"));
   expect(data.since).toBe(SINCE);
-  expect(SINCE).toBe("2026-06-01");
+  expect(SINCE).toBe("2022-10-01");
   expect(Number.isInteger(data.github) && Number.isInteger(data.gitlab)).toBe(true);
   expect(data.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });

@@ -7,7 +7,7 @@ const NAME = "Mardiansyah Gunting";
 const ROLE = "Technology & Customer Success Manager · Product & Carbon MRV";
 const LINE = ["I make tree and carbon data ", "trustworthy", ", from the field to the report — and build the tools that get it there."];
 // no commit count here: it changes daily (content/commits.json) and this card is drawn by hand
-const FACTS = "27 projects · 80 sprint reviews · teams across 6 countries and regions";
+const FACTS = "TREEO Indonesia · teams across 6 countries and regions";
 const URL_TEXT = "mardiansyahgunting168.github.io/personal";
 
 const font = async (weight) =>

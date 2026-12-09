@@ -136,7 +136,7 @@ const exps = experience([
     period: "Oct 2022 – Apr 2023",
     body: [
       highlight(
-        "Built and shipped Android applications in Kotlin and Java for clients, taking each product from wireframes and high-fidelity mockups through to release. Worked closely with stakeholders to turn business requirements into clear, usable interfaces, including configurable data-collection questionnaires for field teams. Delivered projects remotely and kept them on schedule, even while travelling.",
+        "Built and shipped Android applications in Kotlin and Java for three clients, taking each product from wireframes and high-fidelity mockups through to release. Worked closely with stakeholders to turn business requirements into clear, usable interfaces, including configurable data-collection questionnaires for field teams. Delivered projects remotely and kept them on schedule, even while travelling.",
         "Android applications in Kotlin and Java",
       ),
     ],
@@ -216,12 +216,10 @@ export const en: Site = {
   stats: {
     title: "In numbers",
     items: [
-      { value: "27", label: "client and partner projects supported since 2022" },
-      { value: COMMITS.total, label: "commits pushed to GitLab and GitHub since June 2026" },
-      { value: "80", label: "sprint reviews since 2022" },
+      { value: COMMITS.total, label: "commits pushed to GitLab and GitHub since 2022" },
       { value: "6", label: "countries and regions on the teams I have worked with: Indonesia, Germany, Uganda, India, Hong Kong and China" },
     ],
-    note: "Projects and sprint reviews are counted from October 2022, when I started as a Software Engineer. Commits update automatically from GitLab and GitHub.",
+    note: "Counted from October 2022, when I started as a Software Engineer. Commits update automatically from GitLab and GitHub.",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – now" },
@@ -362,7 +360,7 @@ export const en: Site = {
         body: ["The repetitive clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
       },
     ],
-    outcome: "The result: [[less manual work between the field and the report]] — across 27 client and partner projects since 2022, partners get support on the ground and the team gets data it can rely on.",
+    outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

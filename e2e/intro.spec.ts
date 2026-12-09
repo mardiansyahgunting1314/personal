@@ -31,11 +31,11 @@ test("products line points to GitHub, without project names or AI", async ({ pag
   await expect(page.locator("#now")).not.toContainText("TREEO cloud");
 });
 
-test("numbers sit under the Now statement: four counts, their source, no working hours", async ({ page }) => {
+test("numbers sit under the Now statement: two counts, their source, no working hours", async ({ page }) => {
   await page.goto("/personal/");
   const numbers = page.locator("#numbers");
-  await expect(numbers.locator("dl > div")).toHaveCount(4);
-  await expect(numbers.locator("dd")).toHaveText(["27", /^\d+$/, "80", "6"]);
+  await expect(numbers.locator("dl > div")).toHaveCount(2);
+  await expect(numbers.locator("dd")).toHaveText([/^\d+$/, "6"]);
   await expect(numbers).toContainText("Commits update automatically from GitLab and GitHub");
   await expect(numbers).not.toContainText(/hours?/i);
   await page.goto("/personal/id/");

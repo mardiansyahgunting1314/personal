@@ -53,8 +53,8 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.skills[7].title).toBe(J["skills.chart_title"]);
     });
 
-    test("numbers: four counts with their source, the commit count from commits.json, never working hours", () => {
-      expect(site.stats.items.map((s) => s.value)).toEqual(["27", String(commits.github + commits.gitlab), "80", "6"]);
+    test("numbers: two counts with their source, the commit count from commits.json, never working hours", () => {
+      expect(site.stats.items.map((s) => s.value)).toEqual([String(commits.github + commits.gitlab), "6"]);
       expect(commits.github + commits.gitlab).toBeGreaterThan(0);
       for (const [path, text] of strings(site.stats)) expect(text, path).not.toMatch(/\bhours?\b|\bjam\b|小时/i);
     });
