@@ -3,7 +3,6 @@
  * tags, photos — plus small builders that join it with translated text.
  */
 import { asset } from "@/lib/asset";
-import commits from "./commits.json";
 import photoManifest from "./photos.json";
 import { PHOTO_PLACES, type PlaceKey } from "./places";
 import type { Artifact, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
@@ -176,13 +175,6 @@ export function skills(
     { title: strengths.title, text: STRENGTHS.map((s) => `${strengths.labels[s.key]} — ${strengths.of(s.count, TOTAL_ROLES)}`).join(" · ") },
   ];
 }
-
-/**
- * Commits pushed to GitLab and GitHub since `commits.since`. scripts/commits.mjs refreshes
- * content/commits.json before every deploy and once a day (.github/workflows/deploy.yml).
- * Plain digits, so the figure reads the same in every language.
- */
-export const COMMITS = { total: String(commits.github + commits.gitlab) };
 
 /** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {

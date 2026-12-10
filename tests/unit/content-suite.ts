@@ -5,7 +5,6 @@ import { ORGS } from "@/content/shared";
 import type { Seg, Site } from "@/content/types";
 
 const photos: Record<string, unknown[]> = JSON.parse(readFileSync("content/photos.json", "utf8"));
-const commits: { github: number; gitlab: number } = JSON.parse(readFileSync("content/commits.json", "utf8"));
 const totalPhotos = Object.values(photos).flat().length;
 
 /** Every string reachable from `v` (deep walk). */
@@ -53,11 +52,6 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.skills[7].title).toBe(J["skills.chart_title"]);
     });
 
-    test("numbers: two counts with their source, the commit count from commits.json, never working hours", () => {
-      expect(site.stats.items.map((s) => s.value)).toEqual([String(commits.github + commits.gitlab), "6"]);
-      expect(commits.github + commits.gitlab).toBeGreaterThan(0);
-      for (const [path, text] of strings(site.stats)) expect(text, path).not.toMatch(/\bhours?\b|\bjam\b|小时/i);
-    });
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([

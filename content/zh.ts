@@ -1,4 +1,4 @@
-import { COMMITS, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -191,14 +191,6 @@ export const zh: Site = {
       "2023 年我从数据工作起步加入 TREEO：清理地块数据、配置 GPS 设备、培训现场团队。之后逐步转向客户成功与数据验证，再到为客户交付碳项目，自 2026 年起又投入产品与代码。领域始终没有变——经得起核查的树木与碳数据；目标也没有变：可衡量、有用、能长久延续。",
       "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我始终乐意交流新的想法与合作。",
     ],
-  },
-  stats: {
-    title: "数字一览",
-    items: [
-      { value: COMMITS.total, label: "自 2022 年以来推送到 GitLab 和 GitHub 的提交次数" },
-      { value: "6", label: "共事过的团队所在的国家和地区：印度尼西亚、德国、乌干达、印度、中国香港和中国内地" },
-    ],
-    note: "自 2022 年 10 月我开始担任软件工程师起统计。提交次数自动从 GitLab 和 GitHub 更新。",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – 至今" },

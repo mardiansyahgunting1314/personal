@@ -5,9 +5,9 @@ import { RichText } from "./RichText";
 import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
-/** "Now" statement, the numbers behind it, and the products line */
+/** "Now" statement and the products line */
 export function Intro() {
-  const { lang, now, stats, organizations, productsLine } = useSite();
+  const { lang, now, organizations, productsLine } = useSite();
   const treeo = organizations[0];
   return (
     <section className="content-width section-gap">
@@ -27,21 +27,6 @@ export function Intro() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-16">
-        <div id="numbers">
-          <SectionHeader title={stats.title} id="numbers" />
-          {/* same ruled rows as the Skills list: figure on the left, what it counts on the right */}
-          <dl className="border-b border-line">
-            {stats.items.map((s) => (
-              <div key={s.label} className="grid grid-cols-[84px_1fr] items-baseline border-t border-line py-4">
-                <dt className="order-2 text-muted">{s.label}</dt>
-                <dd className="order-1 text-[26px] leading-none tabular-nums">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-[14px] text-muted">{stats.note}</p>
-        </div>
-      </Reveal>
 
       <Reveal className="mt-16">
         <p className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">

@@ -1,4 +1,4 @@
-import { COMMITS, CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -212,14 +212,6 @@ export const en: Site = {
       "I joined TREEO in 2023 on the data side: cleaning plot data, setting up GPS devices and training field teams. That grew into customer success and data validation, then into delivering carbon projects for clients, and since 2026 into product and code. The domain has stayed the same throughout — tree and carbon data that holds up when someone checks it — and so has the aim: something measurable, useful, and built to last.",
       "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
     ],
-  },
-  stats: {
-    title: "In numbers",
-    items: [
-      { value: COMMITS.total, label: "commits pushed to GitLab and GitHub since 2022" },
-      { value: "6", label: "countries and regions on the teams I have worked with: Indonesia, Germany, Uganda, India, Hong Kong and China" },
-    ],
-    note: "Counted from October 2022, when I started as a Software Engineer. Commits update automatically from GitLab and GitHub.",
   },
   organizations: organizations({
     "treeo-indonesia": { name: "TREEO Indonesia", note: "2026 – now" },

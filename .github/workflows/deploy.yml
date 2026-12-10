@@ -3,9 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # once a day (04:17 in Jakarta), so the commit count under "In numbers" stays current
-  schedule:
-    - cron: "17 21 * * *"
   workflow_dispatch:
 
 jobs:
@@ -25,11 +22,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      # refreshes content/commits.json; a source that fails keeps its committed value
-      - run: npm run commits
-        env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3

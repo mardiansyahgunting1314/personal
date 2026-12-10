@@ -30,7 +30,6 @@ export type Experience = { slug: string; role: string; company: string; org?: st
 /** A field photo in the gallery and on the map; `thumb` is a small square for map pins. */
 export type Artifact = { title: string; kind: string; caption: string; place: Place; thumb: string; visual: Visual; ratio: number };
 /** Counts from the work calendar and Git history; `note` says where they come from and the period. */
-export type Stats = { title: string; items: { value: string; label: string }[]; note: string };
 /** A short field-to-report story: numbered steps whose text may link to project sheets. */
 export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[] }[]; outcome: string };
 
@@ -75,7 +74,6 @@ export type Site = {
   status: { label: string; note: string };
   hero: Seg[];
   now: { lead: string; company: string; rest: string; about: string[] };
-  stats: Stats;
   organizations: Organization[];
   productsLine: Seg[];
   projects: Project[];
