@@ -273,6 +273,17 @@ export const id: Site = {
         ],
         captions: ["Identifikasi spesies dan kesehatan pohon, langsung di lapangan.", "Pengukuran DBH dan pemetaan lahan dengan GPS walk."],
       },
+      "minimal-launcher": {
+        title: "Minimal Launcher",
+        kind: "Aplikasi Android · Java",
+        summary:
+          "Layar utama Android yang tenang, dibuat untuk membantu mengurangi kecanduan HP. Home hanya menampilkan tanggal, jam, kalender, screen time, dan beberapa aplikasi pilihan, jadi tidak ada yang bisa di-scroll dan lebih sedikit alasan untuk membuka HP. Screen time per hari atau per minggu membuat pemakaian berlebih terlihat: aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive.",
+        body: [
+          "Geser ke atas dan keyboard langsung terbuka: ketik beberapa huruf untuk membuka aplikasi, tanpa menjelajahi ikon. Berjalan di HP dan tablet, tanpa iklan, tanpa pelacakan, dan tanpa izin internet.",
+          "Ditulis dengan Java murni di Android SDK, dibangun tanpa Gradle lewat skrip shell singkat, sekitar 40 KB. Screen time dihitung dari catatan pemakaian sistem, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari perangkat.",
+        ],
+        captions: ["Home: jam, kalender minggu ini, dan screen time per hari atau per minggu.", "Menu, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan."],
+      },
       "ops-toolkit": {
         title: "Alat Otomatisasi Kantor",
         kind: "Alat Python",

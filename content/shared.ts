@@ -101,6 +101,9 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
 
 export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
 
+/** Screenshots of Minimal Launcher, taken on the Android emulator. */
+const launcherShot = (name: string) => ({ kind: "image" as const, src: asset(`/images/projects/minimal-launcher/${name}.webp`), alt: "" });
+
 /** Work for TREEO first, then personal projects. */
 const PROJECTS = [
   { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: { kind: "dmrv" }, gallery: [{ kind: "dmrv" }, { kind: "gpswalk" }, { kind: "plotmap" }], website: "https://treeo.id/app" },
@@ -108,6 +111,7 @@ const PROJECTS = [
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyahgunting168/tree-monitoring" },
+  { slug: "minimal-launcher", tags: ["Java", "Android SDK", "UsageStatsManager", "No Gradle", "GitHub Actions"], cover: launcherShot("cover"), gallery: [launcherShot("cover"), launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
   { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },

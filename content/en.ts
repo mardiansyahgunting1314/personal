@@ -273,6 +273,17 @@ export const en: Site = {
         ],
         captions: ["Species identification and tree health, right in the field.", "DBH measurements and GPS-walk land mapping."],
       },
+      "minimal-launcher": {
+        title: "Minimal Launcher",
+        kind: "Android app · Java",
+        summary:
+          "A calm Android home screen built to help people cut down on phone addiction. Home shows only the date, a clock, a calendar, screen time and a few chosen apps, so there is nothing to scroll and fewer reasons to pick the phone up. Screen time, per day or per week, makes heavy use visible: apps used an hour or more a day are tagged Heavy, two hours or more Addictive.",
+        body: [
+          "Swipe up and the keyboard is already open: type a few letters to start an app instead of browsing icons. Works on phones and tablets, with no ads, no tracking and no internet permission.",
+          "Plain Java on the Android SDK, built without Gradle in a short shell script, about 40 KB. Screen time is counted from the system's usage events, the same source as Digital Wellbeing, and never leaves the device.",
+        ],
+        captions: ["Home: clock, this week's calendar and screen time by day or by week.", "Menus, settings and the app list with the keyboard already open.", "On a tablet: the whole month beside screen time and the pinned apps."],
+      },
       "ops-toolkit": {
         title: "Office Automation Toolkit",
         kind: "Python tools",
