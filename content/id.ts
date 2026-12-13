@@ -367,7 +367,7 @@ export const id: Site = {
         body: ["Kerja lapangan dan validasi data berarti berjam-jam di depan layar, dan saya sadar betapa mudahnya HP menghabiskan waktu di sela-selanya. Karena itu saya membuat ", { text: "Minimal Launcher", project: "minimal-launcher" }, ", layar utama Android berwarna hitam yang tenang, tanpa feed atau badge: hanya jam, kalender, dan screen time hari ini atau minggu ini, sehingga pemakaian terlihat sebelum membuka apa pun, dengan beberapa aplikasi penting saja di Home. Saya membuatnya untuk mengurangi kebiasaan main HP saya sendiri, dan membantu orang lain melakukan hal yang sama."],
       },
     ],
-    outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
+    outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]] — mitra mendapat dukungan langsung di lapangan, tim mendapat data yang bisa diandalkan tanpa merapikan manual, dan waktu di depan layar dipakai dengan lebih sadar.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,

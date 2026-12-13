@@ -367,7 +367,7 @@ export const en: Site = {
         body: ["Field work and data validation mean long hours on screens, and I noticed how easily a phone eats the time in between. So I built ", { text: "Minimal Launcher", project: "minimal-launcher" }, ", a calm black Android home screen with no feeds or badges: it shows the clock, a calendar and the day's or week's screen time, so you see your use before you open anything, and keeps only a few essential apps on Home. I made it to cut down my own phone habit, and to help others do the same."],
       },
     ],
-    outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
+    outcome: "The result: [[technology that works for people, not the other way round]] — partners get support on the ground, the team gets data it can rely on without the manual clean-up, and time on screens is spent with more intent.",
   },
   artifacts: toArtifacts(exps),
   contact: CONTACT,
