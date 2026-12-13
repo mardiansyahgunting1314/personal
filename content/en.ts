@@ -362,6 +362,10 @@ export const en: Site = {
         title: "Into the report",
         body: ["The repetitive clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
       },
+      {
+        title: "Away from the screen",
+        body: ["Field work and data validation mean long hours on screens, and I noticed how easily a phone eats the time in between. So I built ", { text: "Minimal Launcher", project: "minimal-launcher" }, ", a calm black Android home screen with no feeds or badges: it shows the clock, a calendar and the day's or week's screen time, so you see your use before you open anything, and keeps only a few essential apps on Home. I made it to cut down my own phone habit, and to help others do the same."],
+      },
     ],
     outcome: "The result: [[less manual work between the field and the report]] — partners get support on the ground, and the team gets data it can rely on.",
   },

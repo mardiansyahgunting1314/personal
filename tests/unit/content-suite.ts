@@ -88,10 +88,10 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(akar.cta?.href).toBe("https://treeo.id/app");
     });
 
-    test("case study: three steps that link to projects, one highlighted outcome", () => {
-      expect(site.caseStudy.steps).toHaveLength(3);
+    test("case study: four steps that link to projects, one highlighted outcome", () => {
+      expect(site.caseStudy.steps).toHaveLength(4);
       const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["tree-monitoring", "akar-dmrv", "workflow-automation", "ops-toolkit"]);
+      expect(linked).toEqual(["tree-monitoring", "akar-dmrv", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
       for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }

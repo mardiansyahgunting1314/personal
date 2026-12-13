@@ -362,6 +362,10 @@ export const id: Site = {
         title: "Menjadi laporan",
         body: ["Pekerjaan merapikan data yang berulang saya pindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan merapikan format file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya membuat tautan TREEO Cloud dari ID plot."],
       },
+      {
+        title: "Di luar layar",
+        body: ["Kerja lapangan dan validasi data berarti berjam-jam di depan layar, dan saya sadar betapa mudahnya HP menghabiskan waktu di sela-selanya. Karena itu saya membuat ", { text: "Minimal Launcher", project: "minimal-launcher" }, ", layar utama Android berwarna hitam yang tenang, tanpa feed atau badge: hanya jam, kalender, dan screen time hari ini atau minggu ini, sehingga pemakaian terlihat sebelum membuka apa pun, dengan beberapa aplikasi penting saja di Home. Saya membuatnya untuk mengurangi kebiasaan main HP saya sendiri, dan membantu orang lain melakukan hal yang sama."],
+      },
     ],
     outcome: "Hasilnya: [[lebih sedikit pekerjaan manual antara lapangan dan laporan]] — mitra mendapat dukungan langsung di lapangan, dan tim mendapat data yang bisa diandalkan.",
   },
