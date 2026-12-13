@@ -7,6 +7,7 @@ import { hashFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
 import { IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
+import { RichText } from "./RichText";
 import { useModal } from "./useModal";
 import { Visual } from "./visuals/Visual";
 
@@ -179,7 +180,7 @@ function ProjectSheet({ slug }: { slug: string }) {
         <p className="mt-8">{p.summary}</p>
         {p.body.map((b, i) => (
           <p key={i} className="mt-4 text-muted">
-            {b}
+            {typeof b === "string" ? b : <RichText segs={b} />}
           </p>
         ))}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>

@@ -55,23 +55,16 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "akar-dmrv", "treeo-website", "workflow-automation", "clino-converter", "tree-monitoring", "minimal-launcher", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
+        "akar-dmrv", "treeo-website", "workflow-automation", "clino-converter", "minimal-launcher", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
       ]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
       expect(title("treeo-website")).toBe(J["projects.1.title"]);
-      expect(title("tree-monitoring")).toBe(J["projects.5.title"]);
       expect(title("cad-converter")).toBe(J["projects.4.title"]);
       expect(title("akar-dmrv")).toBe("AKAR dMRV");
       expect(title("audio-transkript")).toBe("Audio Transkript");
       expect(title("clino-converter")).toBe("Clino-Converter");
       site.projects.forEach((p) => expect(p.gallery.length, p.slug).toBeGreaterThan(0));
-    });
-
-    test("tree monitoring keeps its own summary and says it is a prototype", () => {
-      const tm = site.projects.find((p) => p.slug === "tree-monitoring")!;
-      expect(tm.summary).toBe(J["projects.5.desc"]);
-      expect(tm.body).toHaveLength(1);
     });
 
     test("every field photo has its own caption, used as alt text", () => {
@@ -91,7 +84,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: four steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(4);
       const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["tree-monitoring", "akar-dmrv", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
+      expect(linked).toEqual(["akar-dmrv", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
       for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }

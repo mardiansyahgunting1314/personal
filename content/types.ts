@@ -19,7 +19,8 @@ export type Project = {
   portrait?: boolean;
   cover: Visual;
   summary: string;
-  body: string[];
+  /** Paragraphs; a Seg[] paragraph may carry links. */
+  body: (string | Seg[])[];
   tags: string[];
   cta?: { label: string; href: string };
   gallery: { visual: Visual; caption: string }[];

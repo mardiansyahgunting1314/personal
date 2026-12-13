@@ -22,6 +22,12 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <img src={v.src} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
     case "screen":
       return <Screen bare={bare} src={v.src} alt={v.alt} />;
+    case "iphone":
+      return <IPhone bare={bare} src={v.src} alt={v.alt} bar={v.bar} />;
+    case "ipad":
+      return <IPad bare={bare} src={v.src} alt={v.alt} />;
+    case "laptop":
+      return <Laptop bare={bare} src={v.src} alt={v.alt} app={v.app} />;
     case "phone":
       return <Phone bare={bare} label={v.label} />;
     case "browser":
@@ -91,6 +97,148 @@ function Screen({ bare, src, alt }: { bare: boolean; src: string; alt: string })
         <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: "6cqh" }} />
       </div>
     </Stage>
+  );
+}
+
+/* ───────────── iPhone: real screenshot under a drawn iOS status bar ───────────── */
+
+/** Screenshots are 612 × 1314 once their own status bar is cropped; the drawn bar adds 6.3% on top. */
+const IPHONE_SCREEN = "612 / 1402";
+
+function IPhone({ bare, src, alt, bar = "#ffffff" }: { bare: boolean; src: string; alt: string; bar?: string }) {
+  return (
+    <Stage bare={bare}>
+      <div style={{ position: "relative", height: "88cqh", padding: "0.5cqh", borderRadius: "6.6cqh", background: "linear-gradient(135deg, #8d8f93, #3b3c3f 30%, #6c6e72 60%, #2f3033)", boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)" }}>
+        {/* side buttons: action + volume on the left, power on the right */}
+        {[
+          { left: "-0.35cqh", top: "16%", h: "4%" },
+          { left: "-0.35cqh", top: "24%", h: "7.5%" },
+          { left: "-0.35cqh", top: "33%", h: "7.5%" },
+          { right: "-0.35cqh", top: "27%", h: "11%" },
+        ].map(({ h, ...pos }, i) => (
+          <i key={i} style={{ position: "absolute", ...pos, width: "0.55cqh", height: h, borderRadius: 99, background: "#4a4b4e" }} />
+        ))}
+        <div style={{ height: "100%", padding: "0.9cqh", borderRadius: "6.1cqh", background: "#050505" }}>
+          <div style={{ position: "relative", height: "100%", aspectRatio: IPHONE_SCREEN, overflow: "hidden", borderRadius: "5.3cqh", background: bar, containerType: "size", fontFamily: SYSTEM_FONT }}>
+            <div style={{ position: "relative", height: "6.3%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9cqw 0 11cqw", color: "#111", fontSize: "4.1cqw", fontWeight: 600 }}>
+              <span>9:41</span>
+              <i style={{ position: "absolute", left: "50%", top: "22%", translate: "-50% 0", width: "30cqw", height: "8.6cqw", borderRadius: 99, background: "#050505" }} />
+              <span style={{ display: "flex", alignItems: "center", gap: "1.4cqw" }}>
+                <span style={{ display: "flex", alignItems: "flex-end", gap: "0.5cqw", height: "2.8cqw" }}>
+                  {[35, 55, 78, 100].map((h) => (
+                    <i key={h} style={{ width: "0.9cqw", height: `${h}%`, borderRadius: 1, background: "#111" }} />
+                  ))}
+                </span>
+                <svg viewBox="0 0 16 12" style={{ width: "4cqw" }} aria-hidden>
+                  <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0Zm-4-4.1L2.5 5.9a7.8 7.8 0 0 1 11 0L12 7.4a5.7 5.7 0 0 0-8 0ZM.6 4 0 3.4a11.3 11.3 0 0 1 16 0l-.6.6-.9.9a10 10 0 0 0-13 0Z" fill="#111" />
+                </svg>
+                <span style={{ position: "relative", width: "6cqw", height: "2.9cqw", borderRadius: "0.9cqw", border: "0.25cqw solid rgb(17 17 17 / .45)", padding: "0.3cqw" }}>
+                  <i style={{ display: "block", width: "70%", height: "100%", borderRadius: "0.4cqw", background: "#111" }} />
+                </span>
+              </span>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "93.7%", objectFit: "cover", objectPosition: "top" }} />
+            <i style={{ position: "absolute", bottom: "0.8%", left: "50%", translate: "-50% 0", width: "36cqw", height: "1.3cqw", borderRadius: 99, background: "rgb(0 0 0 / .75)" }} />
+          </div>
+        </div>
+      </div>
+    </Stage>
+  );
+}
+
+/* ───────────── iPad: real landscape web screenshot ───────────── */
+
+/** Screen 1180 × 820 plus a 2.4% bezel on every side (padding % is of the width). */
+const IPAD_W = "min(88cqw, calc(86cqh * 1.409))";
+
+function IPad({ bare, src, alt }: { bare: boolean; src: string; alt: string }) {
+  return (
+    <Stage bare={bare}>
+      <div style={{ position: "relative", width: IPAD_W, padding: "0.35cqmin", borderRadius: "3.6cqmin", background: "linear-gradient(135deg, #e3e4e6, #a9abaf 40%, #d6d7d9 70%, #9fa1a5)", boxShadow: "0 3cqmin 8cqmin -2cqmin rgb(0 0 0 / .32)" }}>
+        {/* top button and volume keys */}
+        <i style={{ position: "absolute", top: "-0.35cqmin", left: "8%", width: "7%", height: "0.5cqmin", borderRadius: 99, background: "#a9abaf" }} />
+        <i style={{ position: "absolute", right: "-0.35cqmin", top: "10%", width: "0.5cqmin", height: "9%", borderRadius: 99, background: "#a9abaf" }} />
+        <div style={{ position: "relative", padding: "2.4%", borderRadius: "3.3cqmin", background: "#0b0b0b" }}>
+          {/* front camera on the long edge, as on current iPads */}
+          <i style={{ position: "absolute", top: "1%", left: "50%", translate: "-50% 0", width: "0.9%", aspectRatio: "1", borderRadius: 99, background: "radial-gradient(circle at 35% 35%, #2c3a4a, #0e0e10 60%)" }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "1180 / 820", objectFit: "cover", objectPosition: "top", borderRadius: "1.2cqmin" }} />
+        </div>
+      </div>
+    </Stage>
+  );
+}
+
+/* ───────────── laptop: real app screenshot as a window on a desktop, inside a MacBook ───────────── */
+
+const LAPTOP_W = "min(90cqw, calc(84cqh * 1.62))";
+const SYSTEM_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+/** Generic dock tiles around the app's own icon: plain shapes, no real app icons. */
+const DOCK = ["linear-gradient(#6ec3ff,#1e88e5)", "linear-gradient(#ffffff,#e9e9e7)", "linear-gradient(#7ee08a,#2fb344)", "linear-gradient(#ffe27a,#f5b82e)", "app", "linear-gradient(#c7b8ff,#7a5cf0)", "linear-gradient(#bdbdbd,#7d7d7d)"];
+
+function Laptop({ bare, src, alt, app }: { bare: boolean; src: string; alt: string; app: { name: string; title: string; icon: string } }) {
+  return (
+    <Stage bare={bare}>
+      {/* lid 88% of the width with a 16:10 screen, then the thin base; fits both card and sheet */}
+      <div style={{ width: LAPTOP_W, display: "flex", flexDirection: "column", alignItems: "center", filter: "drop-shadow(0 3cqmin 4cqmin rgb(0 0 0 / .22))" }}>
+        <div style={{ position: "relative", width: "88%", background: "#141414", padding: "1.6% 1.6% 2.4%", borderRadius: "3.2cqmin 3.2cqmin 0 0", boxShadow: "inset 0 0 0 0.25cqmin #3a3a3a" }}>
+          <i style={{ position: "absolute", top: 0, left: "50%", translate: "-50% 0", width: "9%", height: "1.8%", minHeight: 3, borderRadius: "0 0 0.8cqmin 0.8cqmin", background: "#141414", zIndex: 2 }} />
+          <Desktop src={src} alt={alt} app={app} />
+        </div>
+        <div style={{ position: "relative", width: "100%", height: `calc(${LAPTOP_W} * 0.035)`, background: "linear-gradient(#e4e4e2, #c9c9c6 55%, #a9a9a6)", borderRadius: "0 0 3cqmin 3cqmin / 0 0 100% 100%" }}>
+          <i style={{ position: "absolute", top: 0, left: "50%", translate: "-50% 0", width: "15%", height: "45%", borderRadius: "0 0 1.2cqmin 1.2cqmin", background: "linear-gradient(#bdbdba, #d6d6d3)" }} />
+        </div>
+      </div>
+    </Stage>
+  );
+}
+
+/** The 16:10 screen: wallpaper, menu bar, the app window and a dock. Units are relative to the screen. */
+function Desktop({ src, alt, app }: { src: string; alt: string; app: { name: string; title: string; icon: string } }) {
+  return (
+    <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", containerType: "size", overflow: "hidden", borderRadius: "0.6cqmin", fontFamily: SYSTEM_FONT, background: "radial-gradient(120% 90% at 20% 0%, #e6f2e4, transparent 60%), linear-gradient(160deg, #cfe6d6, #8fbfa6 45%, #3f7a72)" }}>
+      {/* menu bar */}
+      <div style={{ position: "absolute", inset: "0 0 auto", height: "4cqh", display: "flex", alignItems: "center", gap: "2.2cqw", padding: "0 2cqw", fontSize: "2.2cqh", color: "#1d1d1f", background: "rgb(255 255 255 / .55)", backdropFilter: "blur(8px)" }}>
+        <b style={{ fontWeight: 700 }}>{app.name}</b>
+        {["File", "Edit", "View", "Window", "Help"].map((m) => (
+          <span key={m}>{m}</span>
+        ))}
+        <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "1.6cqw" }}>
+          <i style={{ width: "3.4cqh", height: "1.6cqh", borderRadius: "0.5cqh", border: "0.25cqh solid #1d1d1f", background: "linear-gradient(90deg,#1d1d1f 70%,transparent 70%)", backgroundClip: "content-box", padding: "0.2cqh" }} />
+          <span>9:41</span>
+        </span>
+      </div>
+      {/* app window */}
+      <div style={{ position: "absolute", top: "6.5cqh", left: "11cqw", width: "78cqw", borderRadius: "1.4cqh", overflow: "hidden", background: "#fff", boxShadow: "0 0 0 0.15cqh rgb(0 0 0 / .12), 0 2.5cqh 6cqh -1cqh rgb(0 0 0 / .4)" }}>
+        <div style={{ position: "relative", height: "4.4cqh", display: "flex", alignItems: "center", gap: "0.8cqw", padding: "0 1.2cqw", background: "linear-gradient(#f6f6f4, #ececea)", borderBottom: "0.15cqh solid #d9d9d6" }}>
+          {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
+            <i key={c} style={{ width: "1.6cqh", height: "1.6cqh", borderRadius: 99, background: c, boxShadow: "inset 0 0 0 0.1cqh rgb(0 0 0 / .12)" }} />
+          ))}
+          <span style={{ position: "absolute", left: "50%", translate: "-50% 0", display: "flex", alignItems: "center", gap: "0.6cqw", fontSize: "1.9cqh", fontWeight: 600, color: "#4a4a48", whiteSpace: "nowrap" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={app.icon} alt="" style={{ width: "2.2cqh", height: "2.2cqh" }} />
+            {app.title}
+          </span>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: "cover", objectPosition: "top" }} />
+      </div>
+      {/* dock */}
+      <div style={{ position: "absolute", bottom: "1.2cqh", left: "50%", translate: "-50% 0", display: "flex", alignItems: "flex-end", gap: "0.9cqh", padding: "0.9cqh", borderRadius: "2.2cqh", background: "rgb(255 255 255 / .38)", backdropFilter: "blur(10px)", boxShadow: "inset 0 0 0 0.15cqh rgb(255 255 255 / .5)" }}>
+        {DOCK.map((d, i) =>
+          d === "app" ? (
+            <span key={i} style={{ position: "relative", display: "block" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={app.icon} alt="" style={{ display: "block", width: "6.4cqh", height: "6.4cqh" }} />
+              <i style={{ position: "absolute", bottom: "-0.7cqh", left: "50%", translate: "-50% 0", width: "0.6cqh", height: "0.6cqh", borderRadius: 99, background: "#1d1d1f" }} />
+            </span>
+          ) : (
+            <i key={i} style={{ display: "block", width: "6.4cqh", height: "6.4cqh", borderRadius: "1.5cqh", background: d, boxShadow: "inset 0 0 0 0.12cqh rgb(0 0 0 / .08)" }} />
+          ),
+        )}
+      </div>
+    </div>
   );
 }
 

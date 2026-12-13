@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -210,12 +210,12 @@ export const zh: Site = {
         title: "AKAR dMRV",
         kind: "移动应用 · Flutter",
         summary:
-          "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。我同时参与两端的工作——与团队一起梳理需求，并亲自编写 Flutter 代码。",
+          "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。这款应用由我与团队共同打造：我参与梳理需求，并亲自编写 Flutter 代码。",
         body: [
           "2026 年 7 月至 11 月我负责的代码部分：232 次提交，涵盖应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
-          "源代码属于 TREEO Indonesia 且保密；此处展示的界面为简化示意图，并非实际截图。",
+          "源代码属于 TREEO Indonesia 且保密。此处界面依照真实应用；地图、仪表盘和个人资料使用示例数据，不显示真实地块或个人信息。",
         ],
-        captions: ["碳地块一目了然：哪些已测量，哪些仍待核查。", "土地测绘：沿边界走一圈，应用即可记录地块。", "地块地图，边界已按 EUDR 要求核对。"],
+        captions: ["首页：当前项目、我的任务以及各个模块，从 EUDR Readiness 到 Tree Monitoring。", "卫星影像地图：地块、地块或生产者搜索，以及 GPS 精度。", "仪表盘在手机上直接统计，无需信号：仍在手机上的数据、已发送的数据以及每日记录。", "个人资料：切换语言、发送待传数据并查看应用版本。"],
       },
       "workflow-automation": {
         title: "工作流自动化",
@@ -231,7 +231,18 @@ export const zh: Site = {
           "2026 年的重建采用 Next.js 与 Wagtail CMS：我负责 CMS 内容区块及其渲染器、网页动画和页脚——2026 年 6 月至 10 月，在前端与后端仓库共提交 489 次。",
           "此外，协助建设 AKAR 网站（treeo.id/app）。",
         ],
-        captions: ["更流畅、经过优化的动画。", "为手机打造的响应式布局。"],
+        captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。"],
+      },
+      "sam": {
+        title: "SAM — Simplified Agroforestry Model",
+        kind: "桌面应用 · Rust",
+        summary: "SAM 是一款帮助学生亲手探索农林复合经营的桌面应用。在一节课内，学生可以在 1 公顷地块上比较油棕、利比里亚咖啡和造林 30 年的情况，看到物种、立地和管理的选择如何影响收入、劳动力、成本和碳。应用为荷兰 Van Hall Larenstein 应用科学大学（VHL）打造。",
+        body: [
+          "应用使用 Rust 和 Tauri 构建，轻巧、快速，可在 macOS、Windows 和 Linux 上流畅运行。安装一次即可使用，无需注册，也无需联网，任何教室都能轻松使用。结果以 11 张清晰易读的 KPI 图表呈现，最多可并排比较三个情景，并可导出为 CSV 或 PNG。",
+          ["这款应用由我开发，并得到负责数据校准和模型科学依据的森林科学家 ", { text: "Hery Hanipan", href: HERY_HANIPAN }, " 的支持。"],
+          "SAM 是 TREEO Indonesia 的内部项目，源代码不公开。这里展示的界面来自开发中的版本。",
+        ],
+        captions: ["调整管理：物种以及种植密度、肥料和价格滑块，KPI 图表实时更新。", "查看 KPI：回本年份、累计收支、劳动力、碳储量和 11 张图表。", "将最多三个情景与基线对比。"],
       },
       "clino-converter": {
         title: "Clino-Converter",
@@ -239,16 +250,6 @@ export const zh: Site = {
         summary:
           "一款轻量级 Android 应用，用双角测高仪（clinometer）法测量树高：输入到树的水平距离和两个仰角，应用即可算出树高——无需爬树。专为 TREEO Indonesia 的环保志愿者打造，支持印尼语/英语，在低内存手机上也能流畅运行。",
         captions: ["双角测高法：一个距离，两个仰角。", "在现场输入数据，应用立即算出树高。"],
-      },
-      "tree-monitoring": {
-        title: "Tree Monitoring",
-        kind: "Android 应用",
-        summary:
-          "开发双语（印尼语/英语）原生 Android 应用，帮助农民和田间技术人员识别植物物种、评估树木健康、记录胸径（DBH）测量，并通过 GPS 步测进行土地测绘。",
-        body: [
-          "目前处于 UI 原型阶段，后端集成另行开发。",
-        ],
-        captions: ["在田间直接识别物种、评估树木健康。", "胸径（DBH）测量与 GPS 步测土地测绘。"],
       },
       "minimal-launcher": {
         title: "Minimal Launcher",
@@ -328,7 +329,7 @@ export const zh: Site = {
     steps: [
       {
         title: "在田间",
-        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住：GPS 定位缓慢、地块需要合并、测量数据对不上。我为农民和田间技术人员开发了 ", { text: "Tree Monitoring", project: "tree-monitoring" }, "，一款双语 Android 应用，可在树木所在的现场识别物种、评估树木健康、记录胸径（DBH），并通过 GPS 步测进行土地测绘。在 ", { text: "AKAR dMRV", project: "akar-dmrv" }, " 中，我编写现场团队完成同类工作所用的功能：GPS 步测土地测绘和地块地图。"],
+        body: ["我前往合作伙伴的现场，培训他们使用 TREEO 应用，并亲眼看到工作在哪里卡住：GPS 定位缓慢、地块需要合并、测量数据对不上。在 ", { text: "AKAR dMRV", project: "akar-dmrv" }, " 中，我编写现场团队完成同类工作所用的功能：GPS 步测土地测绘和地块地图。"],
       },
       {
         title: "在平台上",

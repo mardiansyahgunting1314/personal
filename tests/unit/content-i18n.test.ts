@@ -24,7 +24,7 @@ describe.each(["id", "zh"] as const)("%s mirrors English structure", (lang) => {
   test("same organisations, projects, experience and photos", () => {
     expect(site.organizations.map((o) => [o.slug, o.href, o.logo])).toEqual(en.organizations.map((o) => [o.slug, o.href, o.logo]));
     // screenshot alt text is translated, so compare covers without it
-    const cover = (v: Visual) => (v.kind === "image" || v.kind === "screen" ? { ...v, alt: undefined } : v);
+    const cover = (v: Visual) => ("src" in v ? { ...v, alt: undefined } : v);
     expect(site.projects.map((p) => [p.slug, p.cta?.href, p.tags, cover(p.cover)])).toEqual(en.projects.map((p) => [p.slug, p.cta?.href, p.tags, cover(p.cover)]));
     expect(site.experience.map((e) => [e.slug, e.org, e.logo, e.photos.map((p) => p.src)])).toEqual(
       en.experience.map((e) => [e.slug, e.org, e.logo, e.photos.map((p) => p.src)]),

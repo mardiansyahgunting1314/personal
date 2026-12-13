@@ -9,6 +9,7 @@ const prepare = (site: Site): Site => ({
   ...site,
   hero: presegment(site.hero),
   productsLine: presegment(site.productsLine),
+  projects: site.projects.map((p) => ({ ...p, body: p.body.map((b) => (typeof b === "string" ? b : presegment(b))) })),
   caseStudy: { ...site.caseStudy, steps: site.caseStudy.steps.map((s) => ({ ...s, body: presegment(s.body) })) },
 });
 

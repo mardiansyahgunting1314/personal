@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -231,12 +231,12 @@ export const en: Site = {
         title: "AKAR dMRV",
         kind: "Mobile app · Flutter",
         summary:
-          "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I work on both sides of it — shaping the backlog with the team, and writing the Flutter code myself.",
+          "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I built this app together with the team: I help shape the backlog, and I write the Flutter code myself.",
         body: [
           "My part of the code, July–November 2026: 232 commits covering app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
-          "The source code is confidential and belongs to TREEO Indonesia; the screens shown here are simplified drawings, not screenshots.",
+          "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app; the map, dashboard and profile are filled with sample data so no real plots or personal details are shown.",
         ],
-        captions: ["Carbon plots at a glance: what is measured, and what still needs verifying.", "Land plotting: walk the boundary and the app records the plot.", "The plot map, with boundaries checked for EUDR."],
+        captions: ["Home: the active project, my tasks, and the modules, from EUDR Readiness to Tree Monitoring.", "Map with satellite imagery: plots, a search for plots or producers, and the GPS accuracy.", "Dashboard, counted on the phone with no signal needed: what is still on the phone, what was sent, and records per day.", "Profile: switch language, send waiting data, and check the app version."],
       },
       "workflow-automation": {
         title: "Workflow Automation",
@@ -254,7 +254,19 @@ export const en: Site = {
           "The 2026 rebuild runs on Next.js with a Wagtail CMS: I worked on the CMS content blocks and their renderer, the web animations and the footer — 489 commits across the frontend and backend repositories, June–October 2026.",
           "Also helped with the AKAR website (treeo.id/app).",
         ],
-        captions: ["Smoother, optimised animations.", "A responsive layout built for phones."],
+        captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through."],
+      },
+      "sam": {
+        title: "SAM — Simplified Agroforestry Model",
+        kind: "Desktop app · Rust",
+        summary:
+          "SAM is a desktop app that helps students explore agroforestry hands-on. In a single class, they can compare oil palm, Liberica coffee and reforestation on a 1 ha plot over 30 years, and see how choices of species, site and management shape income, labour, costs and carbon. It is built for Van Hall Larenstein University of Applied Sciences (VHL) in the Netherlands.",
+        body: [
+          "The app is built with Rust and Tauri, so it is light, fast and runs smoothly on macOS, Windows and Linux. Install it once and it is ready to use: no sign-up and no internet connection needed, which makes it easy to use in any classroom. Results come as 11 easy-to-read KPI charts, up to three scenarios can be compared side by side, and everything can be exported to CSV or PNG.",
+          ["I developed this app with the support of ", { text: "Hery Hanipan", href: HERY_HANIPAN }, ", a forest scientist who leads the data calibration and the science behind the model."],
+          "SAM is an internal TREEO Indonesia project, so its source code is not public. The screens shown here come from the version in development.",
+        ],
+        captions: ["Adjust management: species and sliders for planting density, fertiliser and prices, with the KPI charts updating live.", "View KPIs: break-even year, cumulative balance, labour, carbon stock and 11 charts.", "Compare up to three scenarios against a baseline."],
       },
       "clino-converter": {
         title: "Clino-Converter",
@@ -262,16 +274,6 @@ export const en: Site = {
         summary:
           "A lightweight Android app that measures tree height with the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry — no climbing needed. Built for TREEO Indonesia's environmental volunteers, bilingual (ID/EN) and light enough for low-RAM phones.",
         captions: ["The two-angle clinometer method: one distance, two sighting angles.", "Enter the numbers in the field and the app works out the height."],
-      },
-      "tree-monitoring": {
-        title: "Tree Monitoring",
-        kind: "Android app",
-        summary:
-          "Built a bilingual (ID/EN) native Android app for farmers and field officers. Facilitates plant species identification, tree health assessment, DBH measurement recording, and GPS-walk land mapping.",
-        body: [
-          "Currently at the UI-prototype stage; backend integration is handled separately.",
-        ],
-        captions: ["Species identification and tree health, right in the field.", "DBH measurements and GPS-walk land mapping."],
       },
       "minimal-launcher": {
         title: "Minimal Launcher",
@@ -352,7 +354,7 @@ export const en: Site = {
     steps: [
       {
         title: "In the field",
-        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. For farmers and field officers I built ", { text: "Tree Monitoring", project: "tree-monitoring" }, ", a bilingual Android app for identifying species, assessing tree health, recording DBH and mapping land by GPS walk, right where the trees are. In ", { text: "AKAR dMRV", project: "akar-dmrv" }, " I write the features field teams use for the same job: land plotting by GPS walk and the plot map."],
+        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. In ", { text: "AKAR dMRV", project: "akar-dmrv" }, " I write the features field teams use for the same job: land plotting by GPS walk and the plot map."],
       },
       {
         title: "On the platform",

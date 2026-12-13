@@ -5,7 +5,7 @@
 import { asset } from "@/lib/asset";
 import photoManifest from "./photos.json";
 import { PHOTO_PLACES, type PlaceKey } from "./places";
-import type { Artifact, Experience, Lang, Organization, Photo, Project, SkillRow } from "./types";
+import type { Artifact, Experience, Lang, Organization, Photo, Project, Seg, SkillRow } from "./types";
 import type { Visual } from "./visual";
 
 export const ORGS = [
@@ -99,19 +99,37 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
   );
 }
 
+/** Forest scientist who calibrates SAM's data. */
+export const HERY_HANIPAN = "https://www.linkedin.com/in/hery-hanipan/";
+
 export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
 
 /** Screenshots of Minimal Launcher, taken on the Android emulator. */
 const launcherShot = (name: string) => ({ kind: "image" as const, src: asset(`/images/projects/minimal-launcher/${name}.webp`), alt: "" });
 const launcherHome = { kind: "screen" as const, src: asset("/images/projects/minimal-launcher/home.webp"), alt: "" };
+/** Real AKAR dMRV screenshots (Android, status bar cropped), shown in an iPhone frame. */
+const akarShot = (name: string, bar = "#f6fbf7") => ({ kind: "iphone" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar });
+const AKAR_HOME = akarShot("home");
+/** Real treeo.id screenshots at iPad landscape size, shown in an iPad frame. */
+const treeoShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/treeo-website/${name}.webp`), alt: "" });
+const TREEO_HERO = treeoShot("hero");
+
+/**
+ * Screens of SAM, an internal TREEO Indonesia desktop app, shown as a window on a MacBook.
+ * SAM is hidden for now: its images wait in drafts/projects/sam (outside public/, so the
+ * deploy does not ship them). To show it, move them back to public/images/projects/sam
+ * and drop `hidden` from its entry below.
+ */
+const SAM_APP = { name: "SAM", title: "SAM — Simplified Agroforestry Model", icon: asset("/images/projects/sam/icon.svg") };
+const samShot = (name: string) => ({ kind: "laptop" as const, src: asset(`/images/projects/sam/${name}.webp`), alt: "", app: SAM_APP });
 
 /** Work for TREEO first, then personal projects. */
 const PROJECTS = [
-  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: { kind: "dmrv" }, gallery: [{ kind: "dmrv" }, { kind: "gpswalk" }, { kind: "plotmap" }], website: "https://treeo.id/app" },
-  { slug: "treeo-website", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: { kind: "browser" }, gallery: [{ kind: "browser" }, { kind: "phone", label: "TREEO" }], website: "https://treeo.id" },
+  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")], website: "https://treeo.id/app" },
+  { slug: "treeo-website", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
+  { slug: "sam", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
-  { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyahgunting168/tree-monitoring" },
   { slug: "minimal-launcher", portrait: true, tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], cover: launcherHome, gallery: [launcherHome, launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
@@ -119,18 +137,18 @@ const PROJECTS = [
   { slug: "practice-test", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting168.github.io/practice-test/" },
 ] as const satisfies readonly {
   slug: string; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; github?: string; portrait?: boolean;
+  website?: string; github?: string; portrait?: boolean; hidden?: boolean;
 }[];
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
 /** Screenshots get their alt text from the translated title or caption. */
-const withAlt = (v: Visual, alt: string): Visual => (v.kind === "image" || v.kind === "screen" ? { ...v, alt } : v);
+const withAlt = (v: Visual, alt: string): Visual => ("src" in v ? { ...v, alt } : v);
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: string[]; captions: string[] }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[] }>,
   labels: { github: string; website: string },
 ): Project[] {
-  return PROJECTS.map((p) => {
+  return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
     const tr = t[p.slug];
     if (tr.captions.length !== p.gallery.length) throw new Error(`projects: ${p.slug} needs ${p.gallery.length} captions`);
     const cta = "website" in p ? { label: labels.website, href: p.website } : "github" in p ? { label: labels.github, href: p.github } : undefined;
@@ -151,7 +169,7 @@ export function projects(
 
 const SKILL_TAGS = [
   ["Product Ownership", "Backlog Refinement & Sprint Planning", "Roadmapping", "PRD & Prototyping", "Carbon MRV", "Carbon Methodology", "Allometry & Biomass", "DBH & Plot Validation", "EUDR Readiness", "GIS & Remote Sensing"],
-  ["Flutter", "Dart", "TypeScript", "Next.js", "Wagtail CMS", "Python", "Kotlin", "Java", "Android Development", "Android Studio", "Self-hosted Nextcloud", "Debugging & Troubleshooting", "Scripting & Automation", "Data Pipeline & Processing", "Database & Data Validation"],
+  ["Flutter", "Dart", "TypeScript", "Next.js", "Wagtail CMS", "Python", "Kotlin", "Java", "Rust", "Android Development", "Android Studio", "Self-hosted Nextcloud", "Debugging & Troubleshooting", "Scripting & Automation", "Data Pipeline & Processing", "Database & Data Validation"],
   ["Communication", "Client Onboarding", "Customer Relationship Management", "Field Visits & Feedback", "User Training & Documentation", "Tableau Dashboards", "Product & Process Improvement", "B2B Communication", "Technical Support"],
   ["Project Management", "Operations Management", "Partner Relationship Management", "Program Planning & Scheduling", "Stakeholder Coordination", "Data Quality & Reporting", "Time Management", "Team Leadership"],
   ["Field Research", "Data Collection & Processing", "Statistical Data Processing", "Data Management", "Agroforestry & Reforestation", "Safety Compliance", "Project Reporting"],

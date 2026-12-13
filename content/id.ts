@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -231,12 +231,12 @@ export const id: Site = {
         title: "AKAR dMRV",
         kind: "Aplikasi seluler · Flutter",
         summary:
-          "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya bekerja di kedua sisinya — ikut menyusun backlog bersama tim, dan menulis sendiri kode Flutter-nya.",
+          "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya membangun aplikasi ini bersama tim: ikut menyusun backlog, dan menulis sendiri kode Flutter-nya.",
         body: [
           "Bagian kode yang saya kerjakan, Juli–November 2026: 232 commit yang mencakup routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
-          "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia; tampilan di sini adalah gambar yang disederhanakan, bukan tangkapan layar.",
+          "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya; peta, dasbor, dan profil diisi data contoh sehingga tidak ada petak atau data pribadi yang sebenarnya.",
         ],
-        captions: ["Plot karbon sekilas pandang: apa yang sudah diukur dan apa yang masih perlu diverifikasi.", "Pemetaan lahan: berjalan mengelilingi batas, dan aplikasi merekam plotnya.", "Peta plot, dengan batas yang sudah diperiksa untuk EUDR."],
+        captions: ["Beranda: proyek aktif, tugas saya, dan modul-modul, dari EUDR Readiness hingga Tree Monitoring.", "Peta dengan citra satelit: petak, pencarian petak atau produsen, dan akurasi GPS.", "Dasbor yang dihitung langsung di HP tanpa perlu sinyal: data yang masih di HP, yang sudah terkirim, dan catatan per hari.", "Profil: ganti bahasa, kirim data yang menunggu, dan cek versi aplikasi."],
       },
       "workflow-automation": {
         title: "Otomatisasi Alur Kerja",
@@ -254,7 +254,19 @@ export const id: Site = {
           "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer — 489 commit di repositori frontend dan backend, Juni–Oktober 2026.",
           "Juga membantu website AKAR (treeo.id/app).",
         ],
-        captions: ["Animasi yang lebih halus dan teroptimasi.", "Tata letak responsif yang dirancang untuk ponsel."],
+        captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman."],
+      },
+      "sam": {
+        title: "SAM — Simplified Agroforestry Model",
+        kind: "Aplikasi desktop · Rust",
+        summary:
+          "SAM adalah aplikasi desktop yang membantu mahasiswa memahami agroforestri secara langsung. Dalam satu sesi kelas, mereka bisa membandingkan kelapa sawit, kopi Liberika, dan reforestasi di lahan 1 ha selama 30 tahun, lalu melihat bagaimana pilihan spesies, lokasi, dan pengelolaan memengaruhi pendapatan, tenaga kerja, biaya, dan karbon. Aplikasi ini dikembangkan untuk Van Hall Larenstein University of Applied Sciences (VHL) di Belanda.",
+        body: [
+          "Aplikasi ini dibangun dengan Rust dan Tauri, sehingga ringan, cepat, dan berjalan mulus di macOS, Windows, maupun Linux. Cukup dipasang sekali, lalu langsung siap digunakan tanpa perlu mendaftar dan tanpa koneksi internet, sehingga mudah dipakai di ruang kelas mana pun. Hasilnya tersaji dalam 11 grafik KPI yang mudah dibaca, hingga tiga skenario bisa dibandingkan berdampingan, dan semuanya dapat diekspor ke CSV atau PNG.",
+          ["Saya mengembangkan aplikasi ini dengan dukungan ", { text: "Hery Hanipan", href: HERY_HANIPAN }, ", forest scientist yang menangani kalibrasi data dan landasan ilmiah modelnya."],
+          "SAM merupakan proyek internal TREEO Indonesia, sehingga kode sumbernya tidak dipublikasikan. Tampilan di sini diambil dari versi yang sedang dikembangkan.",
+        ],
+        captions: ["Atur pengelolaan: spesies dan slider untuk kerapatan tanam, pupuk, dan harga, dengan grafik KPI yang langsung diperbarui.", "Lihat KPI: tahun balik modal, saldo kumulatif, tenaga kerja, stok karbon, dan 11 grafik.", "Bandingkan hingga tiga skenario terhadap baseline."],
       },
       "clino-converter": {
         title: "Clino-Converter",
@@ -262,16 +274,6 @@ export const id: Site = {
         summary:
           "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
         captions: ["Metode klinometer dua sudut: satu jarak, dua sudut bidik.", "Masukkan angkanya di lapangan, aplikasi langsung menghitung tingginya."],
-      },
-      "tree-monitoring": {
-        title: "Tree Monitoring",
-        kind: "Aplikasi Android",
-        summary:
-          "Mengembangkan aplikasi Android native dwibahasa (ID/EN) untuk membantu petani dan petugas lapangan. Memfasilitasi identifikasi spesies tanaman, penilaian kesehatan pohon, pencatatan pengukuran DBH, serta pemetaan lahan berbasis GPS walk.",
-        body: [
-          "Saat ini masih dalam tahap prototipe UI; integrasi backend ditangani terpisah.",
-        ],
-        captions: ["Identifikasi spesies dan kesehatan pohon, langsung di lapangan.", "Pengukuran DBH dan pemetaan lahan dengan GPS walk."],
       },
       "minimal-launcher": {
         title: "Minimal Launcher",
@@ -352,7 +354,7 @@ export const id: Site = {
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat: sinyal GPS yang lambat, plot yang perlu digabung, pengukuran yang tidak cocok. Untuk petani dan petugas lapangan, saya membuat ", { text: "Tree Monitoring", project: "tree-monitoring" }, ", aplikasi Android dwibahasa untuk mengidentifikasi spesies, menilai kesehatan pohon, mencatat DBH, dan memetakan lahan dengan GPS walk, langsung di tempat pohonnya berada. Di ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", saya menulis fitur yang dipakai tim lapangan untuk pekerjaan yang sama: pemetaan lahan dengan GPS walk dan peta plot."],
+        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat: sinyal GPS yang lambat, plot yang perlu digabung, pengukuran yang tidak cocok. Di ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", saya menulis fitur yang dipakai tim lapangan untuk pekerjaan yang sama: pemetaan lahan dengan GPS walk dan peta plot."],
       },
       {
         title: "Di platform",
