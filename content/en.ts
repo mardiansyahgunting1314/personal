@@ -277,12 +277,12 @@ export const en: Site = {
         title: "Minimal Launcher",
         kind: "Android app · Java",
         summary:
-          "A calm Android home screen built to help people cut down on phone addiction. Home shows only the date, a clock, a calendar, screen time and a few chosen apps, so there is nothing to scroll and fewer reasons to pick the phone up. Screen time, per day or per week, makes heavy use visible: apps used an hour or more a day are tagged Heavy, two hours or more Addictive.",
+          "I built this because I caught myself picking up my phone without meaning to, and closing apps an hour later. Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
         body: [
-          "Swipe up and the keyboard is already open: type a few letters to start an app instead of browsing icons. Works on phones and tablets, with no ads, no tracking and no internet permission.",
-          "Plain Java on the Android SDK, built without Gradle in a short shell script, about 40 KB. Screen time is counted from the system's usage events, the same source as Digital Wellbeing, and never leaves the device.",
+          "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
+          "Written in plain Java on the Android SDK and built without Gradle, about 40 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
         ],
-        captions: ["Home: clock, this week's calendar and screen time by day or by week.", "Menus, settings and the app list with the keyboard already open.", "On a tablet: the whole month beside screen time and the pinned apps."],
+        captions: ["Home: the time, this week's calendar, screen time by day or week, and a few apps.", "Long-press menus, settings and the app list with the keyboard already open.", "On a tablet: the whole month beside screen time and the pinned apps."],
       },
       "ops-toolkit": {
         title: "Office Automation Toolkit",
@@ -352,7 +352,7 @@ export const en: Site = {
     steps: [
       {
         title: "In the field",
-        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. For TREEO Indonesia's environmental volunteers I built ", { text: "Clino-Converter", project: "clino-converter" }, ", a light Android app that turns one distance and two clinometer angles into a tree height. In ", { text: "AKAR dMRV", project: "akar-dmrv" }, " I write the features field teams use for the same job: land plotting by GPS walk and the plot map."],
+        body: ["I visit partners on site, train them on the TREEO app and see where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. For farmers and field officers I built ", { text: "Tree Monitoring", project: "tree-monitoring" }, ", a bilingual Android app for identifying species, assessing tree health, recording DBH and mapping land by GPS walk, right where the trees are. In ", { text: "AKAR dMRV", project: "akar-dmrv" }, " I write the features field teams use for the same job: land plotting by GPS walk and the plot map."],
       },
       {
         title: "On the platform",

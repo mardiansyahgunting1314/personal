@@ -277,12 +277,12 @@ export const id: Site = {
         title: "Minimal Launcher",
         kind: "Aplikasi Android · Java",
         summary:
-          "Layar utama Android yang tenang, dibuat untuk membantu mengurangi kecanduan HP. Home hanya menampilkan tanggal, jam, kalender, screen time, dan beberapa aplikasi pilihan, jadi tidak ada yang bisa di-scroll dan lebih sedikit alasan untuk membuka HP. Screen time per hari atau per minggu membuat pemakaian berlebih terlihat: aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive.",
+          "Saya membuat ini karena sadar sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian. Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
         body: [
-          "Geser ke atas dan keyboard langsung terbuka: ketik beberapa huruf untuk membuka aplikasi, tanpa menjelajahi ikon. Berjalan di HP dan tablet, tanpa iklan, tanpa pelacakan, dan tanpa izin internet.",
-          "Ditulis dengan Java murni di Android SDK, dibangun tanpa Gradle lewat skrip shell singkat, sekitar 40 KB. Screen time dihitung dari catatan pemakaian sistem, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari perangkat.",
+          "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
+          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 40 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
         ],
-        captions: ["Home: jam, kalender minggu ini, dan screen time per hari atau per minggu.", "Menu, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan."],
+        captions: ["Home: jam, kalender minggu ini, screen time per hari atau per minggu, dan beberapa aplikasi.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan."],
       },
       "ops-toolkit": {
         title: "Alat Otomatisasi Kantor",
@@ -352,7 +352,7 @@ export const id: Site = {
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat: sinyal GPS yang lambat, plot yang perlu digabung, pengukuran yang tidak cocok. Untuk relawan lingkungan TREEO Indonesia, saya membuat ", { text: "Clino-Converter", project: "clino-converter" }, ", aplikasi Android ringan yang mengubah satu jarak dan dua sudut klinometer menjadi tinggi pohon. Di ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", saya menulis fitur yang dipakai tim lapangan untuk pekerjaan yang sama: pemetaan lahan dengan GPS walk dan peta plot."],
+        body: ["Saya mengunjungi mitra di lokasi, melatih mereka menggunakan aplikasi TREEO, dan melihat langsung di mana pekerjaan tersendat: sinyal GPS yang lambat, plot yang perlu digabung, pengukuran yang tidak cocok. Untuk petani dan petugas lapangan, saya membuat ", { text: "Tree Monitoring", project: "tree-monitoring" }, ", aplikasi Android dwibahasa untuk mengidentifikasi spesies, menilai kesehatan pohon, mencatat DBH, dan memetakan lahan dengan GPS walk, langsung di tempat pohonnya berada. Di ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", saya menulis fitur yang dipakai tim lapangan untuk pekerjaan yang sama: pemetaan lahan dengan GPS walk dan peta plot."],
       },
       {
         title: "Di platform",

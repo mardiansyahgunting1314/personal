@@ -91,7 +91,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: three steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(3);
       const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["clino-converter", "akar-dmrv", "workflow-automation", "ops-toolkit"]);
+      expect(linked).toEqual(["tree-monitoring", "akar-dmrv", "workflow-automation", "ops-toolkit"]);
       for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }

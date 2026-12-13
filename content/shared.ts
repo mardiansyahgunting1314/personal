@@ -103,6 +103,7 @@ export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repos
 
 /** Screenshots of Minimal Launcher, taken on the Android emulator. */
 const launcherShot = (name: string) => ({ kind: "image" as const, src: asset(`/images/projects/minimal-launcher/${name}.webp`), alt: "" });
+const launcherHome = { kind: "screen" as const, src: asset("/images/projects/minimal-launcher/home.webp"), alt: "" };
 
 /** Work for TREEO first, then personal projects. */
 const PROJECTS = [
@@ -111,7 +112,7 @@ const PROJECTS = [
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "tree-monitoring", portrait: true, tags: ["Kotlin", "Jetpack Compose", "Material 3", "GPS"], cover: { kind: "phone", label: "Tree Monitoring" }, gallery: [{ kind: "phone", label: "Tree Monitoring" }, { kind: "gpswalk" }], github: "https://github.com/mardiansyahgunting168/tree-monitoring" },
-  { slug: "minimal-launcher", tags: ["Java", "Android SDK", "UsageStatsManager", "No Gradle", "GitHub Actions"], cover: launcherShot("cover"), gallery: [launcherShot("cover"), launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
+  { slug: "minimal-launcher", portrait: true, tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], cover: launcherHome, gallery: [launcherHome, launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
   { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
   { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
   { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
@@ -123,7 +124,7 @@ const PROJECTS = [
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
 /** Screenshots get their alt text from the translated title or caption. */
-const withAlt = (v: Visual, alt: string): Visual => (v.kind === "image" ? { ...v, alt } : v);
+const withAlt = (v: Visual, alt: string): Visual => (v.kind === "image" || v.kind === "screen" ? { ...v, alt } : v);
 
 export function projects(
   t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: string[]; captions: string[] }>,

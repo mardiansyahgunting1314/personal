@@ -7,9 +7,9 @@ test("case study sits after experience, with three steps that open project sheet
   const section = page.locator("#case-study");
   await expect(section.locator("ol > li")).toHaveCount(3);
   await expect(section.locator("mark.hl")).toHaveCount(1);
-  await section.getByRole("button", { name: "Clino-Converter" }).click();
-  await expect(page).toHaveURL(/#\/work\/clino-converter$/);
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "Clino-Converter" })).toBeVisible();
+  await section.getByRole("button", { name: "Tree Monitoring" }).click();
+  await expect(page).toHaveURL(/#\/work\/tree-monitoring$/);
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Tree Monitoring" })).toBeVisible();
 });
 
 test("case study is translated", async ({ page }) => {

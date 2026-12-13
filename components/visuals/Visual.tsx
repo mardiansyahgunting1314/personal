@@ -20,6 +20,8 @@ function render(v: VisualT, bare: boolean): ReactNode {
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
       return <img src={v.src} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
+    case "screen":
+      return <Screen bare={bare} src={v.src} alt={v.alt} />;
     case "phone":
       return <Phone bare={bare} label={v.label} />;
     case "browser":
@@ -69,6 +71,28 @@ const Line = ({ w, h = 0.9, c = "#d9d9d6", r = 99 }: { w: string; h?: number; c?
   <span style={{ display: "block", width: w, height: `${h}cqmin`, background: c, borderRadius: r }} />
 );
 const GREEN = "#1f6b45";
+
+/* ───────────── phone: real screenshot ───────────── */
+
+function Screen({ bare, src, alt }: { bare: boolean; src: string; alt: string }) {
+  return (
+    <Stage bare={bare}>
+      <div
+        style={{
+          height: "86cqh",
+          aspectRatio: "9 / 19",
+          borderRadius: "7cqh",
+          background: "#141414",
+          padding: "1.1cqh",
+          boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: "6cqh" }} />
+      </div>
+    </Stage>
+  );
+}
 
 /* ───────────── phone: field app ───────────── */
 
