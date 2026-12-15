@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -96,6 +96,15 @@ const PLACE_NAMES: PlaceNames = {
   bengaluru: { name: "Bengaluru", region: "India" },
 };
 
+const STRENGTH_LABELS: Record<StrengthKey, string> = {
+  communication: "Communication & Stakeholder Relations",
+  fieldops: "Field Visits & On-site Operations",
+  datamonitoring: "Data Monitoring, Quality & Reporting",
+  training: "Training & User Documentation",
+  uiux: "UI/UX & Product Design",
+  opsmgmt: "Operations & Process Management",
+};
+
 const exps = experience([
   {
     role: "Technology & Customer Success Manager",
@@ -185,7 +194,7 @@ const exps = experience([
       ),
     ],
   },
-], PHOTO_CAPTIONS, PLACE_NAMES);
+], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
 export const en: Site = {
   lang: "en",
@@ -233,7 +242,7 @@ export const en: Site = {
         summary:
           "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I built this app together with the team: I help shape the backlog and write part of the Flutter code.",
         body: [
-          "My part of the code, July–November 2026: app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
+          "My part of the code: app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
           "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app; the map, dashboard and profile are filled with sample data so no real plots or personal details are shown.",
         ],
         captions: ["Home: the active project, my tasks, and the modules, from EUDR Readiness to Tree Monitoring.", "Map with satellite imagery: plots, a search for plots or producers, and the GPS accuracy.", "Dashboard, counted on the phone with no signal needed: what is still on the phone, what was sent, and records per day.", "Profile: switch language, send waiting data, and check the app version."],
@@ -259,7 +268,7 @@ export const en: Site = {
         summary:
           "Built and contributed to the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         body: [
-          "The 2026 rebuild runs on Next.js with a Wagtail CMS: I worked on the CMS content blocks and their renderer, the web animations and the footer — 489 commits across the frontend and backend repositories, June–October 2026.",
+          "The 2026 rebuild runs on Next.js with a Wagtail CMS: I worked on the CMS content blocks and their renderer, the web animations and the footer.",
           ["Also helped develop ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
         captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through."],
@@ -344,14 +353,7 @@ export const en: Site = {
     { title: "Languages", items: ["English (Professional)", "Indonesian (Native)", "Mandarin (Beginner)"] },
     {
       title: "Skill use across my roles",
-      labels: {
-        communication: "Communication & Stakeholder Relations",
-        fieldops: "Field Visits & On-site Operations",
-        datamonitoring: "Data Monitoring, Quality & Reporting",
-        training: "Training & User Documentation",
-        uiux: "UI/UX & Product Design",
-        opsmgmt: "Operations & Process Management",
-      },
+      labels: STRENGTH_LABELS,
       of: (n, total) => `${n} of ${total} roles`,
     },
   ),

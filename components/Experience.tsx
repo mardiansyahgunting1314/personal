@@ -2,6 +2,7 @@
 
 import { CardRail } from "./CardRail";
 import { Reveal } from "./Reveal";
+import { StrengthPills } from "./StrengthPills";
 import { SectionHeader } from "./SectionHeader";
 import { Highlighted, useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
@@ -25,20 +26,21 @@ export function Experience() {
             label: `${e.role}, ${e.company}, ${e.period}`,
             node: (
               <>
-                <span className="block h-[440px] max-h-[118vw]">
-                  <span className="doc-page block text-left">
+                <span className="block h-[500px] max-h-[150vw]">
+                  <span className="doc-page flex flex-col text-left">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={e.logo} alt="" width={36} height={36} loading="lazy" className="mb-4 h-9 w-9 rounded-md object-contain" />
                     <span className="block text-[22px] leading-[1.15]">{e.role}</span>
                     <span className="mt-2 block text-[14px] text-[#666]">{e.period}</span>
                     <span className="block text-[14px] text-[#666]">{e.company}</span>
-                    <span className="mt-6 block space-y-3">
+                    <span className="doc-fade mt-5 block min-h-[6.4em] flex-1 space-y-3 overflow-hidden">
                       {e.body.map((b, i) => (
                         <span key={i} className={`block ${i ? "text-[#666]" : ""}`}>
                           <Highlighted text={b} />
                         </span>
                       ))}
                     </span>
+                    <StrengthPills items={e.strengths} compact className="mt-3 shrink-0" />
                   </span>
                 </span>
                 <span className="card-foot mt-3 flex items-baseline justify-between gap-4 text-[16px]">

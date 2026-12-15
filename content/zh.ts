@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -96,6 +96,15 @@ const PLACE_NAMES: PlaceNames = {
   bengaluru: { name: "班加罗尔", region: "印度" },
 };
 
+const STRENGTH_LABELS: Record<StrengthKey, string> = {
+  communication: "沟通与利益相关方关系",
+  fieldops: "实地考察与现场运营",
+  datamonitoring: "数据监测、质量与报告",
+  training: "培训与用户文档",
+  uiux: "UI/UX 与产品设计",
+  opsmgmt: "运营与流程管理",
+};
+
 const exps = experience([
   {
     role: "技术与客户成功经理",
@@ -165,7 +174,7 @@ const exps = experience([
     period: "2018年7月 – 2018年12月",
     body: [highlight("细致地录入并核对东哥打瓦林因县统计局调查文件中的数据，并将其整理为图表、表格等数据可视化成果，为准确、易懂的统计信息呈现提供支持。", "图表、表格等数据可视化成果")],
   },
-], PHOTO_CAPTIONS, PLACE_NAMES);
+], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
 export const zh: Site = {
   lang: "zh",
@@ -212,7 +221,7 @@ export const zh: Site = {
         summary:
           "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。这款应用由我与团队共同打造：我参与梳理需求，并编写其中一部分 Flutter 代码。",
         body: [
-          "2026 年 7 月至 11 月我负责的代码部分：应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
+          "我负责的代码部分：应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
           "源代码属于 TREEO Indonesia 且保密。此处界面依照真实应用；地图、仪表盘和个人资料使用示例数据，不显示真实地块或个人信息。",
         ],
         captions: ["首页：当前项目、我的任务以及各个模块，从 EUDR Readiness 到 Tree Monitoring。", "卫星影像地图：地块、地块或生产者搜索，以及 GPS 精度。", "仪表盘在手机上直接统计，无需信号：仍在手机上的数据、已发送的数据以及每日记录。", "个人资料：切换语言、发送待传数据并查看应用版本。"],
@@ -235,7 +244,7 @@ export const zh: Site = {
         kind: "网站 · Next.js",
         summary: "构建并参与开发 TREEO Indonesia 网站，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
         body: [
-          "2026 年的重建采用 Next.js 与 Wagtail CMS：我负责 CMS 内容区块及其渲染器、网页动画和页脚——2026 年 6 月至 10 月，在前端与后端仓库共提交 489 次。",
+          "2026 年的重建采用 Next.js 与 Wagtail CMS：我负责 CMS 内容区块及其渲染器、网页动画和页脚。",
           ["此外，参与开发 ", { text: "AKAR for EUDR", project: "akar-eudr" }, "（treeo.id/app）。"],
         ],
         captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。"],
@@ -318,14 +327,7 @@ export const zh: Site = {
     { title: "语言", items: ["英语（专业工作水平）", "印尼语（母语）", "中文（初级）"] },
     {
       title: "各技能在岗位中的使用频率",
-      labels: {
-        communication: "沟通与利益相关方关系",
-        fieldops: "实地考察与现场运营",
-        datamonitoring: "数据监测、质量与报告",
-        training: "培训与用户文档",
-        uiux: "UI/UX 与产品设计",
-        opsmgmt: "运营与流程管理",
-      },
+      labels: STRENGTH_LABELS,
       of: (n, total) => `${total} 段经历中有 ${n} 段`,
     },
   ),

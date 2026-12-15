@@ -8,6 +8,7 @@ import { placeLabel } from "@/lib/place";
 import { IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
+import { StrengthPills } from "./StrengthPills";
 import { useModal } from "./useModal";
 import { Visual } from "./visuals/Visual";
 
@@ -230,6 +231,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
           )}{" "}
           · {e.period}
         </p>
+        <StrengthPills items={e.strengths} className="mt-5" />
         <div className="mt-10 space-y-4 leading-[1.65]">
           {e.body.map((b, i) => (
             <p key={i}>

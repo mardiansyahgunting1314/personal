@@ -27,7 +27,7 @@ export type Project = {
 };
 export type SkillRow = { title: string; text: string };
 /** `org` is an Organization.slug; body paragraphs may wrap one phrase in [[double brackets]] to highlight it. */
-export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; photos: Photo[] };
+export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; /** Strength labels this role drew on. */ strengths: string[]; photos: Photo[] };
 /** A field photo in the gallery and on the map; `thumb` is a small square for map pins. */
 export type Artifact = { title: string; kind: string; caption: string; place: Place; thumb: string; visual: Visual; ratio: number };
 /** Counts from the work calendar and Git history; `note` says where they come from and the period. */

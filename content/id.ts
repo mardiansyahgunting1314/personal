@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames } from "./shared";
+import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { Site } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -96,6 +96,15 @@ const PLACE_NAMES: PlaceNames = {
   bengaluru: { name: "Bengaluru", region: "India" },
 };
 
+const STRENGTH_LABELS: Record<StrengthKey, string> = {
+  communication: "Komunikasi & Hubungan Pemangku Kepentingan",
+  fieldops: "Kunjungan Lapangan & Operasional di Lokasi",
+  datamonitoring: "Pemantauan, Kualitas & Pelaporan Data",
+  training: "Pelatihan & Dokumentasi Pengguna",
+  uiux: "UI/UX & Desain Produk",
+  opsmgmt: "Operasional & Manajemen Proses",
+};
+
 const exps = experience([
   {
     role: "Technology & Customer Success Manager",
@@ -185,7 +194,7 @@ const exps = experience([
       ),
     ],
   },
-], PHOTO_CAPTIONS, PLACE_NAMES);
+], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
 export const id: Site = {
   lang: "id",
@@ -233,7 +242,7 @@ export const id: Site = {
         summary:
           "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya membangun aplikasi ini bersama tim: ikut menyusun backlog dan menulis sebagian kode Flutter-nya.",
         body: [
-          "Bagian yang saya kerjakan, Juli–November 2026: routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
+          "Bagian yang saya kerjakan: routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
           "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya; peta, dasbor, dan profil diisi data contoh sehingga tidak ada petak atau data pribadi yang sebenarnya.",
         ],
         captions: ["Beranda: proyek aktif, tugas saya, dan modul-modul, dari EUDR Readiness hingga Tree Monitoring.", "Peta dengan citra satelit: petak, pencarian petak atau produsen, dan akurasi GPS.", "Dasbor yang dihitung langsung di HP tanpa perlu sinyal: data yang masih di HP, yang sudah terkirim, dan catatan per hari.", "Profil: ganti bahasa, kirim data yang menunggu, dan cek versi aplikasi."],
@@ -259,7 +268,7 @@ export const id: Site = {
         summary:
           "Membangun dan berkontribusi dalam pengembangan website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
         body: [
-          "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer — 489 commit di repositori frontend dan backend, Juni–Oktober 2026.",
+          "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
           ["Juga membantu mengembangkan ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
         captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman."],
@@ -344,14 +353,7 @@ export const id: Site = {
     { title: "Bahasa", items: ["Inggris (Profesional)", "Indonesia (Bahasa Ibu)", "Mandarin (Pemula)"] },
     {
       title: "Penerapan Keahlian di Seluruh Peran Saya",
-      labels: {
-        communication: "Komunikasi & Hubungan Pemangku Kepentingan",
-        fieldops: "Kunjungan Lapangan & Operasional di Lokasi",
-        datamonitoring: "Pemantauan, Kualitas & Pelaporan Data",
-        training: "Pelatihan & Dokumentasi Pengguna",
-        uiux: "UI/UX & Desain Produk",
-        opsmgmt: "Operasional & Manajemen Proses",
-      },
+      labels: STRENGTH_LABELS,
       of: (n, total) => `${n} dari ${total} peran`,
     },
   ),

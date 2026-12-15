@@ -80,6 +80,7 @@ export function experience(
   rows: { role: string; company: string; period: string; body: string[] }[],
   captions: Record<string, string>,
   places: PlaceNames,
+  strengthLabels: Record<StrengthKey, string>,
 ): Experience[] {
   if (rows.length !== EXPERIENCE_SLUGS.length) throw new Error("experience: expected one row per slug");
   const stale = Object.keys(captions).filter((k) => !PHOTO_KEYS.includes(k));
@@ -89,7 +90,8 @@ export function experience(
   return rows.map((r, i) => {
     const org = EXPERIENCE_ORG[i];
     const file = org ? ORGS.find((o) => o.slug === org)!.logo : "konsultan-freelance.svg";
-    return { slug: EXPERIENCE_SLUGS[i], org, logo: logo(file), ...r, photos: photosFor(EXPERIENCE_SLUGS[i], captions, places) };
+    const slug = EXPERIENCE_SLUGS[i];
+    return { slug, org, logo: logo(file), ...r, strengths: ROLE_STRENGTHS[slug].map((k) => strengthLabels[k]), photos: photosFor(slug, captions, places) };
   });
 }
 
@@ -180,16 +182,21 @@ const SKILL_TAGS = [
   ["Logistics Management", "Procurement", "Contract & Office Administration", "Asset Management", "Facility Management", "Office Operations Coordination"],
 ];
 
-const STRENGTHS = [
-  { key: "communication", count: 6 },
-  { key: "fieldops", count: 3 },
-  { key: "datamonitoring", count: 3 },
-  { key: "training", count: 3 },
-  { key: "uiux", count: 3 },
-  { key: "opsmgmt", count: 3 },
-] as const;
-export type StrengthKey = (typeof STRENGTHS)[number]["key"];
-export const TOTAL_ROLES = 8;
+const STRENGTH_KEYS = ["communication", "fieldops", "datamonitoring", "training", "uiux", "opsmgmt"] as const;
+export type StrengthKey = (typeof STRENGTH_KEYS)[number];
+
+/** Strengths each role drew on; the skills row counts them across roles. */
+const ROLE_STRENGTHS: Record<(typeof EXPERIENCE_SLUGS)[number], StrengthKey[]> = {
+  "customer-success-manager-2026": ["communication", "training"],
+  "operations-manager": ["communication", "fieldops", "datamonitoring", "uiux", "opsmgmt"],
+  "customer-success-engineer": ["communication", "fieldops", "training", "uiux"],
+  "software-engineer": ["communication", "uiux"],
+  "hpps-coordinator-assistant": ["datamonitoring", "training", "opsmgmt"],
+  "general-affairs-officer": ["communication", "opsmgmt"],
+  "demonstration-officer": ["communication", "fieldops"],
+  "intern-bps": ["datamonitoring"],
+};
+const strengthCount = (k: StrengthKey) => Object.values(ROLE_STRENGTHS).filter((r) => r.includes(k)).length;
 
 export function skills(
   groupTitles: [string, string, string, string, string, string],
@@ -199,7 +206,13 @@ export function skills(
   return [
     ...groupTitles.map((title, i) => ({ title, text: SKILL_TAGS[i].join(" · ") })),
     { title: languages.title, text: languages.items.join(" · ") },
-    { title: strengths.title, text: STRENGTHS.map((s) => `${strengths.labels[s.key]} — ${strengths.of(s.count, TOTAL_ROLES)}`).join(" · ") },
+    {
+      title: strengths.title,
+      text: [...STRENGTH_KEYS]
+        .sort((a, b) => strengthCount(b) - strengthCount(a))
+        .map((k) => `${strengths.labels[k]} — ${strengths.of(strengthCount(k), EXPERIENCE_SLUGS.length)}`)
+        .join(" · "),
+    },
   ];
 }
 
