@@ -5,7 +5,6 @@ import { asset } from "@/lib/asset";
 import { CvMenu } from "./CvMenu";
 import { IconSocial } from "./Icons";
 import { LangSwitch } from "./LangSwitch";
-import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
 
 /** The signature face has Latin glyphs only, so it always writes the Latin name. */
@@ -22,7 +21,6 @@ export function Footer({ buildYear }: { buildYear: number }) {
   const [year, setYear] = useState(buildYear);
   useEffect(() => setYear(new Date().getFullYear()), []);
   const ref = useRef<HTMLElement>(null);
-  const { open } = useSheet();
 
   useEffect(() => {
     const el = ref.current!;
@@ -77,9 +75,9 @@ export function Footer({ buildYear }: { buildYear: number }) {
 
         <div className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>
           <CvMenu />
-          <button type="button" onClick={(e) => open({ type: "contact" }, e.currentTarget)} className="transition-colors hover:text-ink">
-            {ui.sendMessage}
-          </button>
+          <a href={`mailto:${contact.email}`} className="transition-colors hover:text-ink">
+            {ui.cta.email}
+          </a>
         </div>
 
         <p className="footer-in mt-5 flex items-center gap-5 text-muted" style={d(900)}>

@@ -30,10 +30,12 @@ test("email is a mailto link, and the case study is followed by a contact block"
   const cta = page.getByRole("region", { name: "Working on something similar?" });
   await expect(cta.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
   await expect(cta.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
+  await expect(page.getByRole("button", { name: "Send a message" })).toHaveCount(0);
+  await expect(page.locator("#contact").getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
 });
 
 test("Download CV opens a menu with the CV in all three languages", async ({ page }) => {
-  for (const [path, label] of [["/personal/", "Download CV"], ["/personal/id/", "Unduh CV"], ["/personal/zh/", "下载简历"]]) {
+  for (const [path, label] of [["/personal/", "Download CV (PDF)"], ["/personal/id/", "Unduh CV (PDF)"], ["/personal/zh/", "下载简历（PDF）"]]) {
     await page.goto(path);
     await toFooter(page);
     const footer = page.locator("#contact");
@@ -55,31 +57,6 @@ test("Download CV opens a menu with the CV in all three languages", async ({ pag
     await page.mouse.click(5, 5);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
   }
-});
-
-test("contact sheet: no references, validation and a successful (intercepted) send", async ({ page }) => {
-  let posted: unknown = null;
-  await page.route("https://formsubmit.co/**", async (r) => {
-    posted = r.request().postDataJSON();
-    await r.fulfill({ json: { success: "true" } });
-  });
-  await page.goto("/personal/");
-  await toFooter(page);
-  await page.locator("#contact").getByRole("button", { name: "Send a message" }).click();
-  await expect(page).toHaveURL(/#\/contact$/);
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("mardiansyahgunting168@gmail.com");
-  await expect(dialog.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(dialog).not.toContainText("Sebastian Lenz");
-  await expect(dialog).not.toContainText("Owen James");
-  await dialog.getByRole("button", { name: "Send Message" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("Please fill in all fields.");
-  await dialog.getByLabel("Name").fill("Tester");
-  await dialog.getByLabel("Email").fill("tester@example.org");
-  await dialog.getByLabel("Message").fill("Hello");
-  await dialog.getByRole("button", { name: "Send Message" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("Message sent — thank you!");
-  expect(posted).toEqual({ name: "Tester", email: "tester@example.org", message: "Hello" });
 });
 
 test("draw mode is gone: E does nothing and the footer has no press-E button", async ({ page }) => {

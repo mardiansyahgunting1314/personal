@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
@@ -21,24 +21,22 @@ export const useSheet = () => useContext(SheetCtx);
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 function titleFor(t: SheetTarget, site: Site): string {
-  if (t.type === "contact") return site.ui.form.title;
   if (t.type === "project") return site.projects.find((p) => p.slug === t.slug)?.title ?? "";
   if (t.type === "post") return site.posts.find((p) => p.slug === t.slug)?.title ?? "";
   return site.experience.find((e) => e.slug === t.slug)?.role ?? "";
 }
 
-/** The sheet `dir` steps away from `t` in its own list; none past either end or for the contact form. */
+/** The sheet `dir` steps away from `t` in its own list; none past either end. */
 function stepFrom(t: SheetTarget, dir: 1 | -1, site: Site): SheetTarget | null {
-  if (t.type === "contact") return null;
   const slugs = listFor(t.type, site).map((x) => x.slug);
   const slug = slugs[slugs.indexOf(t.slug) + dir];
   return slug ? { type: t.type, slug } : null;
 }
 
 /**
- * Detail "sheets" for projects, experience and the contact form.
+ * Detail "sheets" for projects, experience and blog posts.
  * – Opens from the clicked card (clip-path morph) or slides up from the bottom.
- * – Deep-linkable: #/work/<slug>, #/experience/<slug>, #/blog/<slug>, #/contact; the browser back button closes it.
+ * – Deep-linkable: #/work/<slug>, #/experience/<slug>, #/blog/<slug>; the browser back button closes it.
  * – Focus returns to whatever opened it.
  * – Projects, roles and posts step to their neighbours (arrow buttons or ←/→) without closing.
  */
@@ -199,7 +197,6 @@ export function SheetProvider({ children }: { children: ReactNode }) {
               {current.type === "project" && <ProjectSheet slug={current.slug} />}
               {current.type === "experience" && <ExperienceSheet slug={current.slug} />}
               {current.type === "post" && <PostSheet slug={current.slug} />}
-              {current.type === "contact" && <ContactSheet />}
             </div>
             {prev && (
               <button className="sheet-close sheet-step is-prev" onClick={() => step(-1)} aria-label={`${site.ui.previous}: ${titleFor(prev, site)}`} title={titleFor(prev, site)}>
@@ -343,84 +340,6 @@ function ExperienceSheet({ slug }: { slug: string }) {
           ))}
         </div>
       )}
-    </article>
-  );
-}
-
-type SendState = "idle" | "incomplete" | "sending" | "sent" | "error";
-
-/** The old site's form, same formsubmit endpoint and messages, plus contact info. */
-function ContactSheet() {
-  const { contact, ui } = useSite();
-  const [state, setState] = useState<SendState>("idle");
-
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const body = {
-      name: String(data.get("name") ?? "").trim(),
-      email: String(data.get("email") ?? "").trim(),
-      message: String(data.get("message") ?? "").trim(),
-    };
-    if (!body.name || !body.email || !body.message) return setState("incomplete");
-    setState("sending");
-    try {
-      const res = await fetch(contact.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      });
-      const json = await res.json();
-      if (json?.success !== "true") throw new Error("send failed");
-      form.reset();
-      setState("sent");
-    } catch {
-      setState("error");
-    }
-  };
-
-  const field = "mt-1 block w-full border-0 border-b border-line bg-transparent py-2 text-[18px] text-ink outline-none transition-colors focus:border-ink";
-
-  return (
-    <article className="content-width pb-44 pt-[14vh]">
-      <h3 className="text-[30px] leading-tight">{ui.form.title}</h3>
-      <form onSubmit={submit} noValidate className="mt-10 space-y-6">
-        <label className="block text-[15px] text-muted">
-          {ui.form.name}
-          <input name="name" type="text" autoComplete="name" className={field} />
-        </label>
-        <label className="block text-[15px] text-muted">
-          {ui.form.email}
-          <input name="email" type="email" autoComplete="email" className={field} />
-        </label>
-        <label className="block text-[15px] text-muted">
-          {ui.form.message}
-          <textarea name="message" rows={5} className={`${field} resize-y`} />
-        </label>
-        <div className="flex flex-wrap items-center gap-4">
-          <button
-            type="submit"
-            disabled={state === "sending"}
-            className="rounded-full bg-[#181818] px-5 py-2.5 text-[16px] text-white transition-transform duration-300 hover:scale-[1.04] disabled:opacity-60"
-          >
-            {ui.form.send}
-          </button>
-          <p role="status" aria-live="polite" className={`text-[16px] ${state === "sent" ? "text-ink" : "text-muted"}`}>
-            {state === "idle" ? "" : ui.form[state]}
-          </p>
-        </div>
-      </form>
-
-      <div className="mt-16 space-y-1 text-[16px]">
-        <p>
-          <span className="text-muted">{ui.emailLabel}: </span>
-          <a href={`mailto:${contact.email}`} className="hand-link">
-            {contact.email}
-          </a>
-        </p>
-      </div>
-
     </article>
   );
 }

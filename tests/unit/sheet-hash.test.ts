@@ -4,13 +4,12 @@ import { hashFor, parseHash } from "@/lib/sheet";
 
 const site = getSite("en");
 
-test("project, experience and contact hashes round-trip", () => {
+test("project, experience and post hashes round-trip; the old contact form is gone", () => {
   expect(parseHash("#/work/audio-transkript", site)).toEqual({ type: "project", slug: "audio-transkript" });
   expect(parseHash("#/experience/operations-manager", site)).toEqual({ type: "experience", slug: "operations-manager" });
-  expect(parseHash("#/contact", site)).toEqual({ type: "contact" });
+  expect(parseHash("#/contact", site)).toBeNull();
   expect(hashFor({ type: "project", slug: "cad-converter" })).toBe("#/work/cad-converter");
   expect(hashFor({ type: "experience", slug: "intern-bps" })).toBe("#/experience/intern-bps");
-  expect(hashFor({ type: "contact" })).toBe("#/contact");
   expect(hashFor({ type: "post", slug: "2026-12-15-hello" })).toBe("#/blog/2026-12-15-hello");
 });
 

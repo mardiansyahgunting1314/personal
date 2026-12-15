@@ -228,7 +228,6 @@ export const CV: Record<Lang, string> = {
 export const CONTACT = {
   email: "mardiansyahgunting168@gmail.com",
   cv: CV,
-  endpoint: "https://formsubmit.co/ajax/mardiansyahgunting168@gmail.com",
 };
 
 export const SOCIAL = [

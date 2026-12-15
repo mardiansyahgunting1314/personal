@@ -67,8 +67,6 @@ export type UiStrings = {
   next: string;
   downloadCv: string;
   backToTop: string;
-  sendMessage: string;
-  emailLabel: string;
   rights: string;
   language: string;
   moreProjects: string;
@@ -77,7 +75,6 @@ export type UiStrings = {
   glossaryTitle: string;
   /** Under the hero and in the contact block. */
   cta: Record<"caseStudy" | "email", string>;
-  form: Record<"title" | "name" | "email" | "message" | "send" | "incomplete" | "sending" | "sent" | "error", string>;
 };
 
 /** A blog post written in the admin; `html` is rendered from its markdown at build time. */
@@ -102,7 +99,7 @@ export type Site = {
   /** The invitation after the case study. */
   contactCta: { title: string; text: string };
   artifacts: Artifact[];
-  contact: { email: string; cv: Record<Lang, string>; endpoint: string };
+  contact: { email: string; cv: Record<Lang, string> };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
   /** Blog posts in this language, newest first; untranslated fields fall back to English. */
   posts: Post[];

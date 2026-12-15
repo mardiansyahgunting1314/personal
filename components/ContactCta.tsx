@@ -2,13 +2,11 @@
 
 import { IconSocial } from "./Icons";
 import { Reveal } from "./Reveal";
-import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
 
-/** Right after the case study, while the reader is most convinced: email, LinkedIn, or the message form. */
+/** Right after the case study, while the reader is most convinced: email or LinkedIn. */
 export function ContactCta() {
   const { contactCta, contact, social, ui } = useSite();
-  const { open } = useSheet();
   const linkedin = social.find((s) => s.icon === "linkedin");
   return (
     <section aria-labelledby="contact-cta" className="content-width section-gap">
@@ -27,9 +25,6 @@ export function ContactCta() {
               {linkedin.label}
             </a>
           )}
-          <button type="button" onClick={(e) => open({ type: "contact" }, e.currentTarget)} className="hand-link">
-            {ui.sendMessage}
-          </button>
         </p>
       </Reveal>
     </section>
