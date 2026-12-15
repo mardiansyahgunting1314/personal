@@ -55,7 +55,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "akar-dmrv", "treeo-website", "workflow-automation", "clino-converter", "minimal-launcher", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
+        "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "clino-converter", "minimal-launcher", "ops-toolkit", "audio-transkript", "cad-converter", "practice-test",
       ]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
@@ -75,17 +75,20 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.artifacts.map((a) => a.caption)).toEqual(photos.map((p) => p.caption));
     });
 
-    test("AKAR dMRV says its source is confidential and links the public app page", () => {
+    test("AKAR dMRV says its source is confidential; the public app page belongs to AKAR for EUDR", () => {
       const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
       expect(akar.body).toHaveLength(2);
-      expect(akar.cta?.href).toBe("https://treeo.id/app");
+      expect(akar.cta).toBeUndefined();
+      expect(site.projects.find((p) => p.slug === "akar-eudr")!.cta?.href).toBe("https://treeo.id/app");
     });
 
     test("case study: four steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(4);
-      const linked = site.caseStudy.steps.flatMap((s) => linkTargets(s.body)).map((s) => s.project);
-      expect(linked).toEqual(["akar-dmrv", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
-      for (const s of linkTargets(site.caseStudy.steps.flatMap((x) => x.body))) {
+      const targets = site.caseStudy.steps.flatMap((s) => linkTargets(s.body));
+      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "akar-eudr", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
+      // the one outside link: the TREEO app on Google Play
+      expect(targets.filter((s) => s.href).map((s) => s.href)).toEqual(["https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share"]);
+      for (const s of targets.filter((x) => x.project)) {
         expect(s.text, s.project).toBe(site.projects.find((p) => p.slug === s.project)!.title);
       }
       expect(site.caseStudy.outcome.match(/\[\[[^\]]+\]\]/g)).toHaveLength(1);

@@ -2,11 +2,12 @@ import { expect, test } from "@playwright/test";
 
 const cards = "#projects [data-rail-card]";
 
-test("rail lists nine projects, work for TREEO first, plus a link to all of them", async ({ page }) => {
+test("rail lists ten projects, work for TREEO first, plus a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(10);
+  await expect(page.locator(cards)).toHaveCount(11);
   await expect(page.locator(cards).first()).toContainText("AKAR dMRV");
-  await expect(page.locator(cards).nth(1)).toContainText("TREEO Indonesia Website");
+  await expect(page.locator(cards).nth(1)).toContainText("AKAR for EUDR");
+  await expect(page.locator(cards).nth(2)).toContainText("TREEO Indonesia Website");
   await expect(page.locator(cards).last()).toHaveAttribute("aria-label", /GitHub/);
 });
 
@@ -16,9 +17,9 @@ test("opening a card shows its sheet and deep link; Escape closes it", async ({ 
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "AKAR dMRV" })).toBeVisible();
   await expect(page).toHaveURL(/#\/work\/akar-dmrv$/);
-  await expect(dialog).toContainText("232 commits");
+  await expect(dialog).toContainText("land plotting by GPS walk");
   await expect(dialog).toContainText("confidential");
-  await expect(dialog.getByRole("link", { name: /website/i })).toHaveAttribute("href", "https://treeo.id/app");
+  await expect(dialog.getByRole("link", { name: /website/i })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page).not.toHaveURL(/#\/work/);

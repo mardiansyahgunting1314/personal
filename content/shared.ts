@@ -110,6 +110,9 @@ const launcherHome = { kind: "screen" as const, src: asset("/images/projects/min
 /** Real AKAR dMRV screenshots (Android, status bar cropped), shown in an iPhone frame. */
 const akarShot = (name: string, bar = "#f6fbf7") => ({ kind: "iphone" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar });
 const AKAR_HOME = akarShot("home");
+/** Real AKAR EUDR screenshots (treeo.id/app) at iPad landscape size, with sample data painted over the empty states. */
+const eudrShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/akar-eudr/${name}.webp`), alt: "" });
+const EUDR_PLOTS = eudrShot("plots");
 /** Real treeo.id screenshots at iPad landscape size, shown in an iPad frame. */
 const treeoShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/treeo-website/${name}.webp`), alt: "" });
 const TREEO_HERO = treeoShot("hero");
@@ -125,7 +128,8 @@ const samShot = (name: string) => ({ kind: "laptop" as const, src: asset(`/image
 
 /** Work for TREEO first, then personal projects. */
 const PROJECTS = [
-  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")], website: "https://treeo.id/app" },
+  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")] },
+  { slug: "akar-eudr", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("legality"), eudrShot("risk"), eudrShot("dds")], website: "https://treeo.id/app" },
   { slug: "treeo-website", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
   { slug: "sam", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },

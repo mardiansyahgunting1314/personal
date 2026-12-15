@@ -352,6 +352,24 @@ html.js .reveal:not(.is-visible) {
   transform: none;
 }
 
+/* "Swipe to see more" under the projects rail: hand-drawn line + nudging arrow */
+.swipe-hint-line {
+  width: 56px;
+  height: 6px;
+  background: var(--faint);
+  -webkit-mask: var(--hand-line) repeat-x 0 50% / 240px 6px;
+  mask: var(--hand-line) repeat-x 0 50% / 240px 6px;
+  animation: handWiggle 1.8s steps(6) infinite;
+}
+.swipe-hint-arrow {
+  display: inline-block;
+  animation: swipeNudge 1.6s var(--ease-out) infinite;
+}
+@keyframes swipeNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
 /* Paper "document" cards used for writing */
 .doc-page {
   position: relative;

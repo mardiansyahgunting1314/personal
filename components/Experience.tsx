@@ -5,6 +5,7 @@ import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { Highlighted, useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
+import { SwipeHint } from "./SwipeHint";
 
 /** One paper "document" per role, newest first; opening one grows its sheet. */
 export function Experience() {
@@ -48,6 +49,7 @@ export function Experience() {
             ),
           }))}
         />
+        <SwipeHint text={ui.swipeHint.experience} />
       </Reveal>
     </section>
   );

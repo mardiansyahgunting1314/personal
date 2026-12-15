@@ -26,6 +26,12 @@ export function CaseStudy() {
                 <p className="mt-2 max-w-[480px] text-muted">
                   <RichText segs={s.body} />
                 </p>
+                <dl className="mt-3 grid max-w-[480px] grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[15px] leading-[1.5]">
+                  <dt>{ui.caseStudyLabels.lead}</dt>
+                  <dd className="text-muted">{s.lead}</dd>
+                  <dt>{ui.caseStudyLabels.build}</dt>
+                  <dd className="text-muted">{s.build}</dd>
+                </dl>
               </div>
             </Reveal>
           </li>

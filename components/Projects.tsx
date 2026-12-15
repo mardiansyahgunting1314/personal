@@ -6,6 +6,7 @@ import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
+import { SwipeHint } from "./SwipeHint";
 import { Visual } from "./visuals/Visual";
 
 export function Projects() {
@@ -60,6 +61,7 @@ export function Projects() {
           }}
           items={items}
         />
+        <SwipeHint text={ui.swipeHint.projects} />
       </Reveal>
     </section>
   );

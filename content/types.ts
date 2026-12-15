@@ -32,7 +32,7 @@ export type Experience = { slug: string; role: string; company: string; org?: st
 export type Artifact = { title: string; kind: string; caption: string; place: Place; thumb: string; visual: Visual; ratio: number };
 /** Counts from the work calendar and Git history; `note` says where they come from and the period. */
 /** A short field-to-report story: numbered steps whose text may link to project sheets. */
-export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[] }[]; outcome: string };
+export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[]; lead: string; build: string }[]; outcome: string };
 
 export type UiStrings = {
   sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "map" | "gallery", string>;
@@ -49,9 +49,13 @@ export type UiStrings = {
     viewLarger: string;
     countries: Record<"indonesia" | "india", string>;
   };
+  /** Case study step labels: the management side and the engineering side of each step. */
+  caseStudyLabels: Record<"lead" | "build", string>;
   readMore: string;
   visitSite: string;
   opensNewTab: string;
+  /** Under the projects and experience rails: tells visitors the cards scroll sideways. */
+  swipeHint: Record<"projects" | "experience", string>;
   galleryHint: string;
   close: string;
   previous: string;
