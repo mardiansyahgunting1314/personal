@@ -1,5 +1,5 @@
 import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
-import type { Site } from "./types";
+import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
@@ -196,7 +196,7 @@ const exps = experience([
   },
 ], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
-export const id: Site = {
+export const id: SiteContent = {
   lang: "id",
   meta: {
     title: "Mardiansyah Gunting — Technology & Customer Success Manager",
@@ -399,6 +399,7 @@ export const id: Site = {
       skills: "Keahlian",
       experience: "Pengalaman",
       caseStudy: "Studi Kasus",
+      blog: "Blog",
       map: "Lokasi",
       gallery: "Catatan Lapangan",
     },
@@ -418,7 +419,7 @@ export const id: Site = {
     readMore: "Selengkapnya",
     visitSite: "Kunjungi website",
     opensNewTab: "terbuka di tab baru",
-    swipeHint: { projects: "Geser untuk melihat proyek lainnya", experience: "Geser untuk melihat pengalaman lainnya" },
+    swipeHint: { projects: "Geser untuk melihat proyek lainnya", experience: "Geser untuk melihat pengalaman lainnya", blog: "Geser untuk melihat tulisan lainnya" },
     galleryHint: "Gulir untuk menjelajah · Pilih untuk melihat lebih dekat",
     close: "Tutup",
     previous: "Sebelumnya",

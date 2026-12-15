@@ -3,9 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
-import { hashFor, parseHash, type SheetTarget } from "@/lib/sheet";
+import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
-import { IconClose, IconExternal, IconPin } from "./Icons";
+import { IconArrow, IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
 import { StrengthPills } from "./StrengthPills";
@@ -23,14 +23,24 @@ const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 function titleFor(t: SheetTarget, site: Site): string {
   if (t.type === "contact") return site.ui.form.title;
   if (t.type === "project") return site.projects.find((p) => p.slug === t.slug)?.title ?? "";
+  if (t.type === "post") return site.posts.find((p) => p.slug === t.slug)?.title ?? "";
   return site.experience.find((e) => e.slug === t.slug)?.role ?? "";
+}
+
+/** The sheet `dir` steps away from `t` in its own list; none past either end or for the contact form. */
+function stepFrom(t: SheetTarget, dir: 1 | -1, site: Site): SheetTarget | null {
+  if (t.type === "contact") return null;
+  const slugs = listFor(t.type, site).map((x) => x.slug);
+  const slug = slugs[slugs.indexOf(t.slug) + dir];
+  return slug ? { type: t.type, slug } : null;
 }
 
 /**
  * Detail "sheets" for projects, experience and the contact form.
  * – Opens from the clicked card (clip-path morph) or slides up from the bottom.
- * – Deep-linkable: #/work/<slug>, #/experience/<slug>, #/contact; the browser back button closes it.
+ * – Deep-linkable: #/work/<slug>, #/experience/<slug>, #/blog/<slug>, #/contact; the browser back button closes it.
  * – Focus returns to whatever opened it.
+ * – Projects, roles and posts step to their neighbours (arrow buttons or ←/→) without closing.
  */
 export function SheetProvider({ children }: { children: ReactNode }) {
   const site = useSite();
@@ -40,6 +50,8 @@ export function SheetProvider({ children }: { children: ReactNode }) {
   const pushedRef = useRef(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const closingRef = useRef(false);
+  /** Set by `step`: the next open animation slides the content sideways instead. */
+  const stepDirRef = useRef<1 | -1 | 0>(0);
 
   const animateClose = useCallback(() => {
     const el = sheetRef.current;
@@ -86,6 +98,20 @@ export function SheetProvider({ children }: { children: ReactNode }) {
     }
   }, [animateClose]);
 
+  // Swaps the open sheet in place: same history entry, so Back still closes it.
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (!current || closingRef.current) return;
+      const t = stepFrom(current, dir, site);
+      if (!t) return;
+      originRef.current = null; // the card it grew from no longer matches
+      stepDirRef.current = dir;
+      history.replaceState(history.state, "", hashFor(t));
+      setCurrent(t);
+    },
+    [current, site],
+  );
+
   // deep links + back button
   useEffect(() => {
     const fromHash = parseHash(location.hash, site);
@@ -111,6 +137,18 @@ export function SheetProvider({ children }: { children: ReactNode }) {
     if (!current || !el) return;
     el.scrollTop = 0;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dir = stepDirRef.current;
+    stepDirRef.current = 0;
+    if (dir) {
+      el.querySelector<HTMLElement>("[data-sheet-body]")?.animate(
+        [
+          { opacity: 0, transform: `translateX(${dir * 48}px)` },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: reduce ? 1 : 520, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+      );
+      return;
+    }
     const r = originRef.current?.getBoundingClientRect();
     if (!reduce && r && r.width > 0) {
       el.animate(
@@ -135,13 +173,21 @@ export function SheetProvider({ children }: { children: ReactNode }) {
 
   useModal(sheetRef, current !== null);
 
-  // Esc to close
+  // Esc to close, ←/→ to step (not while typing in the contact form)
   useEffect(() => {
     if (!current) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.altKey && !e.metaKey && !(e.target instanceof HTMLElement && e.target.closest("input, textarea"))) {
+        step(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [current, close]);
+  }, [current, close, step]);
+
+  const prev = current && stepFrom(current, -1, site);
+  const next = current && stepFrom(current, 1, site);
 
   return (
     <SheetCtx.Provider value={{ open, close, current }}>
@@ -152,11 +198,22 @@ export function SheetProvider({ children }: { children: ReactNode }) {
             <div data-sheet-body>
               {current.type === "project" && <ProjectSheet slug={current.slug} />}
               {current.type === "experience" && <ExperienceSheet slug={current.slug} />}
+              {current.type === "post" && <PostSheet slug={current.slug} />}
               {current.type === "contact" && <ContactSheet />}
             </div>
+            {prev && (
+              <button className="sheet-close sheet-step is-prev" onClick={() => step(-1)} aria-label={`${site.ui.previous}: ${titleFor(prev, site)}`} title={titleFor(prev, site)}>
+                <IconArrow dir="left" size={16} />
+              </button>
+            )}
             <button className="sheet-close" onClick={close} aria-label={site.ui.close}>
               <IconClose size={16} />
             </button>
+            {next && (
+              <button className="sheet-close sheet-step is-next" onClick={() => step(1)} aria-label={`${site.ui.next}: ${titleFor(next, site)}`} title={titleFor(next, site)}>
+                <IconArrow size={16} />
+              </button>
+            )}
           </div>,
           document.body,
         )}
@@ -206,6 +263,33 @@ function ProjectSheet({ slug }: { slug: string }) {
           <IconExternal size={15} />
         </a>
       )}
+    </article>
+  );
+}
+
+/** "15 Desember 2026" in the page's language. */
+export function formatPostDate(date: string, lang: string) {
+  return new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+}
+
+function PostSheet({ slug }: { slug: string }) {
+  const { posts, lang } = useSite();
+  const p = posts.find((x) => x.slug === slug);
+  if (!p) return null;
+  return (
+    <article className="pb-44 pt-[14vh]">
+      <div className="content-width">
+        <p className="text-muted tabular-nums">{formatPostDate(p.date, lang)}</p>
+        <h3 className="mt-2 text-[30px] leading-tight">{p.title}</h3>
+        {p.summary && <p className="mt-4 text-muted">{p.summary}</p>}
+      </div>
+      {p.cover && (
+        <div className="mx-auto mt-12 w-[min(1000px,92vw)] overflow-hidden rounded-xl bg-tile">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.cover} alt="" className="h-auto w-full" />
+        </div>
+      )}
+      <div className="post-body content-width mt-12" dangerouslySetInnerHTML={{ __html: p.html }} />
     </article>
   );
 }

@@ -11,6 +11,13 @@ test("project, experience and contact hashes round-trip", () => {
   expect(hashFor({ type: "project", slug: "cad-converter" })).toBe("#/work/cad-converter");
   expect(hashFor({ type: "experience", slug: "intern-bps" })).toBe("#/experience/intern-bps");
   expect(hashFor({ type: "contact" })).toBe("#/contact");
+  expect(hashFor({ type: "post", slug: "2026-12-15-hello" })).toBe("#/blog/2026-12-15-hello");
+});
+
+test("a post hash opens only a post that exists", () => {
+  const withPost = { ...site, posts: [{ slug: "2026-12-15-hello", title: "Hello", date: "2026-12-15", summary: "", excerpt: "", html: "" }] };
+  expect(parseHash("#/blog/2026-12-15-hello", withPost)).toEqual({ type: "post", slug: "2026-12-15-hello" });
+  expect(parseHash("#/blog/nope", withPost)).toBeNull();
 });
 
 test("unknown slugs, board links and empty hashes open nothing", () => {

@@ -1,5 +1,5 @@
 import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
-import type { Site } from "./types";
+import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
@@ -196,7 +196,7 @@ const exps = experience([
   },
 ], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
-export const en: Site = {
+export const en: SiteContent = {
   lang: "en",
   meta: {
     title: "Mardiansyah Gunting — Technology & Customer Success Manager",
@@ -399,6 +399,7 @@ export const en: Site = {
       skills: "Skills",
       experience: "Experience",
       caseStudy: "Case study",
+      blog: "Blog",
       map: "Places",
       gallery: "Field notes",
     },
@@ -418,7 +419,7 @@ export const en: Site = {
     readMore: "Read more",
     visitSite: "Visit website",
     opensNewTab: "opens in a new tab",
-    swipeHint: { projects: "Swipe or drag to see more projects", experience: "Swipe or drag to see more roles" },
+    swipeHint: { projects: "Swipe or drag to see more projects", experience: "Swipe or drag to see more roles", blog: "Swipe or drag to see more posts" },
     galleryHint: "Scroll to dive · Select to look closer",
     close: "Close",
     previous: "Previous",

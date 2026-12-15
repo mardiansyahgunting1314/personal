@@ -449,6 +449,87 @@ html.js .reveal:not(.is-visible) {
 .sheet-close:active {
   transform: scale(0.94);
 }
+/* a post's body, rendered from the admin's markdown */
+.post-body {
+  line-height: 1.7;
+}
+.post-body > * + * {
+  margin-top: 1.1em;
+}
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  margin-top: 2em;
+  line-height: 1.3;
+}
+.post-body h2 {
+  font-size: 24px;
+}
+.post-body h3 {
+  font-size: 20px;
+}
+.post-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-body ul,
+.post-body ol {
+  padding-left: 1.4em;
+}
+.post-body ul {
+  list-style: disc;
+}
+.post-body ol {
+  list-style: decimal;
+}
+.post-body blockquote {
+  border-left: 2px solid var(--line);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.post-body img,
+.post-body .post-video {
+  width: 100%;
+  border-radius: 12px;
+  background: var(--tile);
+}
+.post-body .post-video {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.post-body .post-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.post-body code {
+  font-size: 0.9em;
+  background: var(--tile);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.post-body pre {
+  overflow-x: auto;
+  background: var(--tile);
+  border-radius: 8px;
+  padding: 1em;
+}
+.post-body pre code {
+  background: none;
+  padding: 0;
+}
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* previous / next: the close button's twins, either side of it */
+.sheet-step.is-prev {
+  margin-left: -70px;
+}
+.sheet-step.is-next {
+  margin-left: 34px;
+}
 
 /* back to top: the close button's twin, bottom right; above the fog (40), below sheets (60) */
 .to-top {

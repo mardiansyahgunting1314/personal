@@ -35,7 +35,7 @@ export type Artifact = { title: string; kind: string; caption: string; place: Pl
 export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[]; lead: string; build: string }[]; outcome: string };
 
 export type UiStrings = {
-  sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "map" | "gallery", string>;
+  sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "blog" | "map" | "gallery", string>;
   /** Photo map: `photo` / `photos` hold "{n}". */
   map: {
     hint: string;
@@ -55,7 +55,7 @@ export type UiStrings = {
   visitSite: string;
   opensNewTab: string;
   /** Under the projects and experience rails: tells visitors the cards scroll sideways. */
-  swipeHint: Record<"projects" | "experience", string>;
+  swipeHint: Record<"projects" | "experience" | "blog", string>;
   galleryHint: string;
   close: string;
   previous: string;
@@ -70,6 +70,10 @@ export type UiStrings = {
   moreProjects: string;
   form: Record<"title" | "name" | "email" | "message" | "send" | "incomplete" | "sending" | "sent" | "error", string>;
 };
+
+/** A blog post written in the admin; `html` is rendered from its markdown at build time. */
+/** `excerpt`: the summary, or else the start of the text, for the post's card. */
+export type Post = { slug: string; title: string; date: string; summary: string; excerpt: string; cover?: string; html: string };
 
 export type Site = {
   lang: Lang;
@@ -89,5 +93,9 @@ export type Site = {
   artifacts: Artifact[];
   contact: { email: string; cv: Record<Lang, string>; endpoint: string };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
+  /** Blog posts, newest first; the same in every language (no translation). */
+  posts: Post[];
   ui: UiStrings;
 };
+/** What a language file writes: everything but the posts, which come from content/blog. */
+export type SiteContent = Omit<Site, "posts">;

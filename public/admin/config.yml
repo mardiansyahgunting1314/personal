@@ -1,0 +1,77 @@
+# Blog admin (Sveltia CMS) at /personal/admin/.
+# Posts are commits to the `personal` repository; its GitHub Pages workflow
+# publishes them in a minute or two. Only accounts with write access can save.
+
+backend:
+  name: github
+  repo: mardiansyahgunting168/personal
+  branch: main
+  # "Sign In with GitHub" (GitHub's own login, with its 2FA) goes through the
+  # Sveltia CMS Authenticator worker. Fill in its URL once it is deployed:
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # GitHub sign-in only: no access-token form.
+  auth_methods: [oauth]
+  commit_messages:
+    create: "blog: add {{slug}}"
+    update: "blog: update {{slug}}"
+    delete: "blog: delete {{slug}}"
+    uploadMedia: "blog: upload {{path}}"
+    deleteMedia: "blog: delete {{path}}"
+
+app_title: Login
+
+site_url: https://mardiansyahgunting168.github.io/personal/
+display_url: https://mardiansyahgunting168.github.io/personal/#blog
+logo_url: https://mardiansyahgunting168.github.io/personal/favicon.svg
+
+media_folder: public/images/blog
+public_folder: /personal/images/blog
+
+# Photos are shrunk to WebP before upload, so the repository stays small.
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Post
+    folder: content/blog
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        default: "{{now}}"
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Drafts are saved but not shown on the site.
+      - name: summary
+        label: Summary
+        widget: text
+        required: false
+        hint: One or two lines shown in the blog list.
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - name: body
+        label: Body
+        widget: markdown
+        hint: To show a video, paste a YouTube or Vimeo link on its own line.

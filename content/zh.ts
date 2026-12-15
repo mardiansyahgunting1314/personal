@@ -1,5 +1,5 @@
 import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
-import type { Site } from "./types";
+import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
 const PHOTO_CAPTIONS: Record<string, string> = {
@@ -176,7 +176,7 @@ const exps = experience([
   },
 ], PHOTO_CAPTIONS, PLACE_NAMES, STRENGTH_LABELS);
 
-export const zh: Site = {
+export const zh: SiteContent = {
   lang: "zh",
   meta: {
     title: "Mardiansyah Gunting（马尔迪安夏）— 技术与客户成功经理",
@@ -373,6 +373,7 @@ export const zh: Site = {
       skills: "技能",
       experience: "经历",
       caseStudy: "案例",
+      blog: "博客",
       map: "足迹",
       gallery: "现场记录",
     },
@@ -392,11 +393,11 @@ export const zh: Site = {
     readMore: "阅读更多",
     visitSite: "访问网站",
     opensNewTab: "在新标签页中打开",
-    swipeHint: { projects: "左右滑动查看更多项目", experience: "左右滑动查看更多经历" },
+    swipeHint: { projects: "左右滑动查看更多项目", experience: "左右滑动查看更多经历", blog: "左右滑动查看更多文章" },
     galleryHint: "滚动深入 · 点击细看",
     close: "关闭",
-    previous: "上一张",
-    next: "下一张",
+    previous: "上一个",
+    next: "下一个",
     copied: "已复制到剪贴板",
     downloadCv: "下载简历",
     backToTop: "回到顶部",

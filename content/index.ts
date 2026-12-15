@@ -1,12 +1,16 @@
+import { loadPosts } from "@/lib/blog";
 import { presegment } from "@/lib/richText";
 import { en } from "./en";
 import { id } from "./id";
-import type { Lang, Site } from "./types";
+import type { Lang, Site, SiteContent } from "./types";
 import { zh } from "./zh";
 
+const POSTS = loadPosts();
+
 /** Rich text gets its Chinese word breaks here, at build time, not in the browser. */
-const prepare = (site: Site): Site => ({
+const prepare = (site: SiteContent): Site => ({
   ...site,
+  posts: POSTS,
   hero: presegment(site.hero),
   productsLine: presegment(site.productsLine),
   projects: site.projects.map((p) => ({ ...p, body: p.body.map((b) => (typeof b === "string" ? b : presegment(b))) })),
@@ -16,5 +20,6 @@ const prepare = (site: Site): Site => ({
 const sites: Record<Lang, Site> = { en: prepare(en), id: prepare(id), zh: prepare(zh) };
 
 export function getSite(lang: Lang): Site {
-  return sites[lang];
+  // `next dev` re-reads content/blog on every request, so a post saved from the admin shows on refresh.
+  return process.env.NODE_ENV === "development" ? { ...sites[lang], posts: loadPosts() } : sites[lang];
 }
