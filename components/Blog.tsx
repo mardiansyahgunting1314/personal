@@ -9,12 +9,13 @@ import { SwipeHint } from "./SwipeHint";
 
 /** Posts written in /admin, newest first, as paper notes like the Experience cards; each opens its sheet. Hidden until the first post. */
 export function Blog() {
-  const { posts, ui, lang } = useSite();
+  const { posts, blogIntro, ui, lang } = useSite();
   const { open } = useSheet();
   if (!posts.length) return null;
   return (
     <section id="blog" className="content-width section-gap">
       <SectionHeader title={ui.sections.blog} id="blog" />
+      <p className="-mt-2 mb-10 max-w-[480px] text-muted">{blogIntro}</p>
       <Reveal>
         <CardRail
           label={ui.sections.blog}

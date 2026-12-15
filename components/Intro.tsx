@@ -1,13 +1,11 @@
 "use client";
 
 import { Reveal } from "./Reveal";
-import { RichText } from "./RichText";
-import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
-/** "Now" statement and the products line */
+/** "Now" statement */
 export function Intro() {
-  const { lang, now, organizations, productsLine } = useSite();
+  const { lang, now, organizations } = useSite();
   const treeo = organizations[0];
   return (
     <section className="content-width section-gap">
@@ -26,13 +24,6 @@ export function Intro() {
           ))}
         </Reveal>
       </div>
-
-
-      <Reveal className="mt-16">
-        <p className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">
-          <RichText segs={productsLine} />
-        </p>
-      </Reveal>
     </section>
   );
 }

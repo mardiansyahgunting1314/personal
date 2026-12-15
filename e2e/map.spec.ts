@@ -11,10 +11,10 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("#map .map-stage")).toHaveClass(/is-ready/);
 });
 
-test("the map sits between the case study and the field notes", async ({ page }) => {
+test("the map sits between skills and the blog, before the field notes", async ({ page }) => {
   const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
-  expect(ids.indexOf("map")).toBe(ids.indexOf("case-study") + 1);
-  expect(ids.indexOf("gallery")).toBe(ids.indexOf("map") + 1);
+  expect(ids.indexOf("map")).toBe(ids.indexOf("skills") + 1);
+  expect(ids.indexOf("gallery")).toBeGreaterThan(ids.indexOf("map"));
 });
 
 test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {

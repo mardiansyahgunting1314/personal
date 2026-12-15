@@ -23,13 +23,13 @@ test("footer inverts the page and shows portrait, signature and links", async ({
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
-test("email copies to the clipboard", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("email is a mailto link, and the case study is followed by a contact block", async ({ page }) => {
   await page.goto("/personal/");
   await toFooter(page);
-  await page.locator("#contact").getByRole("button", { name: "mardiansyahgunting168@gmail.com" }).click();
-  await expect(page.locator("#contact")).toContainText("Copied to clipboard");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyahgunting168@gmail.com");
+  await expect(page.locator("#contact").getByRole("link", { name: "mardiansyahgunting168@gmail.com" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  const cta = page.getByRole("region", { name: "Working on something similar?" });
+  await expect(cta.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(cta.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
 });
 
 test("Download CV opens a menu with the CV in all three languages", async ({ page }) => {

@@ -205,11 +205,11 @@ export const en: SiteContent = {
   },
   name: "Mardiansyah Gunting",
   role: "Technology & Customer Success Manager · Leading product, partners & field operations",
-  status: { label: "Get in touch", note: "Click to copy my email" },
+  status: { label: "Get in touch", note: "Send me an email" },
   hero: [
-    "I lead the people, partners and ",
-    { text: "products", href: "#projects" },
-    " that make tree and carbon data trustworthy, from the field to the report — across projects in Indonesia, today at ",
+    "I help forest and carbon projects get tree data they can trust: I train field teams, support partners and build the ",
+    { text: "apps", href: "#projects" },
+    " that carry every measurement from the field to the report. Today at ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
@@ -239,6 +239,7 @@ export const en: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Mobile app · Flutter",
+        brief: { problem: "Field teams need to record plots and trees reliably, even without signal.", role: "Shaped the backlog and wrote parts of the Flutter code: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "Field data that carbon reports can build on." },
         summary:
           "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I built this app together with the team: I help shape the backlog and write part of the Flutter code.",
         body: [
@@ -250,6 +251,7 @@ export const en: SiteContent = {
       "akar-eudr": {
         title: "AKAR for EUDR",
         kind: "Web app · Next.js",
+        brief: { problem: "Supply chains selling into the EU must show their plots are free of deforestation after 31 Dec 2020.", role: "Helped the team build the web app in Next.js.", result: "Five guided steps from plots to a due diligence statement, with automatic geometry and satellite checks." },
         summary:
           "TREEO Indonesia's AKAR web app for the EU Deforestation Regulation (EUDR), live at treeo.id/app. It walks a supply base through five steps — setup, plots, legality, risk and the due diligence statement (DDS) — with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off on satellite imagery. I helped develop it together with the team, in Next.js.",
         body: ["The source code is confidential and belongs to TREEO Indonesia. The screenshots are of the real app; supply bases, plots, producers and consignments are sample data, so no real names or locations are shown."],
@@ -258,6 +260,7 @@ export const en: SiteContent = {
       "workflow-automation": {
         title: "Workflow Automation",
         kind: "Internal · Python",
+        brief: { problem: "Cleaning and reformatting raw data files by hand took up the team's time.", role: "Built Python scripts that extract, validate and reformat files on a schedule.", result: "Daily data work runs reliably, without manual tidying." },
         summary:
           "Built internal automation to streamline data workflows (ETL: Extraction, Transformation, Loading) and format updates. Improved the team's daily operational efficiency through reliable, safe handling of raw data.",
         captions: ["Raw data in, a clean report out — extracted, transformed and loaded on a schedule.", "How the automation works"],
@@ -265,6 +268,7 @@ export const en: SiteContent = {
       "treeo-website": {
         title: "TREEO Indonesia Website",
         kind: "Website · Next.js",
+        brief: { problem: "The company site had to load fast and read well on phones.", role: "Built CMS content blocks and their renderers, web animations and the footer (Next.js, Wagtail CMS).", result: "Smoother animations and a responsive mobile layout." },
         summary:
           "Built and contributed to the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         body: [
@@ -288,6 +292,7 @@ export const en: SiteContent = {
       "clino-converter": {
         title: "Clino-Converter",
         kind: "Android app",
+        brief: { problem: "Volunteers need tree heights without climbing the tree.", role: "Built the bilingual (ID/EN) Android app.", result: "Height from one distance and two angles, even on low-memory phones." },
         summary:
           "A lightweight Android app that measures tree height with the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry — no climbing needed. Built for TREEO Indonesia's environmental volunteers, bilingual (ID/EN) and light enough for low-RAM phones.",
         captions: ["The two-angle clinometer method: one distance, two sighting angles.", "Enter the numbers in the field and the app works out the height."],
@@ -306,6 +311,7 @@ export const en: SiteContent = {
       "ops-toolkit": {
         title: "Office Automation Toolkit",
         kind: "Python tools",
+        brief: { problem: "Small admin jobs quietly eat into the working day.", role: "Wrote five Python tools: backups, safe folder merges, PDF locking, TREEO Cloud links and WhatsApp broadcasts.", result: "Repetitive jobs done with a single command." },
         summary:
           "Small Python tools for the admin chores that quietly eat up a day: backing up only the documents that matter, merging folders without overwriting anything, password-protecting PDFs, turning plot IDs into TREEO Cloud links, and sending one message to a whole contact list.",
         body: [
@@ -388,7 +394,14 @@ export const en: SiteContent = {
       },
     ],
     outcome: "The result: [[technology that works for people, not the other way round]] — partners get support on the ground, the team gets clear priorities and data it can rely on without the manual clean-up, and the software behind it is built together with the team, from what we hear in the field.",
+    glossary: [
+      { term: "dMRV", text: "digital Measurement, Reporting & Verification: measuring trees and carbon with an app, so the results can be reported and checked." },
+      { term: "EUDR", text: "EU Deforestation Regulation: goods sold in the EU must not come from land deforested after 31 December 2020." },
+      { term: "ETL", text: "Extract, Transform, Load: pulling in raw data, cleaning it and loading it where it is used." },
+      { term: "DBH", text: "Diameter at Breast Height: a tree's trunk diameter measured at 1.3 m, the basis for estimating its biomass and carbon." },
+    ],
   },
+  contactCta: { title: "Working on something similar?", text: "If your project needs field data you can trust, or tools that save your team time, I'd be glad to talk." },
   artifacts: toArtifacts(exps),
   contact: CONTACT,
   social: SOCIAL,
@@ -424,7 +437,6 @@ export const en: SiteContent = {
     close: "Close",
     previous: "Previous",
     next: "Next",
-    copied: "Copied to clipboard",
     downloadCv: "Download CV",
     backToTop: "Back to top",
     sendMessage: "Send a message",
@@ -432,6 +444,10 @@ export const en: SiteContent = {
     rights: "All rights reserved.",
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
+    projectGroups: { work: "Professional work", personal: "Personal projects" },
+    briefLabels: { problem: "Problem", role: "My role", result: "Result" },
+    glossaryTitle: "Terms in plain words",
+    cta: { caseStudy: "See the case study", email: "Email me" },
     form: {
       title: "Send a message",
       name: "Name",

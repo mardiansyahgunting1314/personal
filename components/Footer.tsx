@@ -22,7 +22,6 @@ export function Footer({ buildYear }: { buildYear: number }) {
   const [year, setYear] = useState(buildYear);
   useEffect(() => setYear(new Date().getFullYear()), []);
   const ref = useRef<HTMLElement>(null);
-  const [copied, setCopied] = useState(false);
   const { open } = useSheet();
 
   useEffect(() => {
@@ -45,16 +44,6 @@ export function Footer({ buildYear }: { buildYear: number }) {
       document.documentElement.classList.remove("is-inverted");
     };
   }, []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(contact.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      location.href = `mailto:${contact.email}`;
-    }
-  };
 
   const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` }) as CSSProperties;
 
@@ -81,9 +70,9 @@ export function Footer({ buildYear }: { buildYear: number }) {
         {name !== SIGNATURE && <p className="sr-only">{name}</p>}
 
         <p className="footer-in mt-6" style={d(700)}>
-          <button type="button" onClick={copy} className="hand-link text-[16px]" aria-live="polite">
-            {copied ? ui.copied : contact.email}
-          </button>
+          <a href={`mailto:${contact.email}`} className="hand-link text-[16px]">
+            {contact.email}
+          </a>
         </p>
 
         <div className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>

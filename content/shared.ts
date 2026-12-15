@@ -128,21 +128,21 @@ const TREEO_HERO = treeoShot("hero");
 const SAM_APP = { name: "SAM", title: "SAM — Simplified Agroforestry Model", icon: asset("/images/projects/sam/icon.svg") };
 const samShot = (name: string) => ({ kind: "laptop" as const, src: asset(`/images/projects/sam/${name}.webp`), alt: "", app: SAM_APP });
 
-/** Work for TREEO first, then personal projects. */
+/** Work for TREEO first, then personal projects; the Projects section shows them as two rails in this order. */
 const PROJECTS = [
-  { slug: "akar-dmrv", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")] },
-  { slug: "akar-eudr", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("legality"), eudrShot("risk"), eudrShot("dds")], website: "https://treeo.id/app" },
-  { slug: "treeo-website", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
-  { slug: "sam", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
-  { slug: "workflow-automation", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
-  { slug: "clino-converter", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
-  { slug: "minimal-launcher", portrait: true, tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], cover: launcherHome, gallery: [launcherHome, launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
-  { slug: "ops-toolkit", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
-  { slug: "audio-transkript", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
-  { slug: "cad-converter", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
-  { slug: "practice-test", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting168.github.io/practice-test/" },
+  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")] },
+  { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("legality"), eudrShot("risk"), eudrShot("dds")], website: "https://treeo.id/app" },
+  { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
+  { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
+  { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
+  { slug: "clino-converter", group: "work", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
+  { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
+  { slug: "minimal-launcher", group: "personal", portrait: true, tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], cover: launcherHome, gallery: [launcherHome, launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
+  { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
+  { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
+  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting168.github.io/practice-test/" },
 ] as const satisfies readonly {
-  slug: string; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
+  slug: string; group: "work" | "personal"; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; github?: string; portrait?: boolean; hidden?: boolean;
 }[];
 export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
@@ -151,7 +151,7 @@ export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 const withAlt = (v: Visual, alt: string): Visual => ("src" in v ? { ...v, alt } : v);
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[] }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string> }>,
   labels: { github: string; website: string },
 ): Project[] {
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
@@ -166,6 +166,8 @@ export function projects(
       cover: withAlt(p.cover, tr.title),
       summary: tr.summary,
       body: tr.body ?? [],
+      group: p.group,
+      ...(tr.brief ? { brief: tr.brief } : {}),
       tags: [...p.tags],
       cta,
       gallery: p.gallery.map((visual, i) => ({ visual: withAlt(visual, tr.captions[i]), caption: tr.captions[i] })),

@@ -205,11 +205,11 @@ export const id: SiteContent = {
   },
   name: "Mardiansyah Gunting",
   role: "Technology & Customer Success Manager · Memimpin produk, mitra & operasi lapangan",
-  status: { label: "Hubungi saya", note: "Klik untuk menyalin email saya" },
+  status: { label: "Hubungi saya", note: "Kirim email ke saya" },
   hero: [
-    "Saya memimpin tim, mitra, dan ",
-    { text: "produk", href: "#projects" },
-    " yang menjaga data pohon dan karbon tetap dapat dipercaya, dari lapangan hingga laporan — di berbagai proyek di Indonesia, kini di ",
+    "Saya membantu proyek kehutanan dan karbon mendapatkan data pohon yang bisa dipercaya: melatih tim lapangan, mendampingi mitra, dan membangun ",
+    { text: "aplikasi", href: "#projects" },
+    " yang membawa setiap pengukuran dari lapangan hingga laporan. Kini di ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
@@ -239,6 +239,7 @@ export const id: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Aplikasi seluler · Flutter",
+        brief: { problem: "Tim lapangan perlu mencatat plot dan pohon dengan andal, bahkan tanpa sinyal.", role: "Ikut menyusun backlog dan menulis sebagian kode Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Data lapangan yang menjadi dasar kuat bagi laporan karbon." },
         summary:
           "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya membangun aplikasi ini bersama tim: ikut menyusun backlog dan menulis sebagian kode Flutter-nya.",
         body: [
@@ -250,6 +251,7 @@ export const id: SiteContent = {
       "akar-eudr": {
         title: "AKAR untuk EUDR",
         kind: "Aplikasi web · Next.js",
+        brief: { problem: "Rantai pasok yang menjual ke Uni Eropa harus membuktikan petaknya bebas deforestasi setelah 31 Des 2020.", role: "Membantu tim membangun aplikasi web ini dengan Next.js.", result: "Lima langkah terpandu dari petak hingga due diligence statement, dengan cek geometri dan citra satelit otomatis." },
         summary:
           "Aplikasi web AKAR milik TREEO Indonesia untuk EU Deforestation Regulation (EUDR), dapat diakses di treeo.id/app. Aplikasi ini memandu satu basis pasokan melalui lima langkah — setup, petak, legalitas, risiko, dan due diligence statement (DDS) — dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020 di citra satelit. Saya ikut membantu mengembangkannya bersama tim, dengan Next.js.",
         body: ["Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tangkapan layar diambil dari aplikasi aslinya; basis pasokan, petak, produsen, dan konsinyasi diisi data contoh sehingga tidak ada nama atau lokasi yang sebenarnya."],
@@ -258,6 +260,7 @@ export const id: SiteContent = {
       "workflow-automation": {
         title: "Otomatisasi Alur Kerja",
         kind: "Internal · Python",
+        brief: { problem: "Membersihkan dan memformat ulang file data mentah secara manual menyita waktu tim.", role: "Membangun skrip Python yang mengekstrak, memvalidasi, dan memformat ulang file secara terjadwal.", result: "Pekerjaan data harian berjalan andal tanpa dirapikan manual." },
         summary:
           "Membangun otomasi internal untuk menyederhanakan alur kerja data (ETL: Extraction, Transformation, Loading) dan pembaruan format data. Meningkatkan efisiensi operasional harian tim melalui pengelolaan data mentah yang andal dan aman.",
         captions: ["Data mentah masuk, laporan rapi keluar — diekstrak, ditransformasi, dan dimuat secara terjadwal.", "Cara kerja otomatisasi"],
@@ -265,6 +268,7 @@ export const id: SiteContent = {
       "treeo-website": {
         title: "Website TREEO Indonesia",
         kind: "Website · Next.js",
+        brief: { problem: "Website perusahaan harus cepat dan nyaman dibaca di HP.", role: "Membangun blok konten CMS beserta renderer-nya, animasi web, dan footer (Next.js, Wagtail CMS).", result: "Animasi lebih mulus dan tata letak seluler yang responsif." },
         summary:
           "Membangun dan berkontribusi dalam pengembangan website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
         body: [
@@ -288,6 +292,7 @@ export const id: SiteContent = {
       "clino-converter": {
         title: "Clino-Converter",
         kind: "Aplikasi Android",
+        brief: { problem: "Relawan perlu mengukur tinggi pohon tanpa memanjat.", role: "Membangun aplikasi Android dwibahasa (ID/EN).", result: "Tinggi pohon dari satu jarak dan dua sudut, bahkan di HP dengan RAM kecil." },
         summary:
           "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
         captions: ["Metode klinometer dua sudut: satu jarak, dua sudut bidik.", "Masukkan angkanya di lapangan, aplikasi langsung menghitung tingginya."],
@@ -306,6 +311,7 @@ export const id: SiteContent = {
       "ops-toolkit": {
         title: "Alat Otomatisasi Kantor",
         kind: "Alat Python",
+        brief: { problem: "Pekerjaan administrasi kecil diam-diam menyita waktu kerja.", role: "Menulis lima alat Python: cadangan dokumen, penggabungan folder yang aman, kunci PDF, tautan TREEO Cloud, dan broadcast WhatsApp.", result: "Pekerjaan berulang selesai dengan satu perintah." },
         summary:
           "Kumpulan alat Python kecil untuk pekerjaan administrasi yang diam-diam menyita waktu: mencadangkan hanya dokumen yang penting, menggabungkan folder tanpa menimpa file, mengunci PDF dengan kata sandi, membuat tautan TREEO Cloud dari ID plot, dan mengirim satu pesan ke banyak kontak sekaligus.",
         body: [
@@ -388,7 +394,14 @@ export const id: SiteContent = {
       },
     ],
     outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]] — mitra mendapat dukungan langsung di lapangan, tim mendapat prioritas yang jelas dan data yang bisa diandalkan tanpa merapikan manual, dan perangkat lunak di baliknya dibangun bersama tim, berdasarkan apa yang kami dengar langsung dari lapangan.",
+    glossary: [
+      { term: "dMRV", text: "digital Measurement, Reporting & Verification: mengukur pohon dan karbon lewat aplikasi, agar hasilnya bisa dilaporkan dan diperiksa." },
+      { term: "EUDR", text: "EU Deforestation Regulation: barang yang dijual di Uni Eropa tidak boleh berasal dari lahan yang dideforestasi setelah 31 Desember 2020." },
+      { term: "ETL", text: "Extract, Transform, Load: mengambil data mentah, membersihkannya, lalu memuatnya ke tempat data itu dipakai." },
+      { term: "DBH", text: "Diameter at Breast Height: diameter batang pohon yang diukur pada ketinggian 1,3 m, dasar untuk memperkirakan biomassa dan karbonnya." },
+    ],
   },
+  contactCta: { title: "Sedang mengerjakan hal serupa?", text: "Jika proyek Anda membutuhkan data lapangan yang bisa dipercaya, atau alat yang menghemat waktu tim, saya senang untuk berdiskusi." },
   artifacts: toArtifacts(exps),
   contact: CONTACT,
   social: SOCIAL,
@@ -424,7 +437,6 @@ export const id: SiteContent = {
     close: "Tutup",
     previous: "Sebelumnya",
     next: "Berikutnya",
-    copied: "Disalin ke papan klip",
     downloadCv: "Unduh CV",
     backToTop: "Kembali ke atas",
     sendMessage: "Kirim pesan",
@@ -432,6 +444,10 @@ export const id: SiteContent = {
     rights: "Hak cipta dilindungi undang-undang.",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
+    projectGroups: { work: "Pekerjaan profesional", personal: "Proyek pribadi" },
+    briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
+    glossaryTitle: "Istilah dalam bahasa sederhana",
+    cta: { caseStudy: "Lihat studi kasus", email: "Kirim email" },
     form: {
       title: "Kirim pesan",
       name: "Nama",

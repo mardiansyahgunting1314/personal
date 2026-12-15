@@ -3,6 +3,7 @@ import type { Lang } from "@/content/types";
 import { BackToTop } from "./BackToTop";
 import { Blog } from "./Blog";
 import { CaseStudy } from "./CaseStudy";
+import { ContactCta } from "./ContactCta";
 import { DiveGallery } from "./DiveGallery";
 import { Experience } from "./Experience";
 import { Fog } from "./Fog";
@@ -24,10 +25,11 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <main id="page" className="relative">
             <Hero />
             <Intro />
-            <Projects />
-            <Skills />
-            <Experience />
             <CaseStudy />
+            <ContactCta />
+            <Projects />
+            <Experience />
+            <Skills />
             <PhotoMap />
             <Blog />
             <DiveGallery />

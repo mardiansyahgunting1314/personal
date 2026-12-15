@@ -1,17 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("identity, status and language switch are in the first viewport", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("identity, status and language switch are in the first viewport", async ({ page }) => {
   await page.goto("/personal/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mardiansyah Gunting");
   await expect(page.locator("#about").getByRole("navigation", { name: "Language" })).toBeInViewport();
 
-  const badge = page.getByRole("button", { name: /^Get in touch/ });
-  await expect(badge).toContainText("Click to copy my email");
-  await badge.click();
-  await expect(badge).toContainText("Copied to clipboard");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mardiansyahgunting168@gmail.com");
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // a plain mailto link: on phones the mail app opens, instead of a silent copy
+  await expect(page.getByRole("link", { name: /^Get in touch/ })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(page.locator("#about").getByRole("link", { name: "See the case study" })).toHaveAttribute("href", "#case-study");
   await expect(page.locator("#now")).toContainText("Technology & Customer Success Manager");
 });
 

@@ -1,34 +1,67 @@
 "use client";
 
+import type { Project } from "@/content/types";
 import { CardRail } from "./CardRail";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
+import { RichText } from "./RichText";
 import { SectionHeader } from "./SectionHeader";
 import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
 import { SwipeHint } from "./SwipeHint";
 import { Visual } from "./visuals/Visual";
 
+/** Two rails: professional work (each card says problem, my role, result), then personal projects ending in a GitHub card. */
 export function Projects() {
-  const { projects, moreProjectsHref, ui } = useSite();
+  const { projects, productsLine, ui } = useSite();
+  const work = projects.filter((p) => p.group === "work");
+  const personal = projects.filter((p) => p.group === "personal");
+
+  return (
+    <section id="projects" className="content-width section-gap">
+      <SectionHeader title={ui.sections.projects} id="projects" />
+      <Reveal>
+        <p className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">
+          <RichText segs={productsLine} />
+        </p>
+      </Reveal>
+      <ProjectRail title={ui.projectGroups.work} items={work} />
+      <ProjectRail title={ui.projectGroups.personal} items={personal} withMore />
+    </section>
+  );
+}
+
+function ProjectRail({ title, items, withMore = false }: { title: string; items: Project[]; withMore?: boolean }) {
+  const { moreProjectsHref, ui } = useSite();
   const { open } = useSheet();
-  const items = [
-    ...projects.map((p) => ({
-      key: p.slug,
-      label: `${p.title}, ${p.kind}`,
-      node: (
-        <>
-          <span data-card-media className={`relative block aspect-[3/2] overflow-hidden rounded-lg ${p.portrait ? "" : "bg-tile"}`}>
-            <Visual visual={p.cover} bare={p.portrait} />
+  if (!items.length && !withMore) return null;
+  const cards = items.map((p) => ({
+    key: p.slug,
+    label: `${p.title}, ${p.kind}`,
+    node: (
+      <>
+        <span data-card-media className={`relative block aspect-[3/2] overflow-hidden rounded-lg ${p.portrait ? "" : "bg-tile"}`}>
+          <Visual visual={p.cover} bare={p.portrait} />
+        </span>
+        <span className="card-foot mt-3 flex items-baseline justify-between gap-4 text-[16px]">
+          <span>{p.title}</span>
+          <span className="text-right text-muted">{p.kind}</span>
+        </span>
+        {p.brief && (
+          <span className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-[15px] leading-[1.45]">
+            {(["problem", "role", "result"] as const).map((k) => (
+              <span key={k} className="contents">
+                <span>{ui.briefLabels[k]}</span>
+                <span className="text-muted">{p.brief![k]}</span>
+              </span>
+            ))}
           </span>
-          <span className="card-foot mt-3 flex items-baseline justify-between gap-4 text-[16px]">
-            <span>{p.title}</span>
-            <span className="text-right text-muted">{p.kind}</span>
-          </span>
-        </>
-      ),
-    })),
-    {
+        )}
+      </>
+    ),
+  }));
+  if (withMore)
+    cards.push({
       key: "more",
       label: `${ui.moreProjects} (${ui.opensNewTab})`,
       node: (
@@ -42,27 +75,24 @@ export function Projects() {
           </span>
         </>
       ),
-    },
-  ];
+    });
 
   return (
-    <section id="projects" className="content-width section-gap">
-      <SectionHeader title={ui.sections.projects} id="projects" />
-      <Reveal>
-        <CardRail
-          label={ui.sections.projects}
-          cardW="min(540px, 84vw)"
-          onOpen={(i, el) => {
-            if (i === projects.length) {
-              window.open(moreProjectsHref, "_blank", "noopener,noreferrer");
-              return;
-            }
-            open({ type: "project", slug: projects[i].slug }, el.querySelector<HTMLElement>("[data-card-media]") ?? el);
-          }}
-          items={items}
-        />
-        <SwipeHint text={ui.swipeHint.projects} />
-      </Reveal>
-    </section>
+    <Reveal className="mt-14">
+      <h3 className="mb-6 text-[18px] leading-7">{title}</h3>
+      <CardRail
+        label={title}
+        cardW="min(540px, 84vw)"
+        onOpen={(i, el) => {
+          if (i === items.length) {
+            window.open(moreProjectsHref, "_blank", "noopener,noreferrer");
+            return;
+          }
+          open({ type: "project", slug: items[i].slug }, el.querySelector<HTMLElement>("[data-card-media]") ?? el);
+        }}
+        items={cards}
+      />
+      {cards.length > 1 && <SwipeHint text={ui.swipeHint.projects} />}
+    </Reveal>
   );
 }

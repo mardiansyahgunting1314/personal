@@ -184,13 +184,13 @@ export const zh: SiteContent = {
   },
   name: "马尔迪安夏",
   role: "技术与客户成功经理 · 带领产品、合作伙伴与现场运营",
-  status: { label: "联系我", note: "点击复制我的邮箱" },
+  status: { label: "联系我", note: "给我发邮件" },
   hero: [
-    "我带领团队、合作伙伴和",
-    { text: "产品", href: "#projects" },
-    "，让树木与碳数据从田间到报告都值得信赖——覆盖印尼多个项目，目前在 ",
+    "我帮助林业与碳项目获得值得信赖的树木数据：培训现场团队、支持合作伙伴，并开发把每一次测量从田间带到报告的",
+    { text: "应用", href: "#projects" },
+    "。目前在 ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
-    " 做这件事。",
+    "。",
   ],
   now: {
     lead: "目前我担任技术与客户成功经理，就职于",
@@ -218,6 +218,7 @@ export const zh: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "移动应用 · Flutter",
+        brief: { problem: "现场团队需要可靠地记录地块与树木，即使没有信号。", role: "参与梳理需求并编写部分 Flutter 代码：路由、本地数据库、仪表盘、GPS 步行测绘和 EUDR 地块地图。", result: "为碳报告提供扎实基础的现场数据。" },
         summary:
           "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。这款应用由我与团队共同打造：我参与梳理需求，并编写其中一部分 Flutter 代码。",
         body: [
@@ -229,6 +230,7 @@ export const zh: SiteContent = {
       "akar-eudr": {
         title: "AKAR for EUDR",
         kind: "网页应用 · Next.js",
+        brief: { problem: "销往欧盟的供应链必须证明其地块在 2020 年 12 月 31 日之后没有毁林。", role: "与团队一起用 Next.js 开发这款网页应用。", result: "从地块到尽职调查声明的五个引导步骤，并自动检查几何与卫星影像。" },
         summary: "TREEO Indonesia 面向《欧盟零毁林法规》（EUDR）的 AKAR 网页应用，网址 treeo.id/app。它引导一个供应基地完成五个步骤——设置、地块、合法性、风险和尽职调查声明（DDS），并以地理空间自动化检查每个地块的几何形状，在卫星影像上对照 2020 年 12 月 31 日截止日期进行筛查。我与团队一起参与了开发，使用 Next.js。",
         body: ["源代码属于 TREEO Indonesia 且保密。截图来自真实应用；供应基地、地块、生产者和货批均为示例数据，不显示真实名称或位置。"],
         captions: ["概览：每个供应基地从地块、案例走到尽职调查。", "地块与筛查：上传、几何检查，以及卫星地图上每个地块的 2020 年 12 月 31 日结论。", "合法性：每位生产者一份档案——土地权、STDB、林区（Kawasan Hutan）和 FPIC。", "风险与缓解：针对货批和供应商的第 10 条评估。", "DDS 导出：货批与尽职调查声明。"],
@@ -236,12 +238,14 @@ export const zh: SiteContent = {
       "workflow-automation": {
         title: "工作流自动化",
         kind: "内部项目 · Python",
+        brief: { problem: "手动清理和重新整理原始数据文件占用团队大量时间。", role: "编写 Python 脚本，定时提取、校验并重新整理文件。", result: "日常数据工作稳定运行，无需手动整理。" },
         summary: "构建内部自动化流程，简化数据工作流（ETL：抽取、转换、加载）与格式更新。通过可靠、安全的数据处理，提升团队日常运营效率。",
         captions: ["原始数据输入，整洁报表输出——按计划完成抽取、转换与加载。", "自动化如何运作"],
       },
       "treeo-website": {
         title: "TREEO Indonesia 网站",
         kind: "网站 · Next.js",
+        brief: { problem: "公司网站需要加载快，并在手机上易于阅读。", role: "开发 CMS 内容模块及其渲染、网页动画和页脚（Next.js、Wagtail CMS）。", result: "更流畅的动画和响应式移动端布局。" },
         summary: "构建并参与开发 TREEO Indonesia 网站，优化动画并设计响应式移动端布局，以提升移动设备的性能与用户体验。",
         body: [
           "2026 年的重建采用 Next.js 与 Wagtail CMS：我负责 CMS 内容区块及其渲染器、网页动画和页脚。",
@@ -263,6 +267,7 @@ export const zh: SiteContent = {
       "clino-converter": {
         title: "Clino-Converter",
         kind: "Android 应用",
+        brief: { problem: "志愿者需要在不爬树的情况下测量树高。", role: "开发双语（印尼语/英语）安卓应用。", result: "用一个距离和两个角度算出树高，低内存手机也能流畅使用。" },
         summary:
           "一款轻量级 Android 应用，用双角测高仪（clinometer）法测量树高：输入到树的水平距离和两个仰角，应用即可算出树高——无需爬树。专为 TREEO Indonesia 的环保志愿者打造，支持印尼语/英语，在低内存手机上也能流畅运行。",
         captions: ["双角测高法：一个距离，两个仰角。", "在现场输入数据，应用立即算出树高。"],
@@ -281,6 +286,7 @@ export const zh: SiteContent = {
       "ops-toolkit": {
         title: "办公自动化工具集",
         kind: "Python 工具",
+        brief: { problem: "琐碎的行政工作悄悄占用工作时间。", role: "编写五个 Python 小工具：文件备份、安全合并文件夹、PDF 加密、TREEO Cloud 链接和 WhatsApp 群发。", result: "重复性工作一条命令完成。" },
         summary:
           "一组小巧的 Python 工具，专门处理那些悄悄占用一整天的行政杂务：只备份真正需要的文档、安全合并文件夹而不覆盖任何文件、为 PDF 加密码、根据地块 ID 生成 TREEO Cloud 链接，以及一次把消息发给整个联系人列表。",
         body: [
@@ -362,7 +368,14 @@ export const zh: SiteContent = {
       },
     ],
     outcome: "结果：[[让技术为人服务，而不是反过来]]——合作伙伴在现场得到支持，团队得到清晰的优先级和无需手工整理的可靠数据，而背后的软件，由团队根据现场的反馈共同开发。",
+    glossary: [
+      { term: "dMRV", text: "数字化测量、报告与核查（digital Measurement, Reporting & Verification）：用应用测量树木与碳，使结果可以报告和核查。" },
+      { term: "EUDR", text: "欧盟毁林法规（EU Deforestation Regulation）：在欧盟销售的商品不得来自 2020 年 12 月 31 日之后毁林的土地。" },
+      { term: "ETL", text: "提取、转换、加载（Extract, Transform, Load）：获取原始数据、清理后加载到使用它的地方。" },
+      { term: "DBH", text: "胸径（Diameter at Breast Height）：在 1.3 米高处测量的树干直径，是估算生物量和碳储量的基础。" },
+    ],
   },
+  contactCta: { title: "在做类似的项目？", text: "如果你的项目需要值得信赖的现场数据，或能为团队节省时间的工具，欢迎与我聊聊。" },
   artifacts: toArtifacts(exps),
   contact: CONTACT,
   social: SOCIAL,
@@ -398,7 +411,6 @@ export const zh: SiteContent = {
     close: "关闭",
     previous: "上一个",
     next: "下一个",
-    copied: "已复制到剪贴板",
     downloadCv: "下载简历",
     backToTop: "回到顶部",
     sendMessage: "发送消息",
@@ -406,6 +418,10 @@ export const zh: SiteContent = {
     rights: "版权所有。",
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
+    projectGroups: { work: "工作项目", personal: "个人项目" },
+    briefLabels: { problem: "问题", role: "我的角色", result: "成果" },
+    glossaryTitle: "术语简释",
+    cta: { caseStudy: "查看案例", email: "发邮件给我" },
     form: {
       title: "发送消息",
       name: "姓名",

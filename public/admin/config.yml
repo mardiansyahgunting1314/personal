@@ -40,6 +40,14 @@ media_libraries:
           width: 2000
           height: 2000
 
+# Posts are written per site language; each post file holds all three
+# ({ en: {...}, id: {...}, zh: {...} }). English names the file; a field left
+# empty in Bahasa Indonesia or 中文 shows the English text on that site.
+i18n:
+  structure: single_file
+  locales: [en, id, zh]
+  default_locale: en
+
 collections:
   - name: blog
     label: Blog
@@ -52,27 +60,49 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     summary: "{{date}} · {{title}}"
     sortable_fields: [date, title]
+    i18n: true
     fields:
-      - { name: title, label: Title, widget: string }
+      - { name: title, label: Title, widget: string, i18n: true, required: [en] }
       - name: date
+        i18n: duplicate
         label: Date
         widget: datetime
         format: YYYY-MM-DD
         time_format: false
         default: "{{now}}"
       - name: draft
+        i18n: duplicate
         label: Draft
         widget: boolean
         default: false
         required: false
         hint: Drafts are saved but not shown on the site.
       - name: summary
+        i18n: true
         label: Summary
         widget: text
         required: false
         hint: One or two lines shown in the blog list.
-      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false, i18n: duplicate }
       - name: body
+        i18n: true
+        required: [en]
         label: Body
         widget: markdown
         hint: To show a video, paste a YouTube or Vimeo link on its own line.
+
+  # The short text under the Blog heading, one per site language.
+  - name: settings
+    label: Settings
+    i18n: false
+    delete: false
+    editor: { preview: false }
+    files:
+      - name: blog-intro
+        label: Blog intro
+        file: content/blog-intro.json
+        format: json
+        fields:
+          - { name: en, label: Intro (English), widget: text, hint: Shown under the Blog heading on the English site. }
+          - { name: id, label: Intro (Bahasa Indonesia), widget: text, hint: Ditampilkan di bawah judul Blog pada situs berbahasa Indonesia. }
+          - { name: zh, label: Intro (中文), widget: text, hint: 显示在中文网站的“博客”标题下方。 }

@@ -23,6 +23,10 @@ export type Project = {
   body: (string | Seg[])[];
   tags: string[];
   cta?: { label: string; href: string };
+  /** Work for an employer, or a personal side project: the two rails of the Projects section. */
+  group: "work" | "personal";
+  /** Work cards: the problem, my part and what came of it, one short line each. */
+  brief?: Record<"problem" | "role" | "result", string>;
   gallery: { visual: Visual; caption: string }[];
 };
 export type SkillRow = { title: string; text: string };
@@ -32,7 +36,8 @@ export type Experience = { slug: string; role: string; company: string; org?: st
 export type Artifact = { title: string; kind: string; caption: string; place: Place; thumb: string; visual: Visual; ratio: number };
 /** Counts from the work calendar and Git history; `note` says where they come from and the period. */
 /** A short field-to-report story: numbered steps whose text may link to project sheets. */
-export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[]; lead: string; build: string }[]; outcome: string };
+/** `glossary`: one plain line for each technical term, for readers outside the field. */
+export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[]; lead: string; build: string }[]; outcome: string; glossary: { term: string; text: string }[] };
 
 export type UiStrings = {
   sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "blog" | "map" | "gallery", string>;
@@ -60,7 +65,6 @@ export type UiStrings = {
   close: string;
   previous: string;
   next: string;
-  copied: string;
   downloadCv: string;
   backToTop: string;
   sendMessage: string;
@@ -68,6 +72,11 @@ export type UiStrings = {
   rights: string;
   language: string;
   moreProjects: string;
+  projectGroups: Record<"work" | "personal", string>;
+  briefLabels: Record<"problem" | "role" | "result", string>;
+  glossaryTitle: string;
+  /** Under the hero and in the contact block. */
+  cta: Record<"caseStudy" | "email", string>;
   form: Record<"title" | "name" | "email" | "message" | "send" | "incomplete" | "sending" | "sent" | "error", string>;
 };
 
@@ -90,12 +99,16 @@ export type Site = {
   skills: SkillRow[];
   experience: Experience[];
   caseStudy: CaseStudy;
+  /** The invitation after the case study. */
+  contactCta: { title: string; text: string };
   artifacts: Artifact[];
   contact: { email: string; cv: Record<Lang, string>; endpoint: string };
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
-  /** Blog posts, newest first; the same in every language (no translation). */
+  /** Blog posts in this language, newest first; untranslated fields fall back to English. */
   posts: Post[];
+  /** Under the Blog heading; written in the admin (content/blog-intro.json), one text per language. */
+  blogIntro: string;
   ui: UiStrings;
 };
-/** What a language file writes: everything but the posts, which come from content/blog. */
-export type SiteContent = Omit<Site, "posts">;
+/** What a language file writes: everything but the blog, which comes from the admin's files. */
+export type SiteContent = Omit<Site, "posts" | "blogIntro">;

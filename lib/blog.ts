@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked, type Tokens } from "marked";
-import type { Post } from "@/content/types";
+import type { Lang, Post } from "@/content/types";
 
 /** Where the admin (Sveltia CMS, public/admin/config.yml) saves posts: one JSON file each. */
 export const BLOG_DIR = join(process.cwd(), "content/blog");
@@ -60,10 +60,44 @@ export function plainText(html: string): string {
 /** Post body markdown as HTML. Authors are the repository's writers, so their HTML is trusted. */
 export const renderMarkdown = (md: string) => markdown.parse(md, { async: false });
 
+/** The Blog section's intro, one text per language, edited in the admin's "Blog intro" entry. */
+export const BLOG_INTRO_FILE = join(process.cwd(), "content/blog-intro.json");
+
+/** The intro in every language; a missing language fails the build rather than showing nothing. */
+export function loadBlogIntro(file = BLOG_INTRO_FILE): Record<Lang, string> {
+  const raw = JSON.parse(readFileSync(file, "utf8")) as Partial<Record<Lang, unknown>>;
+  const pick = (lang: Lang) => {
+    const text = raw[lang];
+    if (typeof text !== "string" || !text.trim()) throw new Error(`blog intro: no ${lang} text in ${file}`);
+    return text.trim();
+  };
+  return { en: pick("en"), id: pick("id"), zh: pick("zh") };
+}
+
 type PostFile = { title?: unknown; date?: unknown; draft?: unknown; summary?: unknown; cover?: unknown; body?: unknown };
 
-/** Every published post, newest first. A malformed file fails the build rather than vanishing. */
-export function loadPosts(dir = BLOG_DIR): Post[] {
+/** The admin's default locale: it owns the slug, and fills in what a translation leaves out. */
+const DEFAULT_LANG: Lang = "en";
+const nonEmpty = (v: unknown) => (typeof v === "string" && v.trim() ? v : undefined);
+
+/**
+ * A post file in one language. The admin saves `{ en: {...}, id: {...}, zh: {...} }`; a field a
+ * translation lacks comes from English. A flat file (no locale keys) is the same in every language.
+ */
+function postIn(raw: Record<string, unknown>, lang: Lang): PostFile {
+  if (!(DEFAULT_LANG in raw)) return raw as PostFile;
+  const base = (raw[DEFAULT_LANG] ?? {}) as PostFile;
+  const tr = (raw[lang] ?? {}) as PostFile;
+  return {
+    ...base,
+    title: nonEmpty(tr.title) ?? base.title,
+    summary: nonEmpty(tr.summary) ?? base.summary,
+    body: nonEmpty(tr.body) ?? base.body,
+  };
+}
+
+/** Every published post in `lang`, newest first. A malformed file fails the build rather than vanishing. */
+export function loadPosts(lang: Lang, dir = BLOG_DIR): Post[] {
   let files: string[];
   try {
     files = readdirSync(dir).filter((f) => f.endsWith(".json"));
@@ -72,8 +106,7 @@ export function loadPosts(dir = BLOG_DIR): Post[] {
   }
   return files
     .map((file) => {
-      const raw = JSON.parse(readFileSync(join(dir, file), "utf8")) as PostFile;
-      const { title, date, draft, summary, cover, body } = raw;
+      const { title, date, draft, summary, cover, body } = postIn(JSON.parse(readFileSync(join(dir, file), "utf8")) as Record<string, unknown>, lang);
       if (typeof title !== "string" || !title.trim()) throw new Error(`blog: ${file} has no title`);
       if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(date)) throw new Error(`blog: ${file} needs a YYYY-MM-DD date`);
       const html = renderMarkdown(typeof body === "string" ? body : "");
