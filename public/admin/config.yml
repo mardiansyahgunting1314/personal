@@ -7,8 +7,9 @@ backend:
   repo: mardiansyahgunting168/personal
   branch: main
   # "Sign In with GitHub" (GitHub's own login, with its 2FA) goes through the
-  # Sveltia CMS Authenticator worker. Fill in its URL once it is deployed:
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # Sveltia CMS Authenticator worker on Cloudflare (GitHub OAuth App "Blog admin";
+  # ALLOWED_DOMAINS: mardiansyahgunting168.github.io, localhost).
+  base_url: https://sveltia-cms-auth.mardiansyahgunting168.workers.dev
   # GitHub sign-in only: no access-token form.
   auth_methods: [oauth]
   commit_messages:
