@@ -220,9 +220,9 @@ export function skills(
 
 /** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {
-  en: "https://ap.wps.com/cms/docs/d/cbPaesJb7BHx9sfz?platform=pc&refer=copylink&sa=601.1360",
-  id: "https://ap.wps.com/cms/docs/d/cbPaerDjyYensOpo?platform=pc&refer=copylink&sa=601.1360",
-  zh: "https://ap.wps.com/cms/docs/d/cbPaeekNjFETYdrQ?platform=pc&refer=copylink&sa=601.1360",
+  en: "https://drive.google.com/file/d/1sN7FBfBgjqbR5OxK7AKtF5vfJ_36xll7/view?usp=sharing",
+  id: "https://drive.google.com/file/d/1iWZka7mMOAL6Iq3VfNNCuj6tRZjhVwXi/view?usp=sharing",
+  zh: "https://drive.google.com/file/d/1QI9OwK9n-LRtRmDFjxGHjKYAX6a6tWeW/view?usp=sharing",
 };
 
 export const CONTACT = {
