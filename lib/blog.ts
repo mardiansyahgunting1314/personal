@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { Marked, type Tokens } from "marked";
 import type { Lang, Post } from "@/content/types";
 
-/** Where the admin (Sveltia CMS, public/admin/config.yml) saves posts: one JSON file each. */
+/** Blog posts, written by hand: one JSON file each, `{ en: {...}, id: {...}, zh: {...} }`. */
 export const BLOG_DIR = join(process.cwd(), "content/blog");
 
 /** A YouTube or Vimeo page link as its embeddable player URL; anything else: null. */
@@ -60,7 +60,7 @@ export function plainText(html: string): string {
 /** Post body markdown as HTML. Authors are the repository's writers, so their HTML is trusted. */
 export const renderMarkdown = (md: string) => markdown.parse(md, { async: false });
 
-/** The Blog section's intro, one text per language, edited in the admin's "Blog intro" entry. */
+/** The Blog section's intro, one text per language, kept in content/blog-intro.json. */
 export const BLOG_INTRO_FILE = join(process.cwd(), "content/blog-intro.json");
 
 /** The intro in every language; a missing language fails the build rather than showing nothing. */
@@ -76,12 +76,12 @@ export function loadBlogIntro(file = BLOG_INTRO_FILE): Record<Lang, string> {
 
 type PostFile = { title?: unknown; date?: unknown; draft?: unknown; summary?: unknown; cover?: unknown; body?: unknown };
 
-/** The admin's default locale: it owns the slug, and fills in what a translation leaves out. */
+/** The default locale: it owns the slug, and fills in what a translation leaves out. */
 const DEFAULT_LANG: Lang = "en";
 const nonEmpty = (v: unknown) => (typeof v === "string" && v.trim() ? v : undefined);
 
 /**
- * A post file in one language. The admin saves `{ en: {...}, id: {...}, zh: {...} }`; a field a
+ * A post file in one language. A file holds `{ en: {...}, id: {...}, zh: {...} }`; a field a
  * translation lacks comes from English. A flat file (no locale keys) is the same in every language.
  */
 function postIn(raw: Record<string, unknown>, lang: Lang): PostFile {

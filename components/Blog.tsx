@@ -7,7 +7,7 @@ import { formatPostDate, useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
 import { SwipeHint } from "./SwipeHint";
 
-/** Posts written in /admin, newest first, as paper notes like the Experience cards; each opens its sheet. Hidden until the first post. */
+/** Posts from content/blog, newest first, as paper notes like the Experience cards; each opens its sheet. Hidden until the first post. */
 export function Blog() {
   const { posts, blogIntro, ui, lang } = useSite();
   const { open } = useSheet();

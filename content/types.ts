@@ -77,7 +77,7 @@ export type UiStrings = {
   cta: Record<"caseStudy" | "email", string>;
 };
 
-/** A blog post written in the admin; `html` is rendered from its markdown at build time. */
+/** A blog post from content/blog; `html` is rendered from its markdown at build time. */
 /** `excerpt`: the summary, or else the start of the text, for the post's card. */
 export type Post = { slug: string; title: string; date: string; summary: string; excerpt: string; cover?: string; html: string };
 
@@ -103,9 +103,9 @@ export type Site = {
   social: { label: string; href: string; icon: "linkedin" | "github" }[];
   /** Blog posts in this language, newest first; untranslated fields fall back to English. */
   posts: Post[];
-  /** Under the Blog heading; written in the admin (content/blog-intro.json), one text per language. */
+  /** Under the Blog heading; kept in content/blog-intro.json, one text per language. */
   blogIntro: string;
   ui: UiStrings;
 };
-/** What a language file writes: everything but the blog, which comes from the admin's files. */
+/** What a language file writes: everything but the blog, which comes from content/blog. */
 export type SiteContent = Omit<Site, "posts" | "blogIntro">;

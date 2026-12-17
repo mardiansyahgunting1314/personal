@@ -21,6 +21,6 @@ const prepare = (site: SiteContent): Site => ({
 const sites: Record<Lang, Site> = { en: prepare(en), id: prepare(id), zh: prepare(zh) };
 
 export function getSite(lang: Lang): Site {
-  // `next dev` re-reads content/blog on every request, so a post saved from the admin shows on refresh.
+  // `next dev` re-reads content/blog on every request, so an edited post shows on refresh.
   return process.env.NODE_ENV === "development" ? { ...sites[lang], posts: loadPosts(lang), blogIntro: loadBlogIntro()[lang] } : sites[lang];
 }

@@ -449,7 +449,7 @@ html.js .reveal:not(.is-visible) {
 .sheet-close:active {
   transform: scale(0.94);
 }
-/* a post's body, rendered from the admin's markdown */
+/* a post's body, rendered from its markdown */
 .post-body {
   line-height: 1.7;
 }
