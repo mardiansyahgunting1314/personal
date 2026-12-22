@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const CV = {
-  English: "https://ap.wps.com/cms/docs/d/cbPaesJb7BHx9sfz?platform=pc&refer=copylink&sa=601.1360",
-  "Bahasa Indonesia": "https://ap.wps.com/cms/docs/d/cbPaerDjyYensOpo?platform=pc&refer=copylink&sa=601.1360",
-  中文: "https://ap.wps.com/cms/docs/d/cbPaeekNjFETYdrQ?platform=pc&refer=copylink&sa=601.1360",
+  English: "https://drive.google.com/file/d/1HlUWfc1PNOKL3MG3rdrqmScSkFpAb0dX/view?usp=sharing",
+  "Bahasa Indonesia": "https://drive.google.com/file/d/1alsl42xf8bdtgx1NfzMjb0Ne_HOGY8OM/view?usp=sharing",
+  中文: "https://drive.google.com/file/d/1OWe1jtpL_GtDxntHKOy7X8rkOZFO9jqg/view?usp=sharing",
 };
 const toFooter = async (page: Page) => {
   await page.locator("#contact").scrollIntoViewIfNeeded();
@@ -26,12 +26,12 @@ test("footer inverts the page and shows portrait, signature and links", async ({
 test("email is a mailto link, and the case study is followed by a contact block", async ({ page }) => {
   await page.goto("/personal/");
   await toFooter(page);
-  await expect(page.locator("#contact").getByRole("link", { name: "mardiansyahgunting168@gmail.com" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(page.locator("#contact").getByRole("link", { name: "mardiansyahgunting1314@gmail.com" })).toHaveAttribute("href", "mailto:mardiansyahgunting1314@gmail.com");
   const cta = page.getByRole("region", { name: "Working on something similar?" });
-  await expect(cta.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(cta.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting1314@gmail.com");
   await expect(cta.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
   await expect(page.getByRole("button", { name: "Send a message" })).toHaveCount(0);
-  await expect(page.locator("#contact").getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(page.locator("#contact").getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:mardiansyahgunting1314@gmail.com");
 });
 
 test("Download CV opens a menu with the CV in all three languages", async ({ page }) => {

@@ -28,10 +28,6 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <IPad bare={bare} src={v.src} alt={v.alt} />;
     case "laptop":
       return <Laptop bare={bare} src={v.src} alt={v.alt} app={v.app} />;
-    case "phone":
-      return <Phone bare={bare} label={v.label} />;
-    case "browser":
-      return <Browser bare={bare} />;
     case "darkapp":
       return <Terminal bare={bare} label={v.label} />;
     case "pipeline":
@@ -48,8 +44,6 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <Clinometer bare={bare} />;
     case "heightapp":
       return <HeightApp bare={bare} />;
-    case "gpswalk":
-      return <GpsWalk bare={bare} />;
     case "toolkit":
       return <Toolkit bare={bare} />;
     case "toolrun":
@@ -60,10 +54,6 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <ExamCourse bare={bare} />;
     case "examcourses":
       return <ExamCourses bare={bare} />;
-    case "dmrv":
-      return <Dmrv bare={bare} />;
-    case "plotmap":
-      return <PlotMap bare={bare} />;
   }
 }
 
@@ -239,119 +229,6 @@ function Desktop({ src, alt, app }: { src: string; alt: string; app: { name: str
         )}
       </div>
     </div>
-  );
-}
-
-/* ───────────── phone: field app ───────────── */
-
-function Phone({ bare, label = "TREEO" }: { bare: boolean; label?: string }) {
-  const rows = [
-    ["Species", "62%"],
-    ["Tree health", "78%"],
-    ["DBH", "44%"],
-    ["GPS walk", "90%"],
-  ];
-  return (
-    <Stage bare={bare}>
-      <div
-        style={{
-          height: "86cqh",
-          aspectRatio: "9 / 19",
-          borderRadius: "7cqh",
-          background: "#141414",
-          padding: "1.1cqh",
-          boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)",
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            borderRadius: "6cqh",
-            background: "#f7f7f5",
-            color: "#181818",
-            padding: "6cqh 2.6cqh 2cqh",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.6cqh",
-            fontSize: "2.1cqh",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <i style={{ position: "absolute", top: "1.6cqh", left: "50%", translate: "-50% 0", width: "9cqh", height: "2.6cqh", borderRadius: 99, background: "#141414" }} />
-          <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>Field check</span>
-          <span style={{ fontSize: "3.6cqh", fontWeight: 700, lineHeight: 1.05 }}>{label}</span>
-          <span style={{ display: "flex", gap: "0.8cqh" }}>
-            <span style={{ background: "#e4ede1", color: "#36603a", borderRadius: 99, padding: "0.5cqh 1.4cqh", fontSize: "1.7cqh" }}>ID</span>
-            <span style={{ background: "#eeeeec", borderRadius: 99, padding: "0.5cqh 1.4cqh", fontSize: "1.7cqh" }}>EN</span>
-          </span>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.5cqh", marginTop: "1cqh" }}>
-            {rows.map(([n, p]) => (
-              <div key={n} style={{ display: "grid", gap: "0.6cqh" }}>
-                <span>{n}</span>
-                <span style={{ height: "0.9cqh", background: "#e6e6e3", borderRadius: 99 }}>
-                  <span style={{ display: "block", height: "100%", width: p, background: GREEN, borderRadius: 99 }} />
-                </span>
-              </div>
-            ))}
-          </div>
-          <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.2cqh 3cqh", fontSize: "1.9cqh" }}>
-            Save
-          </span>
-        </div>
-      </div>
-    </Stage>
-  );
-}
-
-/* ───────────── browser: desktop + phone layout ───────────── */
-
-function Browser({ bare }: { bare: boolean }) {
-  return (
-    <Stage bare={bare} bg="#e9e9e6">
-      <div
-        style={{
-          width: "86cqw",
-          height: "78cqh",
-          background: "#fff",
-          borderRadius: "1.6cqmin",
-          boxShadow: "0 0 0 0.2cqmin rgb(0 0 0 / .06), 0 3cqmin 8cqmin -2cqmin rgb(0 0 0 / .2)",
-          display: "grid",
-          gridTemplateRows: "auto 1fr",
-          overflow: "hidden",
-          color: "#181818",
-          fontSize: "2.3cqmin",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "0.9cqmin", padding: "1.4cqmin 1.8cqmin", borderBottom: "0.2cqmin solid #efefed" }}>
-          {[0, 1, 2].map((i) => (
-            <i key={i} style={{ width: "1.4cqmin", height: "1.4cqmin", borderRadius: 99, background: "#ececea" }} />
-          ))}
-          <span style={{ margin: "0 auto", background: "#f4f4f2", borderRadius: 99, padding: "0.4cqmin 4cqmin", color: "#9a9a96", fontSize: "1.8cqmin" }}>treeo.id</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 26%", gap: "3cqmin", padding: "3cqmin 3.4cqmin", minHeight: 0 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "2cqmin", minHeight: 0 }}>
-            <span style={{ fontWeight: 700, color: GREEN }}>TREEO</span>
-            <span style={{ display: "block", flex: 1, borderRadius: "1.2cqmin", background: "linear-gradient(135deg, #dfe9e1, #a9c8b3)" }} />
-            <Line w="70%" />
-            <Line w="54%" />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.4cqmin", height: "18%" }}>
-              {["#e9efe6", "#d5e4d8", "#c4d9c9"].map((c) => (
-                <span key={c} style={{ background: c, borderRadius: "1cqmin" }} />
-              ))}
-            </div>
-          </div>
-          {/* the same page, stacked for a phone */}
-          <div style={{ alignSelf: "center", aspectRatio: "9 / 17", borderRadius: "2.4cqmin", border: "0.5cqmin solid #181818", padding: "1.4cqmin", display: "flex", flexDirection: "column", gap: "1cqmin" }}>
-            <span style={{ height: "30%", borderRadius: "1cqmin", background: "linear-gradient(135deg, #dfe9e1, #a9c8b3)" }} />
-            <Line w="80%" h={0.7} />
-            <Line w="60%" h={0.7} />
-            <span style={{ height: "18%", borderRadius: "1cqmin", background: "#e9efe6" }} />
-            <span style={{ height: "18%", borderRadius: "1cqmin", background: "#d5e4d8" }} />
-          </div>
-        </div>
-      </div>
-    </Stage>
   );
 }
 
@@ -915,147 +792,6 @@ function HeightApp({ bare }: { bare: boolean }) {
         <span style={{ fontSize: "3.6cqh", fontWeight: 700, color: GREEN, lineHeight: 1 }}>5.0 m</span>
       </span>
       <span style={{ marginTop: "auto", alignSelf: "center", fontSize: "1.7cqh", color: "#8a8a86" }}>How the formula works ›</span>
-    </PhoneShell>
-  );
-}
-
-/* ───────────── GPS walk: recording a plot boundary on a phone ───────────── */
-
-function GpsWalk({ bare }: { bare: boolean }) {
-  // A typical land parcel, not a circle: long straight sides, square-ish corners and one stepped
-  // corner where a neighbour's plot cuts in. GPS points fall along each side; the last one is
-  // where the walker stands now, on the way back to the start.
-  const walk: [number, number][] = [
-    [14, 30], [37, 25], [61, 21], [84, 16], [86, 37], [88, 58], [73, 61], [58, 64], [56, 75], [54, 86], [36, 83], [18, 80], [16, 55],
-  ];
-  const [nowX, nowY] = walk[walk.length - 1];
-  const path = walk.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
-  const stats = [
-    ["Area", "0.42 ha"],
-    ["Perimeter", "268 m"],
-    ["Points", "38"],
-    ["Accuracy", "± 4 m"],
-  ];
-  return (
-    <PhoneShell bare={bare}>
-      <span style={{ display: "flex", alignItems: "center", gap: "0.8cqh", color: "#8a8a86", fontSize: "1.8cqh" }}>
-        <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: "#c0392b" }} />
-        Recording
-      </span>
-      <span style={{ fontSize: "3.2cqh", fontWeight: 700, lineHeight: 1.05 }}>GPS walk</span>
-      <span style={{ position: "relative", aspectRatio: "1", borderRadius: "1.8cqh", overflow: "hidden", background: "#eef4ef" }}>
-        <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} aria-hidden>
-          <path d="M0 74C24 66 44 88 70 80S92 60 100 64V100H0Z" fill="#dbe9df" />
-          <path d={`${path} Z`} fill={GREEN} fillOpacity={0.16} stroke={GREEN} strokeWidth={1.6} strokeLinejoin="round" />
-          {walk.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} fill="#fff" stroke={GREEN} strokeWidth={1} />
-          ))}
-          <circle cx={nowX} cy={nowY} r={5} fill="#c0392b" fillOpacity={0.2} />
-          <circle cx={nowX} cy={nowY} r={2.4} fill="#c0392b" />
-        </svg>
-      </span>
-      <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1cqh" }}>
-        {stats.map(([k, v]) => (
-          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "grid" }}>
-            <span style={{ fontSize: "1.6cqh", color: "#8a8a86" }}>{k}</span>
-            <span style={{ fontSize: "2.2cqh", fontWeight: 700 }}>{v}</span>
-          </span>
-        ))}
-      </span>
-      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>Finish plot</span>
-    </PhoneShell>
-  );
-}
-
-/* ───────────── dMRV: carbon plots dashboard on a phone (illustrative figures) ───────────── */
-
-const AMBER = "#b7791f";
-
-function Dmrv({ bare }: { bare: boolean }) {
-  const tiles = [
-    ["Plots", "24"],
-    ["Trees", "1,280"],
-    ["Measured", "92%"],
-    ["To verify", "3"],
-  ];
-  const plots: [string, string, boolean][] = [
-    ["Plot A-12", "0.42 ha", true],
-    ["Plot A-13", "0.38 ha", false],
-    ["Plot B-02", "0.51 ha", true],
-  ];
-  return (
-    <PhoneShell bare={bare}>
-      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>AKAR dMRV</span>
-        <Chip on>Synced</Chip>
-      </span>
-      <span style={{ fontSize: "3.4cqh", fontWeight: 700, lineHeight: 1.05 }}>Carbon plots</span>
-      <span style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1cqh" }}>
-        {tiles.map(([k, v]) => (
-          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "grid" }}>
-            <span style={{ fontSize: "1.6cqh", color: "#8a8a86" }}>{k}</span>
-            <span style={{ fontSize: "2.4cqh", fontWeight: 700 }}>{v}</span>
-          </span>
-        ))}
-      </span>
-      <span style={{ display: "grid", gap: "0.9cqh", marginTop: "0.6cqh" }}>
-        {plots.map(([name, area, ok]) => (
-          <span key={name} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.9cqh 1.2cqh", display: "flex", alignItems: "center", gap: "1cqh" }}>
-            <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: ok ? GREEN : AMBER, flexShrink: 0 }} />
-            <span style={{ display: "grid", lineHeight: 1.2 }}>
-              <span style={{ fontSize: "1.9cqh" }}>{name}</span>
-              <span style={{ fontSize: "1.5cqh", color: "#8a8a86" }}>{area}</span>
-            </span>
-            <span style={{ marginLeft: "auto", fontSize: "1.5cqh", color: ok ? "#36603a" : AMBER }}>{ok ? "Verified" : "Review"}</span>
-          </span>
-        ))}
-      </span>
-      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>New measurement</span>
-    </PhoneShell>
-  );
-}
-
-/* ───────────── plot map: plot boundaries checked on a phone ───────────── */
-
-function PlotMap({ bare }: { bare: boolean }) {
-  const plots: [string, boolean][] = [
-    ["M14 22 40 16 46 40 18 46Z", true],
-    ["M46 14 78 18 80 42 50 40Z", true],
-    ["M18 52 46 46 50 74 22 80Z", true],
-    ["M54 46 84 48 86 76 56 78Z", false],
-  ];
-  const legend: [string, string, string][] = [
-    ["Boundary checked", "21", GREEN],
-    ["Needs review", "3", AMBER],
-  ];
-  return (
-    <PhoneShell bare={bare}>
-      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>AKAR dMRV</span>
-        <Chip on>EUDR</Chip>
-      </span>
-      <span style={{ fontSize: "3.2cqh", fontWeight: 700, lineHeight: 1.05 }}>Plot map</span>
-      <span style={{ position: "relative", aspectRatio: "1", borderRadius: "1.8cqh", overflow: "hidden", background: "#eef4ef" }}>
-        <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} aria-hidden>
-          <path d="M0 84C22 78 46 94 72 88S92 80 100 82V100H0Z" fill="#dbe9df" />
-          <path d="M0 8C30 16 54 2 100 10" fill="none" stroke="#b9d3e6" strokeWidth={4} strokeLinecap="round" />
-          {plots.map(([d, ok]) => (
-            <path key={d} d={d} fill={ok ? GREEN : AMBER} fillOpacity={0.16} stroke={ok ? GREEN : AMBER} strokeWidth={1.4} strokeLinejoin="round" strokeDasharray={ok ? undefined : "3 2"} />
-          ))}
-          <circle cx={70} cy={62} r={5} fill={AMBER} fillOpacity={0.2} />
-          <circle cx={70} cy={62} r={2.2} fill={AMBER} />
-        </svg>
-      </span>
-      <span style={{ display: "grid", gap: "0.9cqh" }}>
-        {legend.map(([k, v, c]) => (
-          <span key={k} style={{ background: "#fff", borderRadius: "1.2cqh", padding: "0.8cqh 1.2cqh", display: "flex", alignItems: "center", gap: "1cqh", fontSize: "1.8cqh" }}>
-            <i style={{ width: "1.2cqh", height: "1.2cqh", borderRadius: 99, background: c }} />
-            {k}
-            <span style={{ marginLeft: "auto", fontWeight: 700 }}>{v}</span>
-          </span>
-        ))}
-      </span>
-      <span style={{ marginTop: "auto", alignSelf: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1.1cqh 3cqh", fontSize: "1.9cqh" }}>Open plot</span>
     </PhoneShell>
   );
 }

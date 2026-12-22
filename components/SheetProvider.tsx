@@ -171,7 +171,7 @@ export function SheetProvider({ children }: { children: ReactNode }) {
 
   useModal(sheetRef, current !== null);
 
-  // Esc to close, ←/→ to step (not while typing in the contact form)
+  // Esc to close, ←/→ to step (not while typing in an input)
   useEffect(() => {
     if (!current) return;
     const onKey = (e: KeyboardEvent) => {

@@ -6,7 +6,7 @@ test("identity, status and language switch are in the first viewport", async ({ 
   await expect(page.locator("#about").getByRole("navigation", { name: "Language" })).toBeInViewport();
 
   // a plain mailto link: on phones the mail app opens, instead of a silent copy
-  await expect(page.getByRole("link", { name: /^Get in touch/ })).toHaveAttribute("href", "mailto:mardiansyahgunting168@gmail.com");
+  await expect(page.getByRole("link", { name: /^Get in touch/ })).toHaveAttribute("href", "mailto:mardiansyahgunting1314@gmail.com");
   await expect(page.locator("#about").getByRole("link", { name: "See the case study" })).toHaveAttribute("href", "#case-study");
   await expect(page.locator("#now")).toContainText("Technology & Customer Success Manager");
 });

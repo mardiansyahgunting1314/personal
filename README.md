@@ -2,7 +2,7 @@
 
 Mardiansyah Gunting's one-page portfolio, live at <https://mardiansyahgunting168.github.io/personal/> in English, Indonesian (`/id/`) and Chinese (`/zh/`).
 
-The design follows the "folio" template: one quiet column, hand-drawn underlines, card rails that grow into detail sheets, a 3D "dive" photo gallery, and a footer that turns the page dark. Every piece of text is set in handwriting: **Kalam** for Latin, **LXGW WenKai Screen** for Chinese, **Mrs Saint Delafield** for the signature. Contact is email-only — the Available badge and footer email copy the address to the clipboard; there is no phone number.
+The design follows the "folio" template: one quiet column, hand-drawn underlines, card rails that grow into detail sheets, a 3D "dive" photo gallery, and a footer that turns the page dark. Every piece of text is set in handwriting: **Kalam** for Latin, **LXGW WenKai Screen** for Chinese, **Mrs Saint Delafield** for the signature. Contact is email-only — the Available badge and footer email are plain `mailto:` links; there is no phone number or contact form.
 
 ## Stack
 
@@ -23,7 +23,7 @@ npm run map        # regenerate the photo-map outlines (content/map.json), see s
 npm run og         # redraw the 1200×630 link-preview card (public/og.png), see scripts/og.mjs
 ```
 
-`npm run test:e2e` needs a fresh `npm run build` first. The contact form is never really submitted in tests (the request is intercepted).
+`npm run test:e2e` needs a fresh `npm run build` first.
 
 ## Where things live
 
@@ -39,11 +39,11 @@ content/
 app/
   (en)/           English root layout + page at /
   (intl)/[lang]/  Indonesian and Chinese pages at /id/ and /zh/
-  globals.css     design tokens and component CSS (fonts, tiles, rails, sheets, gallery, board)
+  globals.css     design tokens and component CSS (fonts, rails, accordion, sheets, gallery, footer)
 components/       Hero, Intro (Now + products line), Projects, Skills, Experience, CaseStudy,
-                  PhotoMap, DiveGallery, Footer, SheetProvider (project / experience / contact sheets)
+                  PhotoMap, DiveGallery, Footer, SheetProvider (project / experience sheets)
 lib/              asset() base-path helper, language routes, metadata, sheet deep links, rich-text tokenizer
-public/images/    logos, schools, job photos (originals in jobs/, web copies in jobs-web/)
+public/images/    logos, project screenshots and job photos (originals in jobs/, web copies in jobs-web/)
 tests/            unit tests; tests/fixtures/i18n/ holds the previous site's text as the source of truth
 e2e/              Playwright specs
 ```

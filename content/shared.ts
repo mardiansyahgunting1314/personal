@@ -15,7 +15,7 @@ export const ORGS = [
   { slug: "karya-hidup-sentosa", href: "https://quick.co.id/", logo: "cv-karya-hidup-sentosa.jpg" },
   { slug: "bps", href: "https://www.bps.go.id/", logo: "bps.png" },
 ] as const;
-export type OrgSlug = (typeof ORGS)[number]["slug"];
+type OrgSlug = (typeof ORGS)[number]["slug"];
 
 const logo = (file: string) => asset(`/images/logos/${file}`);
 
@@ -24,7 +24,7 @@ export function organizations(t: Record<OrgSlug, { name: string; note: string }>
 }
 
 /** Newest first; index i is `exp.i` in the old i18n files and a folder in public/images/jobs. */
-export const EXPERIENCE_SLUGS = [
+const EXPERIENCE_SLUGS = [
   "customer-success-manager-2026",
   "operations-manager",
   "customer-success-engineer",
@@ -57,7 +57,7 @@ export const PHOTO_KEYS = Object.values(manifest).flat().map((p) => photoKey(p.s
 /** Localised place names: "Kintamani" + "Bali". */
 export type PlaceNames = Record<PlaceKey, { name: string; region: string }>;
 
-export function photosFor(slug: string, captions: Record<string, string>, places: PlaceNames): Photo[] {
+function photosFor(slug: string, captions: Record<string, string>, places: PlaceNames): Photo[] {
   return (manifest[slug] ?? []).map((p) => {
     const key = photoKey(p.src);
     const caption = captions[key];
@@ -145,7 +145,7 @@ const PROJECTS = [
   slug: string; group: "work" | "personal"; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; github?: string; portrait?: boolean; hidden?: boolean;
 }[];
-export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
+type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
 /** Screenshots get their alt text from the translated title or caption. */
 const withAlt = (v: Visual, alt: string): Visual => ("src" in v ? { ...v, alt } : v);
@@ -220,13 +220,13 @@ export function skills(
 
 /** One CV per language; every page offers all three (footer "Download CV" menu). */
 export const CV: Record<Lang, string> = {
-  en: "https://drive.google.com/file/d/1sN7FBfBgjqbR5OxK7AKtF5vfJ_36xll7/view?usp=sharing",
-  id: "https://drive.google.com/file/d/1iWZka7mMOAL6Iq3VfNNCuj6tRZjhVwXi/view?usp=sharing",
-  zh: "https://drive.google.com/file/d/1QI9OwK9n-LRtRmDFjxGHjKYAX6a6tWeW/view?usp=sharing",
+  en: "https://drive.google.com/file/d/1HlUWfc1PNOKL3MG3rdrqmScSkFpAb0dX/view?usp=sharing",
+  id: "https://drive.google.com/file/d/1alsl42xf8bdtgx1NfzMjb0Ne_HOGY8OM/view?usp=sharing",
+  zh: "https://drive.google.com/file/d/1OWe1jtpL_GtDxntHKOy7X8rkOZFO9jqg/view?usp=sharing",
 };
 
 export const CONTACT = {
-  email: "mardiansyahgunting168@gmail.com",
+  email: "mardiansyahgunting1314@gmail.com",
   cv: CV,
 };
 

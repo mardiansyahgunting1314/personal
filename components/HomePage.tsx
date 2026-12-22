@@ -21,21 +21,21 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <SiteProvider site={getSite(lang)}>
       <SheetProvider>
-          <Fog />
-                    <main id="page" className="relative">
-            <Hero />
-            <Intro />
-            <CaseStudy />
-            <ContactCta />
-            <Projects />
-            <Experience />
-            <Skills />
-            <PhotoMap />
-            <Blog />
-            <DiveGallery />
-            <Footer buildYear={new Date().getFullYear()} />
-          </main>
-          <BackToTop />
+        <Fog />
+        <main id="page" className="relative">
+          <Hero />
+          <Intro />
+          <CaseStudy />
+          <ContactCta />
+          <Projects />
+          <Experience />
+          <Skills />
+          <PhotoMap />
+          <Blog />
+          <DiveGallery />
+          <Footer buildYear={new Date().getFullYear()} />
+        </main>
+        <BackToTop />
       </SheetProvider>
     </SiteProvider>
   );

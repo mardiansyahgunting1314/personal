@@ -3,7 +3,7 @@ import type { Bounds, Point } from "@/content/places";
 /** The camera: the world point at the centre of the viewport, and `k` screen pixels per world unit. */
 export type View = { x: number; y: number; k: number };
 export type Size = { w: number; h: number };
-export type Pad = { top: number; right: number; bottom: number; left: number };
+type Pad = { top: number; right: number; bottom: number; left: number };
 
 export const toScreen = (p: Point, v: View, s: Size): Point => ({ x: (p.x - v.x) * v.k + s.w / 2, y: (p.y - v.y) * v.k + s.h / 2 });
 export const toWorld = (p: Point, v: View, s: Size): Point => ({ x: (p.x - s.w / 2) / v.k + v.x, y: (p.y - s.h / 2) / v.k + v.y });

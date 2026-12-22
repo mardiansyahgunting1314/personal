@@ -39,7 +39,7 @@ export type Artifact = { title: string; kind: string; caption: string; place: Pl
 /** `glossary`: one plain line for each technical term, for readers outside the field. */
 export type CaseStudy = { title: string; lead: string; steps: { title: string; body: Seg[]; lead: string; build: string }[]; outcome: string; glossary: { term: string; text: string }[] };
 
-export type UiStrings = {
+type UiStrings = {
   sections: Record<"now" | "projects" | "skills" | "experience" | "caseStudy" | "blog" | "map" | "gallery", string>;
   /** Photo map: `photo` / `photos` hold "{n}". */
   map: {

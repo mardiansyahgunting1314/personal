@@ -14,7 +14,7 @@ export function Blog() {
   if (!posts.length) return null;
   return (
     <section id="blog" className="content-width section-gap">
-      <SectionHeader title={ui.sections.blog} id="blog" />
+      <SectionHeader title={ui.sections.blog} />
       <p className="-mt-2 mb-10 max-w-[480px] text-muted">{blogIntro}</p>
       <Reveal>
         <CardRail

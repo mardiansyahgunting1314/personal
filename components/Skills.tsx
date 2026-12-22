@@ -12,7 +12,7 @@ export function Skills() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="skills" className="content-width section-gap">
-      <SectionHeader title={ui.sections.skills} id="skills" />
+      <SectionHeader title={ui.sections.skills} />
       <div className="services border-b border-line">
         {skills.map((s, i) => {
           const isOpen = open === i;

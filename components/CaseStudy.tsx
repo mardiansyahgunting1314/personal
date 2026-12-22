@@ -11,7 +11,7 @@ export function CaseStudy() {
   const { caseStudy, ui } = useSite();
   return (
     <section id="case-study" className="content-width section-gap">
-      <SectionHeader title={ui.sections.caseStudy} id="case-study" />
+      <SectionHeader title={ui.sections.caseStudy} />
       <Reveal>
         <h3 className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">{caseStudy.title}</h3>
         <p className="mt-5 text-muted">{caseStudy.lead}</p>
