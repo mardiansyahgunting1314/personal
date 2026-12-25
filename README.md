@@ -8,7 +8,7 @@ The design follows the "folio" template: one quiet column, hand-drawn underlines
 
 - [Next.js](https://nextjs.org) 16 (App Router) exported as a static site, React 19, Tailwind CSS 4
 - Vitest for content and helper tests, Playwright for end-to-end tests against the built site
-- GitHub Pages, deployed by `.github/workflows/deploy.yml` on push to `main`
+- GitHub Pages, deployed by `.github/workflows/deploy.yml` on push to `main` of the `personal` repository only
 
 ## Commands
 

@@ -7,6 +7,8 @@ on:
 
 jobs:
   deploy:
+    # portfolio-web holds the same code but has no Pages site: only the personal repository deploys
+    if: github.event.repository.name == 'personal'
     runs-on: ubuntu-latest
     permissions:
       contents: read
