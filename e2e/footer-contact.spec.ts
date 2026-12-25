@@ -19,7 +19,7 @@ test("footer inverts the page and shows portrait, signature and links", async ({
   await expect(portrait).toHaveAttribute("src", /profile\.webp$/);
   await expect(footer.locator(".signature")).toHaveText("Mardiansyah Gunting");
   await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
-  await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting168");
+  await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
