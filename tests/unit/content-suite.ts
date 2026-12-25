@@ -106,7 +106,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: four steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(4);
       const targets = site.caseStudy.steps.flatMap((s) => linkTargets(s.body));
-      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "akar-eudr", "workflow-automation", "ops-toolkit", "audio-transkript"]);
+      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "polybag-counter", "clino-converter", "dbh-meter", "akar-eudr", "workflow-automation", "ops-toolkit", "audio-transkript"]);
       // the one outside link: the TREEO app on Google Play
       expect(targets.filter((s) => s.href).map((s) => s.href)).toEqual(["https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share"]);
       for (const s of targets.filter((x) => x.project)) {

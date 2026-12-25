@@ -343,7 +343,7 @@ export const id: SiteContent = {
         title: "Clino-Converter",
         kind: "Penghitung tinggi pohon",
         summary:
-          "Relawan perlu mengukur tinggi pohon tanpa memanjat. Clino-Converter memakai metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya. Dibuat untuk relawan lingkungan TREEO Indonesia, dan tetap ringan di HP dengan RAM kecil.",
+          "Mengukur tinggi pohon biasanya berarti memanjat atau menebak. Clino-Converter memakai metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya. Aplikasinya tetap ringan di HP dengan RAM kecil.",
         features: ["Tetap benar saat pangkal pohon berada di bawah maupun di atas garis mata.", "Panduan rumus bergambar, dengan langkah dan tips akurasi.", "Nilai di luar batas dijelaskan di samping kolomnya."],
         body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
         captions: ["Jarak 10 m, 45° ke puncak, dan 9° ke bawah menuju pangkal: 11,58 m.", "Di tablet: isian di kiri, hasil tinggi di kanan.", "Metode klinometer dua sudut: satu jarak, dua sudut bidik."],
@@ -466,34 +466,34 @@ export const id: SiteContent = {
   experience: exps,
   caseStudy: {
     title: "Dari pohon di lapangan sampai laporan yang bisa dipercaya",
-    lead: "Di TREEO Indonesia, data di balik setiap laporan berawal dari seseorang yang berdiri di samping pohon. Pekerjaan saya punya dua sisi: memimpin orang dan mitra di sepanjang jalur itu, dan membangun perangkat lunak yang membawa data dari lapangan, ke platform, hingga menjadi laporan.",
+    lead: "Setiap laporan di TREEO Indonesia berawal dari seseorang yang berdiri di samping pohon. Saya bekerja di dua sisi perjalanan itu: memimpin orang dan mitra yang mengumpulkan datanya, dan membangun perangkat lunak yang membawanya sampai ke laporan.",
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengelola hubungan dengan mitra di lokasi: melatih tim mereka menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat — GPS yang lama mengunci lokasi, plot yang perlu digabung, pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk perbaikan aplikasinya. Selain itu, saya juga membuat ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk tim lapangan, dengan pemetaan lahan lewat GPS walk dan peta plot."],
+        body: ["Saya melatih tim mitra menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat: GPS yang lama mengunci lokasi, plot yang perlu digabung, dan pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk memperbaiki aplikasinya. Saya juga membuat ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk memetakan lahan lewat GPS walk. Di waktu pribadi, saya membuat alat Android kecil yang bekerja offline untuk pekerjaan serupa: ", { text: "Polybag Counter", project: "polybag-counter" }, " untuk stok bibit, ", { text: "Clino-Converter", project: "clino-converter" }, " untuk tinggi pohon, dan ", { text: "DBH Meter", project: "dbh-meter" }, " untuk memperkirakan diameter batang dari foto."],
         lead: "Manajemen mitra · Pelatihan lapangan · Umpan balik pengguna",
         build: "Flutter · Dart · GPS · Database lokal",
       },
       {
         title: "Di platform",
-        body: ["Data dari lima Tree Planting Partner mengalir ke platform, dan saya bertanggung jawab atas kualitasnya sebelum masuk ke laporan: lebih dari 50 sesi validasi data sejak 2024, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js, dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020."],
+        body: ["Data dari lima Tree Planting Partner masuk ke platform, dan saya bertanggung jawab atas kualitasnya sebelum menjadi laporan. Sejak 2024 saya menjalankan lebih dari 50 sesi validasi data, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js. Aplikasi ini memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Desember 2020."],
         lead: "Tata kelola data · Koordinasi pemangku kepentingan · Kepatuhan",
         build: "Next.js · Otomasi geospasial · EUDR",
       },
       {
         title: "Menjadi laporan",
-        body: ["Saya menentukan prioritas produk melalui backlog refinement dan sprint planning, lalu mengubah pekerjaan berulang tim menjadi alat. Pembersihan data dipindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan memformat ulang file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya mengubah ID plot menjadi tautan TREEO Cloud."],
+        body: ["Saya menentukan prioritas produk lewat backlog refinement dan sprint planning, lalu mengubah pekerjaan berulang menjadi alat. ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, " memakai skrip Python terjadwal untuk mengekstrak, memvalidasi, dan memformat ulang file mentah. ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, " menangani pekerjaan kecil, misalnya mengubah ID plot menjadi tautan TREEO Cloud."],
         lead: "Backlog refinement · Sprint planning · Perbaikan proses",
         build: "Python · ETL · Penjadwalan",
       },
       {
         title: "Dari percakapan ke catatan",
-        body: ["Banyak masukan dari lapangan datang lewat wawancara dan rapat, dan mengetik ulang rekamannya bisa memakan berjam-jam. Karena itu saya membuat ", { text: "Audio Transkript", project: "audio-transkript" }, ", alat Python yang memecah rekaman panjang menjadi potongan 45 detik, mengenalinya lewat speech recognition, lalu menyusunnya menjadi transkrip Word yang siap disunting. Dengan begitu, waktu tim dipakai untuk membaca dan menindaklanjuti isinya, bukan mengetik ulang."],
+        body: ["Banyak masukan dari lapangan datang lewat wawancara dan rapat, dan mengetik ulang rekamannya bisa memakan berjam-jam. ", { text: "Audio Transkript", project: "audio-transkript" }, ", alat Python buatan saya, mengubah rekaman panjang menjadi transkrip Word yang siap disunting, sehingga waktu tim dipakai untuk menindaklanjuti isinya."],
         lead: "Wawancara · Notulen rapat · Tindak lanjut",
         build: "Python · SpeechRecognition · pydub · python-docx",
       },
     ],
-    outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]] — mitra mendapat dukungan langsung di lapangan, tim mendapat prioritas yang jelas dan data yang bisa diandalkan tanpa merapikan manual, dan perangkat lunak di baliknya dibangun bersama tim, berdasarkan apa yang kami dengar langsung dari lapangan.",
+    outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]]. Mitra mendapat dukungan langsung di lapangan, tim mendapat prioritas yang jelas dan data yang bisa diandalkan, dan alatnya tumbuh dari apa yang kami dengar di lapangan.",
     glossary: [
       { term: "dMRV", text: "digital Measurement, Reporting & Verification: mengukur pohon dan karbon lewat aplikasi, agar hasilnya bisa dilaporkan dan diperiksa." },
       { term: "EUDR", text: "EU Deforestation Regulation: barang yang dijual di Uni Eropa tidak boleh berasal dari lahan yang dideforestasi setelah 31 Desember 2020." },

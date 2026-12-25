@@ -318,7 +318,7 @@ export const zh: SiteContent = {
         title: "Clino-Converter",
         kind: "树高计算器",
         summary:
-          "志愿者需要在不爬树的情况下测量树高。Clino-Converter 使用双角测高仪（clinometer）法：输入到树的水平距离和两个瞄准角度，应用即可算出树高。专为 TREEO Indonesia 的环保志愿者打造，在低内存手机上也能流畅运行。",
+          "测量树高通常意味着爬树或凭感觉估计。Clino-Converter 使用双角测高仪（clinometer）法：输入到树的水平距离和两个瞄准角度，应用即可算出树高。在低内存手机上也能流畅运行。",
         features: ["无论树根低于还是高于视线，结果都正确。", "带插图的公式指南，包含步骤和提高精度的建议。", "超出范围的数值会在输入框旁说明原因。"],
         body: ["离线运行，无需登录。支持印尼语和英语。"],
         captions: ["距离 10 米，树顶仰角 45°，树根俯角 9°：树高 11.58 米。", "平板上：左侧输入，右侧显示树高。", "双角测高法：一个距离，两个瞄准角度。"],
@@ -440,34 +440,34 @@ export const zh: SiteContent = {
   experience: exps,
   caseStudy: {
     title: "从田间的一棵树，到值得信赖的报告",
-    lead: "在 TREEO Indonesia，每份报告背后的数据，都始于有人站在一棵树旁。我的工作有两面：带领这条路径上的人和合作伙伴，并开发把数据从田间、经过平台、送进报告的软件。",
+    lead: "在 TREEO Indonesia，每份报告都始于有人站在一棵树旁。这段旅程的两面我都参与：带领收集数据的人和合作伙伴，并开发把数据送进报告的软件。",
     steps: [
       {
         title: "在田间",
-        body: ["我负责与现场合作伙伴的关系：培训他们的团队使用 ", { text: "TREEO 应用", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, "，亲眼看到工作卡在哪里——GPS 定位慢、地块需要合并、测量数据对不上。我把这些发现带回 TREEO 团队，用于改进应用。此外，我还开发了 ", { text: "AKAR dMRV", project: "akar-dmrv" }, "，一款面向现场团队的独立 Flutter 应用，具备 GPS 步测土地测绘和地块地图功能。"],
+        body: ["我培训合作伙伴的团队使用 ", { text: "TREEO 应用", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, "，并亲眼了解工作卡在哪里：GPS 定位慢、地块需要合并、测量数据对不上。我把这些发现带回 TREEO 团队，用于改进应用。我还开发了 ", { text: "AKAR dMRV", project: "akar-dmrv" }, "，一款通过 GPS 步测绘制土地的独立 Flutter 应用。在业余时间，我也为同类工作制作可离线使用的 Android 小工具：", { text: "Polybag Counter", project: "polybag-counter" }, " 用于统计苗圃库存，", { text: "Clino-Converter", project: "clino-converter" }, " 用于计算树高，", { text: "DBH Meter", project: "dbh-meter" }, " 用于通过照片估算树干直径。"],
         lead: "合作伙伴管理 · 现场培训 · 用户反馈",
         build: "Flutter · Dart · GPS · 本地数据库",
       },
       {
         title: "在平台上",
-        body: ["五个植树合作伙伴的数据汇入平台，在进入报告之前由我负责数据质量：自 2024 年以来超过 50 次数据验证会议，自 2024 年 9 月以来与方法学审批机构开展 23 次会议。为实现无毁林供应链，我用 Next.js 开发了 ", { text: "AKAR for EUDR", project: "akar-eudr" }, "，以地理空间自动化检查每个地块的几何形状，并对照 2020 年 12 月 31 日截止日期进行筛查。"],
+        body: ["五个植树合作伙伴的数据进入平台，在写入报告之前，由我负责数据质量。自 2024 年以来，我开展了超过 50 次数据验证会议，另外自 2024 年 9 月以来与方法学审批机构开展了 23 次会议。为实现无毁林供应链，我用 Next.js 开发了 ", { text: "AKAR for EUDR", project: "akar-eudr" }, "。它检查每个地块的几何形状，并对照 2020 年 12 月 31 日的截止日期进行筛查。"],
         lead: "数据治理 · 利益相关方协调 · 合规",
         build: "Next.js · 地理空间自动化 · EUDR",
       },
       {
         title: "进入报告",
-        body: ["我通过需求梳理和迭代计划确定产品优先级，并把团队的重复工作变成工具。数据清理交给了 ", { text: "工作流自动化", project: "workflow-automation" }, "：按计划抽取、校验并重新格式化原始文件的 Python 脚本。更零碎的事务放进了我的 ", { text: "办公自动化工具集", project: "ops-toolkit" }, "，例如把地块 ID 转换为 TREEO Cloud 链接。"],
+        body: ["我通过需求梳理和迭代计划确定产品优先级，并把重复性工作变成工具。", { text: "工作流自动化", project: "workflow-automation" }, " 使用定时运行的 Python 脚本抽取、校验并重新格式化原始文件。我的 ", { text: "办公自动化工具集", project: "ops-toolkit" }, " 处理更零碎的事务，例如把地块 ID 转换为 TREEO Cloud 链接。"],
         lead: "需求梳理 · 迭代计划 · 流程改进",
         build: "Python · ETL · 定时任务",
       },
       {
         title: "从对话到记录",
-        body: ["很多来自现场的反馈是通过访谈和会议获得的，而把录音逐字打出来往往要花上好几个小时。于是我开发了 ", { text: "Audio Transkript", project: "audio-transkript" }, "：一个 Python 工具，把长录音切成 45 秒的片段，逐段进行语音识别，再整理成可直接编辑的 Word 文字稿。这样，团队的时间用在阅读和跟进内容上，而不是重新打字。"],
+        body: ["我们从现场了解到的很多内容来自访谈和会议，而把录音整理成文字可能要花上好几个小时。", { text: "Audio Transkript", project: "audio-transkript" }, " 是我开发的 Python 工具，能把长录音转换为可直接编辑的 Word 文字稿，让团队把时间用在跟进内容上。"],
         lead: "访谈 · 会议记录 · 跟进",
         build: "Python · SpeechRecognition · pydub · python-docx",
       },
     ],
-    outcome: "结果：[[让技术为人服务，而不是反过来]]——合作伙伴在现场得到支持，团队得到清晰的优先级和无需手工整理的可靠数据，而背后的软件，由团队根据现场的反馈共同开发。",
+    outcome: "结果：[[让技术为人服务，而不是反过来]]。合作伙伴在现场得到支持，团队得到清晰的优先级和可靠的数据，而这些工具都源自我们在现场听到的声音。",
     glossary: [
       { term: "dMRV", text: "数字化测量、报告与核查（digital Measurement, Reporting & Verification）：用应用测量树木与碳，使结果可以报告和核查。" },
       { term: "EUDR", text: "欧盟毁林法规（EU Deforestation Regulation）：在欧盟销售的商品不得来自 2020 年 12 月 31 日之后毁林的土地。" },

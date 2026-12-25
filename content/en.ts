@@ -343,7 +343,7 @@ export const en: SiteContent = {
         title: "Clino-Converter",
         kind: "Tree height calculator",
         summary:
-          "Volunteers need tree heights without climbing the tree. Clino-Converter uses the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry. Built for TREEO Indonesia's environmental volunteers, and light enough for low-RAM phones.",
+          "Measuring a tree's height usually means climbing it or guessing. Clino-Converter uses the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry. It is light enough for low-RAM phones.",
         features: ["Correct whether the base of the tree is below or above eye level.", "An illustrated guide to the formula, with steps and accuracy tips.", "Out-of-range values are explained next to the field."],
         body: ["Works offline, with no login. In Indonesian and English."],
         captions: ["10 m away, 45° up to the top and 9° down to the base: 11.58 m.", "On a tablet: the inputs on the left, the height on the right.", "The two-angle clinometer method: one distance, two sighting angles."],
@@ -466,34 +466,34 @@ export const en: SiteContent = {
   experience: exps,
   caseStudy: {
     title: "From a tree in the field to a report people can trust",
-    lead: "At TREEO Indonesia, the data behind every report starts with someone standing next to a tree. My job has two halves: lead the people and partners along that path, and build the software that carries the data from the field, through the platform, into the report.",
+    lead: "Every report at TREEO Indonesia starts with someone standing next to a tree. I work on both sides of that journey: I lead the people and partners who collect the data, and I build software that carries it into the report.",
     steps: [
       {
         title: "In the field",
-        body: ["I manage the relationship with our partners on site: I train their teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see where the work gets stuck — slow GPS fixes, plots that need merging, measurements that do not match. I take those findings back to the TREEO team so the app keeps improving. Alongside it, I also built ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for field teams, with land plotting by GPS walk and a plot map."],
+        body: ["I train our partners' teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see for myself where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. Those findings go back to the TREEO team to improve the app. I also built ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for mapping land by GPS walk. In my own time I make small offline Android tools for the same kind of work: ", { text: "Polybag Counter", project: "polybag-counter" }, " for nursery stock, ", { text: "Clino-Converter", project: "clino-converter" }, " for tree height, and ", { text: "DBH Meter", project: "dbh-meter" }, " for estimating trunk diameter from a photo."],
         lead: "Partner management · Field training · User feedback",
         build: "Flutter · Dart · GPS · Local database",
       },
       {
         title: "On the platform",
-        body: ["Data from five Tree Planting Partners flows into the platform, and I own its quality before anything reaches a report: more than 50 data-validation sessions since 2024, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js, with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off."],
+        body: ["Data from five Tree Planting Partners reaches the platform, and I am responsible for its quality before it goes into a report. Since 2024 I have run more than 50 data-validation sessions, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js. It checks the geometry of every plot and screens it against the 31 December 2020 cut-off."],
         lead: "Data governance · Stakeholder coordination · Compliance",
         build: "Next.js · Geospatial automation · EUDR",
       },
       {
         title: "Into the report",
-        body: ["I set product priorities through backlog refinement and sprint planning, and turn the team's repetitive work into tools. The data clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
+        body: ["I set product priorities through backlog refinement and sprint planning, and turn repetitive work into tools. ", { text: "Workflow Automation", project: "workflow-automation" }, " uses scheduled Python scripts to extract, validate and reformat raw files. My ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, " handles smaller chores, such as turning plot IDs into TREEO Cloud links."],
         lead: "Backlog refinement · Sprint planning · Process improvement",
         build: "Python · ETL · Scheduling",
       },
       {
         title: "From conversation to notes",
-        body: ["A lot of what we learn from the field comes through interviews and meetings, and typing up the recordings can take hours. So I built ", { text: "Audio Transkript", project: "audio-transkript" }, ", a Python tool that splits a long recording into 45-second chunks, runs speech recognition on each, and assembles a ready-to-edit Word transcript. That way the team's time goes into reading and acting on what was said, not retyping it."],
+        body: ["Much of what we learn from the field comes from interviews and meetings, and typing up a recording can take hours. ", { text: "Audio Transkript", project: "audio-transkript" }, ", a Python tool I built, turns a long recording into a Word transcript that is ready to edit, so the team can spend its time acting on what was said."],
         lead: "Interviews · Meeting notes · Follow-up",
         build: "Python · SpeechRecognition · pydub · python-docx",
       },
     ],
-    outcome: "The result: [[technology that works for people, not the other way round]] — partners get support on the ground, the team gets clear priorities and data it can rely on without the manual clean-up, and the software behind it is built together with the team, from what we hear in the field.",
+    outcome: "The result: [[technology that works for people, not the other way round]]. Partners get support on the ground, the team gets clear priorities and data it can rely on, and the tools grow out of what we hear in the field.",
     glossary: [
       { term: "dMRV", text: "digital Measurement, Reporting & Verification: measuring trees and carbon with an app, so the results can be reported and checked." },
       { term: "EUDR", text: "EU Deforestation Regulation: goods sold in the EU must not come from land deforested after 31 December 2020." },
