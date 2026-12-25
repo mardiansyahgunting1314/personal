@@ -20,8 +20,20 @@ function render(v: VisualT, bare: boolean): ReactNode {
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
       return <img src={v.src} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
-    case "screen":
-      return <Screen bare={bare} src={v.src} alt={v.alt} />;
+    case "phone":
+      return (
+        <Stage bare={bare}>
+          <PhoneFrame src={v.src} alt={v.alt} ratio={v.ratio} w={`calc(88cqh * ${v.ratio ?? PHONE_RATIO})`} />
+        </Stage>
+      );
+    case "tablet":
+      return (
+        <Stage bare={bare}>
+          <TabletFrame src={v.src} alt={v.alt} ratio={v.ratio} w={`min(88cqw, calc(82cqh * ${v.ratio ?? TABLET_RATIO}))`} />
+        </Stage>
+      );
+    case "devices":
+      return <Devices bare={bare} v={v} />;
     case "android":
       return <Android bare={bare} src={v.src} alt={v.alt} bar={v.bar} light={v.light} />;
     case "ipad":
@@ -42,8 +54,6 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <GisMap bare={bare} />;
     case "clinometer":
       return <Clinometer bare={bare} />;
-    case "heightapp":
-      return <HeightApp bare={bare} />;
     case "toolkit":
       return <Toolkit bare={bare} />;
     case "toolrun":
@@ -68,23 +78,66 @@ const Line = ({ w, h = 0.9, c = "#d9d9d6", r = 99 }: { w: string; h?: number; c?
 );
 const GREEN = "#1f6b45";
 
-/* ───────────── phone: real screenshot ───────────── */
+/* ───────────── plain phone and tablet frames around a full screenshot ───────────── */
 
-function Screen({ bare, src, alt }: { bare: boolean; src: string; alt: string }) {
+const PHONE_RATIO = 9 / 20;
+const TABLET_RATIO = 16 / 10;
+type FrameProps = { src: string; alt: string; w: string; ratio?: number };
+
+/** Every measure follows the frame's width `w`, so a frame looks the same at any size. */
+function Frame({ src, alt, w, ratio, bezel, radius, camera, keys }: FrameProps & { ratio: number; bezel: number; radius: number; camera: CSSProperties; keys: CSSProperties[] }) {
+  const u = (n: number) => `calc(${w} * ${n})`;
+  return (
+    <div style={{ position: "relative", width: w, padding: u(bezel), borderRadius: u(radius), background: "#101112", boxShadow: `inset 0 0 0 ${u(bezel * 0.28)} #55595e, 0 3cqh 7cqh -2cqh rgb(0 0 0 / .38)` }}>
+      {keys.map((k, i) => (
+        <i key={i} style={{ position: "absolute", borderRadius: 99, background: "#4a4d51", ...k }} />
+      ))}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: ratio, objectFit: "cover", objectPosition: "top", borderRadius: u(radius - bezel) }} />
+      <i style={{ position: "absolute", borderRadius: 99, aspectRatio: "1", background: "radial-gradient(circle at 40% 38%, #2c3a4a, #08090b 55%)", ...camera }} />
+    </div>
+  );
+}
+
+const PhoneFrame = ({ ratio = PHONE_RATIO, ...p }: FrameProps) => (
+  <Frame
+    {...p}
+    ratio={ratio}
+    bezel={0.034}
+    radius={0.13}
+    camera={{ top: "2.4%", left: "50%", translate: "-50% 0", width: "4.4%" }}
+    keys={[
+      { right: "-1%", top: "20%", width: "1.4%", height: "11%" },
+      { right: "-1%", top: "34%", width: "1.4%", height: "6%" },
+    ]}
+  />
+);
+const TabletFrame = ({ ratio = TABLET_RATIO, ...p }: FrameProps) => (
+  <Frame
+    {...p}
+    ratio={ratio}
+    bezel={0.022}
+    radius={0.04}
+    camera={{ top: "1.1%", left: "50%", translate: "-50% 0", width: "0.9%" }}
+    keys={[
+      { top: "-0.6%", left: "8%", width: "5%", height: "0.9%" },
+      { top: "-0.6%", left: "15%", width: "9%", height: "0.9%" },
+    ]}
+  />
+);
+
+/** The same app on both: the tablet behind, the phone in front at its lower right. */
+function Devices({ bare, v }: { bare: boolean; v: Extract<VisualT, { kind: "devices" }> }) {
+  const W = "min(92cqw, 136cqh)"; // the pair is about 3:2
   return (
     <Stage bare={bare}>
-      <div
-        style={{
-          height: "86cqh",
-          aspectRatio: "9 / 19",
-          borderRadius: "7cqh",
-          background: "#141414",
-          padding: "1.1cqh",
-          boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)",
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", borderRadius: "6cqh" }} />
+      <div style={{ position: "relative", width: W, height: `calc(${W} * 0.62)` }}>
+        <div style={{ position: "absolute", left: 0, top: 0 }}>
+          <TabletFrame src={v.tablet} alt={v.alt} ratio={v.tabletRatio} w={`calc(${W} * ${v.tabletRatio && v.tabletRatio < 1.5 ? 0.74 : 0.82})`} />
+        </div>
+        <div style={{ position: "absolute", right: 0, bottom: 0 }}>
+          <PhoneFrame src={v.phone} alt="" ratio={v.phoneRatio} w={`calc(${W} * 0.235)`} />
+        </div>
       </div>
     </Stage>
   );
@@ -672,9 +725,6 @@ function PhoneShell({ bare, children }: { bare: boolean; children: ReactNode }) 
     </Stage>
   );
 }
-const Chip = ({ on, children }: { on?: boolean; children: ReactNode }) => (
-  <span style={{ background: on ? "#e4ede1" : "#eeeeec", color: on ? "#36603a" : "#181818", borderRadius: 99, padding: "0.5cqh 1.4cqh", fontSize: "1.7cqh" }}>{children}</span>
-);
 
 /* ───────────── clinometer: the two-angle method, drawn to scale ───────────── */
 
@@ -758,40 +808,6 @@ function Clinometer({ bare }: { bare: boolean }) {
         </text>
       </svg>
     </Stage>
-  );
-}
-
-/* ───────────── height app: Clino-Converter on a phone ───────────── */
-
-function HeightApp({ bare }: { bare: boolean }) {
-  const fields = [
-    ["Distance (m)", "12"],
-    ["Top angle (°)", "26"],
-    ["Bottom angle (°)", "4"],
-  ];
-  return (
-    <PhoneShell bare={bare}>
-      <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ color: "#8a8a86", fontSize: "1.8cqh" }}>Clino-Converter</span>
-        <span style={{ display: "flex", gap: "0.6cqh" }}>
-          <Chip on>ID</Chip>
-          <Chip>EN</Chip>
-        </span>
-      </span>
-      <span style={{ fontSize: "3.4cqh", fontWeight: 700, lineHeight: 1.05 }}>Tree height</span>
-      {fields.map(([label, value]) => (
-        <span key={label} style={{ display: "grid", gap: "0.5cqh" }}>
-          <span style={{ fontSize: "1.8cqh", color: "#6f6f6c" }}>{label}</span>
-          <span style={{ background: "#fff", border: "0.2cqh solid #e3e3e0", borderRadius: "1.2cqh", padding: "0.8cqh 1.4cqh" }}>{value}</span>
-        </span>
-      ))}
-      <span style={{ alignSelf: "stretch", textAlign: "center", background: "#181818", color: "#fff", borderRadius: 99, padding: "1cqh 0", fontSize: "1.9cqh" }}>Calculate</span>
-      <span style={{ background: "#e4ede1", borderRadius: "1.6cqh", padding: "1.2cqh 1.6cqh", display: "grid", gap: "0.2cqh" }}>
-        <span style={{ fontSize: "1.7cqh", color: "#36603a" }}>Height</span>
-        <span style={{ fontSize: "3.6cqh", fontWeight: 700, color: GREEN, lineHeight: 1 }}>5.0 m</span>
-      </span>
-      <span style={{ marginTop: "auto", alignSelf: "center", fontSize: "1.7cqh", color: "#8a8a86" }}>How the formula works ›</span>
-    </PhoneShell>
   );
 }
 

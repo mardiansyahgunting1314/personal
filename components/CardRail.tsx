@@ -19,7 +19,8 @@ export function CardRail({
   label,
   onOpen,
 }: {
-  items: { key: string; node: ReactNode; label: string }[];
+  /** `actions` are links under the card: they sit beside the card's button, since a button cannot hold links. */
+  items: { key: string; node: ReactNode; label: string; actions?: ReactNode }[];
   cardW: string; // any CSS length, e.g. "min(540px, 84vw)"
   gap?: number;
   minScale?: number;
@@ -57,6 +58,9 @@ export function CardRail({
       c.setAttribute("aria-current", i === best ? "true" : "false");
     });
   }, [gap, minScale, minOpacity]);
+
+  /** The button of a card: the card itself, or the one inside it when the card has actions. */
+  const buttonOf = (c?: HTMLElement) => (c instanceof HTMLButtonElement ? c : c?.querySelector<HTMLElement>("button"));
 
   const scrollToIndex = useCallback((i: number, smooth = true) => {
     const rail = railRef.current;
@@ -158,7 +162,7 @@ export function CardRail({
     const move = (to: number) => {
       e.preventDefault();
       scrollToIndex(to);
-      cards()[to]?.focus({ preventScroll: true }); // focus follows the centred card
+      buttonOf(cards()[to])?.focus({ preventScroll: true }); // focus follows the centred card
     };
     if (e.key === "ArrowRight") move(Math.min(items.length - 1, currentRef.current + 1));
     else if (e.key === "ArrowLeft") move(Math.max(0, currentRef.current - 1));
@@ -174,23 +178,31 @@ export function CardRail({
       onKeyDown={onKey}
       style={{ ["--card-w" as string]: cardW, ["--rail-gap" as string]: `${gap}px` } as CSSProperties}
     >
-      {items.map((it, i) => (
-        <button
-          key={it.key}
-          type="button"
-          data-rail-card
-          className="rail-card"
-          aria-label={it.label}
-          onClick={(e) => {
-            // e.detail === 0: Enter/Space on a focused card — open it even if it isn't centred yet
-            if (i === currentRef.current || e.detail === 0) onOpen(i, e.currentTarget);
-            else scrollToIndex(i);
-          }}
-          onFocus={(e) => i !== currentRef.current && e.currentTarget.matches(":focus-visible") && scrollToIndex(i)}
-        >
-          {it.node}
-        </button>
-      ))}
+      {items.map((it, i) => {
+        const button = (props: { className: string; "data-rail-card"?: boolean }) => (
+          <button
+            key={it.key}
+            type="button"
+            {...props}
+            aria-label={it.label}
+            onClick={(e) => {
+              // e.detail === 0: Enter/Space on a focused card — open it even if it isn't centred yet
+              if (i === currentRef.current || e.detail === 0) onOpen(i, e.currentTarget);
+              else scrollToIndex(i);
+            }}
+            onFocus={(e) => i !== currentRef.current && e.currentTarget.matches(":focus-visible") && scrollToIndex(i)}
+          >
+            {it.node}
+          </button>
+        );
+        if (!it.actions) return button({ className: "rail-card", "data-rail-card": true });
+        return (
+          <div key={it.key} data-rail-card className="rail-card">
+            {button({ className: "block w-full rounded-lg text-left" })}
+            <div className="card-foot card-actions mt-4">{it.actions}</div>
+          </div>
+        );
+      })}
     </div>
   );
 }

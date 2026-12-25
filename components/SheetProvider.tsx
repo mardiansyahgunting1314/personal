@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
+import { AppLinks } from "./AppLinks";
 import { IconArrow, IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
@@ -232,12 +233,25 @@ function ProjectSheet({ slug }: { slug: string }) {
       <div className="content-width mt-16">
         <h3 className="text-[30px] leading-tight">{p.title}</h3>
         <p className="text-muted">{p.kind}</p>
+        {p.download && (
+          <p className="text-muted">
+            {ui.android.devices} · {ui.android.min.replace("{v}", p.download.minAndroid)} · {p.download.version}
+          </p>
+        )}
         <p className="mt-8">{p.summary}</p>
+        {p.features && (
+          <ul className="mt-4 list-disc space-y-1 pl-5">
+            {p.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        )}
         {p.body.map((b, i) => (
           <p key={i} className="mt-4 text-muted">
             {typeof b === "string" ? b : <RichText segs={b} />}
           </p>
         ))}
+        {p.download && <p className="mt-4 text-muted">{ui.android.install}</p>}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
         {p.design && (
           <section className="mt-16">
@@ -268,7 +282,8 @@ function ProjectSheet({ slug }: { slug: string }) {
           <figcaption className="mt-3 text-center text-[15px] text-muted">{g.caption}</figcaption>
         </figure>
       ))}
-      {p.cta && (
+      {p.download && <AppLinks project={p} className="fixed bottom-[72px] left-1/2 z-[61] -translate-x-1/2" />}
+      {p.cta && !p.download && (
         <a
           href={p.cta.href}
           target="_blank"

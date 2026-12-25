@@ -104,11 +104,43 @@ export function toArtifacts(exps: Experience[]): Artifact[] {
 /** Forest scientist who calibrates SAM's data. */
 export const HERY_HANIPAN = "https://www.linkedin.com/in/hery-hanipan/";
 
-export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repositories";
+const GITHUB = "https://github.com/mardiansyahgunting1314";
+export const MORE_PROJECTS = `${GITHUB}?tab=repositories`;
 
-/** Screenshots of Minimal Launcher, taken on the Android emulator. */
-const launcherShot = (name: string) => ({ kind: "image" as const, src: asset(`/images/projects/minimal-launcher/${name}.webp`), alt: "" });
-const launcherHome = { kind: "screen" as const, src: asset("/images/projects/minimal-launcher/home.webp"), alt: "" };
+/**
+ * An Android app with a public release. To add one: put `phone.webp` and `tablet.webp` (full
+ * screenshots) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
+ * its text to the three language files. For a new release, change `tag` and `apk`.
+ */
+function androidApp<const S extends string>(a: {
+  slug: S;
+  /** Repository under GITHUB, then the release tag and its APK file name. */
+  repo: string;
+  tag: string;
+  apk: string;
+  minAndroid: string;
+  tags: readonly string[];
+  /** Width / height of the screenshots when they are not 9:20 and 16:10. */
+  phoneRatio?: number;
+  tabletRatio?: number;
+  more?: readonly Visual[];
+}) {
+  const shot = (name: string) => asset(`/images/projects/${a.slug}/${name}.webp`);
+  const github = `${GITHUB}/${a.repo}`;
+  return {
+    slug: a.slug,
+    group: "android" as const,
+    tags: a.tags,
+    cover: { kind: "devices", phone: shot("phone"), tablet: shot("tablet"), alt: "", phoneRatio: a.phoneRatio, tabletRatio: a.tabletRatio } as Visual,
+    gallery: [
+      { kind: "phone", src: shot("phone"), alt: "", ratio: a.phoneRatio },
+      { kind: "tablet", src: shot("tablet"), alt: "", ratio: a.tabletRatio },
+      ...(a.more ?? []),
+    ] as readonly Visual[],
+    github,
+    download: { href: `${github}/releases/download/${a.tag}/${a.apk}`, version: a.tag, minAndroid: a.minAndroid },
+  };
+}
 /** Real AKAR dMRV screenshots (720×1474, status bar cropped), shown in an Android phone frame. The map ground, land photo, e-mail and tCO₂ figure are samples. */
 const akarShot = (name: string, bar = "#f6fbf7", light = false) => ({ kind: "android" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar, light });
 const AKAR_HOME = akarShot("home");
@@ -138,30 +170,37 @@ export const HCI_REFERENCES = [
   "W3C. Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.1: Use of Color.",
 ];
 
-/** Work for TREEO first, then personal projects; the Projects section shows them as two rails in this order. */
+/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three rails in this order. */
 const PROJECTS = [
   { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")] },
   { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: "https://treeo.id/app" },
   { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
-  { slug: "clino-converter", group: "work", tags: ["Kotlin", "Android", "View Binding", "Material 3"], cover: { kind: "clinometer" }, gallery: [{ kind: "clinometer" }, { kind: "heightapp" }], github: "https://github.com/mardiansyahgunting168/clino-converter" },
   { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
-  { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: "https://github.com/mardiansyahgunting168/audio_transkript" },
-  { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: "https://github.com/mardiansyahgunting168/CAD-converter" },
-  { slug: "minimal-launcher", group: "personal", portrait: true, tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], cover: launcherHome, gallery: [launcherHome, launcherShot("sheets"), launcherShot("tablet")], github: "https://github.com/mardiansyahgunting168/minimal-launcher" },
-  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting168.github.io/practice-test/" },
+  androidApp({ slug: "bakul", repo: "Bakul", tag: "v1.3.0", apk: "Bakul-v1.3.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "MVVM", "Material Components"] }),
+  androidApp({ slug: "tudu", repo: "TuDu", tag: "v2.0", apk: "TuDu-v2.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "Material 3", "Robolectric"], phoneRatio: 822 / 1782 }),
+  androidApp({ slug: "nulis", repo: "Nulis", tag: "v2.0.0", apk: "Nulis-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Material 3"] }),
+  androidApp({ slug: "kalkula", repo: "Kalkulator", tag: "v1.1.0", apk: "Kalkula-v1.1.0.apk", minAndroid: "7.0", tags: ["Kotlin", "exp4j", "Material Components"] }),
+  androidApp({ slug: "oboy", repo: "oboy", tag: "v0.1.0", apk: "oboy-v0.1.0.apk", minAndroid: "5.0", tags: ["React Native", "JavaScript", "OpenStreetMap"] }),
+  androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
+  androidApp({ slug: "kertas-gunting-batu", repo: "kertas-batu-gunting", tag: "v2.0.0", apk: "KertasGuntingBatu-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "JUnit", "Robolectric", "Material Components"] }),
+  androidApp({ slug: "polybag-counter", repo: "Counter", tag: "v2.1.0", apk: "PolybagCounter-v2.1.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Excel export", "Material Components"] }),
+  androidApp({ slug: "minimal-launcher", repo: "minimal-launcher", tag: "v1.5.0", apk: "MinimalLauncher-v1.5.0.apk", minAndroid: "8.0", tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], phoneRatio: 1080 / 2340, tabletRatio: 2160 / 1600, more: [{ kind: "image", src: asset("/images/projects/minimal-launcher/sheets.webp"), alt: "" }] }),
+  { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: `${GITHUB}/audio_transkript` },
+  { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: `${GITHUB}/CAD-converter` },
+  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/" },
 ] as const satisfies readonly {
-  slug: string; group: "work" | "personal"; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; github?: string; portrait?: boolean; hidden?: boolean;
+  slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
+  website?: string; github?: string; portrait?: boolean; hidden?: boolean; download?: Project["download"];
 }[];
 type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
 /** Screenshots get their alt text from the translated title or caption. */
-const withAlt = (v: Visual, alt: string): Visual => ("src" in v ? { ...v, alt } : v);
+const withAlt = (v: Visual, alt: string): Visual => ("alt" in v ? { ...v, alt } : v);
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; features?: string[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
   labels: { github: string; website: string },
 ): Project[] {
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
@@ -178,6 +217,8 @@ export function projects(
       body: tr.body ?? [],
       group: p.group,
       ...(tr.brief ? { brief: tr.brief } : {}),
+      ...(tr.features ? { features: tr.features } : {}),
+      ...("download" in p ? { download: p.download } : {}),
       ...(tr.design ? { design: tr.design } : {}),
       tags: [...p.tags],
       cta,
@@ -243,5 +284,5 @@ export const CONTACT = {
 
 export const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/mardiansyahgunting168/", icon: "linkedin" as const },
-  { label: "GitHub", href: "https://github.com/mardiansyahgunting168", icon: "github" as const },
+  { label: "GitHub", href: GITHUB, icon: "github" as const },
 ];

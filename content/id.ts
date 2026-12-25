@@ -315,25 +315,6 @@ export const id: SiteContent = {
         ],
         captions: ["Atur pengelolaan: spesies dan slider untuk kerapatan tanam, pupuk, dan harga, dengan grafik KPI yang langsung diperbarui.", "Lihat KPI: tahun balik modal, saldo kumulatif, tenaga kerja, stok karbon, dan 11 grafik.", "Bandingkan hingga tiga skenario terhadap baseline."],
       },
-      "clino-converter": {
-        title: "Clino-Converter",
-        kind: "Aplikasi Android",
-        brief: { problem: "Relawan perlu mengukur tinggi pohon tanpa memanjat.", role: "Membangun aplikasi Android dwibahasa (ID/EN).", result: "Tinggi pohon dari satu jarak dan dua sudut, bahkan di HP dengan RAM kecil." },
-        summary:
-          "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
-        captions: ["Metode klinometer dua sudut: satu jarak, dua sudut bidik.", "Masukkan angkanya di lapangan, aplikasi langsung menghitung tingginya."],
-      },
-      "minimal-launcher": {
-        title: "Minimal Launcher",
-        kind: "Aplikasi Android · Java",
-        summary:
-          "Saya membuat ini karena sadar sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian. Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
-        body: [
-          "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
-          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 40 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
-        ],
-        captions: ["Home: jam, kalender minggu ini, screen time per hari atau per minggu, dan beberapa aplikasi.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan."],
-      },
       "ops-toolkit": {
         title: "Alat Otomatisasi Kantor",
         kind: "Alat Python",
@@ -348,6 +329,90 @@ export const id: SiteContent = {
           "wa-broadcast — mengirim satu pesan WhatsApp ke daftar kontak.",
         ],
         captions: ["Lima alat kecil, satu untuk setiap pekerjaan rutin.", "Cukup dijalankan sekali dari terminal; bagian yang berulang sudah beres."],
+      },
+      "bakul": {
+        title: "Bakul",
+        kind: "Catatan keuangan",
+        summary:
+          "Pengeluaran kecil sehari-hari mudah terlupa kalau tidak dicatat. Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
+        features: ["Saldo lebih dulu: Home menampilkan total saldo, uang masuk, uang keluar, dan transaksi terbaru.", "Beberapa dompet, dengan kategori seperti makanan, transportasi, tagihan, dan gaji.", "Laporan pemasukan dan pengeluaran, lengkap dengan pencarian dan filter."],
+        body: ["Berjalan offline, tanpa akun dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris. Belum ada cadangan atau ekspor, jadi menghapus aplikasi akan menghapus datanya."],
+        captions: ["Home di HP: saldo, uang masuk dan keluar, serta transaksi terbaru (data contoh).", "Di tablet, Home yang sama tampil dalam dua kolom."],
+      },
+      "tudu": {
+        title: "TuDu",
+        kind: "Daftar tugas",
+        summary:
+          "Daftar yang panjang dan rata menyembunyikan tugas yang mendesak. TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
+        features: ["Tenggat, prioritas, dan catatan untuk setiap tugas.", "Pencarian, filter, dan bilah progres keseluruhan.", "Tugas yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa akun. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap. Pengingat belum tersedia."],
+        captions: ["Daftar tugas di HP, dikelompokkan menurut tenggat (tugas contoh).", "Di tablet: progres dan filter di kiri, tugas di kanan."],
+      },
+      "nulis": {
+        title: "Nulis",
+        kind: "Aplikasi catatan",
+        summary:
+          "Mencatat hal singkat seharusnya tidak butuh akun, atau tombol simpan yang harus diingat. Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
+        features: ["Simpan otomatis: tulis, kembali, selesai.", "Cari di judul dan isi, dan sematkan catatan penting di atas.", "Enam warna untuk membedakan catatan, dan catatan yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris, dengan mode gelap."],
+        captions: ["Daftar catatan di HP, dengan catatan yang disematkan dan warna (catatan contoh).", "Di tablet, catatan tersusun dalam lebih banyak kolom."],
+      },
+      "kalkula": {
+        title: "Kalkula",
+        kind: "Kalkulator",
+        summary:
+          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini aplikasi pertama yang saya kembangkan, dibuat saat belajar di bootcamp, jadi mohon periksa kembali hitungan yang penting.",
+        features: ["Hasil langsung tampil di bawah hitungan saat mengetik.", "Tambah, kurang, kali, bagi, dan sisa bagi: tombol % memberi sisa pembagian, bukan persentase.", "Hitungan tetap ada saat layar diputar atau bahasa diganti."],
+        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
+        captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
+      },
+      "oboy": {
+        title: "Oboy",
+        kind: "Demo ojek online",
+        summary:
+          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Aplikasi ini menunjukkan alur ojek online dari awal sampai akhir: pilih titik jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai pengemudi.",
+        features: ["Motor atau mobil antara 10 tempat di Jakarta, dengan tarif dan diskon otomatis.", "Peta yang bisa digeser dan diperbesar; tanpa koneksi, peta ilustrasi menggantikannya.", "Riwayat perjalanan, pembatalan sebelum perjalanan dimulai, dan saldo demo yang bisa diisi."],
+        body: ["Tanpa login dan tanpa izin lokasi. Internet hanya dipakai untuk memuat peta. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Memilih kendaraan di HP; label kuning menandai bahwa perjalanan ini simulasi. Data peta © kontributor OpenStreetMap.", "Perjalanan simulasi di tablet. Data peta © kontributor OpenStreetMap."],
+      },
+      "clino-converter": {
+        title: "Clino-Converter",
+        kind: "Penghitung tinggi pohon",
+        summary:
+          "Relawan perlu mengukur tinggi pohon tanpa memanjat. Clino-Converter memakai metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya. Dibuat untuk relawan lingkungan TREEO Indonesia, dan tetap ringan di HP dengan RAM kecil.",
+        features: ["Tetap benar saat pangkal pohon berada di bawah maupun di atas garis mata.", "Panduan rumus bergambar, dengan langkah dan tips akurasi.", "Nilai di luar batas dijelaskan di samping kolomnya."],
+        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Jarak 10 m, 45° ke puncak, dan 9° ke bawah menuju pangkal: 11,58 m.", "Di tablet: isian di kiri, hasil tinggi di kanan.", "Metode klinometer dua sudut: satu jarak, dua sudut bidik."],
+      },
+      "kertas-gunting-batu": {
+        title: "Kertas Gunting Batu",
+        kind: "Game suit",
+        summary:
+          "Permainan cepat sering berakhir dengan “eh, siapa yang menang?”. Di game suit lima ronde melawan HP ini, setiap ronde menjelaskan alasan menangnya, misalnya “Batu mengalahkan Gunting”, dan yang pertama menang tiga kali memenangkan pertandingan.",
+        features: ["Setiap ronde ditandai dengan warna sekaligus simbol.", "Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.", "Skor tetap ada saat layar diputar, dan mulai ulang bisa dibatalkan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tema terang dan gelap."],
+        captions: ["Satu ronde di HP: kertas mengalahkan batu.", "Hasil seri di tablet, dengan tangan dan pilihan berdampingan."],
+      },
+      "polybag-counter": {
+        title: "Polybag Counter",
+        kind: "Penghitung bibit persemaian",
+        summary:
+          "Di persemaian, jumlah bibit berubah setiap kali ada yang keluar, masuk, atau mati. Polybag Counter menghitung stok dari jumlah baris, polybag per baris, dan bedeng, lalu memperbaruinya setiap kali ada catatan baru.",
+        features: ["Area dengan jenis tanaman, catatan, dan bedengnya sendiri, lengkap dengan sisa bibit.", "Pengecekan stok: catatan tidak bisa mengeluarkan bibit melebihi isi area.", "Total per area, jenis, dan bulan, tingkat hidup, serta ekspor ke Excel."],
+        body: ["Berjalan offline. Aplikasi dan file Excel-nya tersedia dalam bahasa Indonesia dan Inggris. Menghapus aplikasi akan menghapus datanya, jadi ekspor dulu ke Excel."],
+        captions: ["Kalkulator di HP: baris × polybag per baris × bedeng.", "Laporan di tablet: stok, tingkat hidup, dan total (data contoh)."],
+      },
+      "minimal-launcher": {
+        title: "Minimal Launcher",
+        kind: "Layar utama · Java",
+        summary:
+          "Saya membuat ini karena sadar sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian. Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
+        body: [
+          "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
+          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 50 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+        ],
+        features: ["Screen time di Home, per hari atau per minggu; ketuk untuk melihat semua aplikasi.", "Kalender dengan acara yang sudah ada di perangkat, per hari, minggu, atau bulan.", "Jam di layar kunci (opsional) dengan tiga acara berikutnya; PIN atau sidik jari tetap melindungi HP."],
+        captions: ["Home di HP: jam, kalender minggu ini, screen time, dan beberapa aplikasi.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka."],
       },
       "audio-transkript": {
         title: "Audio Transkript",
@@ -468,7 +533,8 @@ export const id: SiteContent = {
     rights: "Hak cipta dilindungi undang-undang.",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
-    projectGroups: { work: "Pekerjaan profesional", personal: "Proyek pribadi" },
+    projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },
+    android: { devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya." },
     briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
     glossaryTitle: "Istilah dalam bahasa sederhana",
     cta: { caseStudy: "Lihat studi kasus", email: "Kirim email" },
