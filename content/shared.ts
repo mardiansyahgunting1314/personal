@@ -226,7 +226,7 @@ export const CV: Record<Lang, string> = {
 };
 
 export const CONTACT = {
-  email: "mardiansyahgunting168@gmail.com",
+  email: "mardiansyahgunting1314@gmail.com",
   cv: CV,
 };
 
