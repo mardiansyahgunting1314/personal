@@ -12,6 +12,8 @@ export type Place = { key: PlaceKey; name: string; region: string };
 /** `caption` is a one-line note on what the photo shows (lightbox, experience sheet, alt text). */
 export type Photo = { src: string; thumb: string; w: number; h: number; alt: string; caption: string; place: Place };
 export type Organization = { slug: string; name: string; note: string; href: string; logo: string };
+/** Why a product looks and behaves as it does: each decision with the principle behind it, then the sources. */
+export type DesignRationale = { title: string; lead: string; items: { principle: string; text: string }[]; referencesTitle: string; references: string[] };
 export type Project = {
   slug: string;
   title: string;
@@ -27,6 +29,7 @@ export type Project = {
   group: "work" | "personal";
   /** Work cards: the problem, my part and what came of it, one short line each. */
   brief?: Record<"problem" | "role" | "result", string>;
+  design?: DesignRationale;
   gallery: { visual: Visual; caption: string }[];
 };
 export type SkillRow = { title: string; text: string };

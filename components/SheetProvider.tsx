@@ -239,6 +239,26 @@ function ProjectSheet({ slug }: { slug: string }) {
           </p>
         ))}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
+        {p.design && (
+          <section className="mt-16">
+            <h4 className="text-[22px] leading-tight">{p.design.title}</h4>
+            <p className="mt-4 text-muted">{p.design.lead}</p>
+            <dl>
+              {p.design.items.map((d) => (
+                <div key={d.principle} className="mt-6">
+                  <dt>{d.principle}</dt>
+                  <dd className="text-muted">{d.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <h5 className="mt-10 text-[16px]">{p.design.referencesTitle}</h5>
+            <ul className="mt-2 space-y-2 text-[15px] leading-snug text-muted" lang="en">
+              {p.design.references.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
       {p.gallery.map((g, i) => (
         <figure key={i} className="mx-auto mt-24 w-[min(900px,92vw)]">

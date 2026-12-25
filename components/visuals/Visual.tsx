@@ -22,8 +22,8 @@ function render(v: VisualT, bare: boolean): ReactNode {
       return <img src={v.src} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
     case "screen":
       return <Screen bare={bare} src={v.src} alt={v.alt} />;
-    case "iphone":
-      return <IPhone bare={bare} src={v.src} alt={v.alt} bar={v.bar} />;
+    case "android":
+      return <Android bare={bare} src={v.src} alt={v.alt} bar={v.bar} light={v.light} />;
     case "ipad":
       return <IPad bare={bare} src={v.src} alt={v.alt} />;
     case "laptop":
@@ -100,46 +100,45 @@ function Screen({ bare, src, alt }: { bare: boolean; src: string; alt: string })
   );
 }
 
-/* ───────────── iPhone: real screenshot under a drawn iOS status bar ───────────── */
+/* ───────────── Android phone (Redmi Note 15 Pro proportions): real screenshot under a drawn status bar ───────────── */
 
-/** Screenshots are 612 × 1314 once their own status bar is cropped; the drawn bar adds 6.3% on top. */
-const IPHONE_SCREEN = "612 / 1402";
+/** The screen is 1280 × 2772; screenshots are cropped below their own status bar (152 px), which is drawn here instead. */
+const ANDROID_SCREEN = "1280 / 2772";
+const ANDROID_BAR = "5.48%";
 
-function IPhone({ bare, src, alt, bar = "#ffffff" }: { bare: boolean; src: string; alt: string; bar?: string }) {
+function Android({ bare, src, alt, bar = "#ffffff", light = false }: { bare: boolean; src: string; alt: string; bar?: string; light?: boolean }) {
+  const ink = light ? "#fff" : "#111";
   return (
     <Stage bare={bare}>
-      <div style={{ position: "relative", height: "88cqh", padding: "0.5cqh", borderRadius: "6.6cqh", background: "linear-gradient(135deg, #8d8f93, #3b3c3f 30%, #6c6e72 60%, #2f3033)", boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)" }}>
-        {/* side buttons: action + volume on the left, power on the right */}
+      <div style={{ position: "relative", height: "88cqh", padding: "0.45cqh", borderRadius: "5cqh", background: "linear-gradient(135deg, #7b8087, #34373b 30%, #5d6167 60%, #292b2e)", boxShadow: "0 3cqh 8cqh -2cqh rgb(0 0 0 / .35)" }}>
+        {/* volume and power, both on the right edge */}
         {[
-          { left: "-0.35cqh", top: "16%", h: "4%" },
-          { left: "-0.35cqh", top: "24%", h: "7.5%" },
-          { left: "-0.35cqh", top: "33%", h: "7.5%" },
-          { right: "-0.35cqh", top: "27%", h: "11%" },
-        ].map(({ h, ...pos }, i) => (
-          <i key={i} style={{ position: "absolute", ...pos, width: "0.55cqh", height: h, borderRadius: 99, background: "#4a4b4e" }} />
+          { top: "19%", h: "12%" },
+          { top: "34.5%", h: "6.5%" },
+        ].map(({ top, h }) => (
+          <i key={top} style={{ position: "absolute", right: "-0.35cqh", top, width: "0.55cqh", height: h, borderRadius: 99, background: "#4a4d51" }} />
         ))}
-        <div style={{ height: "100%", padding: "0.9cqh", borderRadius: "6.1cqh", background: "#050505" }}>
-          <div style={{ position: "relative", height: "100%", aspectRatio: IPHONE_SCREEN, overflow: "hidden", borderRadius: "5.3cqh", background: bar, containerType: "size", fontFamily: SYSTEM_FONT }}>
-            <div style={{ position: "relative", height: "6.3%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 9cqw 0 11cqw", color: "#111", fontSize: "4.1cqw", fontWeight: 600 }}>
-              <span>9:41</span>
-              <i style={{ position: "absolute", left: "50%", top: "22%", translate: "-50% 0", width: "30cqw", height: "8.6cqw", borderRadius: 99, background: "#050505" }} />
+        <div style={{ height: "100%", padding: "0.75cqh", borderRadius: "4.6cqh", background: "#050505" }}>
+          <div style={{ position: "relative", height: "100%", aspectRatio: ANDROID_SCREEN, overflow: "hidden", borderRadius: "3.9cqh", background: bar, containerType: "size", fontFamily: SYSTEM_FONT }}>
+            <div style={{ position: "relative", height: ANDROID_BAR, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 7.5cqw", color: ink, fontSize: "3.9cqw", fontWeight: 600 }}>
+              <span>9:30</span>
+              {/* punch-hole camera */}
+              <i style={{ position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: "5.6cqw", height: "5.6cqw", borderRadius: 99, background: "radial-gradient(circle at 42% 40%, #26364a, #08090b 45%)" }} />
               <span style={{ display: "flex", alignItems: "center", gap: "1.4cqw" }}>
                 <span style={{ display: "flex", alignItems: "flex-end", gap: "0.5cqw", height: "2.8cqw" }}>
                   {[35, 55, 78, 100].map((h) => (
-                    <i key={h} style={{ width: "0.9cqw", height: `${h}%`, borderRadius: 1, background: "#111" }} />
+                    <i key={h} style={{ width: "0.8cqw", height: `${h}%`, borderRadius: 1, background: ink }} />
                   ))}
                 </span>
-                <svg viewBox="0 0 16 12" style={{ width: "4cqw" }} aria-hidden>
-                  <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0Zm-4-4.1L2.5 5.9a7.8 7.8 0 0 1 11 0L12 7.4a5.7 5.7 0 0 0-8 0ZM.6 4 0 3.4a11.3 11.3 0 0 1 16 0l-.6.6-.9.9a10 10 0 0 0-13 0Z" fill="#111" />
+                <svg viewBox="0 0 16 12" style={{ width: "3.9cqw" }} aria-hidden>
+                  <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0Zm-4-4.1L2.5 5.9a7.8 7.8 0 0 1 11 0L12 7.4a5.7 5.7 0 0 0-8 0ZM.6 4 0 3.4a11.3 11.3 0 0 1 16 0l-.6.6-.9.9a10 10 0 0 0-13 0Z" fill={ink} />
                 </svg>
-                <span style={{ position: "relative", width: "6cqw", height: "2.9cqw", borderRadius: "0.9cqw", border: "0.25cqw solid rgb(17 17 17 / .45)", padding: "0.3cqw" }}>
-                  <i style={{ display: "block", width: "70%", height: "100%", borderRadius: "0.4cqw", background: "#111" }} />
-                </span>
+                <i style={{ width: "5.6cqw", height: "3cqw", borderRadius: "1cqw", background: `linear-gradient(90deg, ${ink} 88%, ${light ? "#ffffff66" : "#11111166"} 88%)` }} />
               </span>
             </div>
+            {/* the screenshot keeps the phone's own gesture bar at the bottom */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: "93.7%", objectFit: "cover", objectPosition: "top" }} />
-            <i style={{ position: "absolute", bottom: "0.8%", left: "50%", translate: "-50% 0", width: "36cqw", height: "1.3cqw", borderRadius: 99, background: "rgb(0 0 0 / .75)" }} />
+            <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: `calc(100% - ${ANDROID_BAR})`, objectFit: "cover", objectPosition: "top" }} />
           </div>
         </div>
       </div>

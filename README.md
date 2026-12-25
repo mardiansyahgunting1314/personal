@@ -14,7 +14,7 @@ The design follows the "folio" template: one quiet column, hand-drawn underlines
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000/personal/
+npm run dev        # http://localhost:1314/personal/
 npm test           # unit tests (content, helpers)
 npm run build      # static export to out/
 npm run test:e2e   # serves out/ at http://localhost:4321/personal/ and runs Playwright

@@ -80,6 +80,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("AKAR dMRV says its source is confidential; the public app page belongs to AKAR for EUDR", () => {
       const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
       expect(akar.body).toHaveLength(2);
+      expect(akar.design?.items).toHaveLength(7);
       expect(akar.cta).toBeUndefined();
       expect(site.projects.find((p) => p.slug === "akar-eudr")!.cta?.href).toBe("https://treeo.id/app");
     });
@@ -87,7 +88,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: four steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(4);
       const targets = site.caseStudy.steps.flatMap((s) => linkTargets(s.body));
-      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "akar-eudr", "workflow-automation", "ops-toolkit", "minimal-launcher"]);
+      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "akar-eudr", "workflow-automation", "ops-toolkit", "audio-transkript"]);
       // the one outside link: the TREEO app on Google Play
       expect(targets.filter((s) => s.href).map((s) => s.href)).toEqual(["https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share"]);
       for (const s of targets.filter((x) => x.project)) {

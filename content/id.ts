@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -112,7 +112,7 @@ const exps = experience([
     period: "Mei 2026 – Sekarang",
     body: [
       highlight(
-        "Memimpin fungsi Technology dan Customer Success TREEO secara menyeluruh di berbagai proyek di Indonesia — sebagai pemimpin tim sekaligus developer: menentukan prioritas produk, membangun aplikasi dMRV, platform web, dan alat digital di balik alur kerja lapangan, serta menganalisis data lapangan dan platform untuk mendukung keputusan berbasis data. Di sisi customer success, saya menjadi andalan mitra untuk troubleshooting dan dukungan teknis, didukung pelatihan langsung dan dokumentasi.",
+        "Memimpin fungsi Technology dan Customer Success TREEO secara menyeluruh, mendukung proyek dan mitra di Asia Selatan dan Asia Tenggara. Pekerjaan saya memadukan orang, produk, dan kode: memimpin tim, menentukan prioritas produk, membangun aplikasi dMRV, platform web, dan otomasi di balik alur kerja lapangan, menjaga kualitas data untuk pelaporan karbon dan EUDR, serta mengolah data lapangan dan platform menjadi wawasan untuk pengambilan keputusan. Saya juga bekerja dekat dengan para mitra sebagai andalan mereka untuk troubleshooting dan dukungan teknis, dilengkapi pelatihan langsung dan dokumentasi yang jelas agar tim mereka dapat bekerja dengan percaya diri.",
         "Memimpin fungsi Technology dan Customer Success TREEO secara menyeluruh",
       ),
     ],
@@ -239,14 +239,40 @@ export const id: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Aplikasi seluler · Flutter",
-        brief: { problem: "Tim lapangan perlu mencatat plot dan pohon dengan andal, bahkan tanpa sinyal.", role: "Ikut menyusun backlog dan menulis sebagian kode Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Data lapangan yang menjadi dasar kuat bagi laporan karbon." },
+        brief: { problem: "Tim lapangan harus mengumpulkan hasil ukur yang dapat diverifikasi, sering kali di luar ruangan, dengan waktu terbatas, dan tanpa sinyal.", role: "Ikut menyusun backlog dan menulis sebagian kode Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Antarmuka yang menjaga kualitas data sejak saat pencatatan, sehingga laporan karbon bertumpu pada data lapangan yang kuat." },
         summary:
-          "Aplikasi TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV): tim lapangan mencatat plot dan pohon, lalu datanya menjadi dasar yang kuat bagi laporan karbon. Saya membangun aplikasi ini bersama tim: ikut menyusun backlog dan menulis sebagian kode Flutter-nya.",
+          "AKAR dMRV adalah aplikasi seluler TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV). Dalam pengukuran lapangan, antarmuka adalah bagian dari alat ukur: kesalahan saat mencatat petak atau pohon akan terbawa hingga ke estimasi karbon. Karena itu, aplikasi ini memandang kualitas data sebagai persoalan Human-Computer Interaction (HCI), bukan hanya persoalan teknis. Satu aplikasi melayani proyek karbon sekaligus kepatuhan EUDR: pemetaan petak, pengukuran pohon, deteksi DBH dan spesies dari foto beserta estimasi karbon tersimpan (tCO₂), survei sosial ekonomi, dan cek deforestasi. Saya membangunnya bersama tim, dengan ikut menyusun backlog dan menulis sebagian kode Flutter-nya.",
         body: [
           "Bagian yang saya kerjakan: routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
-          "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya; peta, dasbor, dan profil diisi data contoh sehingga tidak ada petak atau data pribadi yang sebenarnya.",
+          "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya pada proyek demo, dengan beberapa teks dan tugas yang disesuaikan; peta, latar foto lahan, alamat email, dan angka tCO₂ adalah contoh sehingga tidak ada petak atau kontak yang sebenarnya.",
         ],
-        captions: ["Beranda: proyek aktif, tugas saya, dan modul-modul, dari EUDR Readiness hingga Tree Monitoring.", "Peta dengan citra satelit: petak, pencarian petak atau produsen, dan akurasi GPS.", "Dasbor yang dihitung langsung di HP tanpa perlu sinyal: data yang masih di HP, yang sudah terkirim, dan catatan per hari.", "Profil: ganti bahasa, kirim data yang menunggu, dan cek versi aplikasi."],
+        design: {
+          title: "Alasan desain: sudut pandang Human-Computer Interaction",
+          lead: "Petugas lapangan bekerja di luar ruangan, sambil bergerak, dan sering tanpa sinyal, dengan perhatian yang terbagi antara ponsel dan lahan. Keputusan desain utama menjawab kondisi tersebut, dan masing-masing dapat dijelaskan dengan prinsip HCI yang sudah mapan.",
+          items: [
+            { principle: "Pencegahan kesalahan", text: "Kamera tetap terkunci sampai akurasi GPS mencapai ±5 m. Ini adalah forcing function (Norman, 2013): foto yang tidak presisi dicegah sebelum masuk ke kumpulan data, bukan dikoreksi belakangan. Layar juga menampilkan akurasi saat ini dan alasan penguncian, sehingga batasan itu dipahami, bukan sekadar dipaksakan." },
+            { principle: "Visibilitas status sistem", text: "Akurasi GPS, data yang belum terkirim, dan progres tugas, misalnya “3 of 4 corners”, ditampilkan di layar yang membutuhkannya. Tanpa sinyal, pengguna tidak dapat mengetahui apakah pekerjaannya aman kecuali aplikasi memberitahukannya; umpan balik yang terus tersedia menutup celah itu (Nielsen, 1994)." },
+            { principle: "Pengenalan dan jangkauan", text: "Satu pertanyaan, “What do you want to record?”, membuka empat pilihan yang masing-masing memiliki ikon, nama, dan penjelasan singkat, sehingga petugas cukup mengenali tugasnya tanpa mengingat letak menu (Nielsen, 1994). Tombol catat yang besar berada di bilah bawah, dekat ibu jari; menurut hukum Fitts (1954), target yang lebih besar dan lebih dekat lebih cepat dijangkau." },
+            { principle: "Pengelolaan beban kognitif", text: "Wawancara dengan 70 pertanyaan dibagi menjadi sepuluh bagian dengan progres yang selalu terlihat. Langkah yang lebih kecil mengurangi hal yang harus diingat pewawancara (Sweller, 1988) dan menyisakan lebih banyak perhatian untuk orang yang diwawancarai." },
+            { principle: "Kepercayaan yang terukur pada AI", text: "Hasil deteksi disajikan sebagai estimasi: “About 6.9 cm”, atau daftar spesies berurutan dengan tingkat keyakinan masing-masing. Dengan menampilkan ketidakpastian dan menyediakan “Measure again”, penilaian akhir tetap di tangan petugas lapangan, sejalan dengan Guidelines for Human-AI Interaction (Amershi et al., 2019)." },
+            { principle: "Pemulihan dari kesalahan", text: "Saat sebuah pemeriksaan gagal, pesan menyebutkan masalah dan solusinya dengan bahasa sederhana: “Latitude and longitude look swapped. Map it again.” Kesalahan dapat diperbaiki selagi tim masih berada di dekat petak (Nielsen, 1994)." },
+            { principle: "Aksesibilitas", text: "Status tidak pernah disampaikan lewat warna saja: setiap label berwarna juga memuat kata, seperti “To do”, “Started”, atau “Fix” (WCAG 1.4.1). Bahasa antarmuka dapat diganti, sehingga pengguna dapat bekerja dalam bahasa yang paling mereka kuasai." },
+          ],
+          referencesTitle: "Referensi",
+          references: HCI_REFERENCES,
+        },
+        captions: [
+          "Beranda: proyek aktif, tugas saya, dan modul-modul, dari EUDR Readiness hingga Tree Monitoring.",
+          "Peta dengan citra satelit: petak, pencarian petak atau produsen, dan akurasi GPS.",
+          "Satu tombol untuk mulai mencatat: survei lahan, pengukuran pohon, kuesioner, atau bukti tugas.",
+          "EUDR Readiness: semua jenis tugas lapangan dalam satu daftar, dari pemetaan petak dan foto lahan hingga dokumen, wawancara, dan cek deforestasi.",
+          "Foto lahan di keempat sudut: kamera terkunci dan foto tidak bisa diambil sampai akurasi GPS memenuhi standar ±5 m, sehingga data tetap akurat.",
+          "Deteksi DBH: diameter batang diukur dari foto dengan kartu TREEO sebagai skala, dan perkiraan tCO₂ langsung muncul di bawahnya.",
+          "Deteksi spesies: kemungkinan spesies dari foto daun, lengkap dengan tingkat keyakinannya.",
+          "Kuesioner per bagian, di sini Sosial Ekonomi, dengan progres yang selalu terlihat.",
+          "Dasbor yang dihitung langsung di HP tanpa perlu sinyal: data yang masih di HP, yang sudah terkirim, dan catatan per hari.",
+          "Profil: ganti bahasa, kirim data yang menunggu, dan cek versi aplikasi.",
+        ],
       },
       "akar-eudr": {
         title: "AKAR untuk EUDR",

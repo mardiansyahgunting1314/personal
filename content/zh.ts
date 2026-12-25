@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -112,8 +112,8 @@ const exps = experience([
     period: "2026年5月 – 至今",
     body: [
       highlight(
-        "端到端统筹 TREEO 在印尼多个项目中的技术与客户成功——既是团队负责人，也是亲自写代码的开发者：确定产品优先级，开发 dMRV 应用、网站平台以及支撑现场工作流程的数字化工具，并分析现场与平台数据以支持数据驱动决策。在客户成功方面，我是合作伙伴遇到问题时的首选联系人，负责故障排查与技术支持，并辅以实操培训和文档。",
-        "端到端统筹 TREEO 在印尼多个项目中的技术与客户成功",
+        "端到端统筹 TREEO 的技术与客户成功，支持南亚和东南亚的项目与合作伙伴。我的工作融合了人、产品与代码：带领团队，确定产品优先级，开发 dMRV 应用、网站平台以及支撑现场工作流程的自动化工具，保障碳报告与 EUDR 报告背后的数据质量，并将现场与平台数据转化为支持决策的洞察。我也与合作伙伴紧密协作，是他们在故障排查与技术支持方面的首选联系人，并通过实操培训和清晰的文档，帮助他们的团队更有信心地开展工作。",
+        "端到端统筹 TREEO 的技术与客户成功",
       ),
     ],
   },
@@ -218,14 +218,40 @@ export const zh: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "移动应用 · Flutter",
-        brief: { problem: "现场团队需要可靠地记录地块与树木，即使没有信号。", role: "参与梳理需求并编写部分 Flutter 代码：路由、本地数据库、仪表盘、GPS 步行测绘和 EUDR 地块地图。", result: "为碳报告提供扎实基础的现场数据。" },
+        brief: { problem: "现场团队必须采集可核查的测量数据，而工作往往在户外进行，时间紧迫且没有信号。", role: "参与梳理需求并编写部分 Flutter 代码：路由、本地数据库、仪表盘、GPS 步行测绘和 EUDR 地块地图。", result: "在采集的那一刻就守住数据质量的界面，让碳报告建立在可靠的现场数据之上。" },
         summary:
-          "TREEO Indonesia 的数字化测量、报告与核查（dMRV）应用：现场团队记录地块和树木，数据随后成为碳报告可以依靠的基础。这款应用由我与团队共同打造：我参与梳理需求，并编写其中一部分 Flutter 代码。",
+          "AKAR dMRV 是 TREEO Indonesia 用于数字化测量、报告与核查（dMRV）的移动应用。在现场测量中，界面本身就是测量工具的一部分：记录地块或树木时出现的错误，会一直传递到碳估算结果。因此，这款应用不仅把数据质量视为技术问题，也将其视为人机交互（HCI）问题。同一款应用既服务于碳项目，也支持 EUDR 合规：地块测绘、树木测量、通过照片检测胸径（DBH）与树种并估算碳储量（tCO₂）、社会经济调查以及毁林检查。应用由我与团队共同打造，我参与梳理需求，并编写其中一部分 Flutter 代码。",
         body: [
           "我负责的代码部分：应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
-          "源代码属于 TREEO Indonesia 且保密。此处界面依照真实应用；地图、仪表盘和个人资料使用示例数据，不显示真实地块或个人信息。",
+          "源代码属于 TREEO Indonesia 且保密。界面依照真实应用的演示项目，部分文字和任务有所调整；地图、土地照片背景、电子邮箱和 tCO₂ 数值均为示例，不显示真实地块或联系方式。",
         ],
-        captions: ["首页：当前项目、我的任务以及各个模块，从 EUDR Readiness 到 Tree Monitoring。", "卫星影像地图：地块、地块或生产者搜索，以及 GPS 精度。", "仪表盘在手机上直接统计，无需信号：仍在手机上的数据、已发送的数据以及每日记录。", "个人资料：切换语言、发送待传数据并查看应用版本。"],
+        design: {
+          title: "设计依据：人机交互视角",
+          lead: "现场人员在户外边走边工作，常常没有信号，注意力还要在手机与土地之间切换。主要的设计决策都针对这些条件，并且每一项都可以用成熟的人机交互原则来解释。",
+          items: [
+            { principle: "预防错误", text: "GPS 精度达到 ±5 米之前，相机保持锁定。这是一种强制性功能（forcing function，Norman, 2013）：不精确的照片在进入数据集之前就被拦下，而不是事后再修正。屏幕同时显示当前精度和锁定原因，让使用者理解这项限制，而不只是被动接受。" },
+            { principle: "系统状态可见", text: "GPS 精度、未发送的数据和任务进度（例如“3 of 4 corners”）会显示在需要它们的界面上。没有信号时，除非应用明确告知，否则使用者无从判断工作成果是否安全；持续的反馈弥补了这一缺口（Nielsen, 1994）。" },
+            { principle: "易于识别，触手可及", text: "一个问题“What do you want to record?”引出四个选项，每个选项都有图标、名称和简短说明，现场人员只需识别任务，不必回忆菜单路径（Nielsen, 1994）。较大的记录按钮位于底部导航栏，靠近拇指；根据菲茨定律（Fitts, 1954），目标越大、越近，触达越快。" },
+            { principle: "控制认知负荷", text: "包含 70 个问题的访谈被分为十个部分，进度始终可见。较小的步骤减少了访谈者需要记住的内容（Sweller, 1988），让其把更多注意力留给受访者。" },
+            { principle: "对 AI 的适度信任", text: "检测结果以估算值的形式呈现：“About 6.9 cm”，或按顺序排列并附有置信度的树种列表。显示不确定性并提供“Measure again”，使最终判断仍由现场人员作出，这与《Guidelines for Human-AI Interaction》（Amershi et al., 2019）一致。" },
+            { principle: "从错误中恢复", text: "检查未通过时，提示会用平实的语言说明问题和解决办法：“Latitude and longitude look swapped. Map it again.”团队仍在地块附近时即可修正错误（Nielsen, 1994）。" },
+            { principle: "无障碍", text: "状态从不只靠颜色传达：每个彩色标签都配有文字，例如“To do”“Started”或“Fix”（WCAG 1.4.1）。界面语言可以切换，让使用者以自己最熟悉的语言工作。" },
+          ],
+          referencesTitle: "参考文献",
+          references: HCI_REFERENCES,
+        },
+        captions: [
+          "首页：当前项目、我的任务以及各个模块，从 EUDR Readiness 到 Tree Monitoring。",
+          "卫星影像地图：地块、地块或生产者搜索，以及 GPS 精度。",
+          "一个按钮即可开始记录：土地调查、树木测量、问卷或任务凭证。",
+          "EUDR Readiness：一个列表涵盖各类现场任务，从地块测绘、土地照片到文件、访谈和毁林检查。",
+          "在地块四个角各拍一张土地照片：GPS 精度达到 ±5 米标准之前相机保持锁定，无法拍照，以确保数据准确。",
+          "胸径（DBH）检测：以 TREEO 卡片为比例尺，从照片测量树干直径，并在下方直接显示估算的 tCO₂。",
+          "树种检测：根据叶片照片给出可能的树种及各自的置信度。",
+          "分节问卷（此处为社会经济部分），进度始终可见。",
+          "仪表盘在手机上直接统计，无需信号：仍在手机上的数据、已发送的数据以及每日记录。",
+          "个人资料：切换语言、发送待传数据并查看应用版本。",
+        ],
       },
       "akar-eudr": {
         title: "AKAR for EUDR",

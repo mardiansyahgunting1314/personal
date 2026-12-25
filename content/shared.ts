@@ -5,7 +5,7 @@
 import { asset } from "@/lib/asset";
 import photoManifest from "./photos.json";
 import { PHOTO_PLACES, type PlaceKey } from "./places";
-import type { Artifact, Experience, Lang, Organization, Photo, Project, Seg, SkillRow } from "./types";
+import type { Artifact, DesignRationale, Experience, Lang, Organization, Photo, Project, Seg, SkillRow } from "./types";
 import type { Visual } from "./visual";
 
 export const ORGS = [
@@ -109,8 +109,8 @@ export const MORE_PROJECTS = "https://github.com/mardiansyahgunting168?tab=repos
 /** Screenshots of Minimal Launcher, taken on the Android emulator. */
 const launcherShot = (name: string) => ({ kind: "image" as const, src: asset(`/images/projects/minimal-launcher/${name}.webp`), alt: "" });
 const launcherHome = { kind: "screen" as const, src: asset("/images/projects/minimal-launcher/home.webp"), alt: "" };
-/** Real AKAR dMRV screenshots (Android, status bar cropped), shown in an iPhone frame. */
-const akarShot = (name: string, bar = "#f6fbf7") => ({ kind: "iphone" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar });
+/** Real AKAR dMRV screenshots (720×1474, status bar cropped), shown in an Android phone frame. The map ground, land photo, e-mail and tCO₂ figure are samples. */
+const akarShot = (name: string, bar = "#f6fbf7", light = false) => ({ kind: "android" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar, light });
 const AKAR_HOME = akarShot("home");
 /** Real AKAR EUDR screenshots (treeo.id/app) at iPad landscape size, with sample data painted over the empty states. */
 const eudrShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/akar-eudr/${name}.webp`), alt: "" });
@@ -128,9 +128,19 @@ const TREEO_HERO = treeoShot("hero");
 const SAM_APP = { name: "SAM", title: "SAM — Simplified Agroforestry Model", icon: asset("/images/projects/sam/icon.svg") };
 const samShot = (name: string) => ({ kind: "laptop" as const, src: asset(`/images/projects/sam/${name}.webp`), alt: "", app: SAM_APP });
 
+/** Sources for the AKAR dMRV design rationale; citations stay in English on every page. */
+export const HCI_REFERENCES = [
+  "Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 47(6), 381–391.",
+  "Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12(2), 257–285.",
+  "Nielsen, J. (1994). Enhancing the explanatory power of usability heuristics. Proceedings of CHI ’94, 152–158.",
+  "Norman, D. A. (2013). The Design of Everyday Things (revised and expanded ed.). Basic Books.",
+  "Amershi, S., et al. (2019). Guidelines for Human-AI Interaction. Proceedings of CHI ’19, Paper 3.",
+  "W3C. Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.1: Use of Color.",
+];
+
 /** Work for TREEO first, then personal projects; the Projects section shows them as two rails in this order. */
 const PROJECTS = [
-  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS", "EUDR"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map", "#ffffff"), akarShot("dashboard"), akarShot("profile")] },
+  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")] },
   { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("legality"), eudrShot("risk"), eudrShot("dds")], website: "https://treeo.id/app" },
   { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
@@ -151,7 +161,7 @@ export type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 const withAlt = (v: Visual, alt: string): Visual => ("src" in v ? { ...v, alt } : v);
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string> }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
   labels: { github: string; website: string },
 ): Project[] {
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
@@ -168,6 +178,7 @@ export function projects(
       body: tr.body ?? [],
       group: p.group,
       ...(tr.brief ? { brief: tr.brief } : {}),
+      ...(tr.design ? { design: tr.design } : {}),
       tags: [...p.tags],
       cta,
       gallery: p.gallery.map((visual, i) => ({ visual: withAlt(visual, tr.captions[i]), caption: tr.captions[i] })),

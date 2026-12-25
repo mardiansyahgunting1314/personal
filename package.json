@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 1314",
     "build": "next build",
     "test": "vitest run",
     "test:e2e": "playwright test",

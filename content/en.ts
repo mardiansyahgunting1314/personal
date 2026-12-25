@@ -1,4 +1,4 @@
-import { CONTACT, experience, highlight, HERY_HANIPAN, MORE_PROJECTS, organizations, projects, skills, SOCIAL, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -112,7 +112,7 @@ const exps = experience([
     period: "May 2026 – Present",
     body: [
       highlight(
-        "Lead TREEO's Technology and Customer Success end-to-end across multiple projects in Indonesia — as team lead and hands-on developer: setting product priorities, building the dMRV app, the web platform and the digital tools behind field workflows, and analyzing field and platform data to support data-driven decisions. On the customer success side I am the partners' go-to for troubleshooting and technical support, backed by hands-on training and documentation.",
+        "Lead TREEO's Technology and Customer Success end-to-end, supporting projects and partners across South and Southeast Asia. My work brings together people, product and code: leading the team, setting product priorities, building the dMRV app, the web platform and the automation behind field workflows, safeguarding the data behind carbon and EUDR reporting, and turning field and platform data into insights that guide decisions. I also work closely with our partners as their go-to for troubleshooting and technical support, with hands-on training and clear documentation to help their teams work with confidence.",
         "Lead TREEO's Technology and Customer Success end-to-end",
       ),
     ],
@@ -239,14 +239,40 @@ export const en: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Mobile app · Flutter",
-        brief: { problem: "Field teams need to record plots and trees reliably, even without signal.", role: "Shaped the backlog and wrote parts of the Flutter code: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "Field data that carbon reports can build on." },
+        brief: { problem: "Field teams must collect measurements that can be verified, often outdoors, under time pressure and without signal.", role: "Shaped the backlog and wrote parts of the Flutter code: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "An interface that guards data quality at the moment of capture, so carbon reports rest on sound field data." },
         summary:
-          "TREEO Indonesia's app for digital Measurement, Reporting & Verification (dMRV): field teams record plots and trees, and the data becomes something a carbon report can stand on. I built this app together with the team: I help shape the backlog and write part of the Flutter code.",
+          "AKAR dMRV is TREEO Indonesia's mobile app for digital Measurement, Reporting & Verification (dMRV). In field measurement, the interface is part of the instrument: a mistake made while recording a plot or a tree carries through to the carbon estimate. The app therefore treats data quality as a Human-Computer Interaction (HCI) problem as well as a technical one. One app serves both carbon projects and EUDR compliance: plot mapping, tree measurement, DBH and species detection from photos with an estimate of the carbon stored (tCO₂), socio-economic surveys, and deforestation checks. I built it together with the team, shaping the backlog and writing part of the Flutter code.",
         body: [
           "My part of the code: app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
-          "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app; the map, dashboard and profile are filled with sample data so no real plots or personal details are shown.",
+          "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app in its demo project, with some wording and tasks adapted; the map, the land photo's background, the e-mail address and the tCO₂ figure are samples, so no real plots or contact details are shown.",
         ],
-        captions: ["Home: the active project, my tasks, and the modules, from EUDR Readiness to Tree Monitoring.", "Map with satellite imagery: plots, a search for plots or producers, and the GPS accuracy.", "Dashboard, counted on the phone with no signal needed: what is still on the phone, what was sent, and records per day.", "Profile: switch language, send waiting data, and check the app version."],
+        design: {
+          title: "Design rationale: a Human-Computer Interaction view",
+          lead: "Field officers work outdoors, on the move and often offline, with their attention split between the phone and the land. The main design decisions respond to those conditions, and each can be read against an established HCI principle.",
+          items: [
+            { principle: "Error prevention", text: "The camera stays locked until GPS accuracy reaches ±5 m. This is a forcing function (Norman, 2013): an imprecise photo is stopped before it enters the dataset, rather than corrected afterwards. The screen also states the current accuracy and the reason for the lock, so the constraint is understood and not just imposed." },
+            { principle: "Visibility of system status", text: "GPS accuracy, unsent data and task progress, such as “3 of 4 corners”, are shown on the screens where they matter. Without signal, people cannot tell whether their work is safe unless the app says so; continuous feedback closes that gap (Nielsen, 1994)." },
+            { principle: "Recognition and reach", text: "One question, “What do you want to record?”, opens four choices, each with an icon, a name and a short description, so officers recognise the task instead of recalling a menu path (Nielsen, 1994). The large record button sits in the bottom bar, near the thumb; by Fitts's law (1954), larger and closer targets are faster to reach." },
+            { principle: "Managing cognitive load", text: "A 70-question interview is divided into ten sections with progress always in view. Smaller steps reduce what the interviewer must hold in mind (Sweller, 1988) and leave more attention for the person being interviewed." },
+            { principle: "Calibrated trust in AI", text: "Detection results are presented as estimates: “About 6.9 cm”, or a ranked list of species with a confidence for each. Showing uncertainty and offering “Measure again” keeps the judgement with the field officer, in line with the Guidelines for Human-AI Interaction (Amershi et al., 2019)." },
+            { principle: "Recovery from errors", text: "When a check fails, the message names the problem and the remedy in plain words: “Latitude and longitude look swapped. Map it again.” The error can be fixed while the team is still near the plot (Nielsen, 1994)." },
+            { principle: "Accessibility", text: "Status is never carried by colour alone: every coloured label also has a word, such as “To do”, “Started” or “Fix” (WCAG 1.4.1). The interface language can be switched, so people can work in the language they know best." },
+          ],
+          referencesTitle: "References",
+          references: HCI_REFERENCES,
+        },
+        captions: [
+          "Home: the active project, my tasks, and the modules, from EUDR Readiness to Tree Monitoring.",
+          "Map with satellite imagery: plots, a search for plots or producers, and the GPS accuracy.",
+          "One button to start recording: land survey, tree measurement, questionnaire or task evidence.",
+          "EUDR Readiness: every kind of field task in one list, from plot mapping and land photos to documents, interviews and deforestation checks.",
+          "Land photos, one for each of the four corners: the camera stays locked until the GPS accuracy meets the ±5 m standard, so the data stays accurate.",
+          "DBH detection: the trunk diameter measured from a photo with a TREEO card as the scale, with the estimated tCO₂ right below it.",
+          "Species detection: likely species from a photo of the leaves, with a confidence for each.",
+          "Questionnaire in sections, here the socio-economic one, with progress always in view.",
+          "Dashboard, counted on the phone with no signal needed: what is still on the phone, what was sent, and records per day.",
+          "Profile: switch language, send waiting data, and check the app version.",
+        ],
       },
       "akar-eudr": {
         title: "AKAR for EUDR",
