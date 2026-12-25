@@ -4,7 +4,7 @@ const cards = "#projects [data-rail-card]";
 
 test("three rails: work for TREEO first, then Android apps, then other projects and a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(18);
+  await expect(page.locator(cards)).toHaveCount(19);
   await expect(page.locator(cards).first()).toContainText("AKAR dMRV");
   await expect(page.locator(cards).nth(1)).toContainText("AKAR for EUDR");
   await expect(page.locator(cards).nth(2)).toContainText("TREEO Indonesia Website");
@@ -95,14 +95,14 @@ test("an Android app card offers its APK and repository, only while it is the cu
   await expect(card).toContainText("Android 6.0 or newer");
   await expect(card.getByRole("link", { name: /Download APK/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314/Bakul/releases/download/v1.3.0/Bakul-v1.3.0.apk");
   await expect(card.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314/Bakul");
-  const next = page.locator(cards).filter({ hasText: "TuDu" });
+  const next = page.locator(cards).filter({ hasText: "Minimal Launcher" });
   await expect(next.locator("a").first()).toBeHidden();
   await card.getByRole("button").focus();
   await page.keyboard.press("ArrowRight");
   await expect(next.getByRole("button")).toBeFocused();
   await expect(next.getByRole("link", { name: /Download APK/ })).toBeVisible();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "TuDu" })).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Minimal Launcher" })).toBeVisible();
 });
 
 test("Oboy says in every language that it is a simulation", async ({ page }) => {

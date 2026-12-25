@@ -330,50 +330,14 @@ export const en: SiteContent = {
         ],
         captions: ["Five small tools, one for each repetitive chore.", "Run it once from the terminal; the repetitive part is done."],
       },
-      "bakul": {
-        title: "Bakul",
-        kind: "Money notebook",
+      "polybag-counter": {
+        title: "Polybag Counter",
+        kind: "Nursery seedling counter",
         summary:
-          "Small daily spending is easy to lose track of when nothing is written down. Bakul is a personal money notebook: make a wallet for each place you keep money, record what comes in and goes out, and see the balance right away, in Indonesian rupiah.",
-        features: ["Balance first: Home opens with the total, money in, money out and the latest transactions.", "Several wallets, with categories such as food, transport, bills and salary.", "A report of income and expenses, with search and a filter."],
-        body: ["Works offline, with no account and no internet permission. In Indonesian and English. There is no backup or export yet, so uninstalling the app deletes its data."],
-        captions: ["Home on a phone: balance, money in and out, and recent transactions (sample data).", "On a tablet, the same Home in two columns."],
-      },
-      "tudu": {
-        title: "TuDu",
-        kind: "To-do list",
-        summary:
-          "A long, flat list hides what is urgent. TuDu sorts tasks into Overdue, Today, Upcoming, No due date and Done, so the next thing to do is always near the top. It began as a set of login screens; version 2.0 turned it into a working offline app.",
-        features: ["Due dates, priorities and notes on every task.", "Search, filters and a bar showing overall progress.", "Undo after deleting a task."],
-        body: ["Works offline, with no account. In Indonesian and English, light and dark. Reminders are not included yet."],
-        captions: ["The task list on a phone, grouped by due date (sample tasks).", "On a tablet: progress and filters on the left, tasks on the right."],
-      },
-      "nulis": {
-        title: "Nulis",
-        kind: "Notes app",
-        summary:
-          "A quick note should not need an account, or a save button to remember. Nulis opens on your notes, saves while you write, and stays simple.",
-        features: ["Autosave: write, go back, done.", "Search in titles and text, and pin important notes to the top.", "Six colors to tell notes apart, and undo after deleting."],
-        body: ["Works offline, with no login and no internet permission. In Indonesian and English, with a dark mode."],
-        captions: ["The note list on a phone, with a pinned note and colors (sample notes).", "On a tablet, notes spread over more columns."],
-      },
-      "kalkula": {
-        title: "Kalkula",
-        kind: "Calculator",
-        summary:
-          "Kalkula is a simple calculator for everyday sums: the result appears while you type. It is the first app I developed, built while learning at a bootcamp, so please double-check important calculations.",
-        features: ["Live result under the sum as you type.", "Add, subtract, multiply, divide and remainder: the % key gives the remainder of a division, not a percentage.", "The sum stays when the screen turns or the language changes."],
-        body: ["Works offline, with no login. In Indonesian and English, light and dark."],
-        captions: ["On a phone: the sum, its live result and the keys.", "On a tablet in landscape: the display on the left, the keys on the right."],
-      },
-      "oboy": {
-        title: "Oboy",
-        kind: "Ride-hailing demo",
-        summary:
-          "Oboy is a demo, not a real service: orders, drivers, vehicle movement and the balance are all simulated. No driver will come and no money is charged. It shows how a ride-hailing app works from start to finish: choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.",
-        features: ["Bike or car between 10 places in Jakarta, with automatic fares and discounts.", "A map you can pan and zoom; without a connection, an illustrated map takes its place.", "Trip history, cancelling before the trip starts, and a demo balance to top up."],
-        body: ["No login, and no location permission. The internet is only used to load the map. In Indonesian and English."],
-        captions: ["Choosing a vehicle on a phone; the yellow label says the trip is simulated. Map data © OpenStreetMap contributors.", "A simulated trip on a tablet. Map data © OpenStreetMap contributors."],
+          "In a nursery, the number of seedlings changes every time some leave, arrive or die. Polybag Counter works out the stock from rows, polybags per row and beds, then keeps it up to date with every record.",
+        features: ["Areas with a species, a note and their own beds, showing how many seedlings are left.", "A stock check: a record cannot take out more seedlings than the area has.", "Totals by area, species and month, the survival rate, and an Excel export."],
+        body: ["Works offline. In Indonesian and English, for the app and the Excel file. Uninstalling the app deletes its data, so export to Excel first."],
+        captions: ["The calculator on a phone: rows × polybags per row × beds.", "The report on a tablet: stock, survival rate and totals (sample data)."],
       },
       "clino-converter": {
         title: "Clino-Converter",
@@ -384,23 +348,23 @@ export const en: SiteContent = {
         body: ["Works offline, with no login. In Indonesian and English."],
         captions: ["10 m away, 45° up to the top and 9° down to the base: 11.58 m.", "On a tablet: the inputs on the left, the height on the right.", "The two-angle clinometer method: one distance, two sighting angles."],
       },
-      "kertas-gunting-batu": {
-        title: "Kertas Gunting Batu",
-        kind: "Rock paper scissors game",
+      "dbh-meter": {
+        title: "DBH Meter",
+        kind: "Tree diameter estimator",
         summary:
-          "Quick games often end in “wait, who won?”. In this best-of-five game of rock paper scissors against the phone, every round says why it was won, such as “Rock beats Scissors”, and the first to three wins takes the match.",
-        features: ["Each round is marked with both a color and a symbol.", "In Indonesian, English and Mandarin.", "The score survives turning the screen, and a restart can be undone."],
-        body: ["Works offline, with no login and no internet permission. Light and dark themes."],
-        captions: ["A round on a phone: paper beats rock.", "A draw on a tablet, with the hands and the choices side by side."],
+          "Measuring a trunk's diameter usually means having a tape at hand. DBH Meter estimates it from one photo: stand 1 metre from the trunk, take the picture at chest height (1.3 m), and check the two lines on its edges. No reference card needed.",
+        features: ["Finds both edges of the trunk; drag the lines to correct them. When no trunk is found, it shows no number until you place them yourself.", "A list of trees with photo, name or species, and note.", "Exports everything as one ZIP with a CSV file and the photos; data can only be reset after an export was saved."],
+        body: ["The result is an estimate: standing 10 cm too close or too far changes it by about 10%, and it has not yet been checked against a tape on real trees. Use a tape when you need an exact number. Works offline, with no login. In Indonesian and English."],
+        captions: ["The estimated diameter on a phone, with both edges marked. The trunk is a drawn test image.", "The same result on a tablet, also with a drawn test image."],
       },
-      "polybag-counter": {
-        title: "Polybag Counter",
-        kind: "Nursery seedling counter",
+      "bakul": {
+        title: "Bakul",
+        kind: "Money notebook",
         summary:
-          "In a nursery, the number of seedlings changes every time some leave, arrive or die. Polybag Counter works out the stock from rows, polybags per row and beds, then keeps it up to date with every record.",
-        features: ["Areas with a species, a note and their own beds, showing how many seedlings are left.", "A stock check: a record cannot take out more seedlings than the area has.", "Totals by area, species and month, the survival rate, and an Excel export."],
-        body: ["Works offline. In Indonesian and English, for the app and the Excel file. Uninstalling the app deletes its data, so export to Excel first."],
-        captions: ["The calculator on a phone: rows × polybags per row × beds.", "The report on a tablet: stock, survival rate and totals (sample data)."],
+          "Small daily spending is easy to lose track of when nothing is written down. Bakul is a personal money notebook: make a wallet for each place you keep money, record what comes in and goes out, and see the balance right away, in Indonesian rupiah.",
+        features: ["Balance first: Home opens with the total, money in, money out and the latest transactions.", "Several wallets, with categories such as food, transport, bills and salary.", "A report of income and expenses, with search and a filter."],
+        body: ["Works offline, with no account and no internet permission. In Indonesian and English. There is no backup or export yet, so uninstalling the app deletes its data."],
+        captions: ["Home on a phone: balance, money in and out, and recent transactions (sample data).", "On a tablet, the same Home in two columns."],
       },
       "minimal-launcher": {
         title: "Minimal Launcher",
@@ -413,6 +377,51 @@ export const en: SiteContent = {
         ],
         features: ["Screen time on Home, by day or by week; tap it to see every app.", "A calendar with the events already on the device, by day, week or month.", "An optional lock-screen clock with your next three events; your PIN or fingerprint still protects the phone."],
         captions: ["Home on a phone: the time, this week's calendar, screen time and a few apps.", "On a tablet: the whole month beside screen time and the pinned apps.", "Long-press menus, settings and the app list with the keyboard already open."],
+      },
+      "nulis": {
+        title: "Nulis",
+        kind: "Notes app",
+        summary:
+          "A quick note should not need an account, or a save button to remember. Nulis opens on your notes, saves while you write, and stays simple.",
+        features: ["Autosave: write, go back, done.", "Search in titles and text, and pin important notes to the top.", "Six colors to tell notes apart, and undo after deleting."],
+        body: ["Works offline, with no login and no internet permission. In Indonesian and English, with a dark mode."],
+        captions: ["The note list on a phone, with a pinned note and colors (sample notes).", "On a tablet, notes spread over more columns."],
+      },
+      "tudu": {
+        title: "TuDu",
+        kind: "To-do list",
+        summary:
+          "A long, flat list hides what is urgent. TuDu sorts tasks into Overdue, Today, Upcoming, No due date and Done, so the next thing to do is always near the top. It began as a set of login screens; version 2.0 turned it into a working offline app.",
+        features: ["Due dates, priorities and notes on every task.", "Search, filters and a bar showing overall progress.", "Undo after deleting a task."],
+        body: ["Works offline, with no account. In Indonesian and English, light and dark. Reminders are not included yet."],
+        captions: ["The task list on a phone, grouped by due date (sample tasks).", "On a tablet: progress and filters on the left, tasks on the right."],
+      },
+      "oboy": {
+        title: "Oboy",
+        kind: "Ride-hailing demo",
+        summary:
+          "Oboy is a demo, not a real service: orders, drivers, vehicle movement and the balance are all simulated. No driver will come and no money is charged. It shows how a ride-hailing app works from start to finish: choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.",
+        features: ["Bike or car between 10 places in Jakarta, with automatic fares and discounts.", "A map you can pan and zoom; without a connection, an illustrated map takes its place.", "Trip history, cancelling before the trip starts, and a demo balance to top up."],
+        body: ["No login, and no location permission. The internet is only used to load the map. In Indonesian and English."],
+        captions: ["Choosing a vehicle on a phone; the yellow label says the trip is simulated. Map data © OpenStreetMap contributors.", "A simulated trip on a tablet. Map data © OpenStreetMap contributors."],
+      },
+      "kertas-gunting-batu": {
+        title: "Kertas Gunting Batu",
+        kind: "Rock paper scissors game",
+        summary:
+          "Quick games often end in “wait, who won?”. In this best-of-five game of rock paper scissors against the phone, every round says why it was won, such as “Rock beats Scissors”, and the first to three wins takes the match.",
+        features: ["Each round is marked with both a color and a symbol.", "In Indonesian, English and Mandarin.", "The score survives turning the screen, and a restart can be undone."],
+        body: ["Works offline, with no login and no internet permission. Light and dark themes."],
+        captions: ["A round on a phone: paper beats rock.", "A draw on a tablet, with the hands and the choices side by side."],
+      },
+      "kalkula": {
+        title: "Kalkula",
+        kind: "Calculator",
+        summary:
+          "Kalkula is a simple calculator for everyday sums: the result appears while you type. It is the first app I developed, built while learning at a bootcamp, so please double-check important calculations.",
+        features: ["Live result under the sum as you type.", "Add, subtract, multiply, divide and remainder: the % key gives the remainder of a division, not a percentage.", "The sum stays when the screen turns or the language changes."],
+        body: ["Works offline, with no login. In Indonesian and English, light and dark."],
+        captions: ["On a phone: the sum, its live result and the keys.", "On a tablet in landscape: the display on the left, the keys on the right."],
       },
       "audio-transkript": {
         title: "Audio Transkript",

@@ -330,50 +330,14 @@ export const id: SiteContent = {
         ],
         captions: ["Lima alat kecil, satu untuk setiap pekerjaan rutin.", "Cukup dijalankan sekali dari terminal; bagian yang berulang sudah beres."],
       },
-      "bakul": {
-        title: "Bakul",
-        kind: "Catatan keuangan",
+      "polybag-counter": {
+        title: "Polybag Counter",
+        kind: "Penghitung bibit persemaian",
         summary:
-          "Pengeluaran kecil sehari-hari mudah terlupa kalau tidak dicatat. Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
-        features: ["Saldo lebih dulu: Home menampilkan total saldo, uang masuk, uang keluar, dan transaksi terbaru.", "Beberapa dompet, dengan kategori seperti makanan, transportasi, tagihan, dan gaji.", "Laporan pemasukan dan pengeluaran, lengkap dengan pencarian dan filter."],
-        body: ["Berjalan offline, tanpa akun dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris. Belum ada cadangan atau ekspor, jadi menghapus aplikasi akan menghapus datanya."],
-        captions: ["Home di HP: saldo, uang masuk dan keluar, serta transaksi terbaru (data contoh).", "Di tablet, Home yang sama tampil dalam dua kolom."],
-      },
-      "tudu": {
-        title: "TuDu",
-        kind: "Daftar tugas",
-        summary:
-          "Daftar yang panjang dan rata menyembunyikan tugas yang mendesak. TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
-        features: ["Tenggat, prioritas, dan catatan untuk setiap tugas.", "Pencarian, filter, dan bilah progres keseluruhan.", "Tugas yang terhapus bisa dikembalikan."],
-        body: ["Berjalan offline, tanpa akun. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap. Pengingat belum tersedia."],
-        captions: ["Daftar tugas di HP, dikelompokkan menurut tenggat (tugas contoh).", "Di tablet: progres dan filter di kiri, tugas di kanan."],
-      },
-      "nulis": {
-        title: "Nulis",
-        kind: "Aplikasi catatan",
-        summary:
-          "Mencatat hal singkat seharusnya tidak butuh akun, atau tombol simpan yang harus diingat. Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
-        features: ["Simpan otomatis: tulis, kembali, selesai.", "Cari di judul dan isi, dan sematkan catatan penting di atas.", "Enam warna untuk membedakan catatan, dan catatan yang terhapus bisa dikembalikan."],
-        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris, dengan mode gelap."],
-        captions: ["Daftar catatan di HP, dengan catatan yang disematkan dan warna (catatan contoh).", "Di tablet, catatan tersusun dalam lebih banyak kolom."],
-      },
-      "kalkula": {
-        title: "Kalkula",
-        kind: "Kalkulator",
-        summary:
-          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini aplikasi pertama yang saya kembangkan, dibuat saat belajar di bootcamp, jadi mohon periksa kembali hitungan yang penting.",
-        features: ["Hasil langsung tampil di bawah hitungan saat mengetik.", "Tambah, kurang, kali, bagi, dan sisa bagi: tombol % memberi sisa pembagian, bukan persentase.", "Hitungan tetap ada saat layar diputar atau bahasa diganti."],
-        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
-        captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
-      },
-      "oboy": {
-        title: "Oboy",
-        kind: "Demo ojek online",
-        summary:
-          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Aplikasi ini menunjukkan alur ojek online dari awal sampai akhir: pilih titik jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai pengemudi.",
-        features: ["Motor atau mobil antara 10 tempat di Jakarta, dengan tarif dan diskon otomatis.", "Peta yang bisa digeser dan diperbesar; tanpa koneksi, peta ilustrasi menggantikannya.", "Riwayat perjalanan, pembatalan sebelum perjalanan dimulai, dan saldo demo yang bisa diisi."],
-        body: ["Tanpa login dan tanpa izin lokasi. Internet hanya dipakai untuk memuat peta. Tersedia dalam bahasa Indonesia dan Inggris."],
-        captions: ["Memilih kendaraan di HP; label kuning menandai bahwa perjalanan ini simulasi. Data peta © kontributor OpenStreetMap.", "Perjalanan simulasi di tablet. Data peta © kontributor OpenStreetMap."],
+          "Di persemaian, jumlah bibit berubah setiap kali ada yang keluar, masuk, atau mati. Polybag Counter menghitung stok dari jumlah baris, polybag per baris, dan bedeng, lalu memperbaruinya setiap kali ada catatan baru.",
+        features: ["Area dengan jenis tanaman, catatan, dan bedengnya sendiri, lengkap dengan sisa bibit.", "Pengecekan stok: catatan tidak bisa mengeluarkan bibit melebihi isi area.", "Total per area, jenis, dan bulan, tingkat hidup, serta ekspor ke Excel."],
+        body: ["Berjalan offline. Aplikasi dan file Excel-nya tersedia dalam bahasa Indonesia dan Inggris. Menghapus aplikasi akan menghapus datanya, jadi ekspor dulu ke Excel."],
+        captions: ["Kalkulator di HP: baris × polybag per baris × bedeng.", "Laporan di tablet: stok, tingkat hidup, dan total (data contoh)."],
       },
       "clino-converter": {
         title: "Clino-Converter",
@@ -384,23 +348,23 @@ export const id: SiteContent = {
         body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
         captions: ["Jarak 10 m, 45° ke puncak, dan 9° ke bawah menuju pangkal: 11,58 m.", "Di tablet: isian di kiri, hasil tinggi di kanan.", "Metode klinometer dua sudut: satu jarak, dua sudut bidik."],
       },
-      "kertas-gunting-batu": {
-        title: "Kertas Gunting Batu",
-        kind: "Game suit",
+      "dbh-meter": {
+        title: "DBH Meter",
+        kind: "Perkiraan diameter pohon",
         summary:
-          "Permainan cepat sering berakhir dengan “eh, siapa yang menang?”. Di game suit lima ronde melawan HP ini, setiap ronde menjelaskan alasan menangnya, misalnya “Batu mengalahkan Gunting”, dan yang pertama menang tiga kali memenangkan pertandingan.",
-        features: ["Setiap ronde ditandai dengan warna sekaligus simbol.", "Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.", "Skor tetap ada saat layar diputar, dan mulai ulang bisa dibatalkan."],
-        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tema terang dan gelap."],
-        captions: ["Satu ronde di HP: kertas mengalahkan batu.", "Hasil seri di tablet, dengan tangan dan pilihan berdampingan."],
+          "Mengukur diameter batang biasanya butuh pita ukur. DBH Meter memperkirakannya dari satu foto: berdiri 1 meter dari batang, ambil foto setinggi dada (1,3 m), lalu periksa dua garis di tepinya. Tanpa kartu acuan.",
+        features: ["Menemukan kedua tepi batang; garisnya bisa digeser untuk dikoreksi. Jika batang tidak ditemukan, angka tidak ditampilkan sampai Anda menempatkan garisnya sendiri.", "Daftar pohon dengan foto, nama atau jenis, dan catatan.", "Ekspor semuanya dalam satu ZIP berisi CSV dan foto; data hanya bisa di-reset setelah ekspor tersimpan."],
+        body: ["Hasilnya adalah perkiraan: berdiri 10 cm terlalu dekat atau terlalu jauh mengubahnya sekitar 10%, dan hasilnya belum dibandingkan dengan pita ukur pada pohon asli. Gunakan pita ukur jika butuh angka pasti. Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Perkiraan diameter di HP, dengan kedua tepi ditandai. Batangnya adalah gambar uji.", "Hasil yang sama di tablet, juga dengan gambar uji."],
       },
-      "polybag-counter": {
-        title: "Polybag Counter",
-        kind: "Penghitung bibit persemaian",
+      "bakul": {
+        title: "Bakul",
+        kind: "Catatan keuangan",
         summary:
-          "Di persemaian, jumlah bibit berubah setiap kali ada yang keluar, masuk, atau mati. Polybag Counter menghitung stok dari jumlah baris, polybag per baris, dan bedeng, lalu memperbaruinya setiap kali ada catatan baru.",
-        features: ["Area dengan jenis tanaman, catatan, dan bedengnya sendiri, lengkap dengan sisa bibit.", "Pengecekan stok: catatan tidak bisa mengeluarkan bibit melebihi isi area.", "Total per area, jenis, dan bulan, tingkat hidup, serta ekspor ke Excel."],
-        body: ["Berjalan offline. Aplikasi dan file Excel-nya tersedia dalam bahasa Indonesia dan Inggris. Menghapus aplikasi akan menghapus datanya, jadi ekspor dulu ke Excel."],
-        captions: ["Kalkulator di HP: baris × polybag per baris × bedeng.", "Laporan di tablet: stok, tingkat hidup, dan total (data contoh)."],
+          "Pengeluaran kecil sehari-hari mudah terlupa kalau tidak dicatat. Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
+        features: ["Saldo lebih dulu: Home menampilkan total saldo, uang masuk, uang keluar, dan transaksi terbaru.", "Beberapa dompet, dengan kategori seperti makanan, transportasi, tagihan, dan gaji.", "Laporan pemasukan dan pengeluaran, lengkap dengan pencarian dan filter."],
+        body: ["Berjalan offline, tanpa akun dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris. Belum ada cadangan atau ekspor, jadi menghapus aplikasi akan menghapus datanya."],
+        captions: ["Home di HP: saldo, uang masuk dan keluar, serta transaksi terbaru (data contoh).", "Di tablet, Home yang sama tampil dalam dua kolom."],
       },
       "minimal-launcher": {
         title: "Minimal Launcher",
@@ -413,6 +377,51 @@ export const id: SiteContent = {
         ],
         features: ["Screen time di Home, per hari atau per minggu; ketuk untuk melihat semua aplikasi.", "Kalender dengan acara yang sudah ada di perangkat, per hari, minggu, atau bulan.", "Jam di layar kunci (opsional) dengan tiga acara berikutnya; PIN atau sidik jari tetap melindungi HP."],
         captions: ["Home di HP: jam, kalender minggu ini, screen time, dan beberapa aplikasi.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka."],
+      },
+      "nulis": {
+        title: "Nulis",
+        kind: "Aplikasi catatan",
+        summary:
+          "Mencatat hal singkat seharusnya tidak butuh akun, atau tombol simpan yang harus diingat. Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
+        features: ["Simpan otomatis: tulis, kembali, selesai.", "Cari di judul dan isi, dan sematkan catatan penting di atas.", "Enam warna untuk membedakan catatan, dan catatan yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris, dengan mode gelap."],
+        captions: ["Daftar catatan di HP, dengan catatan yang disematkan dan warna (catatan contoh).", "Di tablet, catatan tersusun dalam lebih banyak kolom."],
+      },
+      "tudu": {
+        title: "TuDu",
+        kind: "Daftar tugas",
+        summary:
+          "Daftar yang panjang dan rata menyembunyikan tugas yang mendesak. TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
+        features: ["Tenggat, prioritas, dan catatan untuk setiap tugas.", "Pencarian, filter, dan bilah progres keseluruhan.", "Tugas yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa akun. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap. Pengingat belum tersedia."],
+        captions: ["Daftar tugas di HP, dikelompokkan menurut tenggat (tugas contoh).", "Di tablet: progres dan filter di kiri, tugas di kanan."],
+      },
+      "oboy": {
+        title: "Oboy",
+        kind: "Demo ojek online",
+        summary:
+          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Aplikasi ini menunjukkan alur ojek online dari awal sampai akhir: pilih titik jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai pengemudi.",
+        features: ["Motor atau mobil antara 10 tempat di Jakarta, dengan tarif dan diskon otomatis.", "Peta yang bisa digeser dan diperbesar; tanpa koneksi, peta ilustrasi menggantikannya.", "Riwayat perjalanan, pembatalan sebelum perjalanan dimulai, dan saldo demo yang bisa diisi."],
+        body: ["Tanpa login dan tanpa izin lokasi. Internet hanya dipakai untuk memuat peta. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Memilih kendaraan di HP; label kuning menandai bahwa perjalanan ini simulasi. Data peta © kontributor OpenStreetMap.", "Perjalanan simulasi di tablet. Data peta © kontributor OpenStreetMap."],
+      },
+      "kertas-gunting-batu": {
+        title: "Kertas Gunting Batu",
+        kind: "Game suit",
+        summary:
+          "Permainan cepat sering berakhir dengan “eh, siapa yang menang?”. Di game suit lima ronde melawan HP ini, setiap ronde menjelaskan alasan menangnya, misalnya “Batu mengalahkan Gunting”, dan yang pertama menang tiga kali memenangkan pertandingan.",
+        features: ["Setiap ronde ditandai dengan warna sekaligus simbol.", "Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.", "Skor tetap ada saat layar diputar, dan mulai ulang bisa dibatalkan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tema terang dan gelap."],
+        captions: ["Satu ronde di HP: kertas mengalahkan batu.", "Hasil seri di tablet, dengan tangan dan pilihan berdampingan."],
+      },
+      "kalkula": {
+        title: "Kalkula",
+        kind: "Kalkulator",
+        summary:
+          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini aplikasi pertama yang saya kembangkan, dibuat saat belajar di bootcamp, jadi mohon periksa kembali hitungan yang penting.",
+        features: ["Hasil langsung tampil di bawah hitungan saat mengetik.", "Tambah, kurang, kali, bagi, dan sisa bagi: tombol % memberi sisa pembagian, bukan persentase.", "Hitungan tetap ada saat layar diputar atau bahasa diganti."],
+        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
+        captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
       },
       "audio-transkript": {
         title: "Audio Transkript",

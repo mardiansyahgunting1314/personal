@@ -56,7 +56,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
         "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "ops-toolkit",
-        "bakul", "tudu", "nulis", "kalkula", "oboy", "clino-converter", "kertas-gunting-batu", "polybag-counter", "minimal-launcher",
+        "polybag-counter", "clino-converter", "dbh-meter", "bakul", "minimal-launcher", "nulis", "tudu", "oboy", "kertas-gunting-batu", "kalkula",
         "audio-transkript", "cad-converter", "practice-test",
       ]);
       expect(site.projects.filter((p) => p.group === "work").every((p) => p.brief)).toBe(true);
