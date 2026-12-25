@@ -216,7 +216,7 @@ export const en: SiteContent = {
   now: {
     lead: "Right now I'm Technology & Customer Success Manager at",
     company: "TREEO Indonesia",
-    rest: "I help set product priorities through backlog refinement and sprint planning, write code for the dMRV app and the web platform, visit partners in the field, and keep tree and carbon data reliable enough to support data-driven decisions.",
+    rest: "I help set product priorities through backlog refinement and sprint planning, build the dMRV app and the EUDR web platform, visit partners in the field, and keep tree and carbon data reliable enough to support data-driven decisions.",
     about: [
       "I joined the Fairventures family in October 2019, first at Fairventures Worldwide running office operations and then coordinating field data and safety. In 2023 I moved to TREEO, starting on the data side: cleaning plot data, setting up GPS devices and training field teams. That grew into customer success and data validation, then into delivering carbon projects for clients, and since 2026 into product and code. The domain has stayed the same throughout — tree and carbon data that holds up when someone checks it — and so has the aim: something measurable, useful, and built to last.",
       "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
@@ -239,11 +239,11 @@ export const en: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Mobile app · Flutter",
-        brief: { problem: "Field teams must collect measurements that can be verified, often outdoors, under time pressure and without signal.", role: "Shaped the backlog and wrote parts of the Flutter code: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "An interface that guards data quality at the moment of capture, so carbon reports rest on sound field data." },
+        brief: { problem: "Field teams must collect measurements that can be verified, often outdoors, under time pressure and without signal.", role: "Built the app in Flutter: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "An interface that guards data quality at the moment of capture, so carbon reports rest on sound field data." },
         summary:
-          "AKAR dMRV is TREEO Indonesia's mobile app for digital Measurement, Reporting & Verification (dMRV). In field measurement, the interface is part of the instrument: a mistake made while recording a plot or a tree carries through to the carbon estimate. The app therefore treats data quality as a Human-Computer Interaction (HCI) problem as well as a technical one. One app serves both carbon projects and EUDR compliance: plot mapping, tree measurement, DBH and species detection from photos with an estimate of the carbon stored (tCO₂), socio-economic surveys, and deforestation checks. I built it together with the team, shaping the backlog and writing part of the Flutter code.",
+          "AKAR dMRV is TREEO Indonesia's mobile app for digital Measurement, Reporting & Verification (dMRV). In field measurement, the interface is part of the instrument: a mistake made while recording a plot or a tree carries through to the carbon estimate. The app therefore treats data quality as a Human-Computer Interaction (HCI) problem as well as a technical one. One app serves both carbon projects and EUDR compliance: plot mapping, tree measurement, DBH and species detection from photos with an estimate of the carbon stored (tCO₂), socio-economic surveys, and deforestation checks. I built this app in Flutter.",
         body: [
-          "My part of the code: app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
+          "What I built includes app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
           "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app in its demo project, with some wording and tasks adapted; the map, the land photo's background, the e-mail address and the tCO₂ figure are samples, so no real plots or contact details are shown.",
         ],
         design: {
@@ -277,9 +277,9 @@ export const en: SiteContent = {
       "akar-eudr": {
         title: "AKAR for EUDR",
         kind: "Web app · Next.js",
-        brief: { problem: "Supply chains selling into the EU must show their plots are free of deforestation after 31 Dec 2020.", role: "Helped the team build the web app in Next.js.", result: "Five guided steps from plots to a due diligence statement, with automatic geometry and satellite checks." },
+        brief: { problem: "Supply chains selling into the EU must show their plots are free of deforestation after 31 Dec 2020.", role: "Built the web app in Next.js.", result: "Five guided steps from plots to a due diligence statement, with automatic geometry and satellite checks." },
         summary:
-          "TREEO Indonesia's AKAR web app for the EU Deforestation Regulation (EUDR), live at treeo.id/app. It walks a supply base through five steps — setup, plots, legality, risk and the due diligence statement (DDS) — with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off on satellite imagery. I helped develop it together with the team, in Next.js.",
+          "TREEO Indonesia's AKAR web app for the EU Deforestation Regulation (EUDR), live at treeo.id/app. It walks a supply base through five steps — setup, plots, legality, risk and the due diligence statement (DDS) — with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off on satellite imagery. I built this app in Next.js.",
         body: ["The source code is confidential and belongs to TREEO Indonesia. The screenshots are of the real app; supply bases, plots, producers and consignments are sample data, so no real names or locations are shown."],
         captions: ["Overview: each supply base moves from plots to cases to due diligence.", "Plots and screening: upload, geometry checks and each plot's 31 Dec 2020 verdict on the satellite map.", "One plot up close: seven geometry checks, the satellite screening signals and the forest-change timeline.", "Legality: one file per producer — land right, STDB, Kawasan Hutan and FPIC.", "Risk & mitigation: Art. 10 assessments for consignments and suppliers.", "DDS export: consignments and the due diligence statement.", "After submission: the TRACES reference and verification numbers, the amend deadline and the exports.", "Due diligence report: the assessment finding and shipment details, ready to print as a PDF.", "Report, part A: deforestation-free evidence with a map of every contributing plot.", "Report, parts B and C: legality under Article 2(40) and the risk assessment."],
       },
@@ -294,12 +294,12 @@ export const en: SiteContent = {
       "treeo-website": {
         title: "TREEO Indonesia Website",
         kind: "Website · Next.js",
-        brief: { problem: "The company site had to load fast and read well on phones.", role: "Built CMS content blocks and their renderers, web animations and the footer (Next.js, Wagtail CMS).", result: "Smoother animations and a responsive mobile layout." },
+        brief: { problem: "The company site had to load fast and read well on phones.", role: "Helped build the site: CMS content blocks and their renderers, web animations and the footer (Next.js, Wagtail CMS).", result: "Smoother animations and a responsive mobile layout." },
         summary:
-          "Built and contributed to the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
+          "Helped build the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
         body: [
-          "The 2026 rebuild runs on Next.js with a Wagtail CMS: I worked on the CMS content blocks and their renderer, the web animations and the footer.",
-          ["Also helped develop ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
+          "The 2026 rebuild runs on Next.js with a Wagtail CMS: I helped with the CMS content blocks and their renderer, the web animations and the footer.",
+          ["I also built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
         captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through."],
       },
@@ -396,13 +396,13 @@ export const en: SiteContent = {
     steps: [
       {
         title: "In the field",
-        body: ["I manage the relationship with our partners on site: I train their teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see where the work gets stuck — slow GPS fixes, plots that need merging, measurements that do not match. I take those findings back to the TREEO team so the app keeps improving. Alongside it, the team and I also build ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for field teams. My part includes land plotting by GPS walk and the plot map."],
+        body: ["I manage the relationship with our partners on site: I train their teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see where the work gets stuck — slow GPS fixes, plots that need merging, measurements that do not match. I take those findings back to the TREEO team so the app keeps improving. Alongside it, I also built ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for field teams, with land plotting by GPS walk and a plot map."],
         lead: "Partner management · Field training · User feedback",
         build: "Flutter · Dart · GPS · Local database",
       },
       {
         title: "On the platform",
-        body: ["Data from five Tree Planting Partners flows into the platform, and I own its quality before anything reaches a report: more than 50 data-validation sessions since 2024, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I helped develop ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js, with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off."],
+        body: ["Data from five Tree Planting Partners flows into the platform, and I own its quality before anything reaches a report: more than 50 data-validation sessions since 2024, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js, with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off."],
         lead: "Data governance · Stakeholder coordination · Compliance",
         build: "Next.js · Geospatial automation · EUDR",
       },

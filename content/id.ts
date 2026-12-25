@@ -216,7 +216,7 @@ export const id: SiteContent = {
   now: {
     lead: "Saat ini saya menjabat sebagai Technology & Customer Success Manager di",
     company: "TREEO Indonesia",
-    rest: "Saya ikut menentukan prioritas produk melalui backlog refinement dan sprint planning, menulis kode untuk aplikasi dMRV dan platform web, mengunjungi mitra di lapangan, serta menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data.",
+    rest: "Saya ikut menentukan prioritas produk melalui backlog refinement dan sprint planning, membuat aplikasi dMRV dan platform web EUDR, mengunjungi mitra di lapangan, serta menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data.",
     about: [
       "Saya bergabung dengan keluarga Fairventures sejak Oktober 2019, awalnya di Fairventures Worldwide mengelola operasional kantor, lalu mengoordinasikan data dan keselamatan kerja di lapangan. Pada 2023 saya pindah ke TREEO, dimulai dari sisi data: membersihkan data plot, menyiapkan perangkat GPS, dan melatih tim lapangan. Peran itu berkembang ke customer success dan validasi data, lalu ke delivery proyek karbon untuk klien, dan sejak 2026 ke produk dan kode. Bidangnya tidak pernah berubah — data pohon dan karbon yang tetap benar saat diperiksa — begitu pula tujuannya: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
       "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya selalu senang berdiskusi tentang ide dan kolaborasi baru.",
@@ -239,11 +239,11 @@ export const id: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Aplikasi seluler · Flutter",
-        brief: { problem: "Tim lapangan harus mengumpulkan hasil ukur yang dapat diverifikasi, sering kali di luar ruangan, dengan waktu terbatas, dan tanpa sinyal.", role: "Ikut menyusun backlog dan menulis sebagian kode Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Antarmuka yang menjaga kualitas data sejak saat pencatatan, sehingga laporan karbon bertumpu pada data lapangan yang kuat." },
+        brief: { problem: "Tim lapangan harus mengumpulkan hasil ukur yang dapat diverifikasi, sering kali di luar ruangan, dengan waktu terbatas, dan tanpa sinyal.", role: "Membuat aplikasi ini dengan Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Antarmuka yang menjaga kualitas data sejak saat pencatatan, sehingga laporan karbon bertumpu pada data lapangan yang kuat." },
         summary:
-          "AKAR dMRV adalah aplikasi seluler TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV). Dalam pengukuran lapangan, antarmuka adalah bagian dari alat ukur: kesalahan saat mencatat petak atau pohon akan terbawa hingga ke estimasi karbon. Karena itu, aplikasi ini memandang kualitas data sebagai persoalan Human-Computer Interaction (HCI), bukan hanya persoalan teknis. Satu aplikasi melayani proyek karbon sekaligus kepatuhan EUDR: pemetaan petak, pengukuran pohon, deteksi DBH dan spesies dari foto beserta estimasi karbon tersimpan (tCO₂), survei sosial ekonomi, dan cek deforestasi. Saya membangunnya bersama tim, dengan ikut menyusun backlog dan menulis sebagian kode Flutter-nya.",
+          "AKAR dMRV adalah aplikasi seluler TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV). Dalam pengukuran lapangan, antarmuka adalah bagian dari alat ukur: kesalahan saat mencatat petak atau pohon akan terbawa hingga ke estimasi karbon. Karena itu, aplikasi ini memandang kualitas data sebagai persoalan Human-Computer Interaction (HCI), bukan hanya persoalan teknis. Satu aplikasi melayani proyek karbon sekaligus kepatuhan EUDR: pemetaan petak, pengukuran pohon, deteksi DBH dan spesies dari foto beserta estimasi karbon tersimpan (tCO₂), survei sosial ekonomi, dan cek deforestasi. Saya yang membuat aplikasi ini dengan Flutter.",
         body: [
-          "Bagian yang saya kerjakan: routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
+          "Yang saya buat antara lain routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
           "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya pada proyek demo, dengan beberapa teks dan tugas yang disesuaikan; peta, latar foto lahan, alamat email, dan angka tCO₂ adalah contoh sehingga tidak ada petak atau kontak yang sebenarnya.",
         ],
         design: {
@@ -277,9 +277,9 @@ export const id: SiteContent = {
       "akar-eudr": {
         title: "AKAR untuk EUDR",
         kind: "Aplikasi web · Next.js",
-        brief: { problem: "Rantai pasok yang menjual ke Uni Eropa harus membuktikan petaknya bebas deforestasi setelah 31 Des 2020.", role: "Membantu tim membangun aplikasi web ini dengan Next.js.", result: "Lima langkah terpandu dari petak hingga due diligence statement, dengan cek geometri dan citra satelit otomatis." },
+        brief: { problem: "Rantai pasok yang menjual ke Uni Eropa harus membuktikan petaknya bebas deforestasi setelah 31 Des 2020.", role: "Membuat aplikasi web ini dengan Next.js.", result: "Lima langkah terpandu dari petak hingga due diligence statement, dengan cek geometri dan citra satelit otomatis." },
         summary:
-          "Aplikasi web AKAR milik TREEO Indonesia untuk EU Deforestation Regulation (EUDR), dapat diakses di treeo.id/app. Aplikasi ini memandu satu basis pasokan melalui lima langkah — setup, petak, legalitas, risiko, dan due diligence statement (DDS) — dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020 di citra satelit. Saya ikut membantu mengembangkannya bersama tim, dengan Next.js.",
+          "Aplikasi web AKAR milik TREEO Indonesia untuk EU Deforestation Regulation (EUDR), dapat diakses di treeo.id/app. Aplikasi ini memandu satu basis pasokan melalui lima langkah — setup, petak, legalitas, risiko, dan due diligence statement (DDS) — dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020 di citra satelit. Saya yang membuat aplikasi ini dengan Next.js.",
         body: ["Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tangkapan layar diambil dari aplikasi aslinya; basis pasokan, petak, produsen, dan konsinyasi diisi data contoh sehingga tidak ada nama atau lokasi yang sebenarnya."],
         captions: ["Ringkasan: setiap basis pasokan bergerak dari petak, ke kasus, hingga due diligence.", "Petak dan penyaringan: unggah, cek geometri, dan status 31 Des 2020 tiap petak di peta satelit.", "Satu petak dari dekat: tujuh cek geometri, sinyal penyaringan satelit, dan linimasa perubahan hutan.", "Legalitas: satu berkas per produsen — hak atas tanah, STDB, Kawasan Hutan, dan FPIC.", "Risiko & mitigasi: penilaian Pasal 10 untuk konsinyasi dan pemasok.", "Ekspor DDS: konsinyasi dan due diligence statement.", "Setelah dikirim: nomor referensi dan verifikasi TRACES, batas waktu perubahan, dan ekspor.", "Laporan due diligence: temuan penilaian dan detail pengiriman, siap dicetak sebagai PDF.", "Laporan bagian A: bukti bebas deforestasi dengan peta semua petak yang berkontribusi.", "Laporan bagian B dan C: legalitas menurut Pasal 2(40) dan penilaian risiko."],
       },
@@ -294,12 +294,12 @@ export const id: SiteContent = {
       "treeo-website": {
         title: "Website TREEO Indonesia",
         kind: "Website · Next.js",
-        brief: { problem: "Website perusahaan harus cepat dan nyaman dibaca di HP.", role: "Membangun blok konten CMS beserta renderer-nya, animasi web, dan footer (Next.js, Wagtail CMS).", result: "Animasi lebih mulus dan tata letak seluler yang responsif." },
+        brief: { problem: "Website perusahaan harus cepat dan nyaman dibaca di HP.", role: "Membantu membangun website ini: blok konten CMS beserta renderer-nya, animasi web, dan footer (Next.js, Wagtail CMS).", result: "Animasi lebih mulus dan tata letak seluler yang responsif." },
         summary:
-          "Membangun dan berkontribusi dalam pengembangan website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
+          "Membantu membangun website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
         body: [
-          "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
-          ["Juga membantu mengembangkan ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
+          "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya membantu mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
+          ["Saya juga membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
         captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman."],
       },
@@ -396,13 +396,13 @@ export const id: SiteContent = {
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengelola hubungan dengan mitra di lokasi: melatih tim mereka menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat — GPS yang lama mengunci lokasi, plot yang perlu digabung, pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk perbaikan aplikasinya. Selain itu, saya dan tim juga membangun ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk tim lapangan. Bagian saya antara lain pemetaan lahan lewat GPS walk dan peta plot."],
+        body: ["Saya mengelola hubungan dengan mitra di lokasi: melatih tim mereka menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat — GPS yang lama mengunci lokasi, plot yang perlu digabung, pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk perbaikan aplikasinya. Selain itu, saya juga membuat ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk tim lapangan, dengan pemetaan lahan lewat GPS walk dan peta plot."],
         lead: "Manajemen mitra · Pelatihan lapangan · Umpan balik pengguna",
         build: "Flutter · Dart · GPS · Database lokal",
       },
       {
         title: "Di platform",
-        body: ["Data dari lima Tree Planting Partner mengalir ke platform, dan saya bertanggung jawab atas kualitasnya sebelum masuk ke laporan: lebih dari 50 sesi validasi data sejak 2024, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya ikut mengembangkan ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js, dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020."],
+        body: ["Data dari lima Tree Planting Partner mengalir ke platform, dan saya bertanggung jawab atas kualitasnya sebelum masuk ke laporan: lebih dari 50 sesi validasi data sejak 2024, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js, dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020."],
         lead: "Tata kelola data · Koordinasi pemangku kepentingan · Kepatuhan",
         build: "Next.js · Otomasi geospasial · EUDR",
       },
