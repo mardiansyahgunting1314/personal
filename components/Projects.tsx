@@ -29,13 +29,13 @@ export function Projects() {
         </p>
       </Reveal>
       <ProjectRail title={ui.projectGroups.work} items={work} />
-      <ProjectRail title={ui.projectGroups.android} items={android} />
+      <ProjectRail title={ui.projectGroups.android} intro={ui.android.intro} items={android} />
       <ProjectRail title={ui.projectGroups.personal} items={personal} withMore />
     </section>
   );
 }
 
-function ProjectRail({ title, items, withMore = false }: { title: string; items: Project[]; withMore?: boolean }) {
+function ProjectRail({ title, intro, items, withMore = false }: { title: string; intro?: string; items: Project[]; withMore?: boolean }) {
   const { moreProjectsHref, ui } = useSite();
   const { open } = useSheet();
   if (!items.length && !withMore) return null;
@@ -90,7 +90,8 @@ function ProjectRail({ title, items, withMore = false }: { title: string; items:
 
   return (
     <Reveal className="mt-14">
-      <h3 className="mb-6 text-[18px] leading-7">{title}</h3>
+      <h3 className={`${intro ? "mb-2" : "mb-6"} text-[18px] leading-7`}>{title}</h3>
+      {intro && <p className="text-muted">{intro}</p>}
       <CardRail
         label={title}
         cardW="min(540px, 84vw)"

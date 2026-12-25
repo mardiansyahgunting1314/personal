@@ -333,6 +333,7 @@ export const en: SiteContent = {
       "polybag-counter": {
         title: "Polybag Counter",
         kind: "Nursery seedling counter",
+        why: "Counting seedlings one by one in a nursery is slow and easy to get wrong.",
         summary:
           "In a nursery, the number of seedlings changes every time some leave, arrive or die. Polybag Counter works out the stock from rows, polybags per row and beds, then keeps it up to date with every record.",
         features: ["Areas with a species, a note and their own beds, showing how many seedlings are left.", "A stock check: a record cannot take out more seedlings than the area has.", "Totals by area, species and month, the survival rate, and an Excel export."],
@@ -342,6 +343,7 @@ export const en: SiteContent = {
       "clino-converter": {
         title: "Clino-Converter",
         kind: "Tree height calculator",
+        why: "I wanted tree height worked out right there in the field, without doing the formula by hand.",
         summary:
           "Measuring a tree's height usually means climbing it or guessing. Clino-Converter uses the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry. It is light enough for low-RAM phones.",
         features: ["Correct whether the base of the tree is below or above eye level.", "An illustrated guide to the formula, with steps and accuracy tips.", "Out-of-range values are explained next to the field."],
@@ -351,6 +353,7 @@ export const en: SiteContent = {
       "dbh-meter": {
         title: "DBH Meter",
         kind: "Tree diameter estimator",
+        why: "I wanted to know whether a single photo is enough to estimate a tree's diameter.",
         summary:
           "Measuring a trunk's diameter usually means having a tape at hand. DBH Meter estimates it from one photo: stand 1 metre from the trunk, take the picture at chest height (1.3 m), and check the two lines on its edges. No reference card needed.",
         features: ["Finds both edges of the trunk; drag the lines to correct them. When no trunk is found, it shows no number until you place them yourself.", "A list of trees with photo, name or species, and note.", "Exports everything as one ZIP with a CSV file and the photos; data can only be reset after an export was saved."],
@@ -360,8 +363,9 @@ export const en: SiteContent = {
       "bakul": {
         title: "Bakul",
         kind: "Money notebook",
+        why: "I often forgot to write down my small expenses.",
         summary:
-          "Small daily spending is easy to lose track of when nothing is written down. Bakul is a personal money notebook: make a wallet for each place you keep money, record what comes in and goes out, and see the balance right away, in Indonesian rupiah.",
+          "Bakul is a personal money notebook: make a wallet for each place you keep money, record what comes in and goes out, and see the balance right away, in Indonesian rupiah.",
         features: ["Balance first: Home opens with the total, money in, money out and the latest transactions.", "Several wallets, with categories such as food, transport, bills and salary.", "A report of income and expenses, with search and a filter."],
         body: ["Works offline, with no account and no internet permission. In Indonesian and English. There is no backup or export yet, so uninstalling the app deletes its data."],
         captions: ["Home on a phone: balance, money in and out, and recent transactions (sample data).", "On a tablet, the same Home in two columns."],
@@ -369,8 +373,9 @@ export const en: SiteContent = {
       "minimal-launcher": {
         title: "Minimal Launcher",
         kind: "Home screen · Java",
+        why: "I often picked up my phone without meaning to, and only put it down an hour later.",
         summary:
-          "I built this because I caught myself picking up my phone without meaning to, and closing apps an hour later. Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
+          "Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
         body: [
           "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
           "Written in plain Java on the Android SDK and built without Gradle, about 50 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
@@ -381,8 +386,9 @@ export const en: SiteContent = {
       "nulis": {
         title: "Nulis",
         kind: "Notes app",
+        why: "I wanted to take quick notes without an account or a save button.",
         summary:
-          "A quick note should not need an account, or a save button to remember. Nulis opens on your notes, saves while you write, and stays simple.",
+          "Nulis opens on your notes, saves while you write, and stays simple.",
         features: ["Autosave: write, go back, done.", "Search in titles and text, and pin important notes to the top.", "Six colors to tell notes apart, and undo after deleting."],
         body: ["Works offline, with no login and no internet permission. In Indonesian and English, with a dark mode."],
         captions: ["The note list on a phone, with a pinned note and colors (sample notes).", "On a tablet, notes spread over more columns."],
@@ -390,8 +396,9 @@ export const en: SiteContent = {
       "tudu": {
         title: "TuDu",
         kind: "To-do list",
+        why: "Urgent tasks often got lost in a long list.",
         summary:
-          "A long, flat list hides what is urgent. TuDu sorts tasks into Overdue, Today, Upcoming, No due date and Done, so the next thing to do is always near the top. It began as a set of login screens; version 2.0 turned it into a working offline app.",
+          "TuDu sorts tasks into Overdue, Today, Upcoming, No due date and Done, so the next thing to do is always near the top. It began as a set of login screens; version 2.0 turned it into a working offline app.",
         features: ["Due dates, priorities and notes on every task.", "Search, filters and a bar showing overall progress.", "Undo after deleting a task."],
         body: ["Works offline, with no account. In Indonesian and English, light and dark. Reminders are not included yet."],
         captions: ["The task list on a phone, grouped by due date (sample tasks).", "On a tablet: progress and filters on the left, tasks on the right."],
@@ -399,8 +406,9 @@ export const en: SiteContent = {
       "oboy": {
         title: "Oboy",
         kind: "Ride-hailing demo",
+        why: "I wanted to learn how to build the flow of a ride-hailing app from start to finish.",
         summary:
-          "Oboy is a demo, not a real service: orders, drivers, vehicle movement and the balance are all simulated. No driver will come and no money is charged. It shows how a ride-hailing app works from start to finish: choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.",
+          "Oboy is a demo, not a real service: orders, drivers, vehicle movement and the balance are all simulated. No driver will come and no money is charged. In the app you choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.",
         features: ["Bike or car between 10 places in Jakarta, with automatic fares and discounts.", "A map you can pan and zoom; without a connection, an illustrated map takes its place.", "Trip history, cancelling before the trip starts, and a demo balance to top up."],
         body: ["No login, and no location permission. The internet is only used to load the map. In Indonesian and English."],
         captions: ["Choosing a vehicle on a phone; the yellow label says the trip is simulated. Map data © OpenStreetMap contributors.", "A simulated trip on a tablet. Map data © OpenStreetMap contributors."],
@@ -408,6 +416,7 @@ export const en: SiteContent = {
       "kertas-gunting-batu": {
         title: "Kertas Gunting Batu",
         kind: "Rock paper scissors game",
+        why: "Practice in making a simple game with clear rules.",
         summary:
           "Quick games often end in “wait, who won?”. In this best-of-five game of rock paper scissors against the phone, every round says why it was won, such as “Rock beats Scissors”, and the first to three wins takes the match.",
         features: ["Each round is marked with both a color and a symbol.", "In Indonesian, English and Mandarin.", "The score survives turning the screen, and a restart can be undone."],
@@ -417,8 +426,9 @@ export const en: SiteContent = {
       "kalkula": {
         title: "Kalkula",
         kind: "Calculator",
+        why: "My first app, built while learning at a bootcamp.",
         summary:
-          "Kalkula is a simple calculator for everyday sums: the result appears while you type. It is the first app I developed, built while learning at a bootcamp, so please double-check important calculations.",
+          "Kalkula is a simple calculator for everyday sums: the result appears while you type. It is a learning project, so please double-check important calculations.",
         features: ["Live result under the sum as you type.", "Add, subtract, multiply, divide and remainder: the % key gives the remainder of a division, not a percentage.", "The sum stays when the screen turns or the language changes."],
         body: ["Works offline, with no login. In Indonesian and English, light and dark."],
         captions: ["On a phone: the sum, its live result and the keys.", "On a tablet in landscape: the display on the left, the keys on the right."],
@@ -543,7 +553,7 @@ export const en: SiteContent = {
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
     projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },
-    android: { devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks." },
+    android: { intro: "These apps started with small problems I ran into in the field and in everyday life. I built them to learn, then shared them free and open source so other people can use them too. Almost all of them work without internet, because in the field there is often no signal.", why: "Why I built it", devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks." },
     briefLabels: { problem: "Problem", role: "My role", result: "Result" },
     glossaryTitle: "Terms in plain words",
     cta: { caseStudy: "See the case study", email: "Email me" },

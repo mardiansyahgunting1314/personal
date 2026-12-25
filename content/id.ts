@@ -333,6 +333,7 @@ export const id: SiteContent = {
       "polybag-counter": {
         title: "Polybag Counter",
         kind: "Penghitung bibit persemaian",
+        why: "Menghitung bibit satu per satu di persemaian lama dan mudah salah.",
         summary:
           "Di persemaian, jumlah bibit berubah setiap kali ada yang keluar, masuk, atau mati. Polybag Counter menghitung stok dari jumlah baris, polybag per baris, dan bedeng, lalu memperbaruinya setiap kali ada catatan baru.",
         features: ["Area dengan jenis tanaman, catatan, dan bedengnya sendiri, lengkap dengan sisa bibit.", "Pengecekan stok: catatan tidak bisa mengeluarkan bibit melebihi isi area.", "Total per area, jenis, dan bulan, tingkat hidup, serta ekspor ke Excel."],
@@ -342,6 +343,7 @@ export const id: SiteContent = {
       "clino-converter": {
         title: "Clino-Converter",
         kind: "Penghitung tinggi pohon",
+        why: "Saya ingin tinggi pohon langsung terhitung di lapangan, tanpa rumus manual.",
         summary:
           "Mengukur tinggi pohon biasanya berarti memanjat atau menebak. Clino-Converter memakai metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya. Aplikasinya tetap ringan di HP dengan RAM kecil.",
         features: ["Tetap benar saat pangkal pohon berada di bawah maupun di atas garis mata.", "Panduan rumus bergambar, dengan langkah dan tips akurasi.", "Nilai di luar batas dijelaskan di samping kolomnya."],
@@ -351,6 +353,7 @@ export const id: SiteContent = {
       "dbh-meter": {
         title: "DBH Meter",
         kind: "Perkiraan diameter pohon",
+        why: "Saya ingin tahu apakah satu foto cukup untuk memperkirakan diameter pohon.",
         summary:
           "Mengukur diameter batang biasanya butuh pita ukur. DBH Meter memperkirakannya dari satu foto: berdiri 1 meter dari batang, ambil foto setinggi dada (1,3 m), lalu periksa dua garis di tepinya. Tanpa kartu acuan.",
         features: ["Menemukan kedua tepi batang; garisnya bisa digeser untuk dikoreksi. Jika batang tidak ditemukan, angka tidak ditampilkan sampai Anda menempatkan garisnya sendiri.", "Daftar pohon dengan foto, nama atau jenis, dan catatan.", "Ekspor semuanya dalam satu ZIP berisi CSV dan foto; data hanya bisa di-reset setelah ekspor tersimpan."],
@@ -360,8 +363,9 @@ export const id: SiteContent = {
       "bakul": {
         title: "Bakul",
         kind: "Catatan keuangan",
+        why: "Pengeluaran kecil saya sering lupa tercatat.",
         summary:
-          "Pengeluaran kecil sehari-hari mudah terlupa kalau tidak dicatat. Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
+          "Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
         features: ["Saldo lebih dulu: Home menampilkan total saldo, uang masuk, uang keluar, dan transaksi terbaru.", "Beberapa dompet, dengan kategori seperti makanan, transportasi, tagihan, dan gaji.", "Laporan pemasukan dan pengeluaran, lengkap dengan pencarian dan filter."],
         body: ["Berjalan offline, tanpa akun dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris. Belum ada cadangan atau ekspor, jadi menghapus aplikasi akan menghapus datanya."],
         captions: ["Home di HP: saldo, uang masuk dan keluar, serta transaksi terbaru (data contoh).", "Di tablet, Home yang sama tampil dalam dua kolom."],
@@ -369,8 +373,9 @@ export const id: SiteContent = {
       "minimal-launcher": {
         title: "Minimal Launcher",
         kind: "Layar utama · Java",
+        why: "Saya sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian.",
         summary:
-          "Saya membuat ini karena sadar sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian. Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
+          "Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
         body: [
           "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
           "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 50 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
@@ -381,8 +386,9 @@ export const id: SiteContent = {
       "nulis": {
         title: "Nulis",
         kind: "Aplikasi catatan",
+        why: "Saya ingin mencatat cepat tanpa akun dan tanpa tombol simpan.",
         summary:
-          "Mencatat hal singkat seharusnya tidak butuh akun, atau tombol simpan yang harus diingat. Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
+          "Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
         features: ["Simpan otomatis: tulis, kembali, selesai.", "Cari di judul dan isi, dan sematkan catatan penting di atas.", "Enam warna untuk membedakan catatan, dan catatan yang terhapus bisa dikembalikan."],
         body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris, dengan mode gelap."],
         captions: ["Daftar catatan di HP, dengan catatan yang disematkan dan warna (catatan contoh).", "Di tablet, catatan tersusun dalam lebih banyak kolom."],
@@ -390,8 +396,9 @@ export const id: SiteContent = {
       "tudu": {
         title: "TuDu",
         kind: "Daftar tugas",
+        why: "Tugas yang mendesak sering tenggelam di daftar yang panjang.",
         summary:
-          "Daftar yang panjang dan rata menyembunyikan tugas yang mendesak. TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
+          "TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
         features: ["Tenggat, prioritas, dan catatan untuk setiap tugas.", "Pencarian, filter, dan bilah progres keseluruhan.", "Tugas yang terhapus bisa dikembalikan."],
         body: ["Berjalan offline, tanpa akun. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap. Pengingat belum tersedia."],
         captions: ["Daftar tugas di HP, dikelompokkan menurut tenggat (tugas contoh).", "Di tablet: progres dan filter di kiri, tugas di kanan."],
@@ -399,8 +406,9 @@ export const id: SiteContent = {
       "oboy": {
         title: "Oboy",
         kind: "Demo ojek online",
+        why: "Saya ingin belajar membuat alur aplikasi ojek online dari awal sampai akhir.",
         summary:
-          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Aplikasi ini menunjukkan alur ojek online dari awal sampai akhir: pilih titik jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai pengemudi.",
+          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Di aplikasi ini Anda memilih titik jemput dan tujuan, melihat tarifnya, mengikuti perjalanan di peta, lalu memberi nilai pengemudi.",
         features: ["Motor atau mobil antara 10 tempat di Jakarta, dengan tarif dan diskon otomatis.", "Peta yang bisa digeser dan diperbesar; tanpa koneksi, peta ilustrasi menggantikannya.", "Riwayat perjalanan, pembatalan sebelum perjalanan dimulai, dan saldo demo yang bisa diisi."],
         body: ["Tanpa login dan tanpa izin lokasi. Internet hanya dipakai untuk memuat peta. Tersedia dalam bahasa Indonesia dan Inggris."],
         captions: ["Memilih kendaraan di HP; label kuning menandai bahwa perjalanan ini simulasi. Data peta © kontributor OpenStreetMap.", "Perjalanan simulasi di tablet. Data peta © kontributor OpenStreetMap."],
@@ -408,6 +416,7 @@ export const id: SiteContent = {
       "kertas-gunting-batu": {
         title: "Kertas Gunting Batu",
         kind: "Game suit",
+        why: "Latihan membuat game sederhana dengan aturan yang jelas.",
         summary:
           "Permainan cepat sering berakhir dengan “eh, siapa yang menang?”. Di game suit lima ronde melawan HP ini, setiap ronde menjelaskan alasan menangnya, misalnya “Batu mengalahkan Gunting”, dan yang pertama menang tiga kali memenangkan pertandingan.",
         features: ["Setiap ronde ditandai dengan warna sekaligus simbol.", "Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.", "Skor tetap ada saat layar diputar, dan mulai ulang bisa dibatalkan."],
@@ -417,8 +426,9 @@ export const id: SiteContent = {
       "kalkula": {
         title: "Kalkula",
         kind: "Kalkulator",
+        why: "Aplikasi pertama saya, dibuat saat belajar di bootcamp.",
         summary:
-          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini aplikasi pertama yang saya kembangkan, dibuat saat belajar di bootcamp, jadi mohon periksa kembali hitungan yang penting.",
+          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini proyek belajar, jadi mohon periksa kembali hitungan yang penting.",
         features: ["Hasil langsung tampil di bawah hitungan saat mengetik.", "Tambah, kurang, kali, bagi, dan sisa bagi: tombol % memberi sisa pembagian, bukan persentase.", "Hitungan tetap ada saat layar diputar atau bahasa diganti."],
         body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
         captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
@@ -543,7 +553,7 @@ export const id: SiteContent = {
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
     projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },
-    android: { devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya." },
+    android: { intro: "Aplikasi-aplikasi ini berawal dari masalah kecil yang saya temui di lapangan dan sehari-hari. Saya membuatnya untuk belajar, lalu membagikannya gratis dan open source supaya orang lain juga bisa memakainya. Hampir semuanya bekerja tanpa internet, karena di lapangan sinyal sering tidak ada.", why: "Kenapa saya membuatnya", devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya." },
     briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
     glossaryTitle: "Istilah dalam bahasa sederhana",
     cta: { caseStudy: "Lihat studi kasus", email: "Kirim email" },

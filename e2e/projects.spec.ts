@@ -103,6 +103,7 @@ test("an Android app card offers its APK and repository, only while it is the cu
   await expect(next.getByRole("link", { name: /Download APK/ })).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Minimal Launcher" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("Why I built it");
 });
 
 test("Oboy says in every language that it is a simulation", async ({ page }) => {

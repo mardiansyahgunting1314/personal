@@ -238,6 +238,12 @@ function ProjectSheet({ slug }: { slug: string }) {
             {ui.android.devices} · {ui.android.min.replace("{v}", p.download.minAndroid)} · {p.download.version}
           </p>
         )}
+        {p.why && (
+          <p className="mt-8">
+            <span className="block text-[16px] text-muted">{ui.android.why}</span>
+            {p.why}
+          </p>
+        )}
         <p className="mt-8">{p.summary}</p>
         {p.features && (
           <ul className="mt-4 list-disc space-y-1 pl-5">

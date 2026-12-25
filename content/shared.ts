@@ -202,7 +202,7 @@ type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 const withAlt = (v: Visual, alt: string): Visual => ("alt" in v ? { ...v, alt } : v);
 
 export function projects(
-  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; features?: string[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
+  t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; why?: string; features?: string[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
   labels: { github: string; website: string },
 ): Project[] {
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
@@ -219,6 +219,7 @@ export function projects(
       body: tr.body ?? [],
       group: p.group,
       ...(tr.brief ? { brief: tr.brief } : {}),
+      ...(tr.why ? { why: tr.why } : {}),
       ...(tr.features ? { features: tr.features } : {}),
       ...("download" in p ? { download: p.download } : {}),
       ...(tr.design ? { design: tr.design } : {}),
