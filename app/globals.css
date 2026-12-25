@@ -21,7 +21,6 @@
 
   --content: 620px; /* content column incl. gutters */
   --gutter: 2.5rem;
-  --space-section: clamp(4rem, 9vw, 6rem);
   --space-between: clamp(5.5rem, 13vw, 9.5rem);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -269,43 +268,7 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
-   7. COMPANY TILES — cursor-following grain light
-------------------------------------------------------------------- */
-.company-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1 / 1;
-  border-radius: 0.5rem;
-  background: var(--tile);
-  overflow: hidden;
-  isolation: isolate;
-}
-.company-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    color-mix(in srgb, var(--ink) 5%, var(--tile));
-  -webkit-mask-image: radial-gradient(circle 55% at var(--lx, 50%) var(--ly, 50%), #000, transparent 70%);
-  mask-image: radial-gradient(circle 55% at var(--lx, 50%) var(--ly, 50%), #000, transparent 70%);
-  opacity: 0;
-  transition: opacity 500ms var(--ease-out);
-}
-.company-tile:hover .company-mark::after {
-  opacity: 1;
-}
-.company-mark img {
-  transition: transform 600ms var(--ease-out);
-}
-.company-tile:hover .company-mark img {
-  transform: scale(1.06);
-}
-
-/* ------------------------------------------------------------------
-   8. CARD RAIL (carousel)
+   7. CARD RAIL (carousel)
 ------------------------------------------------------------------- */
 .rail {
   display: flex;
@@ -391,7 +354,7 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
-   9. SERVICES ACCORDION
+   8. SERVICES ACCORDION
 ------------------------------------------------------------------- */
 .services:hover .service-row:not(:hover):not(.is-open) {
   opacity: 0.4;
@@ -415,7 +378,7 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
-   10. SHEET (project / post detail)
+   9. SHEET (project / post detail)
 ------------------------------------------------------------------- */
 .sheet {
   position: fixed;
@@ -449,7 +412,7 @@ html.js .reveal:not(.is-visible) {
 .sheet-close:active {
   transform: scale(0.94);
 }
-/* a post's body, rendered from the admin's markdown */
+/* a post's body, rendered from its markdown */
 .post-body {
   line-height: 1.7;
 }
@@ -567,7 +530,7 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
-   11. DIVE GALLERY
+   10. DIVE GALLERY
 ------------------------------------------------------------------- */
 .dive-item {
   position: absolute;
@@ -909,7 +872,7 @@ html.js .reveal:not(.is-visible) {
 }
 
 /* ------------------------------------------------------------------
-   12. FOOTER SIGNATURE
+   11. FOOTER SIGNATURE
 ------------------------------------------------------------------- */
 .signature {
   font-family: var(--font-sign);
@@ -955,7 +918,7 @@ html.is-inverted .dive-hint {
 }
 
 /* ------------------------------------------------------------------
-   14. REDUCED MOTION
+   12. REDUCED MOTION
 ------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

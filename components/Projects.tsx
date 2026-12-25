@@ -19,7 +19,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="content-width section-gap">
-      <SectionHeader title={ui.sections.projects} id="projects" />
+      <SectionHeader title={ui.sections.projects} />
       <Reveal>
         <p className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">
           <RichText segs={productsLine} />

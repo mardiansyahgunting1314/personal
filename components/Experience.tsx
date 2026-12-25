@@ -14,7 +14,7 @@ export function Experience() {
   const { open } = useSheet();
   return (
     <section id="experience" className="content-width section-gap">
-      <SectionHeader title={ui.sections.experience} id="experience" />
+      <SectionHeader title={ui.sections.experience} />
       <Reveal>
         <CardRail
           label={ui.sections.experience}

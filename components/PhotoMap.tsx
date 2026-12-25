@@ -351,7 +351,7 @@ export function PhotoMap() {
   return (
     <section id="map" className="section-gap">
       <div className="content-width">
-        <SectionHeader title={ui.sections.map} id="map" />
+        <SectionHeader title={ui.sections.map} />
         <p className="max-w-[480px] text-muted">{t.hint}</p>
       </div>
       <Reveal className="mx-auto mt-10 w-[min(1040px,94vw)]">

@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const CV = {
-  English: "https://ap.wps.com/cms/docs/d/cbPaesJb7BHx9sfz?platform=pc&refer=copylink&sa=601.1360",
-  "Bahasa Indonesia": "https://ap.wps.com/cms/docs/d/cbPaerDjyYensOpo?platform=pc&refer=copylink&sa=601.1360",
-  中文: "https://ap.wps.com/cms/docs/d/cbPaeekNjFETYdrQ?platform=pc&refer=copylink&sa=601.1360",
+  English: "https://drive.google.com/file/d/1HlUWfc1PNOKL3MG3rdrqmScSkFpAb0dX/view?usp=sharing",
+  "Bahasa Indonesia": "https://drive.google.com/file/d/1alsl42xf8bdtgx1NfzMjb0Ne_HOGY8OM/view?usp=sharing",
+  中文: "https://drive.google.com/file/d/1OWe1jtpL_GtDxntHKOy7X8rkOZFO9jqg/view?usp=sharing",
 };
 const toFooter = async (page: Page) => {
   await page.locator("#contact").scrollIntoViewIfNeeded();

@@ -1,7 +1,7 @@
 /**
  * Visual = what fills a card / gallery tile.
  * - `kind: "image"` → a real asset (path already passed through asset()).
- * - `kind: "screen"` → a real phone screenshot, framed like the drawn phone.
+ * - `kind: "screen"` → a real phone screenshot, framed like the drawn iPhone.
  * - `kind: "android"` → a real phone screenshot (no status bar) in an Android phone frame with a drawn status bar.
  * - `kind: "ipad"` → a real landscape web screenshot in an iPad frame.
  * - `kind: "laptop"` → a real app screenshot (16:10) in a window on a drawn macOS desktop, inside a MacBook.
@@ -17,4 +17,4 @@ export type Visual =
   | { kind: "ipad"; src: string; alt: string }
   /** A real app screenshot (16:10) as a window on a drawn desktop (menu bar, dock) inside a MacBook; `app` names the window and its dock icon. */
   | { kind: "laptop"; src: string; alt: string; app: { name: string; title: string; icon: string } }
-  | { kind: "phone" | "browser" | "darkapp" | "pipeline" | "transcript" | "flow" | "notebook" | "map" | "clinometer" | "heightapp" | "gpswalk" | "toolkit" | "toolrun" | "examquiz" | "examcourse" | "examcourses" | "dmrv" | "plotmap"; tone?: string; label?: string };
+  | { kind: "darkapp" | "pipeline" | "transcript" | "flow" | "notebook" | "map" | "clinometer" | "heightapp" | "toolkit" | "toolrun" | "examquiz" | "examcourse" | "examcourses"; label?: string };

@@ -1,6 +1,6 @@
 import type { Seg } from "@/content/types";
 
-export type SegLink = Exclude<Seg, string>;
+type SegLink = Exclude<Seg, string>;
 /** space = a real space; break = an allowed line break with nothing rendered (between Chinese words). */
 export type Unit = { kind: "space" } | { kind: "break" } | { kind: "word"; text: string } | { kind: "link"; seg: SegLink };
 

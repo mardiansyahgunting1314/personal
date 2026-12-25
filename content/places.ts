@@ -6,7 +6,7 @@
 import mapData from "./map.json";
 
 /** World units: 10 per degree of longitude; y is Web Mercator with north up, on the same scale. */
-export const UNITS = mapData.units;
+const UNITS = mapData.units;
 export const LAND = mapData.land as { id: string; name: string; home: boolean; lo: string; hi?: string }[];
 
 export type Point = { x: number; y: number };
