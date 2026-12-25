@@ -315,25 +315,6 @@ export const id: SiteContent = {
         ],
         captions: ["Atur pengelolaan: spesies dan slider untuk kerapatan tanam, pupuk, dan harga, dengan grafik KPI yang langsung diperbarui.", "Lihat KPI: tahun balik modal, saldo kumulatif, tenaga kerja, stok karbon, dan 11 grafik.", "Bandingkan hingga tiga skenario terhadap baseline."],
       },
-      "clino-converter": {
-        title: "Clino-Converter",
-        kind: "Aplikasi Android",
-        brief: { problem: "Relawan perlu mengukur tinggi pohon tanpa memanjat.", role: "Membangun aplikasi Android dwibahasa (ID/EN).", result: "Tinggi pohon dari satu jarak dan dua sudut, bahkan di HP dengan RAM kecil." },
-        summary:
-          "Aplikasi Android ringan untuk mengukur tinggi pohon dengan metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya — tanpa perlu memanjat. Dibuat untuk relawan lingkungan TREEO Indonesia, dwibahasa (ID/EN), dan tetap ringan di ponsel dengan RAM kecil.",
-        captions: ["Metode klinometer dua sudut: satu jarak, dua sudut bidik.", "Masukkan angkanya di lapangan, aplikasi langsung menghitung tingginya."],
-      },
-      "minimal-launcher": {
-        title: "Minimal Launcher",
-        kind: "Aplikasi Android · Java",
-        summary:
-          "Saya membuat ini karena sadar sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian. Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
-        body: [
-          "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
-          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 40 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
-        ],
-        captions: ["Home: jam, kalender minggu ini, screen time per hari atau per minggu, dan beberapa aplikasi.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan."],
-      },
       "ops-toolkit": {
         title: "Alat Otomatisasi Kantor",
         kind: "Alat Python",
@@ -348,6 +329,109 @@ export const id: SiteContent = {
           "wa-broadcast — mengirim satu pesan WhatsApp ke daftar kontak.",
         ],
         captions: ["Lima alat kecil, satu untuk setiap pekerjaan rutin.", "Cukup dijalankan sekali dari terminal; bagian yang berulang sudah beres."],
+      },
+      "polybag-counter": {
+        title: "Polybag Counter",
+        kind: "Penghitung bibit persemaian",
+        why: "Menghitung bibit satu per satu di persemaian lama dan mudah salah.",
+        summary:
+          "Di persemaian, jumlah bibit berubah setiap kali ada yang keluar, masuk, atau mati. Polybag Counter menghitung stok dari jumlah baris, polybag per baris, dan bedeng, lalu memperbaruinya setiap kali ada catatan baru.",
+        features: ["Area dengan jenis tanaman, catatan, dan bedengnya sendiri, lengkap dengan sisa bibit.", "Pengecekan stok: catatan tidak bisa mengeluarkan bibit melebihi isi area.", "Total per area, jenis, dan bulan, tingkat hidup, serta ekspor ke Excel."],
+        body: ["Berjalan offline. Aplikasi dan file Excel-nya tersedia dalam bahasa Indonesia dan Inggris. Menghapus aplikasi akan menghapus datanya, jadi ekspor dulu ke Excel."],
+        captions: ["Kalkulator di HP: baris × polybag per baris × bedeng.", "Laporan di tablet: stok, tingkat hidup, dan total (data contoh)."],
+      },
+      "clino-converter": {
+        title: "Clino-Converter",
+        kind: "Penghitung tinggi pohon",
+        why: "Saya ingin tinggi pohon langsung terhitung di lapangan, tanpa rumus manual.",
+        summary:
+          "Mengukur tinggi pohon biasanya berarti memanjat atau menebak. Clino-Converter memakai metode klinometer dua sudut: masukkan jarak ke pohon dan dua sudut bidik, lalu aplikasi menghitung tingginya. Aplikasinya tetap ringan di HP dengan RAM kecil.",
+        features: ["Tetap benar saat pangkal pohon berada di bawah maupun di atas garis mata.", "Panduan rumus bergambar, dengan langkah dan tips akurasi.", "Nilai di luar batas dijelaskan di samping kolomnya."],
+        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Jarak 10 m, 45° ke puncak, dan 9° ke bawah menuju pangkal: 11,58 m.", "Di tablet: isian di kiri, hasil tinggi di kanan.", "Metode klinometer dua sudut: satu jarak, dua sudut bidik."],
+      },
+      "dbh-meter": {
+        title: "DBH Meter",
+        kind: "Perkiraan diameter pohon",
+        why: "Saya ingin tahu apakah satu foto cukup untuk memperkirakan diameter pohon.",
+        summary:
+          "Mengukur diameter batang biasanya butuh pita ukur. DBH Meter memperkirakannya dari satu foto: berdiri 1 meter dari batang, ambil foto setinggi dada (1,3 m), lalu periksa dua garis di tepinya. Tanpa kartu acuan.",
+        features: ["Menemukan kedua tepi batang; garisnya bisa digeser untuk dikoreksi. Jika batang tidak ditemukan, angka tidak ditampilkan sampai Anda menempatkan garisnya sendiri.", "Daftar pohon dengan foto, nama atau jenis, dan catatan.", "Ekspor semuanya dalam satu ZIP berisi CSV dan foto; data hanya bisa di-reset setelah ekspor tersimpan."],
+        body: ["Hasilnya adalah perkiraan: berdiri 10 cm terlalu dekat atau terlalu jauh mengubahnya sekitar 10%, dan hasilnya belum dibandingkan dengan pita ukur pada pohon asli. Gunakan pita ukur jika butuh angka pasti. Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Perkiraan diameter di HP, dengan kedua tepi ditandai. Batangnya adalah gambar uji.", "Hasil yang sama di tablet, juga dengan gambar uji."],
+      },
+      "bakul": {
+        title: "Bakul",
+        kind: "Catatan keuangan",
+        why: "Pengeluaran kecil saya sering lupa tercatat.",
+        summary:
+          "Bakul adalah buku catatan keuangan pribadi: buat dompet untuk setiap tempat menyimpan uang, catat uang masuk dan keluar, dan saldonya langsung terlihat dalam rupiah.",
+        features: ["Saldo lebih dulu: Home menampilkan total saldo, uang masuk, uang keluar, dan transaksi terbaru.", "Beberapa dompet, dengan kategori seperti makanan, transportasi, tagihan, dan gaji.", "Laporan pemasukan dan pengeluaran, lengkap dengan pencarian dan filter."],
+        body: ["Berjalan offline, tanpa akun dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris. Belum ada cadangan atau ekspor, jadi menghapus aplikasi akan menghapus datanya."],
+        captions: ["Home di HP: saldo, uang masuk dan keluar, serta transaksi terbaru (data contoh).", "Di tablet, Home yang sama tampil dalam dua kolom."],
+      },
+      "minimal-launcher": {
+        title: "Minimal Launcher",
+        kind: "Layar utama · Java",
+        why: "Saya sering membuka HP tanpa niat, lalu baru menutupnya sejam kemudian.",
+        summary:
+          "Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
+        body: [
+          "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
+          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 50 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+        ],
+        features: ["Screen time di Home, per hari atau per minggu; ketuk untuk melihat semua aplikasi.", "Kalender dengan acara yang sudah ada di perangkat, per hari, minggu, atau bulan.", "Jam di layar kunci (opsional) dengan tiga acara berikutnya; PIN atau sidik jari tetap melindungi HP."],
+        captions: ["Home di HP: jam, kalender minggu ini, screen time, dan beberapa aplikasi.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka."],
+      },
+      "nulis": {
+        title: "Nulis",
+        kind: "Aplikasi catatan",
+        why: "Saya ingin mencatat cepat tanpa akun dan tanpa tombol simpan.",
+        summary:
+          "Nulis langsung menampilkan catatan Anda, menyimpan sambil Anda menulis, dan tetap sederhana.",
+        features: ["Simpan otomatis: tulis, kembali, selesai.", "Cari di judul dan isi, dan sematkan catatan penting di atas.", "Enam warna untuk membedakan catatan, dan catatan yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tersedia dalam bahasa Indonesia dan Inggris, dengan mode gelap."],
+        captions: ["Daftar catatan di HP, dengan catatan yang disematkan dan warna (catatan contoh).", "Di tablet, catatan tersusun dalam lebih banyak kolom."],
+      },
+      "tudu": {
+        title: "TuDu",
+        kind: "Daftar tugas",
+        why: "Tugas yang mendesak sering tenggelam di daftar yang panjang.",
+        summary:
+          "TuDu mengelompokkan tugas menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, dan Selesai, sehingga tugas berikutnya selalu ada di dekat bagian atas. Awalnya hanya kumpulan layar login; versi 2.0 menjadikannya aplikasi offline yang benar-benar berfungsi.",
+        features: ["Tenggat, prioritas, dan catatan untuk setiap tugas.", "Pencarian, filter, dan bilah progres keseluruhan.", "Tugas yang terhapus bisa dikembalikan."],
+        body: ["Berjalan offline, tanpa akun. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap. Pengingat belum tersedia."],
+        captions: ["Daftar tugas di HP, dikelompokkan menurut tenggat (tugas contoh).", "Di tablet: progres dan filter di kiri, tugas di kanan."],
+      },
+      "oboy": {
+        title: "Oboy",
+        kind: "Demo ojek online",
+        why: "Saya ingin belajar membuat alur aplikasi ojek online dari awal sampai akhir.",
+        summary:
+          "Oboy adalah demo, bukan layanan sungguhan: pesanan, pengemudi, pergerakan kendaraan, dan saldonya hanya simulasi. Tidak ada pengemudi yang datang dan tidak ada uang yang ditagih. Di aplikasi ini Anda memilih titik jemput dan tujuan, melihat tarifnya, mengikuti perjalanan di peta, lalu memberi nilai pengemudi.",
+        features: ["Motor atau mobil antara 10 tempat di Jakarta, dengan tarif dan diskon otomatis.", "Peta yang bisa digeser dan diperbesar; tanpa koneksi, peta ilustrasi menggantikannya.", "Riwayat perjalanan, pembatalan sebelum perjalanan dimulai, dan saldo demo yang bisa diisi."],
+        body: ["Tanpa login dan tanpa izin lokasi. Internet hanya dipakai untuk memuat peta. Tersedia dalam bahasa Indonesia dan Inggris."],
+        captions: ["Memilih kendaraan di HP; label kuning menandai bahwa perjalanan ini simulasi. Data peta © kontributor OpenStreetMap.", "Perjalanan simulasi di tablet. Data peta © kontributor OpenStreetMap."],
+      },
+      "kertas-gunting-batu": {
+        title: "Kertas Gunting Batu",
+        kind: "Game suit",
+        why: "Latihan membuat game sederhana dengan aturan yang jelas.",
+        summary:
+          "Permainan cepat sering berakhir dengan “eh, siapa yang menang?”. Di game suit lima ronde melawan HP ini, setiap ronde menjelaskan alasan menangnya, misalnya “Batu mengalahkan Gunting”, dan yang pertama menang tiga kali memenangkan pertandingan.",
+        features: ["Setiap ronde ditandai dengan warna sekaligus simbol.", "Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.", "Skor tetap ada saat layar diputar, dan mulai ulang bisa dibatalkan."],
+        body: ["Berjalan offline, tanpa login dan tanpa izin internet. Tema terang dan gelap."],
+        captions: ["Satu ronde di HP: kertas mengalahkan batu.", "Hasil seri di tablet, dengan tangan dan pilihan berdampingan."],
+      },
+      "kalkula": {
+        title: "Kalkula",
+        kind: "Kalkulator",
+        why: "Aplikasi pertama saya, dibuat saat belajar di bootcamp.",
+        summary:
+          "Kalkula adalah kalkulator sederhana untuk hitungan sehari-hari: hasilnya muncul saat Anda mengetik. Ini proyek belajar, jadi mohon periksa kembali hitungan yang penting.",
+        features: ["Hasil langsung tampil di bawah hitungan saat mengetik.", "Tambah, kurang, kali, bagi, dan sisa bagi: tombol % memberi sisa pembagian, bukan persentase.", "Hitungan tetap ada saat layar diputar atau bahasa diganti."],
+        body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
+        captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
       },
       "audio-transkript": {
         title: "Audio Transkript",
@@ -392,34 +476,34 @@ export const id: SiteContent = {
   experience: exps,
   caseStudy: {
     title: "Dari pohon di lapangan sampai laporan yang bisa dipercaya",
-    lead: "Di TREEO Indonesia, data di balik setiap laporan berawal dari seseorang yang berdiri di samping pohon. Pekerjaan saya punya dua sisi: memimpin orang dan mitra di sepanjang jalur itu, dan membangun perangkat lunak yang membawa data dari lapangan, ke platform, hingga menjadi laporan.",
+    lead: "Setiap laporan di TREEO Indonesia berawal dari seseorang yang berdiri di samping pohon. Saya bekerja di dua sisi perjalanan itu: memimpin orang dan mitra yang mengumpulkan datanya, dan membangun perangkat lunak yang membawanya sampai ke laporan.",
     steps: [
       {
         title: "Di lapangan",
-        body: ["Saya mengelola hubungan dengan mitra di lokasi: melatih tim mereka menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat — GPS yang lama mengunci lokasi, plot yang perlu digabung, pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk perbaikan aplikasinya. Selain itu, saya juga membuat ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk tim lapangan, dengan pemetaan lahan lewat GPS walk dan peta plot."],
+        body: ["Saya melatih tim mitra menggunakan ", { text: "aplikasi TREEO", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " dan melihat langsung di mana pekerjaan tersendat: GPS yang lama mengunci lokasi, plot yang perlu digabung, dan pengukuran yang tidak cocok. Temuan itu saya bawa ke tim TREEO untuk memperbaiki aplikasinya. Saya juga membuat ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", aplikasi Flutter terpisah untuk memetakan lahan lewat GPS walk. Di waktu pribadi, saya membuat alat Android kecil yang bekerja offline untuk pekerjaan serupa: ", { text: "Polybag Counter", project: "polybag-counter" }, " untuk stok bibit, ", { text: "Clino-Converter", project: "clino-converter" }, " untuk tinggi pohon, dan ", { text: "DBH Meter", project: "dbh-meter" }, " untuk memperkirakan diameter batang dari foto."],
         lead: "Manajemen mitra · Pelatihan lapangan · Umpan balik pengguna",
         build: "Flutter · Dart · GPS · Database lokal",
       },
       {
         title: "Di platform",
-        body: ["Data dari lima Tree Planting Partner mengalir ke platform, dan saya bertanggung jawab atas kualitasnya sebelum masuk ke laporan: lebih dari 50 sesi validasi data sejak 2024, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js, dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020."],
+        body: ["Data dari lima Tree Planting Partner masuk ke platform, dan saya bertanggung jawab atas kualitasnya sebelum menjadi laporan. Sejak 2024 saya menjalankan lebih dari 50 sesi validasi data, ditambah 23 sesi dengan lembaga persetujuan metodologi sejak September 2024. Untuk rantai pasok bebas deforestasi, saya membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " dengan Next.js. Aplikasi ini memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Desember 2020."],
         lead: "Tata kelola data · Koordinasi pemangku kepentingan · Kepatuhan",
         build: "Next.js · Otomasi geospasial · EUDR",
       },
       {
         title: "Menjadi laporan",
-        body: ["Saya menentukan prioritas produk melalui backlog refinement dan sprint planning, lalu mengubah pekerjaan berulang tim menjadi alat. Pembersihan data dipindahkan ke ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, ": skrip Python yang mengekstrak, memvalidasi, dan memformat ulang file mentah secara terjadwal. Pekerjaan kecil lainnya masuk ke ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, ", misalnya mengubah ID plot menjadi tautan TREEO Cloud."],
+        body: ["Saya menentukan prioritas produk lewat backlog refinement dan sprint planning, lalu mengubah pekerjaan berulang menjadi alat. ", { text: "Otomatisasi Alur Kerja", project: "workflow-automation" }, " memakai skrip Python terjadwal untuk mengekstrak, memvalidasi, dan memformat ulang file mentah. ", { text: "Alat Otomatisasi Kantor", project: "ops-toolkit" }, " menangani pekerjaan kecil, misalnya mengubah ID plot menjadi tautan TREEO Cloud."],
         lead: "Backlog refinement · Sprint planning · Perbaikan proses",
         build: "Python · ETL · Penjadwalan",
       },
       {
         title: "Dari percakapan ke catatan",
-        body: ["Banyak masukan dari lapangan datang lewat wawancara dan rapat, dan mengetik ulang rekamannya bisa memakan berjam-jam. Karena itu saya membuat ", { text: "Audio Transkript", project: "audio-transkript" }, ", alat Python yang memecah rekaman panjang menjadi potongan 45 detik, mengenalinya lewat speech recognition, lalu menyusunnya menjadi transkrip Word yang siap disunting. Dengan begitu, waktu tim dipakai untuk membaca dan menindaklanjuti isinya, bukan mengetik ulang."],
+        body: ["Banyak masukan dari lapangan datang lewat wawancara dan rapat, dan mengetik ulang rekamannya bisa memakan berjam-jam. ", { text: "Audio Transkript", project: "audio-transkript" }, ", alat Python buatan saya, mengubah rekaman panjang menjadi transkrip Word yang siap disunting, sehingga waktu tim dipakai untuk menindaklanjuti isinya."],
         lead: "Wawancara · Notulen rapat · Tindak lanjut",
         build: "Python · SpeechRecognition · pydub · python-docx",
       },
     ],
-    outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]] — mitra mendapat dukungan langsung di lapangan, tim mendapat prioritas yang jelas dan data yang bisa diandalkan tanpa merapikan manual, dan perangkat lunak di baliknya dibangun bersama tim, berdasarkan apa yang kami dengar langsung dari lapangan.",
+    outcome: "Hasilnya: [[teknologi yang bekerja untuk manusia, bukan sebaliknya]]. Mitra mendapat dukungan langsung di lapangan, tim mendapat prioritas yang jelas dan data yang bisa diandalkan, dan alatnya tumbuh dari apa yang kami dengar di lapangan.",
     glossary: [
       { term: "dMRV", text: "digital Measurement, Reporting & Verification: mengukur pohon dan karbon lewat aplikasi, agar hasilnya bisa dilaporkan dan diperiksa." },
       { term: "EUDR", text: "EU Deforestation Regulation: barang yang dijual di Uni Eropa tidak boleh berasal dari lahan yang dideforestasi setelah 31 Desember 2020." },
@@ -468,7 +552,8 @@ export const id: SiteContent = {
     rights: "Hak cipta dilindungi undang-undang.",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
-    projectGroups: { work: "Pekerjaan profesional", personal: "Proyek pribadi" },
+    projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },
+    android: { intro: "Aplikasi-aplikasi ini berawal dari masalah kecil yang saya temui di lapangan dan sehari-hari. Saya membuatnya untuk belajar, lalu membagikannya gratis dan open source supaya orang lain juga bisa memakainya. Hampir semuanya bekerja tanpa internet, karena di lapangan sinyal sering tidak ada.", why: "Kenapa saya membuatnya", devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya." },
     briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
     glossaryTitle: "Istilah dalam bahasa sederhana",
     cta: { caseStudy: "Lihat studi kasus", email: "Kirim email" },

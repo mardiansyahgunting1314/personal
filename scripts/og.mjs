@@ -7,7 +7,7 @@ const NAME = "Mardiansyah Gunting";
 const ROLE = "Technology & Customer Success Manager · Product & Carbon MRV";
 const LINE = ["I make tree and carbon data ", "trustworthy", ", from the field to the report — and build the tools that get it there."];
 const FACTS = "TREEO Indonesia · teams across 6 countries and regions";
-const URL_TEXT = "mardiansyahgunting168.github.io/personal";
+const URL_TEXT = "mardiansyahgunting1314.github.io/personal";
 
 const font = async (weight) =>
   `@font-face{font-family:Kalam;font-weight:${weight};src:url(data:font/woff2;base64,${(
@@ -22,6 +22,7 @@ body{width:1200px;height:630px;background:#fff;color:#181818;font-family:Kalam,c
 .muted{color:#666;font-size:25px;line-height:1.4}
 .line{margin-top:auto;font-size:56px;line-height:1.22;max-width:1000px}
 mark{background:linear-gradient(transparent 12%,#f4efb4 12%,#f4efb4 92%,transparent 92%);color:inherit;padding:0 1px}
+.foot.muted{font-size:23px}
 .foot{margin-top:auto;padding-top:26px;border-top:2px solid #f0f0f0;display:flex;justify-content:space-between;gap:32px;white-space:nowrap}
 </style>
 <p class="name">${NAME}</p>

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const SITE = "https://mardiansyahgunting168.github.io/personal";
+const SITE = "https://mardiansyahgunting1314.github.io/personal";
 const pages = [
   { path: "/personal/", lang: "en", canonical: `${SITE}/` },
   { path: "/personal/id/", lang: "id", canonical: `${SITE}/id/` },

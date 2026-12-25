@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { getSite } from "@/content";
 import { ORGS } from "@/content/shared";
@@ -55,10 +55,12 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
-        "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "clino-converter", "ops-toolkit", "audio-transkript", "cad-converter", "minimal-launcher", "practice-test",
+        "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "ops-toolkit",
+        "polybag-counter", "clino-converter", "dbh-meter", "bakul", "minimal-launcher", "nulis", "tudu", "oboy", "kertas-gunting-batu", "kalkula",
+        "audio-transkript", "cad-converter", "practice-test",
       ]);
       expect(site.projects.filter((p) => p.group === "work").every((p) => p.brief)).toBe(true);
-      expect(site.projects.findIndex((p) => p.group === "personal")).toBe(site.projects.filter((p) => p.group === "work").length);
+      expect([...new Set(site.projects.map((p) => p.group))]).toEqual(["work", "android", "personal"]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
       expect(title("treeo-website")).toBe(J["projects.1.title"]);
@@ -67,6 +69,23 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(title("audio-transkript")).toBe("Audio Transkript");
       expect(title("clino-converter")).toBe("Clino-Converter");
       site.projects.forEach((p) => expect(p.gallery.length, p.slug).toBeGreaterThan(0));
+    });
+
+    test("Android apps: an APK of a GitHub release, a minimum Android version, features and both screenshots", () => {
+      const apps = site.projects.filter((p) => p.group === "android");
+      expect(apps.length).toBeGreaterThan(0);
+      for (const p of apps) {
+        expect(p.cta?.href, p.slug).toMatch(/^https:\/\/github\.com\/mardiansyahgunting1314\/[\w-]+$/);
+        expect(p.download?.href, p.slug).toBe(`${p.cta!.href}/releases/download/${p.download!.version}/${p.download!.href.split("/").pop()}`);
+        expect(p.download?.href, p.slug).toMatch(new RegExp(`${p.download!.version.replace(/\./g, "\\.")}\\.apk$`));
+        expect(p.download?.minAndroid, p.slug).toMatch(/^\d+\.\d$/);
+        expect(p.features?.length, p.slug).toBe(3);
+        expect(p.why, p.slug).toBeTruthy();
+        expect(p.gallery.slice(0, 2).map((g) => g.visual.kind), p.slug).toEqual(["phone", "tablet"]);
+        for (const { visual } of p.gallery.slice(0, 2)) expect(existsSync(`public${(visual as { src: string }).src.replace(/^\/personal/, "")}`), p.slug).toBe(true);
+        expect(JSON.stringify(p), p.slug).not.toMatch(/play store/i);
+      }
+      expect(site.projects.filter((p) => p.group !== "android").some((p) => p.download)).toBe(false);
     });
 
     test("every field photo has its own caption, used as alt text", () => {
@@ -88,7 +107,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("case study: four steps that link to projects, one highlighted outcome", () => {
       expect(site.caseStudy.steps).toHaveLength(4);
       const targets = site.caseStudy.steps.flatMap((s) => linkTargets(s.body));
-      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "akar-eudr", "workflow-automation", "ops-toolkit", "audio-transkript"]);
+      expect(targets.filter((s) => s.project).map((s) => s.project)).toEqual(["akar-dmrv", "polybag-counter", "clino-converter", "dbh-meter", "akar-eudr", "workflow-automation", "ops-toolkit", "audio-transkript"]);
       // the one outside link: the TREEO app on Google Play
       expect(targets.filter((s) => s.href).map((s) => s.href)).toEqual(["https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share"]);
       for (const s of targets.filter((x) => x.project)) {

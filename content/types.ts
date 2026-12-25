@@ -25,8 +25,14 @@ export type Project = {
   body: (string | Seg[])[];
   tags: string[];
   cta?: { label: string; href: string };
-  /** Work for an employer, or a personal side project: the two rails of the Projects section. */
-  group: "work" | "personal";
+  /** Work for an employer, a personal Android app, or another personal project: the three rails of the Projects section. */
+  group: "work" | "android" | "personal";
+  /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. */
+  download?: { href: string; version: string; minAndroid: string };
+  /** Android apps: the one-line reason it exists. */
+  why?: string;
+  /** Android apps: two or three things the app does. */
+  features?: string[];
   /** Work cards: the problem, my part and what came of it, one short line each. */
   brief?: Record<"problem" | "role" | "result", string>;
   design?: DesignRationale;
@@ -73,7 +79,9 @@ type UiStrings = {
   rights: string;
   language: string;
   moreProjects: string;
-  projectGroups: Record<"work" | "personal", string>;
+  projectGroups: Record<Project["group"], string>;
+  /** Android apps: `intro` opens their rail, the rest is for cards and sheets; `min` holds "{v}", the oldest Android version. */
+  android: Record<"intro" | "why" | "devices" | "min" | "download" | "install", string>;
   briefLabels: Record<"problem" | "role" | "result", string>;
   glossaryTitle: string;
   /** Under the hero and in the contact block. */

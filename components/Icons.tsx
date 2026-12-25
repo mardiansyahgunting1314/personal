@@ -31,6 +31,11 @@ export const IconArrow = ({ size, dir = "right", ...p }: P & { dir?: "left" | "r
   </svg>
 );
 /* social — simple generic glyphs */
+export const IconDownload = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M12 4.5v10M7.8 10.6 12 14.8l4.2-4.2M5 19h14" />
+  </svg>
+);
 export const IconExternal = ({ size, ...p }: P) => (
   <svg {...base(size, p)}>
     <path d="M8 16 16.5 7.5M9.5 7H17v7.5" />

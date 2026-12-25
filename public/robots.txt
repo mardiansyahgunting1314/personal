@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mardiansyahgunting168.github.io/personal/sitemap.xml
+Sitemap: https://mardiansyahgunting1314.github.io/personal/sitemap.xml

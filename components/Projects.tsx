@@ -1,6 +1,8 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import type { Project } from "@/content/types";
+import { AppLinks } from "./AppLinks";
 import { CardRail } from "./CardRail";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -11,10 +13,11 @@ import { useSite } from "./SiteProvider";
 import { SwipeHint } from "./SwipeHint";
 import { Visual } from "./visuals/Visual";
 
-/** Two rails: professional work (each card says problem, my role, result), then personal projects ending in a GitHub card. */
+/** Three rails: professional work (each card says problem, my role, result), Android apps with their APK, then other personal projects ending in a GitHub card. */
 export function Projects() {
   const { projects, productsLine, ui } = useSite();
   const work = projects.filter((p) => p.group === "work");
+  const android = projects.filter((p) => p.group === "android");
   const personal = projects.filter((p) => p.group === "personal");
 
   return (
@@ -26,18 +29,20 @@ export function Projects() {
         </p>
       </Reveal>
       <ProjectRail title={ui.projectGroups.work} items={work} />
+      <ProjectRail title={ui.projectGroups.android} intro={ui.android.intro} items={android} />
       <ProjectRail title={ui.projectGroups.personal} items={personal} withMore />
     </section>
   );
 }
 
-function ProjectRail({ title, items, withMore = false }: { title: string; items: Project[]; withMore?: boolean }) {
+function ProjectRail({ title, intro, items, withMore = false }: { title: string; intro?: string; items: Project[]; withMore?: boolean }) {
   const { moreProjectsHref, ui } = useSite();
   const { open } = useSheet();
   if (!items.length && !withMore) return null;
-  const cards = items.map((p) => ({
+  const cards: ComponentProps<typeof CardRail>["items"] = items.map((p) => ({
     key: p.slug,
     label: `${p.title}, ${p.kind}`,
+    actions: p.download && <AppLinks project={p} />,
     node: (
       <>
         <span data-card-media className={`relative block aspect-[3/2] overflow-hidden rounded-lg ${p.portrait ? "" : "bg-tile"}`}>
@@ -45,8 +50,14 @@ function ProjectRail({ title, items, withMore = false }: { title: string; items:
         </span>
         <span className="card-foot mt-3 flex items-baseline justify-between gap-4 text-[16px]">
           <span>{p.title}</span>
-          <span className="text-right text-muted">{p.kind}</span>
+          <span className="text-right text-muted">{p.download ? ui.android.devices : p.kind}</span>
         </span>
+        {p.download && (
+          <span className="card-foot mt-1 flex items-baseline justify-between gap-4 text-[15px] text-muted">
+            <span>{p.kind}</span>
+            <span className="text-right">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
+          </span>
+        )}
         {p.brief && (
           <span className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-[15px] leading-[1.45]">
             {(["problem", "role", "result"] as const).map((k) => (
@@ -79,7 +90,8 @@ function ProjectRail({ title, items, withMore = false }: { title: string; items:
 
   return (
     <Reveal className="mt-14">
-      <h3 className="mb-6 text-[18px] leading-7">{title}</h3>
+      <h3 className={`${intro ? "mb-2" : "mb-6"} text-[18px] leading-7`}>{title}</h3>
+      {intro && <p className="text-muted">{intro}</p>}
       <CardRail
         label={title}
         cardW="min(540px, 84vw)"

@@ -315,25 +315,6 @@ export const en: SiteContent = {
         ],
         captions: ["Adjust management: species and sliders for planting density, fertiliser and prices, with the KPI charts updating live.", "View KPIs: break-even year, cumulative balance, labour, carbon stock and 11 charts.", "Compare up to three scenarios against a baseline."],
       },
-      "clino-converter": {
-        title: "Clino-Converter",
-        kind: "Android app",
-        brief: { problem: "Volunteers need tree heights without climbing the tree.", role: "Built the bilingual (ID/EN) Android app.", result: "Height from one distance and two angles, even on low-memory phones." },
-        summary:
-          "A lightweight Android app that measures tree height with the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry — no climbing needed. Built for TREEO Indonesia's environmental volunteers, bilingual (ID/EN) and light enough for low-RAM phones.",
-        captions: ["The two-angle clinometer method: one distance, two sighting angles.", "Enter the numbers in the field and the app works out the height."],
-      },
-      "minimal-launcher": {
-        title: "Minimal Launcher",
-        kind: "Android app · Java",
-        summary:
-          "I built this because I caught myself picking up my phone without meaning to, and closing apps an hour later. Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
-        body: [
-          "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
-          "Written in plain Java on the Android SDK and built without Gradle, about 40 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
-        ],
-        captions: ["Home: the time, this week's calendar, screen time by day or week, and a few apps.", "Long-press menus, settings and the app list with the keyboard already open.", "On a tablet: the whole month beside screen time and the pinned apps."],
-      },
       "ops-toolkit": {
         title: "Office Automation Toolkit",
         kind: "Python tools",
@@ -348,6 +329,109 @@ export const en: SiteContent = {
           "wa-broadcast — sends one WhatsApp message to a list of contacts.",
         ],
         captions: ["Five small tools, one for each repetitive chore.", "Run it once from the terminal; the repetitive part is done."],
+      },
+      "polybag-counter": {
+        title: "Polybag Counter",
+        kind: "Nursery seedling counter",
+        why: "Counting seedlings one by one in a nursery is slow and easy to get wrong.",
+        summary:
+          "In a nursery, the number of seedlings changes every time some leave, arrive or die. Polybag Counter works out the stock from rows, polybags per row and beds, then keeps it up to date with every record.",
+        features: ["Areas with a species, a note and their own beds, showing how many seedlings are left.", "A stock check: a record cannot take out more seedlings than the area has.", "Totals by area, species and month, the survival rate, and an Excel export."],
+        body: ["Works offline. In Indonesian and English, for the app and the Excel file. Uninstalling the app deletes its data, so export to Excel first."],
+        captions: ["The calculator on a phone: rows × polybags per row × beds.", "The report on a tablet: stock, survival rate and totals (sample data)."],
+      },
+      "clino-converter": {
+        title: "Clino-Converter",
+        kind: "Tree height calculator",
+        why: "I wanted tree height worked out right there in the field, without doing the formula by hand.",
+        summary:
+          "Measuring a tree's height usually means climbing it or guessing. Clino-Converter uses the two-angle clinometer method: enter the distance to a tree and two sighting angles, and it does the trigonometry. It is light enough for low-RAM phones.",
+        features: ["Correct whether the base of the tree is below or above eye level.", "An illustrated guide to the formula, with steps and accuracy tips.", "Out-of-range values are explained next to the field."],
+        body: ["Works offline, with no login. In Indonesian and English."],
+        captions: ["10 m away, 45° up to the top and 9° down to the base: 11.58 m.", "On a tablet: the inputs on the left, the height on the right.", "The two-angle clinometer method: one distance, two sighting angles."],
+      },
+      "dbh-meter": {
+        title: "DBH Meter",
+        kind: "Tree diameter estimator",
+        why: "I wanted to know whether a single photo is enough to estimate a tree's diameter.",
+        summary:
+          "Measuring a trunk's diameter usually means having a tape at hand. DBH Meter estimates it from one photo: stand 1 metre from the trunk, take the picture at chest height (1.3 m), and check the two lines on its edges. No reference card needed.",
+        features: ["Finds both edges of the trunk; drag the lines to correct them. When no trunk is found, it shows no number until you place them yourself.", "A list of trees with photo, name or species, and note.", "Exports everything as one ZIP with a CSV file and the photos; data can only be reset after an export was saved."],
+        body: ["The result is an estimate: standing 10 cm too close or too far changes it by about 10%, and it has not yet been checked against a tape on real trees. Use a tape when you need an exact number. Works offline, with no login. In Indonesian and English."],
+        captions: ["The estimated diameter on a phone, with both edges marked. The trunk is a drawn test image.", "The same result on a tablet, also with a drawn test image."],
+      },
+      "bakul": {
+        title: "Bakul",
+        kind: "Money notebook",
+        why: "I often forgot to write down my small expenses.",
+        summary:
+          "Bakul is a personal money notebook: make a wallet for each place you keep money, record what comes in and goes out, and see the balance right away, in Indonesian rupiah.",
+        features: ["Balance first: Home opens with the total, money in, money out and the latest transactions.", "Several wallets, with categories such as food, transport, bills and salary.", "A report of income and expenses, with search and a filter."],
+        body: ["Works offline, with no account and no internet permission. In Indonesian and English. There is no backup or export yet, so uninstalling the app deletes its data."],
+        captions: ["Home on a phone: balance, money in and out, and recent transactions (sample data).", "On a tablet, the same Home in two columns."],
+      },
+      "minimal-launcher": {
+        title: "Minimal Launcher",
+        kind: "Home screen · Java",
+        why: "I often picked up my phone without meaning to, and only put it down an hour later.",
+        summary:
+          "Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
+        body: [
+          "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
+          "Written in plain Java on the Android SDK and built without Gradle, about 50 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
+        ],
+        features: ["Screen time on Home, by day or by week; tap it to see every app.", "A calendar with the events already on the device, by day, week or month.", "An optional lock-screen clock with your next three events; your PIN or fingerprint still protects the phone."],
+        captions: ["Home on a phone: the time, this week's calendar, screen time and a few apps.", "On a tablet: the whole month beside screen time and the pinned apps.", "Long-press menus, settings and the app list with the keyboard already open."],
+      },
+      "nulis": {
+        title: "Nulis",
+        kind: "Notes app",
+        why: "I wanted to take quick notes without an account or a save button.",
+        summary:
+          "Nulis opens on your notes, saves while you write, and stays simple.",
+        features: ["Autosave: write, go back, done.", "Search in titles and text, and pin important notes to the top.", "Six colors to tell notes apart, and undo after deleting."],
+        body: ["Works offline, with no login and no internet permission. In Indonesian and English, with a dark mode."],
+        captions: ["The note list on a phone, with a pinned note and colors (sample notes).", "On a tablet, notes spread over more columns."],
+      },
+      "tudu": {
+        title: "TuDu",
+        kind: "To-do list",
+        why: "Urgent tasks often got lost in a long list.",
+        summary:
+          "TuDu sorts tasks into Overdue, Today, Upcoming, No due date and Done, so the next thing to do is always near the top. It began as a set of login screens; version 2.0 turned it into a working offline app.",
+        features: ["Due dates, priorities and notes on every task.", "Search, filters and a bar showing overall progress.", "Undo after deleting a task."],
+        body: ["Works offline, with no account. In Indonesian and English, light and dark. Reminders are not included yet."],
+        captions: ["The task list on a phone, grouped by due date (sample tasks).", "On a tablet: progress and filters on the left, tasks on the right."],
+      },
+      "oboy": {
+        title: "Oboy",
+        kind: "Ride-hailing demo",
+        why: "I wanted to learn how to build the flow of a ride-hailing app from start to finish.",
+        summary:
+          "Oboy is a demo, not a real service: orders, drivers, vehicle movement and the balance are all simulated. No driver will come and no money is charged. In the app you choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.",
+        features: ["Bike or car between 10 places in Jakarta, with automatic fares and discounts.", "A map you can pan and zoom; without a connection, an illustrated map takes its place.", "Trip history, cancelling before the trip starts, and a demo balance to top up."],
+        body: ["No login, and no location permission. The internet is only used to load the map. In Indonesian and English."],
+        captions: ["Choosing a vehicle on a phone; the yellow label says the trip is simulated. Map data © OpenStreetMap contributors.", "A simulated trip on a tablet. Map data © OpenStreetMap contributors."],
+      },
+      "kertas-gunting-batu": {
+        title: "Kertas Gunting Batu",
+        kind: "Rock paper scissors game",
+        why: "Practice in making a simple game with clear rules.",
+        summary:
+          "Quick games often end in “wait, who won?”. In this best-of-five game of rock paper scissors against the phone, every round says why it was won, such as “Rock beats Scissors”, and the first to three wins takes the match.",
+        features: ["Each round is marked with both a color and a symbol.", "In Indonesian, English and Mandarin.", "The score survives turning the screen, and a restart can be undone."],
+        body: ["Works offline, with no login and no internet permission. Light and dark themes."],
+        captions: ["A round on a phone: paper beats rock.", "A draw on a tablet, with the hands and the choices side by side."],
+      },
+      "kalkula": {
+        title: "Kalkula",
+        kind: "Calculator",
+        why: "My first app, built while learning at a bootcamp.",
+        summary:
+          "Kalkula is a simple calculator for everyday sums: the result appears while you type. It is a learning project, so please double-check important calculations.",
+        features: ["Live result under the sum as you type.", "Add, subtract, multiply, divide and remainder: the % key gives the remainder of a division, not a percentage.", "The sum stays when the screen turns or the language changes."],
+        body: ["Works offline, with no login. In Indonesian and English, light and dark."],
+        captions: ["On a phone: the sum, its live result and the keys.", "On a tablet in landscape: the display on the left, the keys on the right."],
       },
       "audio-transkript": {
         title: "Audio Transkript",
@@ -392,34 +476,34 @@ export const en: SiteContent = {
   experience: exps,
   caseStudy: {
     title: "From a tree in the field to a report people can trust",
-    lead: "At TREEO Indonesia, the data behind every report starts with someone standing next to a tree. My job has two halves: lead the people and partners along that path, and build the software that carries the data from the field, through the platform, into the report.",
+    lead: "Every report at TREEO Indonesia starts with someone standing next to a tree. I work on both sides of that journey: I lead the people and partners who collect the data, and I build software that carries it into the report.",
     steps: [
       {
         title: "In the field",
-        body: ["I manage the relationship with our partners on site: I train their teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see where the work gets stuck — slow GPS fixes, plots that need merging, measurements that do not match. I take those findings back to the TREEO team so the app keeps improving. Alongside it, I also built ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for field teams, with land plotting by GPS walk and a plot map."],
+        body: ["I train our partners' teams on the ", { text: "TREEO app", href: "https://play.google.com/store/apps/details?id=org.treeo.treeo&pcampaignid=web_share" }, " and see for myself where the work gets stuck: slow GPS fixes, plots that need merging, measurements that do not match. Those findings go back to the TREEO team to improve the app. I also built ", { text: "AKAR dMRV", project: "akar-dmrv" }, ", a separate Flutter app for mapping land by GPS walk. In my own time I make small offline Android tools for the same kind of work: ", { text: "Polybag Counter", project: "polybag-counter" }, " for nursery stock, ", { text: "Clino-Converter", project: "clino-converter" }, " for tree height, and ", { text: "DBH Meter", project: "dbh-meter" }, " for estimating trunk diameter from a photo."],
         lead: "Partner management · Field training · User feedback",
         build: "Flutter · Dart · GPS · Local database",
       },
       {
         title: "On the platform",
-        body: ["Data from five Tree Planting Partners flows into the platform, and I own its quality before anything reaches a report: more than 50 data-validation sessions since 2024, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js, with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off."],
+        body: ["Data from five Tree Planting Partners reaches the platform, and I am responsible for its quality before it goes into a report. Since 2024 I have run more than 50 data-validation sessions, plus 23 sessions with the methodology approval body since September 2024. For deforestation-free supply chains I built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " in Next.js. It checks the geometry of every plot and screens it against the 31 December 2020 cut-off."],
         lead: "Data governance · Stakeholder coordination · Compliance",
         build: "Next.js · Geospatial automation · EUDR",
       },
       {
         title: "Into the report",
-        body: ["I set product priorities through backlog refinement and sprint planning, and turn the team's repetitive work into tools. The data clean-up moved into ", { text: "Workflow Automation", project: "workflow-automation" }, ": Python scripts that extract, validate and reformat raw files on a schedule. Smaller chores went into my ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, ", such as turning plot IDs into TREEO Cloud links."],
+        body: ["I set product priorities through backlog refinement and sprint planning, and turn repetitive work into tools. ", { text: "Workflow Automation", project: "workflow-automation" }, " uses scheduled Python scripts to extract, validate and reformat raw files. My ", { text: "Office Automation Toolkit", project: "ops-toolkit" }, " handles smaller chores, such as turning plot IDs into TREEO Cloud links."],
         lead: "Backlog refinement · Sprint planning · Process improvement",
         build: "Python · ETL · Scheduling",
       },
       {
         title: "From conversation to notes",
-        body: ["A lot of what we learn from the field comes through interviews and meetings, and typing up the recordings can take hours. So I built ", { text: "Audio Transkript", project: "audio-transkript" }, ", a Python tool that splits a long recording into 45-second chunks, runs speech recognition on each, and assembles a ready-to-edit Word transcript. That way the team's time goes into reading and acting on what was said, not retyping it."],
+        body: ["Much of what we learn from the field comes from interviews and meetings, and typing up a recording can take hours. ", { text: "Audio Transkript", project: "audio-transkript" }, ", a Python tool I built, turns a long recording into a Word transcript that is ready to edit, so the team can spend its time acting on what was said."],
         lead: "Interviews · Meeting notes · Follow-up",
         build: "Python · SpeechRecognition · pydub · python-docx",
       },
     ],
-    outcome: "The result: [[technology that works for people, not the other way round]] — partners get support on the ground, the team gets clear priorities and data it can rely on without the manual clean-up, and the software behind it is built together with the team, from what we hear in the field.",
+    outcome: "The result: [[technology that works for people, not the other way round]]. Partners get support on the ground, the team gets clear priorities and data it can rely on, and the tools grow out of what we hear in the field.",
     glossary: [
       { term: "dMRV", text: "digital Measurement, Reporting & Verification: measuring trees and carbon with an app, so the results can be reported and checked." },
       { term: "EUDR", text: "EU Deforestation Regulation: goods sold in the EU must not come from land deforested after 31 December 2020." },
@@ -468,7 +552,8 @@ export const en: SiteContent = {
     rights: "All rights reserved.",
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
-    projectGroups: { work: "Professional work", personal: "Personal projects" },
+    projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },
+    android: { intro: "These apps started with small problems I ran into in the field and in everyday life. I built them to learn, then shared them free and open source so other people can use them too. Almost all of them work without internet, because in the field there is often no signal.", why: "Why I built it", devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks." },
     briefLabels: { problem: "Problem", role: "My role", result: "Result" },
     glossaryTitle: "Terms in plain words",
     cta: { caseStudy: "See the case study", email: "Email me" },
