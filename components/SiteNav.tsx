@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { sectionLinks } from "@/lib/sections";
 import { CvMenu } from "./CvMenu";
 import { IconChevron, IconClose, IconMail, IconMenu } from "./Icons";
-import { LangMenu, LangSwitch } from "./LangSwitch";
+import { LangMenu } from "./LangMenu";
 import { useSite } from "./SiteProvider";
 import { SocialLinks } from "./SocialLinks";
 
@@ -66,12 +66,12 @@ export function SiteNav() {
     const onKey = (e: KeyboardEvent) => {
       if (!el.open || e.defaultPrevented) return;
       if (e.key === "Escape") {
-        if (el.querySelector("[aria-expanded=true]")) return; // Escape first closes the CV list
+        if (el.querySelector("[aria-expanded=true], details[open]")) return; // Escape first closes the open list
         close();
         el.querySelector("summary")?.focus();
       } else if (e.key === "Tab") {
         // Tab goes round inside the menu
-        const stops = [...el.querySelectorAll<HTMLElement>("summary, a, button")].filter((x) => x.offsetParent);
+        const stops = [...el.querySelectorAll<HTMLElement>("summary, a, button")].filter((x) => x.checkVisibility?.() ?? x.offsetParent);
         const at = stops.indexOf(document.activeElement as HTMLElement);
         const to = e.shiftKey ? (at <= 0 ? stops.length - 1 : -1) : at === stops.length - 1 || at < 0 ? 0 : -1;
         if (to < 0) return;
@@ -154,7 +154,7 @@ export function SiteNav() {
                   <p className="mb-2 text-[14px] font-semibold text-muted" aria-hidden>
                     {ui.language}
                   </p>
-                  <LangSwitch section={active} />
+                  <LangMenu inline section={active} />
                   <div className="mt-6 grid grid-cols-2 gap-2">
                     <a href={mailto} className="btn btn-primary">
                       <IconMail size={17} />

@@ -259,12 +259,25 @@ button {
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
 }
-.menu-foot ul {
+.menu-foot :is(ul, nav) {
   scroll-margin-bottom: 20px;
+  animation: menuIn 150ms var(--ease-out);
+}
+.menu-foot .lang-row {
+  min-height: 48px;
 }
 .menu-foot .btn {
   padding-inline: 8px;
   border-radius: 14px;
+}
+.menu-foot summary.btn {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-inline: 16px;
+}
+.menu-foot .lang-chevron {
+  margin-left: auto;
 }
 @media (max-width: 379px) {
   .menu-foot .btn {
@@ -283,27 +296,22 @@ html.has-menu .site-nav {
 html.has-menu .to-top {
   visibility: hidden;
 }
-.lang-link,
 .lang-row {
   display: flex;
   align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
   color: var(--ink);
 }
-.lang-link {
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  min-height: 60px;
-  border-radius: 10px;
-}
-.lang-link[aria-current],
 .lang-row[aria-current],
 .lang-row.is-own {
   background: var(--highlight);
   font-weight: 650;
   color: #14613a;
 }
-/* the language button of the laptop bar and its list */
+/* the language button, in the laptop bar and the phone menu, and its list */
 .lang-menu {
   position: relative;
 }
@@ -333,12 +341,6 @@ html.has-menu .to-top {
   background: var(--bg);
   box-shadow: var(--shadow-float);
   animation: menuIn 150ms var(--ease-out);
-}
-.lang-row {
-  gap: 10px;
-  min-height: 44px;
-  padding-inline: 12px;
-  border-radius: 9px;
 }
 @media (hover: hover) {
   .lang-row:not([aria-current], .is-own):hover {
