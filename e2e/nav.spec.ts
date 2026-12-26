@@ -79,6 +79,57 @@ test("phone: Tab stays inside the open menu, and the page behind does not scroll
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
+for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1024, 768]]) {
+  test(`${width}x${height}: the menu's buttons are even, nothing is cut off, and the CV list opens in place`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/personal/");
+    await tapMenu(page);
+    const panel = page.locator(".nav-panel");
+    await page.waitForTimeout(500); // the links slide in
+    const boxes = await panel.locator(".btn").evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { w: Math.round(r.width), h: Math.round(r.height), over: e.scrollWidth - e.clientWidth };
+      }),
+    );
+    expect(boxes).toHaveLength(4);
+    for (const b of boxes) expect(b).toEqual({ w: boxes[0].w, h: 48, over: 0 });
+    expect((await panel.getByRole("navigation", { name: "Sections" }).boundingBox())!.width).toBeLessThanOrEqual(480);
+    await panel.getByRole("button", { name: "Download CV" }).click();
+    const cvs = panel.locator(".menu-box a[target=_blank]");
+    await expect(cvs).toHaveCount(3);
+    for (const cv of await cvs.all()) await expect(cv).toBeInViewport({ ratio: 1 });
+    const github = panel.getByRole("link", { name: /GitHub/ });
+    await page.mouse.move(width / 2, height / 2);
+    await page.mouse.wheel(0, 2000);
+    await expect(github).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.keyboard.press("Escape"); // first the list, then the menu
+    await expect(cvs.first()).toBeHidden();
+    await expect(github).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+  });
+}
+
+for (const lang of ["", "id/", "zh/"])
+  test(`phone: the hero's buttons fill two even rows (${lang || "en/"})`, async ({ page }) => {
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`/personal/${lang}`);
+      const rows = await page.locator("#about .btn").evaluateAll((els) => {
+        const by: Record<number, [number, number]> = {};
+        for (const r of els.map((e) => e.getBoundingClientRect())) {
+          const row = (by[Math.round(r.top)] ??= [r.left, r.right]);
+          row[0] = Math.min(row[0], r.left);
+          row[1] = Math.max(row[1], r.right);
+        }
+        return Object.values(by).map((x) => x.map(Math.round));
+      });
+      expect(rows).toEqual([[20, width - 20], [20, width - 20]]);
+    }
+  });
+
 test("laptop: the language button opens a list; Escape and a click elsewhere close it; a choice keeps the section", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/personal/#skills");

@@ -35,7 +35,7 @@ test("email, LinkedIn and GitHub are in the hero, and a contact block follows th
   await expect(cta.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
 });
 
-for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
   test(`${viewport.width}px: Download CV is on the first screen and offers all three languages`, async ({ page }) => {
     await page.setViewportSize(viewport);
     for (const [path, label] of [["/personal/", "Download CV (PDF)"], ["/personal/id/", "Unduh CV (PDF)"], ["/personal/zh/", "下载简历（PDF）"]]) {

@@ -16,7 +16,7 @@ const SHORT = { en: "English", id: "Indonesia", zh: "中文" } as const;
 export function LangSwitch({ section = "", list = false, className = "" }: { section?: string; /** One below the other, the current one ticked. */ list?: boolean; className?: string }) {
   const { lang, ui } = useSite();
   return (
-    <nav aria-label={ui.language} className={`${list ? "" : "grid grid-cols-3 gap-2"} whitespace-nowrap text-[15px] ${className}`}>
+    <nav aria-label={ui.language} className={`${list ? "" : "menu-box grid grid-cols-3 gap-1"} whitespace-nowrap text-[15px] ${className}`}>
       {LANGS.map((l) => (
         <a
           key={l}

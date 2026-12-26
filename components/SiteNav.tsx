@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { sectionLinks } from "@/lib/sections";
 import { CvMenu } from "./CvMenu";
-import { IconClose, IconMenu } from "./Icons";
+import { IconChevron, IconClose, IconMail, IconMenu } from "./Icons";
 import { LangMenu, LangSwitch } from "./LangSwitch";
 import { useSite } from "./SiteProvider";
 import { SocialLinks } from "./SocialLinks";
@@ -138,21 +138,31 @@ export function SiteNav() {
               <span className="sr-only">{ui.nav.menu}</span>
             </summary>
             <div className="nav-panel" onClick={onPick}>
-              <div className="content-width flex min-h-full flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2">
-                <nav aria-label={ui.nav.label} className="landscape:max-[1239px]:grid landscape:max-[1239px]:grid-cols-2 landscape:max-[1239px]:gap-x-8">
-                  {links.map((l, i) => (
-                    <a key={l.id} className="menu-link" style={{ ["--i" as string]: i }} {...item(l)} />
-                  ))}
+              <div className="menu-body">
+                <nav aria-label={ui.nav.label}>
+                  {links.map((l, i) => {
+                    const { children, ...a } = item(l);
+                    return (
+                      <a key={l.id} className="menu-link" style={{ ["--i" as string]: i }} {...a}>
+                        {children}
+                        <IconChevron size={18} className="-rotate-90" />
+                      </a>
+                    );
+                  })}
                 </nav>
-                <LangSwitch section={active} className="mt-5" />
-                <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:grid-cols-2">
-                  <CvMenu />
-                  <a href={mailto} className="btn btn-primary !px-3">
-                    {ui.cta.email}
-                  </a>
-                </div>
-                <div className="mt-2 flex justify-center gap-2">
-                  <SocialLinks />
+                <div className="menu-foot">
+                  <p className="mb-2 text-[14px] font-semibold text-muted" aria-hidden>
+                    {ui.language}
+                  </p>
+                  <LangSwitch section={active} />
+                  <div className="mt-6 grid grid-cols-2 gap-2">
+                    <a href={mailto} className="btn btn-primary">
+                      <IconMail size={17} />
+                      {ui.cta.email}
+                    </a>
+                    <CvMenu variant="inline" />
+                    <SocialLinks labels />
+                  </div>
                 </div>
               </div>
             </div>

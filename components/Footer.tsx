@@ -48,7 +48,7 @@ export function Footer({ buildYear }: { buildYear: number }) {
             </li>
           ))}
           <li>
-            <CvMenu plain />
+            <CvMenu variant="plain" />
           </li>
         </ul>
       </div>

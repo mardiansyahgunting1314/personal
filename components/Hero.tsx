@@ -43,16 +43,17 @@ export function Hero() {
         <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
           <RichText segs={hero} />
         </p>
-        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-x-2.5 gap-y-3" style={{ animationDelay: "180ms" }}>
-          <a href="#case-study" className="btn btn-primary">
+        {/* phone: two full rows, the case study with the two icons, then email and CV; laptop: two and two */}
+        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-2 sm:gap-2.5 min-[1024px]:max-w-[440px]" style={{ animationDelay: "180ms" }}>
+          <a href="#case-study" className="btn btn-primary max-sm:grow max-sm:!px-4">
             {ui.cta.caseStudy}
             <IconArrow size={16} className="rotate-90" />
           </a>
-          <a href={`mailto:${contact.email}`} className="btn btn-quiet">
+          <a href={`mailto:${contact.email}`} className="btn btn-quiet max-sm:order-1 max-sm:w-[calc(50%-4px)]">
             {ui.cta.email}
           </a>
-          <div className="flex items-center min-[380px]:gap-x-1">
-            <CvMenu className="min-[380px]:mr-1.5" />
+          <CvMenu className="max-sm:order-1 max-sm:w-[calc(50%-4px)]" />
+          <div className="flex gap-2">
             <SocialLinks />
           </div>
         </div>
