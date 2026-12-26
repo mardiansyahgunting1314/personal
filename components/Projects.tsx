@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
-import { AppLinks } from "./AppLinks";
+import { AppIcon, AppLinks } from "./AppLinks";
+import { Fold } from "./Fold";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
 import { RichText } from "./RichText";
@@ -30,10 +31,10 @@ export function Projects() {
 
       <Group title={ui.projectGroups.work}>
         {/* the two main products large, the rest three to a row */}
-        <div className="grid gap-x-7 gap-y-12 min-[720px]:grid-cols-2 min-[1024px]:grid-cols-6">
+        <div className="grid gap-x-7 gap-y-9 min-[720px]:grid-cols-2 min-[720px]:gap-y-12 min-[1024px]:grid-cols-6">
           {work.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)} className={i < 2 ? "min-[1024px]:col-span-3" : "min-[1024px]:col-span-2"}>
-              <WorkCard project={p} />
+              <WorkCard project={p} small={i > 1} />
             </Reveal>
           ))}
         </div>
@@ -45,7 +46,7 @@ export function Projects() {
             <FeaturedApp project={firstApp} />
           </Reveal>
         )}
-        <div className="mt-8 grid gap-x-7 gap-y-8 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
+        <div className="mt-9 grid gap-x-7 gap-y-5 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
           {apps.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
               <SmallCard project={p} />
@@ -62,7 +63,7 @@ export function Projects() {
             </Reveal>
           ))}
         </div>
-        <a href={moreProjectsHref} target="_blank" rel="noopener noreferrer" aria-label={`${ui.moreProjects} (${ui.opensNewTab})`} className="btn btn-quiet mt-12 max-sm:w-full max-sm:whitespace-normal">
+        <a href={moreProjectsHref} target="_blank" rel="noopener noreferrer" aria-label={`${ui.moreProjects} (${ui.opensNewTab})`} className="btn btn-quiet mt-9 max-sm:w-full max-sm:whitespace-normal">
           {ui.moreProjects}
           <IconExternal size={15} className="shrink-0" />
         </a>
@@ -73,7 +74,7 @@ export function Projects() {
 
 function Group({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <div className="mt-16 sm:mt-20">
+    <div className="mt-12 sm:mt-20">
       <h3 className="text-[22px] leading-[1.25] sm:text-[24px]">{title}</h3>
       {intro && <p className="mt-3 max-w-[62ch] text-muted">{intro}</p>}
       <div className="mt-7">{children}</div>
@@ -98,24 +99,34 @@ function OpenTitle({ project: p, className = "" }: { project: Project; className
   );
 }
 
-function WorkCard({ project: p }: { project: Project }) {
+/** Picture, name and result; the problem and my role open on a tap. `small`: on phones the picture sits beside the name. */
+function WorkCard({ project: p, small }: { project: Project; small: boolean }) {
   const { ui } = useSite();
   return (
     <article data-project-card className="project-card">
-      <div data-card-media className="project-media aspect-[3/2]">
-        <Visual visual={p.cover} />
+      <div className={small ? "max-[719px]:grid max-[719px]:grid-cols-[112px_minmax(0,1fr)] max-[719px]:items-center max-[719px]:gap-x-3.5" : ""}>
+        <div data-card-media className={`project-media aspect-[3/2] ${small ? "max-[719px]:aspect-[4/3]" : ""}`}>
+          <Visual visual={p.cover} />
+        </div>
+        <div className={small ? "min-[720px]:mt-4" : "mt-4"}>
+          <OpenTitle project={p} className={`leading-[1.3] ${small ? "text-[17px] min-[720px]:text-[19px]" : "text-[19px]"}`} />
+          <p className="text-[15px] text-muted">{p.kind}</p>
+        </div>
       </div>
-      <OpenTitle project={p} className="mt-4 text-[19px] leading-[1.3]" />
-      <p className="text-[15px] text-muted">{p.kind}</p>
       {p.brief && (
-        <dl className="mt-3 space-y-2 text-[15px] leading-[1.5]">
-          {(["problem", "role", "result"] as const).map((k) => (
-            <div key={k}>
-              <dt className="inline font-semibold">{ui.briefLabels[k]}: </dt>
-              <dd className="inline text-muted">{p.brief![k]}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <p className="mt-2 text-[15px] leading-[1.55]">{p.brief.result}</p>
+          <Fold label={`${ui.briefLabels.problem} · ${ui.briefLabels.role}`} about={p.title} className="project-links text-[15px]">
+            <dl className="space-y-2 leading-[1.5]">
+              {(["problem", "role"] as const).map((k) => (
+                <div key={k}>
+                  <dt className="font-semibold">{ui.briefLabels[k]}</dt>
+                  <dd className="text-muted">{p.brief![k]}</dd>
+                </div>
+              ))}
+            </dl>
+          </Fold>
+        </>
       )}
     </article>
   );
@@ -124,12 +135,16 @@ function WorkCard({ project: p }: { project: Project }) {
 
 
 /** "Android phone & tablet · Android 6.0 or newer" */
-function Runs({ project: p }: { project: Project }) {
+/** What the app runs on. `short`: phones see only the Android version; the section already says these are Android apps. */
+function Runs({ project: p, short }: { project: Project; short?: boolean }) {
   const { ui } = useSite();
   if (!p.download) return null;
   return (
-    <p className="text-[14px] leading-[1.5] text-muted">
-      <span className="inline-block">{ui.android.devices}</span> <span aria-hidden>·</span> <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
+    <p className="text-[13px] leading-[1.5] text-muted sm:text-[14px]">
+      <span className={short ? "max-[639px]:hidden" : ""}>
+        <span className="inline-block">{ui.android.devices}</span> <span aria-hidden>·</span>{" "}
+      </span>
+      <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
     </p>
   );
 }
@@ -143,8 +158,13 @@ function FeaturedApp({ project: p }: { project: Project }) {
         <Visual visual={p.cover} />
       </div>
       <div>
-        <OpenTitle project={p} className="text-[24px] leading-[1.25] sm:text-[28px]" />
-        <p className="mt-1 text-muted">{p.kind}</p>
+        <div className="flex items-center gap-4">
+          <AppIcon project={p} className="h-14 w-14" />
+          <div>
+            <OpenTitle project={p} className="text-[24px] leading-[1.25] sm:text-[28px]" />
+            <p className="text-muted">{p.kind}</p>
+          </div>
+        </div>
         <Runs project={p} />
         <p className="mt-4 text-[14px] font-semibold text-accent">{ui.android.why}</p>
         <p>{p.why}</p>
@@ -155,19 +175,33 @@ function FeaturedApp({ project: p }: { project: Project }) {
   );
 }
 
-/** Picture above the text; on phones a row with the picture on the left, so ten apps stay a short list. */
+/**
+ * Picture above the text. On phones a row: an app shows its icon and a download button (its
+ * GitHub link is in the sheet), another project a small picture.
+ */
 function SmallCard({ project: p }: { project: Project }) {
+  const app = !!p.download;
   return (
-    <article data-project-card className="project-card max-[639px]:grid max-[639px]:grid-cols-[124px_minmax(0,1fr)] max-[639px]:gap-x-4">
-      <div data-card-media className="project-media aspect-[3/2] max-[639px]:aspect-square">
+    <article
+      data-project-card
+      className={`project-card max-[639px]:grid max-[639px]:items-center max-[639px]:gap-x-3.5 ${app ? "max-[639px]:grid-cols-[minmax(0,1fr)_auto]" : "max-[639px]:grid-cols-[112px_minmax(0,1fr)]"}`}
+    >
+      <div data-card-media className={`project-media aspect-[3/2] ${app ? "max-[639px]:hidden" : "max-[639px]:aspect-[4/3]"}`}>
         <Visual visual={p.cover} />
       </div>
-      <div className="min-[640px]:mt-4">
-        <OpenTitle project={p} className="text-[17px] leading-[1.3] sm:text-[18px]" />
-        <p className="text-[15px] leading-[1.45] text-muted">{p.kind}</p>
-        <Runs project={p} />
-        {p.why && <p className="mt-2 text-[15px] leading-[1.5] max-[639px]:hidden">{p.why}</p>}
-        <AppLinks project={p} compact className="project-links mt-3" />
+      <div className="flex min-w-0 items-center gap-3.5 min-[640px]:mt-4">
+        <AppIcon project={p} className="h-[52px] w-[52px] min-[640px]:h-11 min-[640px]:w-11" />
+        <div className="min-w-0">
+          <OpenTitle project={p} className="text-[17px] leading-[1.3] sm:text-[18px]" />
+          <p className="text-[14px] leading-[1.4] text-muted sm:text-[15px]">{p.kind}</p>
+        </div>
+      </div>
+      {p.why && <p className="mt-3 text-[15px] leading-[1.5] max-[639px]:hidden">{p.why}</p>}
+      <div className={app ? "max-[639px]:contents" : "hidden"}>
+        <AppLinks project={p} compact className="project-links min-[640px]:mt-3" />
+        <div className="max-[639px]:col-span-2 max-[639px]:pl-[66px] min-[640px]:mt-3">
+          <Runs project={p} short />
+        </div>
       </div>
     </article>
   );

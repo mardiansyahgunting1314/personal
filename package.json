@@ -10,7 +10,8 @@
     "test:e2e": "playwright test",
     "photos": "node scripts/photos.mjs",
     "map": "node scripts/map.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "6.0.0",

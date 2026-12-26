@@ -1,5 +1,6 @@
 "use client";
 
+import { Fold } from "./Fold";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
@@ -19,11 +20,13 @@ export function Intro() {
             <br />
             {now.rest}
           </p>
-          {now.about.map((t, i) => (
-            <p key={i} className="mt-5 text-muted">
-              {t}
-            </p>
-          ))}
+          <Fold label={ui.readMore} about={ui.sections.now}>
+            {now.about.map((t) => (
+              <p key={t} className="text-muted not-first:mt-4">
+                {t}
+              </p>
+            ))}
+          </Fold>
         </Reveal>
       </div>
     </section>

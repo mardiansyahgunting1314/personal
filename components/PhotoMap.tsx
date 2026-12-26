@@ -352,9 +352,9 @@ export function PhotoMap() {
     <section id="map" className="section-gap">
       <div className="content-width">
         <SectionHeader title={ui.sections.map} />
-        <p className="max-w-[480px] text-muted">{t.hint}</p>
+        <p className="max-w-[62ch] text-muted">{t.hint}</p>
       </div>
-      <Reveal className="mx-auto mt-10 w-[min(1040px,94vw)]">
+      <Reveal className="content-width mt-6">
         <div
           ref={stageRef}
           className={`map-stage ${ready ? "is-ready" : ""}`}
@@ -422,7 +422,7 @@ export function PhotoMap() {
               <div className="relative">
                 <button type="button" className="map-card-photo" onClick={() => setBig(open.index)} aria-label={`${t.viewLarger}: ${current.caption}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img key={current.thumb} src={current.visual.kind === "image" ? current.visual.src : current.thumb} alt="" draggable={false} />
+                  <img key={current.thumb} {...(current.visual.kind === "image" ? { src: current.visual.src, srcSet: current.visual.srcSet, sizes: "360px" } : { src: current.thumb })} alt="" draggable={false} />
                 </button>
                 {cardPhotos.length > 1 && (
                   <>
@@ -471,7 +471,7 @@ export function PhotoMap() {
           </div>
         </div>
 
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.sections.map}>
+        <ul className="map-chips" aria-label={ui.sections.map}>
           {chips.map((p) => (
             <li key={p.key}>
               <button

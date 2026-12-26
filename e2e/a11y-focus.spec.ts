@@ -26,6 +26,8 @@ test("keyboard: Tab walks the projects and Enter opens one", async ({ page }) =>
   await page.goto("/personal/");
   const cards = page.locator("#projects [data-project-card]").getByRole("button");
   await cards.first().focus();
+  await page.keyboard.press("Tab"); // the card's fold: problem and role
+  await expect(page.locator("#projects summary").first()).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");

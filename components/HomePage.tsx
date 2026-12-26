@@ -4,9 +4,9 @@ import { BackToTop } from "./BackToTop";
 import { Blog } from "./Blog";
 import { CaseStudy } from "./CaseStudy";
 import { ContactCta } from "./ContactCta";
-import { DiveGallery } from "./DiveGallery";
 import { Experience } from "./Experience";
 import { Footer } from "./Footer";
+import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
 import { PhotoMap } from "./PhotoMap";
 import { Intro } from "./Intro";
@@ -34,7 +34,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <Skills />
           <PhotoMap />
           <Blog />
-          <DiveGallery />
+          <Gallery />
           <Footer buildYear={new Date().getFullYear()} />
         </main>
         </div>

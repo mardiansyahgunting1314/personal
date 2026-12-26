@@ -66,7 +66,10 @@ function photosFor(slug: string, captions: Record<string, string>, places: Place
     if (!place) throw new Error(`photosFor: no place for ${p.src} (content/places.ts)`);
     // square thumbnails for map pins sit next to the web copies (scripts/photos.mjs)
     const thumb = asset(p.src.replace("/images/jobs-web/", "/images/jobs-thumb/"));
-    return { ...p, src: asset(p.src), thumb, alt: caption, caption, place: { key: place, ...places[place] } };
+    // a copy at most 720 px on its long side, for phones and small slots
+    const smallW = Math.round(p.w * Math.min(1, 720 / Math.max(p.w, p.h)));
+    const srcSet = `${asset(p.src.replace("/images/jobs-web/", "/images/jobs-small/"))} ${smallW}w, ${asset(p.src)} ${p.w}w`;
+    return { ...p, src: asset(p.src), srcSet, thumb, alt: caption, caption, place: { key: place, ...places[place] } };
   });
 }
 
@@ -97,7 +100,7 @@ export function experience(
 
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
-    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
+    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, srcSet: p.srcSet, sizes: "86vw", alt: p.alt }, ratio: p.w / p.h })),
   );
 }
 
@@ -109,7 +112,7 @@ export const MORE_PROJECTS = `${GITHUB}?tab=repositories`;
 
 /**
  * An Android app with a public release. To add one: put `phone.webp` and `tablet.webp` (full
- * screenshots) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
+ * screenshots) and `icon.svg` (the launcher icon) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
  * its text to the three language files. For a new release, change `tag` and `apk`.
  */
 function androidApp<const S extends string>(a: {
@@ -131,6 +134,7 @@ function androidApp<const S extends string>(a: {
     slug: a.slug,
     group: "android" as const,
     tags: a.tags,
+    icon: asset(`/images/projects/${a.slug}/icon.svg`),
     cover: { kind: "devices", phone: shot("phone"), tablet: shot("tablet"), alt: "", phoneRatio: a.phoneRatio, tabletRatio: a.tabletRatio } as Visual,
     gallery: [
       { kind: "phone", src: shot("phone"), alt: "", ratio: a.phoneRatio },
@@ -194,7 +198,7 @@ const PROJECTS = [
   { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/" },
 ] as const satisfies readonly {
   slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; github?: string; portrait?: boolean; hidden?: boolean; download?: Project["download"];
+  website?: string; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"];
 }[];
 type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
@@ -214,6 +218,7 @@ export function projects(
       title: tr.title,
       kind: tr.kind,
       ...("portrait" in p ? { portrait: p.portrait } : {}),
+      ...("icon" in p ? { icon: p.icon } : {}),
       cover: withAlt(p.cover, tr.title),
       summary: tr.summary,
       body: tr.body ?? [],

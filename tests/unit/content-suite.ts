@@ -81,6 +81,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
         expect(p.download?.minAndroid, p.slug).toMatch(/^\d+\.\d$/);
         expect(p.features?.length, p.slug).toBe(3);
         expect(p.why, p.slug).toBeTruthy();
+        expect(existsSync(`public${p.icon!.replace("/personal", "")}`), p.slug).toBe(true);
         expect(p.gallery.slice(0, 2).map((g) => g.visual.kind), p.slug).toEqual(["phone", "tablet"]);
         for (const { visual } of p.gallery.slice(0, 2)) expect(existsSync(`public${(visual as { src: string }).src.replace(/^\/personal/, "")}`), p.slug).toBe(true);
         expect(JSON.stringify(p), p.slug).not.toMatch(/play store/i);

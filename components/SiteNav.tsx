@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { IconChevron, IconMenu } from "./Icons";
 import { LangSwitch } from "./LangSwitch";
 import { useSite } from "./SiteProvider";
@@ -47,20 +47,52 @@ export function SiteNav() {
   }, [ids]);
 
   useEffect(() => {
-    const close = () => menu.current?.removeAttribute("open");
-    const onDown = (e: PointerEvent) => !menu.current?.contains(e.target as Node) && close();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || !menu.current?.open) return;
-      close();
-      menu.current.querySelector("summary")?.focus();
+    const el = menu.current!;
+    const close = () => el.removeAttribute("open");
+    // the open menu has its own history entry, so the phone's Back button closes it
+    const push = () => history.pushState({ ...history.state, menu: true }, "");
+    let leaving = false; // our own back() is under way; it finishes later, with a popstate
+    const onToggle = () => {
+      if (leaving) return;
+      if (el.open) push();
+      else if (history.state?.menu) {
+        leaving = true;
+        history.back();
+      }
     };
+    const onPop = () => {
+      if (!leaving) return close();
+      leaving = false;
+      if (el.open) push(); // reopened before the old entry was gone
+    };
+    const onDown = (e: PointerEvent) => !el.contains(e.target as Node) && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !el.open) return;
+      close();
+      el.querySelector("summary")?.focus();
+    };
+    el.addEventListener("toggle", onToggle);
+    addEventListener("popstate", onPop);
     addEventListener("pointerdown", onDown);
     addEventListener("keydown", onKey);
     return () => {
+      el.removeEventListener("toggle", onToggle);
+      removeEventListener("popstate", onPop);
       removeEventListener("pointerdown", onDown);
       removeEventListener("keydown", onKey);
     };
   }, []);
+
+  /** A section picked in the menu takes over the menu's history entry; the browser then scrolls to it. */
+  const onPick = (e: MouseEvent) => {
+    const href = (e.target as HTMLElement).closest("a")?.getAttribute("href");
+    if (!href) return;
+    if (href.startsWith("#") && history.state?.menu) {
+      e.preventDefault();
+      location.replace(href);
+    }
+    menu.current?.removeAttribute("open");
+  };
 
   const mailto = `mailto:${contact.email}`;
   const current = links.find((l) => l.id === active)?.label;
@@ -68,9 +100,9 @@ export function SiteNav() {
 
   return (
     <header className="site-nav">
-      <div className="content-width flex h-full items-center justify-between gap-3 sm:gap-5">
-        <a href="#about" className="min-w-0 leading-tight">
-          <span className="block truncate text-[16px] font-bold tracking-[-0.01em]">{name}</span>
+      <div className="content-width flex h-full items-center justify-between gap-2 sm:gap-5">
+        <a href="#about" className="flex h-11 min-w-0 flex-col min-[1100px]:shrink-0 justify-center leading-tight">
+          <span className="block truncate text-[15px] font-bold sm:text-[16px] tracking-[-0.01em]">{name}</span>
           {current && (
             <span className="block truncate text-[13px] text-accent min-[1100px]:hidden" aria-hidden>
               {current}
@@ -78,27 +110,27 @@ export function SiteNav() {
           )}
         </a>
 
-        <nav aria-label={ui.nav.label} className="hidden items-center gap-6 text-[15px] min-[1100px]:flex">
+        <nav aria-label={ui.nav.label} className="hidden items-center gap-5 text-[15px] min-[1240px]:gap-6 min-[1100px]:flex">
           {links.map((l) => (
             <a key={l.id} className="nav-link" {...item(l)} />
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <LangSwitch />
           <a href={mailto} aria-label={`${status.label} — ${status.note}`} className="btn btn-sm btn-primary max-[1099px]:hidden">
             {status.label}
           </a>
           <details ref={menu} className="nav-menu min-[1100px]:hidden">
-            <summary className="btn btn-sm btn-quiet max-sm:!px-[11px]">
+            <summary className="btn btn-sm btn-quiet !min-h-11 max-sm:!w-11 max-sm:!px-0">
               <IconMenu size={18} className="sm:hidden" />
               <span className="max-sm:sr-only">{ui.nav.menu}</span>
               <IconChevron size={14} className="max-sm:hidden" />
             </summary>
-            <nav aria-label={ui.nav.label} className="nav-panel absolute inset-x-0 top-full border-b border-line bg-bg shadow-[var(--shadow-float)]" onClick={(e) => (e.target as HTMLElement).closest("a") && menu.current?.removeAttribute("open")}>
+            <nav aria-label={ui.nav.label} className="nav-panel absolute inset-x-0 top-full border-b border-line bg-bg shadow-[var(--shadow-float)]" onClick={onPick}>
               <div className="content-width grid grid-cols-2 gap-x-6 py-4 text-[17px]">
                 {links.map((l) => (
-                  <a key={l.id} className="nav-link justify-self-start !py-3" {...item(l)} />
+                  <a key={l.id} className="nav-link min-w-11 justify-self-start !py-3" {...item(l)} />
                 ))}
                 <a href={mailto} className="btn btn-primary col-span-2 mt-3">
                   {status.label}

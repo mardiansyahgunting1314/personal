@@ -75,14 +75,14 @@ export function Footer({ buildYear }: { buildYear: number }) {
 
         <div className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>
           <CvMenu />
-          <a href={`mailto:${contact.email}`} className="transition-colors hover:text-ink">
+          <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
             {ui.cta.email}
           </a>
         </div>
 
-        <p className="footer-in mt-5 flex items-center gap-5 text-muted" style={d(900)}>
+        <p className="footer-in mt-3 flex items-center gap-1 text-muted" style={d(900)}>
           {social.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (${ui.opensNewTab})`} className="transition-colors hover:text-ink">
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (${ui.opensNewTab})`} className="grid h-11 w-11 place-items-center transition-colors hover:text-ink">
               <IconSocial name={s.icon} size={18} />
             </a>
           ))}

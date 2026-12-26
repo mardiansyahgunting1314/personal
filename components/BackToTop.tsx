@@ -5,28 +5,24 @@ import { IconArrow } from "./Icons";
 import { useSite } from "./SiteProvider";
 
 /**
- * Round "back to top" button, styled like the sheet close button (`.to-top` in globals.css).
- * It appears once the hero has scrolled away; while hidden it is inert, so it is never focused.
+ * Round "back to top" button (`.to-top` in globals.css). It appears only while scrolling up, once
+ * the hero has gone, so it never sits on text being read downwards; while hidden it is inert.
  */
 export function BackToTop() {
   const { ui } = useSite();
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      setOn(window.scrollY > window.innerHeight);
-    };
+    let last = scrollY;
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check);
+      const y = scrollY;
+      if (y < innerHeight) setOn(false);
+      else if (Math.abs(y - last) < 6) return; // ignore jitter, and keep adding up slow scrolls
+      else setOn(y < last);
+      last = y;
     };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
   }, []);
 
   return (

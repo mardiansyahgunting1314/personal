@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
-import { AppLinks } from "./AppLinks";
+import { AppIcon, AppLinks } from "./AppLinks";
 import { IconArrow, IconClose, IconExternal, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
@@ -231,6 +231,7 @@ function ProjectSheet({ slug }: { slug: string }) {
         <Visual visual={p.cover} />
       </div>
       <div className="reading-width mt-16">
+        <AppIcon project={p} className="mb-4 h-16 w-16" />
         <h3 className="text-[30px] leading-tight">{p.title}</h3>
         <p className="text-muted">{p.kind}</p>
         {p.download && (
@@ -368,7 +369,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
             <figure key={p.src} className="flex flex-col">
               <div className="flex-1 overflow-hidden rounded-xl bg-tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
+                <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 640px) 490px, 92vw" alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-2 text-center text-[15px] text-muted">
                 {p.caption}

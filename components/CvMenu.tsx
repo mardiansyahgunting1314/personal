@@ -49,7 +49,7 @@ export function CvMenu() {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-1 transition-colors hover:text-ink ${open ? "text-ink" : ""}`}
+        className={`inline-flex min-h-11 items-center gap-1 transition-colors hover:text-ink ${open ? "text-ink" : ""}`}
       >
         {ui.downloadCv}
         <IconChevron size={14} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
@@ -68,7 +68,7 @@ export function CvMenu() {
               lang={l}
               aria-label={`${LANG_NAME[l]} (${ui.opensNewTab})`}
               onClick={() => setOpen(false)}
-              className={`block whitespace-nowrap px-4 py-1.5 transition-colors hover:bg-tile hover:text-ink ${l === lang ? "text-ink" : ""}`}
+              className={`block whitespace-nowrap px-4 py-2.5 transition-colors hover:bg-tile hover:text-ink ${l === lang ? "text-ink" : ""}`}
             >
               {LANG_NAME[l]}
             </a>

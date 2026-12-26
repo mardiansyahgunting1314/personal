@@ -1,90 +1,67 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { IconArrow } from "./Icons";
+import { useSite } from "./SiteProvider";
 
 /**
- * Horizontal card rail ("carousel").
- * – Native scroll + scroll-snap (touch & trackpad feel native).
- * – Mouse drag with momentum on desktop.
- * – The card nearest the centre is "current": full size, others shrink & fade
- *   continuously based on their distance from the centre.
- * – Clicking a side card centres it; clicking the current card calls onOpen.
+ * A row of cards that scrolls sideways: swipe, mouse drag, the two arrow buttons, or ←/→ on a
+ * focused card. Cards line up with the page's left edge (scroll snap).
  */
 export function CardRail({
   items,
   cardW,
   gap = 24,
-  minScale = 0.8,
-  minOpacity = 0.4,
   label,
+  hint,
   onOpen,
 }: {
   items: { key: string; node: ReactNode; label: string }[];
-  cardW: string; // any CSS length, e.g. "min(540px, 84vw)"
+  cardW: string; // any CSS length, e.g. "min(340px, 78vw)"
   gap?: number;
-  minScale?: number;
-  minOpacity?: number;
   label: string;
+  /** Tells visitors the cards scroll sideways. */
+  hint: string;
   onOpen: (index: number, el: HTMLElement) => void;
 }) {
+  const { ui } = useSite();
   const railRef = useRef<HTMLDivElement>(null);
-  const currentRef = useRef(0);
+  /** A mouse drag just ended: the click that follows it must not open a card. */
+  const dragged = useRef(false);
+  const [ends, setEnds] = useState({ start: true, end: false });
 
   const cards = () => Array.from(railRef.current?.querySelectorAll<HTMLElement>("[data-rail-card]") ?? []);
-
-  const update = useCallback(() => {
+  const scrollToIndex = useCallback((i: number) => {
     const rail = railRef.current;
-    if (!rail) return;
-    const mid = rail.scrollLeft + rail.clientWidth / 2;
-    let best = 0;
-    let bestD = Infinity;
-    cards().forEach((c, i) => {
-      const center = c.offsetLeft + c.offsetWidth / 2;
-      const d = (center - mid) / (c.offsetWidth + gap);
-      const t = Math.min(1, Math.abs(d));
-      c.style.transform = `scale(${1 - (1 - minScale) * t})`;
-      c.style.opacity = String(1 - (1 - minOpacity) * t);
-      if (Math.abs(d) < bestD) {
-        bestD = Math.abs(d);
-        best = i;
-      }
-    });
-    if (best !== currentRef.current) {
-      currentRef.current = best;
-    }
-    cards().forEach((c, i) => {
-      c.classList.toggle("is-current", i === best);
-      c.setAttribute("aria-current", i === best ? "true" : "false");
-    });
-  }, [gap, minScale, minOpacity]);
-
-
-  const scrollToIndex = useCallback((i: number, smooth = true) => {
-    const rail = railRef.current;
-    const c = cards()[i];
-    if (!rail || !c) return;
-    rail.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - rail.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
+    const all = cards();
+    if (!rail || !all[i]) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollTo({ left: all[i].offsetLeft - all[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
   }, []);
+  /** The card nearest the left edge when the rail is scrolled to `left`. */
+  const nearest = (left: number) => {
+    const all = cards();
+    const d = all.map((c) => Math.abs(c.offsetLeft - all[0].offsetLeft - left));
+    return d.indexOf(Math.min(...d));
+  };
 
-  // scroll → transforms
   useEffect(() => {
     const rail = railRef.current!;
-    let raf = 0;
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(() => ((raf = 0), update()));
+    const update = () => {
+      const start = rail.scrollLeft < 8;
+      const end = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+      setEnds((e) => (e.start === start && e.end === end ? e : { start, end }));
     };
-    rail.addEventListener("scroll", onScroll, { passive: true });
-    const ro = new ResizeObserver(() => update());
+    rail.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
     ro.observe(rail);
-    update();
     return () => {
-      rail.removeEventListener("scroll", onScroll);
+      rail.removeEventListener("scroll", update);
       ro.disconnect();
-      cancelAnimationFrame(raf);
     };
-  }, [update]);
+  }, []);
 
-  // mouse drag with momentum
+  // mouse drag with momentum (touch and trackpads scroll natively)
   useEffect(() => {
     const rail = railRef.current!;
     let down = false;
@@ -97,6 +74,7 @@ export function CardRail({
     let unsnapTimer = 0;
 
     const onDown = (e: PointerEvent) => {
+      dragged.current = false;
       if (e.pointerType !== "mouse" || e.button !== 0) return;
       down = true;
       dragging = false;
@@ -109,7 +87,7 @@ export function CardRail({
       if (!down) return;
       const dx = e.clientX - startX;
       if (!dragging && Math.abs(dx) > 5) {
-        dragging = true;
+        dragging = dragged.current = true;
         clearTimeout(unsnapTimer);
         rail.classList.add("is-dragging");
         rail.style.scrollSnapType = "none";
@@ -126,19 +104,7 @@ export function CardRail({
       down = false;
       if (!dragging) return;
       rail.classList.remove("is-dragging");
-      // momentum: project where we'd land, then centre the nearest card
-      const projected = rail.scrollLeft - v * 260;
-      const mid = projected + rail.clientWidth / 2;
-      let best = 0;
-      let bestD = Infinity;
-      cards().forEach((c, i) => {
-        const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-        if (d < bestD) {
-          bestD = d;
-          best = i;
-        }
-      });
-      scrollToIndex(best);
+      scrollToIndex(nearest(rail.scrollLeft - v * 260)); // momentum: where the drag would have landed
       unsnapTimer = window.setTimeout(() => (rail.style.scrollSnapType = ""), 650);
     };
 
@@ -156,44 +122,46 @@ export function CardRail({
   }, [scrollToIndex]);
 
   const onKey = (e: React.KeyboardEvent) => {
-    const move = (to: number) => {
-      e.preventDefault();
-      scrollToIndex(to);
-      cards()[to]?.focus({ preventScroll: true }); // focus follows the centred card
-    };
-    if (e.key === "ArrowRight") move(Math.min(items.length - 1, currentRef.current + 1));
-    else if (e.key === "ArrowLeft") move(Math.max(0, currentRef.current - 1));
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const all = cards();
+    const to = all.indexOf(document.activeElement as HTMLElement) + dir;
+    if (!dir || !all[to]) return;
+    e.preventDefault();
+    scrollToIndex(to);
+    all[to].focus({ preventScroll: true });
   };
+  const step = (dir: 1 | -1) => scrollToIndex(Math.min(items.length - 1, Math.max(0, nearest(railRef.current!.scrollLeft) + dir)));
 
   return (
-    <div
-      ref={railRef}
-      className="rail relative"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={label}
-      onKeyDown={onKey}
-      style={{ ["--card-w" as string]: cardW, ["--rail-gap" as string]: `${gap}px` } as CSSProperties}
-    >
-      {items.map((it, i) => {
-        return (
-          <button
-            key={it.key}
-            type="button"
-            className="rail-card"
-            data-rail-card
-            aria-label={it.label}
-            onClick={(e) => {
-              // e.detail === 0: Enter/Space on a focused card — open it even if it isn't centred yet
-              if (i === currentRef.current || e.detail === 0) onOpen(i, e.currentTarget);
-              else scrollToIndex(i);
-            }}
-            onFocus={(e) => i !== currentRef.current && e.currentTarget.matches(":focus-visible") && scrollToIndex(i)}
-          >
+    <>
+      <div
+        ref={railRef}
+        className="rail relative"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={label}
+        onKeyDown={onKey}
+        style={{ ["--card-w" as string]: cardW, ["--rail-gap" as string]: `${gap}px` } as CSSProperties}
+      >
+        {items.map((it, i) => (
+          <button key={it.key} type="button" className="rail-card" data-rail-card aria-label={it.label} onClick={(e) => !dragged.current && onOpen(i, e.currentTarget)}>
             {it.node}
           </button>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+      {items.length > 1 && (
+        <div className="flex items-center gap-2">
+          <button type="button" className="round-btn" aria-label={`${ui.previous}: ${label}`} disabled={ends.start} onClick={() => step(-1)}>
+            <IconArrow dir="left" size={16} />
+          </button>
+          <button type="button" className="round-btn" aria-label={`${ui.next}: ${label}`} disabled={ends.end} onClick={() => step(1)}>
+            <IconArrow size={16} />
+          </button>
+          <span className="ml-2 text-[14px] text-muted" aria-hidden>
+            {hint}
+          </span>
+        </div>
+      )}
+    </>
   );
 }

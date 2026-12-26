@@ -10,7 +10,7 @@ export type Seg = string | { text: string; href?: string; project?: string; expe
 /** Where a photo was taken: a town or regency, never an exact spot. */
 export type Place = { key: PlaceKey; name: string; region: string };
 /** `caption` is a one-line note on what the photo shows (lightbox, experience sheet, alt text). */
-export type Photo = { src: string; thumb: string; w: number; h: number; alt: string; caption: string; place: Place };
+export type Photo = { src: string; srcSet: string; thumb: string; w: number; h: number; alt: string; caption: string; place: Place };
 export type Organization = { slug: string; name: string; note: string; href: string; logo: string };
 /** Why a product looks and behaves as it does: each decision with the principle behind it, then the sources. */
 export type DesignRationale = { title: string; lead: string; items: { principle: string; text: string }[]; referencesTitle: string; references: string[] };
@@ -19,6 +19,8 @@ export type Project = {
   title: string;
   kind: string;
   portrait?: boolean;
+  /** Android apps: the launcher icon, square; the page rounds it. */
+  icon?: string;
   cover: Visual;
   summary: string;
   /** Paragraphs; a Seg[] paragraph may carry links. */
@@ -75,6 +77,8 @@ type UiStrings = {
   /** Under the experience and blog rails: tells visitors the cards scroll sideways. */
   swipeHint: Record<"experience" | "blog", string>;
   galleryHint: string;
+  /** Opens the whole gallery; holds "{n}", the number of photos. */
+  allPhotos: string;
   close: string;
   previous: string;
   next: string;

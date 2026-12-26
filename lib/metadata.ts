@@ -5,8 +5,8 @@ import { asset } from "./asset";
 import { pathFor, SITE_URL } from "./lang";
 
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", id: "id_ID", zh: "zh_CN" };
-/** Bump to make browsers refetch the branded icons instead of an old cached tab icon. */
-const ICON_VERSION = "?v=20261203";
+/** Bump (also in public/site.webmanifest) to make browsers refetch the branded icons instead of an old cached tab icon. */
+const ICON_VERSION = "?v=20261226";
 
 export function metadataFor(lang: Lang): Metadata {
   const site = getSite(lang);
@@ -32,6 +32,7 @@ export function metadataFor(lang: Lang): Metadata {
       images: [image],
     },
     twitter: { card: "summary_large_image", title: site.meta.title, description: site.meta.description, images: [image] },
+    manifest: asset(`/site.webmanifest${ICON_VERSION}`),
     icons: {
       icon: [
         { url: asset(`/favicon.svg${ICON_VERSION}`), type: "image/svg+xml" },

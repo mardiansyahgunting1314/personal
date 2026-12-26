@@ -22,7 +22,14 @@ test("phone: the menu lists the sections, closes on Escape and after a choice", 
   await page.keyboard.press("Escape");
   await expect(nav).toBeHidden();
   await page.locator(".site-nav summary").click();
+  await expect(nav).toBeVisible();
+  await page.waitForFunction(() => history.state?.menu);
+  await page.goBack(); // the phone's Back button closes the menu and stays on the page
+  await expect(nav).toBeHidden();
+  await expect(page).toHaveURL(/\/personal\/$/);
+  await page.locator(".site-nav summary").click();
   await nav.getByRole("link", { name: "Projects" }).click();
+  await expect(page).toHaveURL(/#projects$/);
   await expect(nav).toBeHidden();
   await expect(page.locator(".site-nav")).toContainText("Projects");
 });

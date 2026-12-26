@@ -75,3 +75,25 @@ export function toGroups(units: Unit[]): Unit[][] {
   flush();
   return groups;
 }
+
+/** The end of a sentence: 。 or . ! ? before a space or the end. */
+const SENTENCE_END = /。|[.!?](?=\s|$)/;
+
+/** Splits rich text after its first sentence: the line to show, and the rest to fold away. */
+export function splitLead(segs: Seg[]): [Seg[], Seg[]] {
+  for (const [i, s] of segs.entries()) {
+    const m = typeof s === "string" ? SENTENCE_END.exec(s) : null;
+    if (!m) continue;
+    const at = m.index + 1;
+    const rest = (s as string).slice(at).replace(/^[\s\u200B]+/, "");
+    return [[...segs.slice(0, i), (s as string).slice(0, at)], [...(rest ? [rest] : []), ...segs.slice(i + 1)]];
+  }
+  return [segs, []];
+}
+
+/** The first statement of a text, whole: up to its first sentence end, or a dash that opens an aside. */
+export function firstStatement(text: string): string {
+  const dash = /\s—\s|——/.exec(text)?.index ?? Infinity;
+  const end = SENTENCE_END.exec(text)?.index ?? text.length;
+  return dash < end ? text.slice(0, dash) + (HAN.test(text) ? "。" : ".") : text.slice(0, end + 1);
+}

@@ -4,7 +4,14 @@ import type { Project } from "@/content/types";
 import { IconDownload, IconSocial } from "./Icons";
 import { useSite } from "./SiteProvider";
 
-/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` keeps only the GitHub icon on phones. */
+/** An app's launcher icon, beside its name. */
+export function AppIcon({ project: p, className }: { project: Project; className: string }) {
+  if (!p.icon) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={p.icon} alt="" width={72} height={72} loading="lazy" className={`shrink-0 rounded-[23%] ${className}`} />;
+}
+
+/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` leaves out GitHub on phones. */
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
   if (!p.download) return null;
@@ -15,9 +22,9 @@ export function AppLinks({ project: p, compact = false, className = "" }: { proj
         {ui.android.download}
       </a>
       {p.cta && (
-        <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className="btn btn-sm btn-quiet">
+        <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-sm:hidden" : ""}`}>
           <IconSocial name="github" size={16} />
-          <span className={compact ? "max-sm:hidden" : ""}>GitHub</span>
+          GitHub
         </a>
       )}
     </div>

@@ -22,7 +22,7 @@ export function Hero() {
   ];
 
   return (
-    <section id="about" className="content-width grid items-center gap-x-12 gap-y-10 pt-8 sm:pt-10 min-[1024px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+    <section id="about" className="content-width grid items-center gap-x-12 gap-y-7 pt-7 sm:gap-y-10 sm:pt-10 min-[1024px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
       <div>
         <div className="stagger-in flex items-center gap-4">
           <button type="button" onClick={() => setPhotoOpen(true)} aria-label={name} className="shrink-0 cursor-zoom-in rounded-2xl transition-transform duration-200 hover:scale-[1.03]">
@@ -87,7 +87,7 @@ function HeroDevices() {
   const tablet = projects.find((p) => p.slug === "polybag-counter");
   if (!phone || tablet?.cover.kind !== "devices") return null;
   const label = (p: Project) => (
-    <button type="button" className="hand-link" onClick={(e) => open({ type: "project", slug: p.slug }, e.currentTarget)}>
+    <button type="button" className="hand-link inline-flex min-h-11 items-center" onClick={(e) => open({ type: "project", slug: p.slug }, e.currentTarget)}>
       {p.title}
     </button>
   );
@@ -102,7 +102,7 @@ function HeroDevices() {
           <Visual bare visual={phone.cover} />
         </div>
       </div>
-      <p className="mt-4 text-center text-[14px] text-muted">
+      <p className="mt-2 flex items-center justify-center gap-3 text-[14px] text-muted">
         {label(tablet)} <span aria-hidden>·</span> {label(phone)}
       </p>
     </div>

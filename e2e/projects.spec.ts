@@ -74,13 +74,14 @@ test("Clino-Converter deep link shows the clinometer method and links its reposi
 });
 
 test("Exam Practice is the last project and links its live website", async ({ page }) => {
-  await page.goto("/personal/");
-  await expect(page.locator(cards).last()).toContainText("Exam Practice");
+  // straight to the deep link: a hash set while the page is still hydrating is overwritten by Next's router
   await page.goto("/personal/#/work/practice-test");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Exam Practice" })).toBeVisible();
   await expect(dialog).toContainText("100 questions");
   await expect(dialog.getByRole("link", { name: /website/i })).toHaveAttribute("href", "https://mardiansyahgunting1314.github.io/practice-test/");
+  await page.goto("/personal/");
+  await expect(page.locator(cards).last()).toContainText("Exam Practice");
 });
 
 test("an Android app card offers its APK and repository, and opens its story", async ({ page }) => {

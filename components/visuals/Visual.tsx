@@ -19,7 +19,7 @@ function render(v: VisualT, bare: boolean): ReactNode {
   switch (v.kind) {
     case "image":
       // eslint-disable-next-line @next/next/no-img-element
-      return <img src={v.src} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
+      return <img src={v.src} srcSet={v.srcSet} sizes={v.sizes} alt={v.alt} className="h-full w-full" style={{ objectFit: v.fit ?? "cover" }} draggable={false} loading="lazy" />;
     case "phone":
       return (
         <Stage bare={bare}>

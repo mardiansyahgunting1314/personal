@@ -1,10 +1,9 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "@fontsource/kalam/400.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 import "@/app/globals.css";
 import type { Lang } from "@/content/types";
-import { handLine } from "@/lib/handLine";
 import { redirectScript, SITE_URL } from "@/lib/lang";
 
 const schema = {
@@ -28,7 +27,7 @@ const schema = {
 /** The <html> shell shared by every language's root layout. */
 export function Document({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} suppressHydrationWarning style={{ ["--hand-line" as string]: handLine() } as CSSProperties}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js");${lang === "en" ? redirectScript() : ""}` }} />
       </head>
