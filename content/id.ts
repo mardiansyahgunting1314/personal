@@ -296,6 +296,7 @@ export const id: SiteContent = {
         brief: { problem: "Membersihkan dan memformat ulang file data mentah secara manual menyita waktu tim.", role: "Membangun skrip Python yang mengekstrak, memvalidasi, dan memformat ulang file secara terjadwal.", result: "Pekerjaan data harian berjalan andal tanpa dirapikan manual." },
         summary:
           "Membangun otomasi internal untuk menyederhanakan alur kerja data (ETL: Extraction, Transformation, Loading) dan pembaruan format data. Meningkatkan efisiensi operasional harian tim melalui pengelolaan data mentah yang andal dan aman.",
+        body: ["Skrip internalnya tetap tertutup. Repositori GitHub ini adalah versi publik yang ditulis dari nol dengan data contoh fiktif: membaca file CSV dan Excel, memeriksa setiap catatan, dan menjelaskan alasan setiap catatan yang ditolak."],
         captions: ["Data mentah masuk, laporan rapi keluar — diekstrak, ditransformasi, dan dimuat secara terjadwal.", "Cara kerja otomatisasi"],
       },
       "treeo-website": {

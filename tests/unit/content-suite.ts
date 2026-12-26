@@ -108,7 +108,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
         expect(cta(slug)?.note).toContain("TREEO Indonesia");
       }
       expect(cta("treeo-website")).toMatchObject({ href: "https://treeo.id/" });
-      expect(cta("workflow-automation")).toBeUndefined();
+      expect(cta("workflow-automation")?.href).toBe("https://github.com/mardiansyahgunting1314/workflow-automation");
     });
 
     test("case study: four steps that link to projects, one highlighted outcome", () => {

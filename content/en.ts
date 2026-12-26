@@ -296,6 +296,7 @@ export const en: SiteContent = {
         brief: { problem: "Cleaning and reformatting raw data files by hand took up the team's time.", role: "Built Python scripts that extract, validate and reformat files on a schedule.", result: "Daily data work runs reliably, without manual tidying." },
         summary:
           "Built internal automation to streamline data workflows (ETL: Extraction, Transformation, Loading) and format updates. Improved the team's daily operational efficiency through reliable, safe handling of raw data.",
+        body: ["The internal scripts stay private. The GitHub repository is a public version written from scratch, with made-up sample data: it reads CSV and Excel files, checks every record, and explains each one it rejects."],
         captions: ["Raw data in, a clean report out — extracted, transformed and loaded on a schedule.", "How the automation works"],
       },
       "treeo-website": {
