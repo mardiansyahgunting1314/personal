@@ -3,7 +3,6 @@ import { asset } from "./asset";
 
 export const LANGS = ["en", "id", "zh"] as const satisfies readonly Lang[];
 export const SITE_URL = "https://mardiansyahgunting1314.github.io/personal";
-export const LANG_LABEL: Record<Lang, string> = { en: "EN", id: "ID", zh: "中文" };
 /** Each language named in itself. */
 export const LANG_NAME: Record<Lang, string> = { en: "English", id: "Bahasa Indonesia", zh: "中文" };
 

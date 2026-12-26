@@ -38,7 +38,8 @@ test("a saved language choice redirects the English page", async ({ page }) => {
 test("choosing EN on the Indonesian page sticks", async ({ page }) => {
   await page.goto("/personal/id/");
   await page.evaluate(() => localStorage.setItem("lang", "id"));
-  await page.getByRole("link", { name: "EN, English" }).first().click();
+  await page.locator(".lang-menu > summary").click();
+  await page.locator(".lang-menu").getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/personal\/$/);
   await page.waitForTimeout(300);
   await expect(page).toHaveURL(/\/personal\/$/);

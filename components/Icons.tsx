@@ -25,6 +25,11 @@ export const IconChevron = ({ size, ...p }: P) => (
     <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
   </svg>
 );
+export const IconCheck = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="m5.5 12.5 4.2 4.2 8.8-9.2" />
+  </svg>
+);
 export const IconMenu = ({ size, ...p }: P) => (
   <svg {...base(size, p)}>
     <path d="M4 7h16M4 12h16M4 17h16" />

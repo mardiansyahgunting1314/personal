@@ -61,7 +61,6 @@ html {
   background: var(--bg);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + 20px);
 }
 body {
   font-family: var(--font-sans);
@@ -243,39 +242,76 @@ html.has-menu .site-nav {
 html.has-menu .to-top {
   visibility: hidden;
 }
-.lang-link {
-  display: inline-flex;
+.lang-link,
+.lang-row {
+  display: flex;
   align-items: center;
+  color: var(--ink);
+}
+.lang-link {
   justify-content: center;
   gap: 6px;
-  min-height: 44px;
-  padding-inline: 5px;
-  border-radius: 10px;
-  transition: color 200ms var(--ease-out);
-}
-.lang-link:hover {
-  color: var(--ink);
-}
-.lang-link[aria-current] {
-  font-weight: 650;
-  color: var(--accent);
-}
-.lang-link.is-menu {
   min-height: 48px;
   padding-inline: 4px;
-  color: var(--ink);
+  border-radius: 10px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
 }
 @media (max-width: 379px) {
-  .lang-link.is-menu {
+  .lang-link {
     gap: 5px;
     font-size: 14px;
   }
 }
-.lang-link.is-menu[aria-current] {
+.lang-link[aria-current],
+.lang-row[aria-current] {
   background: var(--highlight);
+  font-weight: 650;
   color: #14613a;
+}
+.lang-link[aria-current] {
   box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+/* the language button of the laptop bar and its list */
+.lang-menu {
+  position: relative;
+}
+.lang-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lang-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.lang-chevron {
+  transition: transform 150ms var(--ease-out);
+}
+.lang-menu[open] .lang-chevron {
+  transform: rotate(180deg);
+}
+.lang-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
+  animation: menuIn 150ms var(--ease-out);
+}
+.lang-row {
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 9px;
+}
+@media (hover: hover) {
+  .lang-row:not([aria-current]):hover {
+    background: var(--tile);
+  }
 }
 /* a thin edge, so the white of Indonesia's flag shows on white */
 .flag {
@@ -572,6 +608,11 @@ mark.hl {
 /* ------------------------------------------------------------------
    7. BANDS, TIMELINE, SKILL CARDS, POSTS
 ------------------------------------------------------------------- */
+/* Room for the sticky bar above whatever is jumped to or focused. Not scroll-padding on the page: the
+   bar's own buttons would then count as hidden, and focusing one would scroll the page. */
+main :is(section, a, button, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
 /* Lower parts of the page are laid out and painted when the reader comes near; `--h` is a first guess at the height. */
 .later {
   content-visibility: auto;

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { CvMenu } from "./CvMenu";
 import { IconClose, IconMenu } from "./Icons";
-import { LangSwitch } from "./LangSwitch";
+import { LangMenu, LangSwitch } from "./LangSwitch";
 import { useSite } from "./SiteProvider";
 import { SocialLinks } from "./SocialLinks";
 
@@ -134,7 +134,7 @@ export function SiteNav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LangSwitch section={active} className="max-[1239px]:hidden" />
+          <LangMenu section={active} className="max-[1239px]:hidden" />
           <a href={mailto} aria-label={`${status.label} — ${status.note}`} className="btn btn-sm btn-primary max-[1239px]:hidden">
             {status.label}
           </a>
@@ -151,7 +151,7 @@ export function SiteNav() {
                     <a key={l.id} className="menu-link" style={{ ["--i" as string]: i }} {...item(l)} />
                   ))}
                 </nav>
-                <LangSwitch menu section={active} className="mt-5" />
+                <LangSwitch section={active} className="mt-5" />
                 <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:grid-cols-2">
                   <CvMenu />
                   <a href={mailto} className="btn btn-primary !px-3">
