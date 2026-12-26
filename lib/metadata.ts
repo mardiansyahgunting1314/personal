@@ -6,7 +6,7 @@ import { pathFor, SITE_URL } from "./lang";
 
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", id: "id_ID", zh: "zh_CN" };
 /** Bump (also in public/site.webmanifest) to make browsers refetch the branded icons instead of an old cached tab icon. */
-const ICON_VERSION = "?v=20261226";
+const ICON_VERSION = "?v=20261226b";
 
 export function metadataFor(lang: Lang): Metadata {
   const site = getSite(lang);
