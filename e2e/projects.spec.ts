@@ -115,3 +115,12 @@ test("Oboy says in every language that it is a simulation", async ({ page }) => 
     await expect(page.getByRole("dialog")).toContainText(text);
   }
 });
+
+test("the tool and web project cards link straight to their repositories", async ({ page }) => {
+  await page.goto("/personal/");
+  for (const repo of ["workflow-automation", "office-automation-toolkit", "audio_transkript", "CAD-converter", "practice-test"]) {
+    const link = page.locator(`[data-project-card] a[href="https://github.com/mardiansyahgunting1314/${repo}"]`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("target", "_blank");
+  }
+});

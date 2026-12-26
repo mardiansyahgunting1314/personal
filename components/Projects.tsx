@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
-import { AppIcon, AppLinks, SiteLink } from "./AppLinks";
+import { AppIcon, AppLinks, RepoLink, SiteLink } from "./AppLinks";
 import { Fold } from "./Fold";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -147,8 +147,8 @@ function WorkCard({ project: p, size }: { project: Project; size: "large" | "wid
             </Fold>
           </>
         )}
-        {/* only pages a visitor can open: internal tools have none */}
-        {p.cta?.href.startsWith("https://treeo.id/") && (
+        {/* the project's public page: its website or its GitHub repository */}
+        {p.cta && (
           <div className="project-links mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <SiteLink project={p} />
             {p.cta.note && <p className="text-[13px] leading-[1.4] text-muted">{p.cta.note}</p>}
@@ -204,7 +204,7 @@ function FeaturedApp({ project: p }: { project: Project }) {
 
 /**
  * Picture above the text. On phones a row: an app shows its icon and a download button (its
- * GitHub link is in the sheet), another project a small picture.
+ * GitHub link is in the sheet), another project a small picture and its links.
  */
 function SmallCard({ project: p }: { project: Project }) {
   const app = !!p.download;
@@ -224,6 +224,12 @@ function SmallCard({ project: p }: { project: Project }) {
         </div>
       </div>
       {p.why && <p className="mt-3 text-[15px] leading-[1.5] max-[639px]:hidden">{p.why}</p>}
+      {!app && p.cta && (
+        <div className="project-links flex flex-wrap items-center gap-2 max-[639px]:col-start-2 max-[639px]:mt-2 min-[640px]:mt-3">
+          <SiteLink project={p} />
+          <RepoLink project={p} />
+        </div>
+      )}
       <div className={app ? "max-[639px]:contents" : "hidden"}>
         <AppLinks project={p} compact className="project-links min-[640px]:mt-3" />
         <div className="max-[639px]:col-span-2 max-[639px]:pl-[66px] min-[640px]:mt-3">

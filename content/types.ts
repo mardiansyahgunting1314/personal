@@ -29,6 +29,8 @@ export type Project = {
   tags: string[];
   /** Its public page; `note` says where the button leads when that is not the product itself. */
   cta?: { label: string; href: string; note?: string };
+  /** The GitHub repository, when `cta` leads to a website instead. */
+  repo?: string;
   /** Work for an employer, a personal Android app, or another personal project: the three grids of the Projects section. */
   group: "work" | "android" | "personal";
   /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. */

@@ -204,7 +204,7 @@ const PROJECTS = [
   androidApp({ slug: "kalkula", repo: "Kalkulator", tag: "v1.1.0", apk: "Kalkula-v1.1.0.apk", minAndroid: "7.0", tags: ["Kotlin", "exp4j", "Material Components"] }),
   { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: `${GITHUB}/audio_transkript` },
   { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: `${GITHUB}/CAD-converter` },
-  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/" },
+  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/", github: `${GITHUB}/practice-test` },
 ] as const satisfies readonly {
   slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; /** The website is where to ask for access. */ trial?: boolean; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"];
@@ -236,6 +236,7 @@ export function projects(
       ...(tr.why ? { why: tr.why } : {}),
       ...(tr.features ? { features: tr.features } : {}),
       ...("download" in p ? { download: p.download } : {}),
+      ...("website" in p && "github" in p ? { repo: p.github } : {}),
       ...(tr.design ? { design: tr.design } : {}),
       tags: [...p.tags],
       cta,

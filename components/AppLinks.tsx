@@ -23,6 +23,18 @@ export function SiteLink({ project: p, className = "" }: { project: Project; cla
   );
 }
 
+/** The source of a project whose main button leads to its website. */
+export function RepoLink({ project: p }: { project: Project }) {
+  const { ui } = useSite();
+  if (!p.repo) return null;
+  return (
+    <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className="btn btn-sm btn-quiet">
+      <IconSocial name="github" size={16} />
+      GitHub
+    </a>
+  );
+}
+
 /** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact`: a phone shows just "APK", so the name beside it has room, and GitHub waits in the sheet up to an upright tablet. */
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
