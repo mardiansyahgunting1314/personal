@@ -25,6 +25,11 @@ export const IconChevron = ({ size, ...p }: P) => (
     <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
   </svg>
 );
+export const IconMenu = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
 export const IconArrow = ({ size, dir = "right", ...p }: P & { dir?: "left" | "right" }) => (
   <svg {...base(size, p)} style={{ transform: dir === "left" ? "scaleX(-1)" : undefined }}>
     <path d="M5 12h14M13 6l6 6-6 6" />

@@ -10,8 +10,9 @@ import { useSite } from "./SiteProvider";
 export function CaseStudy() {
   const { caseStudy, ui } = useSite();
   return (
-    <section id="case-study" className="content-width section-gap">
+    <section id="case-study" className="content-width section-gap split">
       <SectionHeader title={ui.sections.caseStudy} />
+      <div className="max-w-[640px]">
       <Reveal>
         <h3 className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">{caseStudy.title}</h3>
         <p className="mt-5 text-muted">{caseStudy.lead}</p>
@@ -53,6 +54,7 @@ export function CaseStudy() {
           <Highlighted text={caseStudy.outcome} />
         </p>
       </Reveal>
+      </div>
     </section>
   );
 }

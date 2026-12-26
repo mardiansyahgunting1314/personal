@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("identity, status and language switch are in the first viewport", async ({ page }) => {
   await page.goto("/personal/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mardiansyah Gunting");
-  await expect(page.locator("#about").getByRole("navigation", { name: "Language" })).toBeInViewport();
+  await expect(page.locator(".site-nav").getByRole("navigation", { name: "Language" })).toBeInViewport();
 
   // a plain mailto link: on phones the mail app opens, instead of a silent copy
   await expect(page.getByRole("link", { name: /^Get in touch/ })).toHaveAttribute("href", "mailto:mardiansyahgunting1314@gmail.com");

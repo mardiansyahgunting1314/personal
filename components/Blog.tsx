@@ -34,7 +34,7 @@ export function Blog() {
                       <img src={p.cover} alt="" loading="lazy" className="mb-5 h-[120px] w-full shrink-0 rounded-md object-cover" />
                     )}
                     <span className="block text-[14px] tabular-nums text-[#666]">{formatPostDate(p.date, lang)}</span>
-                    <span className="mt-2 block text-[22px] leading-[1.15]">{p.title}</span>
+                    <span className="mt-2 block text-[22px] font-semibold leading-[1.2]">{p.title}</span>
                     <span className="doc-fade mt-5 block min-h-0 flex-1 overflow-hidden text-[#444]">{p.excerpt}</span>
                   </span>
                 </span>

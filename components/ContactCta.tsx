@@ -10,17 +10,17 @@ export function ContactCta() {
   const linkedin = social.find((s) => s.icon === "linkedin");
   return (
     <section aria-labelledby="contact-cta" className="content-width section-gap">
-      <Reveal className="rounded-lg bg-tile px-6 py-8 sm:px-10">
+      <Reveal className="rounded-2xl bg-tile px-6 py-8 sm:px-10">
         <h2 id="contact-cta" className="text-[24px] leading-[1.3] sm:text-[26px]">
           {contactCta.title}
         </h2>
         <p className="mt-3 max-w-[480px] text-muted">{contactCta.text}</p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[17px]">
-          <a href={`mailto:${contact.email}`} className="hand-link">
+        <p className="mt-6 flex flex-wrap items-center gap-3">
+          <a href={`mailto:${contact.email}`} className="btn btn-primary">
             {ui.cta.email}
           </a>
           {linkedin && (
-            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label={`${linkedin.label} (${ui.opensNewTab})`} className="hand-link inline-flex items-center gap-2">
+            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label={`${linkedin.label} (${ui.opensNewTab})`} className="btn btn-quiet">
               <IconSocial name="linkedin" size={16} />
               {linkedin.label}
             </a>

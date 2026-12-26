@@ -16,16 +16,16 @@ for (const p of pages) {
   });
 }
 
-test("body text is set in Kalam", async ({ page }) => {
+test("body text is set in the self-hosted reading font", async ({ page }) => {
   await page.goto("/personal/");
   const r = await page.evaluate(async () => {
     await document.fonts.ready;
     return {
       family: getComputedStyle(document.body).fontFamily,
-      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Kalam" && f.status === "loaded"),
+      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Plus Jakarta Sans Variable" && f.status === "loaded"),
     };
   });
-  expect(r.family).toMatch(/^"?Kalam/);
+  expect(r.family).toMatch(/^"?Plus Jakarta Sans/);
   expect(r.loaded).toBe(true);
 });
 

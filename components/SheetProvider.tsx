@@ -230,7 +230,7 @@ function ProjectSheet({ slug }: { slug: string }) {
       <div className="relative mx-auto mt-[6vh] aspect-[16/10] w-[min(1100px,92vw)] overflow-hidden rounded-xl bg-tile">
         <Visual visual={p.cover} />
       </div>
-      <div className="content-width mt-16">
+      <div className="reading-width mt-16">
         <h3 className="text-[30px] leading-tight">{p.title}</h3>
         <p className="text-muted">{p.kind}</p>
         {p.download && (
@@ -316,7 +316,7 @@ function PostSheet({ slug }: { slug: string }) {
   if (!p) return null;
   return (
     <article className="pb-44 pt-[14vh]">
-      <div className="content-width">
+      <div className="reading-width">
         <p className="text-muted tabular-nums">{formatPostDate(p.date, lang)}</p>
         <h3 className="mt-2 text-[30px] leading-tight">{p.title}</h3>
         {p.summary && <p className="mt-4 text-muted">{p.summary}</p>}
@@ -327,7 +327,7 @@ function PostSheet({ slug }: { slug: string }) {
           <img src={p.cover} alt="" className="h-auto w-full" />
         </div>
       )}
-      <div className="post-body content-width mt-12" dangerouslySetInnerHTML={{ __html: p.html }} />
+      <div className="post-body reading-width mt-12" dangerouslySetInnerHTML={{ __html: p.html }} />
     </article>
   );
 }
@@ -339,7 +339,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
   const org = organizations.find((o) => o.slug === e.org);
   return (
     <article className="pb-44 pt-[14vh]">
-      <div className="content-width">
+      <div className="reading-width">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={e.logo} alt="" width={40} height={40} className="mb-6 h-10 w-10 rounded-md object-contain" />
         <h3 className="text-[30px] leading-tight">{e.role}</h3>

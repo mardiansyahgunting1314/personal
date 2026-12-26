@@ -33,7 +33,7 @@ for (const { lang, path } of LANGS) {
       // single-line pieces must not wrap on narrow screens
       const lineHeights = await page.evaluate(() => ({
         signature: document.querySelector("#contact .signature")!.getBoundingClientRect().height,
-        langSwitch: document.querySelector("#about nav")!.getBoundingClientRect().height,
+        langSwitch: document.querySelector(".site-nav nav[aria-label] a[lang]")!.parentElement!.getBoundingClientRect().height,
       }));
       expect(lineHeights.signature).toBeLessThanOrEqual(90);
       expect(lineHeights.langSwitch).toBeLessThanOrEqual(32);

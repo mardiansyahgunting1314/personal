@@ -11,7 +11,7 @@ export function Skills() {
   const { skills, ui } = useSite();
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="skills" className="content-width section-gap">
+    <section id="skills" className="content-width section-gap split">
       <SectionHeader title={ui.sections.skills} />
       <div className="services border-b border-line">
         {skills.map((s, i) => {

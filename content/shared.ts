@@ -70,7 +70,7 @@ function photosFor(slug: string, captions: Record<string, string>, places: Place
   });
 }
 
-/** Wraps `phrase` (must occur in `text`) in [[ ]] for the yellow highlight. */
+/** Wraps `phrase` (must occur in `text`) in [[ ]] for the highlight. */
 export function highlight(text: string, phrase: string): string {
   if (!text.includes(phrase)) throw new Error(`highlight: "${phrase}" not found in "${text}"`);
   return text.replace(phrase, `[[${phrase}]]`);
@@ -170,7 +170,7 @@ export const HCI_REFERENCES = [
   "W3C. Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.1: Use of Color.",
 ];
 
-/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three rails in this order. */
+/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three grids in this order. */
 const PROJECTS = [
   { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")] },
   { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: "https://treeo.id/app" },

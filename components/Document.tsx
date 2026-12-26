@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "@fontsource/kalam/400.css";
-import "@fontsource/kalam/700.css";
 import "@fontsource/mrs-saint-delafield/400.css";
-import "lxgw-wenkai-screen-webfont/lxgwwenkaigbscreen.css";
 import "@/app/globals.css";
 import type { Lang } from "@/content/types";
 import { handLine } from "@/lib/handLine";

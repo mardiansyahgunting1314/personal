@@ -22,9 +22,9 @@ test("Tab never leaves the gallery lightbox", async ({ page }) => {
   }
 });
 
-test("keyboard: Enter on a side card opens that card", async ({ page }) => {
+test("keyboard: Tab walks the projects and Enter opens one", async ({ page }) => {
   await page.goto("/personal/");
-  const cards = page.locator("#projects [data-rail-card]");
+  const cards = page.locator("#projects [data-project-card]").getByRole("button");
   await cards.first().focus();
   await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
@@ -34,12 +34,12 @@ test("keyboard: Enter on a side card opens that card", async ({ page }) => {
 
 test("keyboard: arrow keys move focus with the rail", async ({ page }) => {
   await page.goto("/personal/");
-  const cards = page.locator("#projects [data-rail-card]");
+  const cards = page.locator("#experience [data-rail-card]");
   await cards.first().focus();
   await page.keyboard.press("ArrowRight");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "AKAR for EUDR" })).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Operations & Customer Success Manager" })).toBeVisible();
 });
 
 test.describe("after New Year", () => {

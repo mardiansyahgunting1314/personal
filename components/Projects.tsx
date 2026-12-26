@@ -1,110 +1,174 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
 import { AppLinks } from "./AppLinks";
-import { CardRail } from "./CardRail";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
 import { RichText } from "./RichText";
 import { SectionHeader } from "./SectionHeader";
 import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
-import { SwipeHint } from "./SwipeHint";
 import { Visual } from "./visuals/Visual";
 
-/** Three rails: professional work (each card says problem, my role, result), Android apps with their APK, then other personal projects ending in a GitHub card. */
+/** Three grids: professional work (problem, my role, result), Android apps with their APK, then other personal projects and a link to all repositories. */
 export function Projects() {
-  const { projects, productsLine, ui } = useSite();
+  const { projects, productsLine, moreProjectsHref, ui } = useSite();
   const work = projects.filter((p) => p.group === "work");
-  const android = projects.filter((p) => p.group === "android");
+  const [firstApp, ...apps] = projects.filter((p) => p.group === "android");
   const personal = projects.filter((p) => p.group === "personal");
+  const stagger = (i: number) => (i % 3) * 60;
 
   return (
     <section id="projects" className="content-width section-gap">
       <SectionHeader title={ui.sections.projects} />
       <Reveal>
-        <p className="max-w-[540px] text-[24px] leading-[1.3] sm:text-[26px]">
+        <p className="max-w-[62ch] text-[18px] leading-[1.6] text-muted">
           <RichText segs={productsLine} />
         </p>
       </Reveal>
-      <ProjectRail title={ui.projectGroups.work} items={work} />
-      <ProjectRail title={ui.projectGroups.android} intro={ui.android.intro} items={android} />
-      <ProjectRail title={ui.projectGroups.personal} items={personal} withMore />
+
+      <Group title={ui.projectGroups.work}>
+        {/* the two main products large, the rest three to a row */}
+        <div className="grid gap-x-7 gap-y-12 min-[720px]:grid-cols-2 min-[1024px]:grid-cols-6">
+          {work.map((p, i) => (
+            <Reveal key={p.slug} delay={stagger(i)} className={i < 2 ? "min-[1024px]:col-span-3" : "min-[1024px]:col-span-2"}>
+              <WorkCard project={p} />
+            </Reveal>
+          ))}
+        </div>
+      </Group>
+
+      <Group title={ui.projectGroups.android} intro={ui.android.intro}>
+        {firstApp && (
+          <Reveal>
+            <FeaturedApp project={firstApp} />
+          </Reveal>
+        )}
+        <div className="mt-8 grid gap-x-7 gap-y-8 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
+          {apps.map((p, i) => (
+            <Reveal key={p.slug} delay={stagger(i)}>
+              <SmallCard project={p} />
+            </Reveal>
+          ))}
+        </div>
+      </Group>
+
+      <Group title={ui.projectGroups.personal}>
+        <div className="grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
+          {personal.map((p, i) => (
+            <Reveal key={p.slug} delay={stagger(i)}>
+              <SmallCard project={p} />
+            </Reveal>
+          ))}
+        </div>
+        <a href={moreProjectsHref} target="_blank" rel="noopener noreferrer" aria-label={`${ui.moreProjects} (${ui.opensNewTab})`} className="btn btn-quiet mt-12 max-sm:w-full max-sm:whitespace-normal">
+          {ui.moreProjects}
+          <IconExternal size={15} className="shrink-0" />
+        </a>
+      </Group>
     </section>
   );
 }
 
-function ProjectRail({ title, intro, items, withMore = false }: { title: string; intro?: string; items: Project[]; withMore?: boolean }) {
-  const { moreProjectsHref, ui } = useSite();
-  const { open } = useSheet();
-  if (!items.length && !withMore) return null;
-  const cards: ComponentProps<typeof CardRail>["items"] = items.map((p) => ({
-    key: p.slug,
-    label: `${p.title}, ${p.kind}`,
-    actions: p.download && <AppLinks project={p} />,
-    node: (
-      <>
-        <span data-card-media className={`relative block aspect-[3/2] overflow-hidden rounded-lg ${p.portrait ? "" : "bg-tile"}`}>
-          <Visual visual={p.cover} bare={p.portrait} />
-        </span>
-        <span className="card-foot mt-3 flex items-baseline justify-between gap-4 text-[16px]">
-          <span>{p.title}</span>
-          <span className="text-right text-muted">{p.download ? ui.android.devices : p.kind}</span>
-        </span>
-        {p.download && (
-          <span className="card-foot mt-1 flex items-baseline justify-between gap-4 text-[15px] text-muted">
-            <span>{p.kind}</span>
-            <span className="text-right">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
-          </span>
-        )}
-        {p.brief && (
-          <span className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-[15px] leading-[1.45]">
-            {(["problem", "role", "result"] as const).map((k) => (
-              <span key={k} className="contents">
-                <span>{ui.briefLabels[k]}</span>
-                <span className="text-muted">{p.brief![k]}</span>
-              </span>
-            ))}
-          </span>
-        )}
-      </>
-    ),
-  }));
-  if (withMore)
-    cards.push({
-      key: "more",
-      label: `${ui.moreProjects} (${ui.opensNewTab})`,
-      node: (
-        <>
-          <span data-card-media className="relative grid aspect-[3/2] place-items-center overflow-hidden rounded-lg bg-tile px-8 text-center">
-            <span className="text-[22px] leading-snug">{ui.moreProjects}</span>
-          </span>
-          <span className="card-foot mt-3 flex items-baseline justify-between text-[16px]">
-            <span>GitHub</span>
-            <IconExternal size={15} className="text-muted" />
-          </span>
-        </>
-      ),
-    });
-
+function Group({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <Reveal className="mt-14">
-      <h3 className={`${intro ? "mb-2" : "mb-6"} text-[18px] leading-7`}>{title}</h3>
-      {intro && <p className="text-muted">{intro}</p>}
-      <CardRail
-        label={title}
-        cardW="min(540px, 84vw)"
-        onOpen={(i, el) => {
-          if (i === items.length) {
-            window.open(moreProjectsHref, "_blank", "noopener,noreferrer");
-            return;
-          }
-          open({ type: "project", slug: items[i].slug }, el.querySelector<HTMLElement>("[data-card-media]") ?? el);
-        }}
-        items={cards}
-      />
-      {cards.length > 1 && <SwipeHint text={ui.swipeHint.projects} />}
-    </Reveal>
+    <div className="mt-16 sm:mt-20">
+      <h3 className="text-[22px] leading-[1.25] sm:text-[24px]">{title}</h3>
+      {intro && <p className="mt-3 max-w-[62ch] text-muted">{intro}</p>}
+      <div className="mt-7">{children}</div>
+    </div>
+  );
+}
+
+/** The card's title: its click area is the whole card (`.project-open` in globals.css). */
+function OpenTitle({ project: p, className = "" }: { project: Project; className?: string }) {
+  const { open } = useSheet();
+  return (
+    <h4 className={className}>
+      <button
+        type="button"
+        className="project-open"
+        aria-label={`${p.title}, ${p.kind}`}
+        onClick={(e) => open({ type: "project", slug: p.slug }, e.currentTarget.closest("[data-project-card]")?.querySelector<HTMLElement>("[data-card-media]"))}
+      >
+        {p.title}
+      </button>
+    </h4>
+  );
+}
+
+function WorkCard({ project: p }: { project: Project }) {
+  const { ui } = useSite();
+  return (
+    <article data-project-card className="project-card">
+      <div data-card-media className="project-media aspect-[3/2]">
+        <Visual visual={p.cover} />
+      </div>
+      <OpenTitle project={p} className="mt-4 text-[19px] leading-[1.3]" />
+      <p className="text-[15px] text-muted">{p.kind}</p>
+      {p.brief && (
+        <dl className="mt-3 space-y-2 text-[15px] leading-[1.5]">
+          {(["problem", "role", "result"] as const).map((k) => (
+            <div key={k}>
+              <dt className="inline font-semibold">{ui.briefLabels[k]}: </dt>
+              <dd className="inline text-muted">{p.brief![k]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </article>
+  );
+}
+
+
+
+/** "Android phone & tablet · Android 6.0 or newer" */
+function Runs({ project: p }: { project: Project }) {
+  const { ui } = useSite();
+  if (!p.download) return null;
+  return (
+    <p className="text-[14px] leading-[1.5] text-muted">
+      <span className="inline-block">{ui.android.devices}</span> <span aria-hidden>·</span> <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
+    </p>
+  );
+}
+
+/** The first Android app, large: why it exists, what it does and its links. */
+function FeaturedApp({ project: p }: { project: Project }) {
+  const { ui } = useSite();
+  return (
+    <article data-project-card className="project-card grid items-center gap-x-10 gap-y-6 min-[900px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div data-card-media className="project-media aspect-[3/2]">
+        <Visual visual={p.cover} />
+      </div>
+      <div>
+        <OpenTitle project={p} className="text-[24px] leading-[1.25] sm:text-[28px]" />
+        <p className="mt-1 text-muted">{p.kind}</p>
+        <Runs project={p} />
+        <p className="mt-4 text-[14px] font-semibold text-accent">{ui.android.why}</p>
+        <p>{p.why}</p>
+        <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.55] text-muted">{p.features?.map((f) => <li key={f}>{f}</li>)}</ul>
+        <AppLinks project={p} className="project-links mt-6" />
+      </div>
+    </article>
+  );
+}
+
+/** Picture above the text; on phones a row with the picture on the left, so ten apps stay a short list. */
+function SmallCard({ project: p }: { project: Project }) {
+  return (
+    <article data-project-card className="project-card max-[639px]:grid max-[639px]:grid-cols-[124px_minmax(0,1fr)] max-[639px]:gap-x-4">
+      <div data-card-media className="project-media aspect-[3/2] max-[639px]:aspect-square">
+        <Visual visual={p.cover} />
+      </div>
+      <div className="min-[640px]:mt-4">
+        <OpenTitle project={p} className="text-[17px] leading-[1.3] sm:text-[18px]" />
+        <p className="text-[15px] leading-[1.45] text-muted">{p.kind}</p>
+        <Runs project={p} />
+        {p.why && <p className="mt-2 text-[15px] leading-[1.5] max-[639px]:hidden">{p.why}</p>}
+        <AppLinks project={p} compact className="project-links mt-3" />
+      </div>
+    </article>
   );
 }
