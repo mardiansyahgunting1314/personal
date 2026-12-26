@@ -577,6 +577,11 @@ mark.hl {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--h, 900px);
 }
+@media print {
+  .later {
+    content-visibility: visible;
+  }
+}
 /* a section on its own background; neighbours stay white */
 .band {
   margin-top: var(--space-between);

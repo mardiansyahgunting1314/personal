@@ -22,7 +22,6 @@ export function Blog() {
           <button
             type="button"
             data-post
-            aria-label={`${first.title}, ${formatPostDate(first.date, lang)}`}
             onClick={(e) => open({ type: "post", slug: first.slug }, e.currentTarget)}
             className="doc-page is-link !p-0 text-left"
           >
@@ -47,7 +46,6 @@ export function Blog() {
               <button
                 type="button"
                 data-post
-                aria-label={`${p.title}, ${formatPostDate(p.date, lang)}`}
                 onClick={(e) => open({ type: "post", slug: p.slug }, e.currentTarget)}
                 className="post-row"
               >

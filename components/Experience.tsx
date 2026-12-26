@@ -25,7 +25,6 @@ export function Experience() {
               type="button"
               data-role
               className={i ? "timeline-row" : "doc-page timeline-now"}
-              aria-label={`${e.role}, ${e.company}, ${e.period}`}
               onClick={(ev) => open({ type: "experience", slug: e.slug }, ev.currentTarget)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

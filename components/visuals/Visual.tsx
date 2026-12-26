@@ -434,14 +434,14 @@ function Transcript({ bare }: { bare: boolean }) {
     <Stage bare={bare} bg="#ecebe7">
       <div style={{ width: "90cqw", height: "78cqh", display: "grid", gridTemplateColumns: "1fr auto 1fr auto 1.15fr", alignItems: "center", gap: "1.6cqmin" }}>
         <Card>
-          <span style={{ fontSize: "2cqmin", color: "#8a8a86" }}>Input</span>
+          <span style={{ fontSize: "2cqmin", color: "#666663" }}>Input</span>
           <span style={{ fontSize: "2.4cqmin", fontWeight: 700 }}>meeting.m4a</span>
           <span style={{ display: "flex", alignItems: "center", gap: "0.4cqmin", height: "8cqmin" }}>
             {wave.map((h, i) => (
               <i key={i} style={{ flex: 1, height: `${h * 0.6}cqmin`, background: "#181818", borderRadius: 99 }} />
             ))}
           </span>
-          <span style={{ fontSize: "1.9cqmin", color: "#8a8a86" }}>pydub · ffmpeg</span>
+          <span style={{ fontSize: "1.9cqmin", color: "#666663" }}>pydub · ffmpeg</span>
         </Card>
         <Arrow />
         <Card style={{ background: "#161616", color: "#e9e9e7" }}>
@@ -456,7 +456,7 @@ function Transcript({ bare }: { bare: boolean }) {
         </Card>
         <Arrow />
         <Card style={{ aspectRatio: "0.78", justifyContent: "flex-start" }}>
-          <span style={{ display: "flex", justifyContent: "space-between", fontSize: "2cqmin", color: "#8a8a86" }}>
+          <span style={{ display: "flex", justifyContent: "space-between", fontSize: "2cqmin", color: "#666663" }}>
             <span>Output</span>
             <span style={{ color: "#2b579a", fontWeight: 700 }}>W</span>
           </span>
@@ -579,9 +579,9 @@ function Notebook({ bare }: { bare: boolean }) {
         <div style={{ display: "flex", alignItems: "center", gap: "1.4cqmin", padding: "1.4cqmin 2cqmin", borderBottom: "0.2cqmin solid #efefed", fontSize: "2.1cqmin" }}>
           <i style={{ width: "2.6cqmin", height: "2.6cqmin", borderRadius: 99, border: "0.5cqmin solid #f37726" }} />
           <span style={{ fontWeight: 700 }}>audio_transkript.ipynb</span>
-          <span style={{ marginLeft: "auto", color: "#8a8a86", fontSize: "1.8cqmin" }}>Python 3 · ● idle</span>
+          <span style={{ marginLeft: "auto", color: "#666663", fontSize: "1.8cqmin" }}>Python 3 · ● idle</span>
         </div>
-        <div style={{ display: "flex", gap: "2cqmin", padding: "0.8cqmin 2cqmin", borderBottom: "0.2cqmin solid #f3f3f1", color: "#8a8a86", fontSize: "1.8cqmin" }}>
+        <div style={{ display: "flex", gap: "2cqmin", padding: "0.8cqmin 2cqmin", borderBottom: "0.2cqmin solid #f3f3f1", color: "#666663", fontSize: "1.8cqmin" }}>
           {["File", "Edit", "View", "Run", "Kernel"].map((t) => (
             <span key={t}>{t}</span>
           ))}
@@ -642,11 +642,11 @@ function GisMap({ bare }: { bare: boolean }) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: "1.4cqmin", padding: "1.3cqmin 2cqmin", borderBottom: "0.2cqmin solid #efefed", fontSize: "2cqmin" }}>
           <span style={{ fontWeight: 700 }}>GIS · converted layers</span>
-          <span style={{ marginLeft: "auto", color: "#8a8a86", fontSize: "1.8cqmin" }}>EPSG:4326</span>
+          <span style={{ marginLeft: "auto", color: "#666663", fontSize: "1.8cqmin" }}>EPSG:4326</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "26% 1fr", minHeight: 0 }}>
           <div style={{ borderRight: "0.2cqmin solid #f0f0ee", padding: "2cqmin", display: "grid", gap: "1.4cqmin", alignContent: "start", fontSize: "1.9cqmin" }}>
-            <span style={{ color: "#8a8a86" }}>Layers</span>
+            <span style={{ color: "#666663" }}>Layers</span>
             {layers.map(([n, c, on]) => (
               <span key={n} style={{ display: "flex", alignItems: "center", gap: "1cqmin", color: on ? "#181818" : "#a3a3a0" }}>
                 <i style={{ width: "2cqmin", height: "2cqmin", borderRadius: "0.4cqmin", border: "0.25cqmin solid #181818", display: "grid", placeItems: "center", fontStyle: "normal", fontSize: "1.5cqmin" }}>{on ? "✓" : ""}</i>
@@ -893,7 +893,7 @@ function ExamQuiz({ bare }: { bare: boolean }) {
   ];
   return (
     <PhoneShell bare={bare}>
-      <span style={{ display: "flex", justifyContent: "space-between", fontSize: "1.6cqh", color: "#8a8a86" }}>
+      <span style={{ display: "flex", justifyContent: "space-between", fontSize: "1.6cqh", color: "#666663" }}>
         <span>Question 1 of 100</span>
         <span>0 correct</span>
       </span>
@@ -914,7 +914,7 @@ function ExamQuiz({ bare }: { bare: boolean }) {
             fontSize: "1.6cqh",
             lineHeight: 1.25,
             background: state === "right" ? "#181818" : state === "wrong" ? "#efefed" : "#fff",
-            color: state === "right" ? "#fff" : state === "wrong" ? "#181818" : "#9a9a96",
+            color: state === "right" ? "#fff" : state === "wrong" ? "#181818" : "#666663",
             border: state === "wrong" ? "0.2cqh dashed #181818" : state === "right" ? "0.2cqh solid #181818" : "0.2cqh solid #ececea",
           }}
         >
@@ -926,11 +926,11 @@ function ExamQuiz({ bare }: { bare: boolean }) {
       ))}
       <span style={{ fontSize: "1.8cqh", fontWeight: 700 }}>✕ Not quite. Correct answer: B</span>
       <span style={{ background: "#efefed", borderRadius: "1.2cqh", padding: "1cqh 1.2cqh", display: "grid", gap: "0.3cqh", fontSize: "1.55cqh", lineHeight: 1.3 }}>
-        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#6f6f6c" }}>HINT</span>
+        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#5f5f5c" }}>HINT</span>
         Evidence, criteria, and a report on how well they match.
       </span>
       <span style={{ background: "#efefed", borderRadius: "1.2cqh", padding: "1cqh 1.2cqh", display: "grid", gap: "0.3cqh", fontSize: "1.55cqh", lineHeight: 1.3 }}>
-        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#6f6f6c" }}>REASONING</span>
+        <span style={{ fontSize: "1.3cqh", fontWeight: 700, letterSpacing: "0.1em", color: "#5f5f5c" }}>REASONING</span>
         Only B gathers evidence and compares it with criteria; the rest are sanctions, bookkeeping or planning.
       </span>
     </PhoneShell>
@@ -960,7 +960,7 @@ function ExamWindow({ bare, url, children }: { bare: boolean; url: string; child
           {[0, 1, 2].map((i) => (
             <i key={i} style={{ width: "1.4cqmin", height: "1.4cqmin", borderRadius: 99, background: "#ececea" }} />
           ))}
-          <span style={{ margin: "0 auto", background: "#f4f4f2", borderRadius: 99, padding: "0.4cqmin 4cqmin", color: "#9a9a96", fontSize: "1.8cqmin" }}>{url}</span>
+          <span style={{ margin: "0 auto", background: "#f4f4f2", borderRadius: 99, padding: "0.4cqmin 4cqmin", color: "#666663", fontSize: "1.8cqmin" }}>{url}</span>
         </div>
         <span style={{ padding: "1.6cqmin 4cqmin", borderBottom: "0.2cqmin solid #efefed", fontWeight: 700 }}>Latihan Ujian</span>
         <div style={{ padding: "2.6cqmin 4cqmin", display: "flex", flexDirection: "column", gap: "1.8cqmin", minHeight: 0, overflow: "hidden" }}>{children}</div>
@@ -988,7 +988,7 @@ function ExamCourse({ bare }: { bare: boolean }) {
       <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", border: "0.2cqmin solid #e3e3e0", borderRadius: "1.4cqmin", padding: "1.4cqmin 2cqmin" }}>
         <span style={{ display: "grid", gap: "0.3cqmin" }}>
           <span style={{ fontWeight: 700 }}>100 practice questions</span>
-          <span style={{ fontSize: "1.8cqmin", color: "#6f6f6c" }}>Wrong? A hint and the reasoning appear at once.</span>
+          <span style={{ fontSize: "1.8cqmin", color: "#5f5f5c" }}>Wrong? A hint and the reasoning appear at once.</span>
         </span>
         <span style={{ background: "#181818", color: "#fff", borderRadius: 99, padding: "0.8cqmin 2.2cqmin", fontSize: "1.9cqmin", flexShrink: 0 }}>Start</span>
       </span>
@@ -996,7 +996,7 @@ function ExamCourse({ bare }: { bare: boolean }) {
       <div style={{ display: "grid" }}>
         {sessions.map((t, i) => (
           <span key={t} style={{ display: "grid", gridTemplateColumns: "9cqmin 1fr auto", alignItems: "center", padding: "1.1cqmin 0", borderTop: "0.2cqmin solid #efefed" }}>
-            <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>Session {i + 1}</span>
+            <span style={{ fontSize: "1.8cqmin", color: "#666663" }}>Session {i + 1}</span>
             <span style={{ fontWeight: 600 }}>{t}</span>
             <span style={{ fontSize: "2.6cqmin" }}>{i === 0 ? "−" : "+"}</span>
           </span>
@@ -1017,13 +1017,13 @@ function ExamCourses({ bare }: { bare: boolean }) {
   return (
     <ExamWindow bare={bare} url="practice-test">
       <span style={{ fontSize: "3.6cqmin", fontWeight: 700, lineHeight: 1 }}>Study & exam practice</span>
-      <span style={{ fontSize: "1.9cqmin", color: "#6f6f6c" }}>Pick a course, read the summaries, then practise.</span>
+      <span style={{ fontSize: "1.9cqmin", color: "#5f5f5c" }}>Pick a course, read the summaries, then practise.</span>
       {courses.map(([code, name]) => (
         <span key={code} style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "center", gap: "2cqmin", border: "0.2cqmin solid #e3e3e0", borderRadius: "1.4cqmin", padding: "1.4cqmin 2cqmin" }}>
           <span style={{ display: "flex", flexDirection: "column", gap: "0.6cqmin" }}>
             <Code>{code}</Code>
             <span style={{ fontWeight: 700, fontSize: "2.5cqmin" }}>{name}</span>
-            <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>8 sessions · 100 questions</span>
+            <span style={{ fontSize: "1.8cqmin", color: "#666663" }}>8 sessions · 100 questions</span>
           </span>
           <span style={{ display: "flex", gap: "1cqmin", fontSize: "1.9cqmin" }}>
             <span style={{ border: "0.2cqmin solid #181818", borderRadius: 99, padding: "0.7cqmin 2cqmin" }}>Material</span>
@@ -1031,7 +1031,7 @@ function ExamCourses({ bare }: { bare: boolean }) {
           </span>
         </span>
       ))}
-      <span style={{ fontSize: "1.8cqmin", color: "#8a8a86" }}>+ 1 more course</span>
+      <span style={{ fontSize: "1.8cqmin", color: "#666663" }}>+ 1 more course</span>
     </ExamWindow>
   );
 }
