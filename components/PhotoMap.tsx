@@ -403,7 +403,7 @@ export function PhotoMap() {
               >
                 <span className="map-marker-pin" aria-hidden>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={byKey.get(g.keys[0])!.photos[0].thumb} alt="" width={38} height={38} draggable={false} />
+                  <img src={byKey.get(g.keys[0])!.photos[0].thumb} alt="" width={38} height={38} loading="lazy" draggable={false} />
                 </span>
                 {g.count > 1 && (
                   <span className="map-marker-count" aria-hidden>

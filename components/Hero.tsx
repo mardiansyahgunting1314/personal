@@ -24,7 +24,7 @@ export function Hero() {
   return (
     <section id="about" className="content-width grid items-center gap-x-12 gap-y-7 pt-7 sm:gap-y-10 sm:pt-10 min-[1024px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
       <div>
-        <div className="stagger-in flex items-center gap-4">
+        <div className="rise-in flex items-center gap-4">
           <button type="button" onClick={() => setPhotoOpen(true)} aria-label={name} className="shrink-0 cursor-zoom-in rounded-2xl transition-transform duration-200 hover:scale-[1.03]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/images/profile.webp")} alt="" width={320} height={400} className="h-[100px] w-[80px] rounded-2xl object-cover sm:h-[120px] sm:w-[96px]" />
@@ -35,13 +35,13 @@ export function Hero() {
           </div>
         </div>
 
-        <p className="stagger-in mt-7 text-pretty text-[clamp(30px,3.4vw,43px)] font-bold leading-[1.14] tracking-[-0.018em] [word-spacing:0.08em]" style={{ animationDelay: "60ms" }}>
+        <p className="rise-in mt-7 text-pretty text-[clamp(30px,3.4vw,43px)] font-bold leading-[1.14] tracking-[-0.018em] [word-spacing:0.08em]" style={{ animationDelay: "60ms" }}>
           <Headline text={headline} />
         </p>
-        <p className="stagger-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
+        <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
           <RichText segs={hero} />
         </p>
-        <p className="stagger-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
+        <p className="rise-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
           <a href="#case-study" className="btn btn-primary">
             {ui.cta.caseStudy}
             <IconArrow size={16} className="rotate-90" />
@@ -54,7 +54,7 @@ export function Hero() {
 
       <HeroDevices />
 
-      <dl className="stagger-in grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:gap-x-12 min-[1024px]:col-span-2" style={{ animationDelay: "240ms" }}>
+      <dl className="rise-in grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:gap-x-12 min-[1024px]:col-span-2" style={{ animationDelay: "240ms" }}>
         {facts.map((f) => (
           <div key={f.label} className="flex flex-col-reverse justify-end">
             <dt className="mt-1 max-w-[26ch] text-[13px] leading-[1.4] text-muted sm:text-[15px]">{f.label}</dt>
@@ -93,7 +93,7 @@ function HeroDevices() {
   );
   const drift = (y: string) => ({ ["--drift" as string]: y }) as CSSProperties;
   return (
-    <div className="stagger-in" style={{ animationDelay: "120ms" }}>
+    <div className="rise-in" style={{ animationDelay: "120ms" }}>
       <div className="relative mx-auto aspect-[11/10] w-full max-w-[540px]">
         <div className="drift absolute left-0 top-[6%] aspect-[16/11] w-[90%]" style={drift("-14px")}>
           <Visual bare visual={{ kind: "tablet", src: tablet.cover.tablet, alt: tablet.title, ratio: tablet.cover.tabletRatio }} />

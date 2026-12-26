@@ -48,8 +48,8 @@
 }
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-hand: "Kalam", "Kaiti SC", "STKaiti", "KaiTi", cursive; /* accents only: a word or two */
+  --font-sans: var(--font-jakarta), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-hand: var(--font-kalam), "Kaiti SC", "STKaiti", "KaiTi", cursive; /* accents only: a word or two */
   --font-sign: "Mrs Saint Delafield", cursive;
 
   --color-bg: var(--bg);
@@ -452,6 +452,16 @@ html.js .no-js-only {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+/* the hero slides up a little but is never transparent, so it can be read from the first paint
+   (and counts as the page's largest paint) */
+.rise-in {
+  animation: riseIn 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes riseIn {
+  from {
+    transform: translateY(10px);
   }
 }
 .stagger-in {

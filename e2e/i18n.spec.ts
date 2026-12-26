@@ -22,10 +22,10 @@ test("body text is set in the self-hosted reading font", async ({ page }) => {
     await document.fonts.ready;
     return {
       family: getComputedStyle(document.body).fontFamily,
-      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Plus Jakarta Sans Variable" && f.status === "loaded"),
+      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "plusJakartaSans" && f.status === "loaded"),
     };
   });
-  expect(r.family).toMatch(/^"?Plus Jakarta Sans/);
+  expect(r.family).toMatch(/^"?plusJakartaSans/);
   expect(r.loaded).toBe(true);
 });
 

@@ -23,13 +23,13 @@ function render(v: VisualT, bare: boolean): ReactNode {
     case "phone":
       return (
         <Stage bare={bare}>
-          <PhoneFrame src={v.src} alt={v.alt} ratio={v.ratio} w={`calc(88cqh * ${v.ratio ?? PHONE_RATIO})`} />
+          <PhoneFrame bare={bare} src={v.src} alt={v.alt} ratio={v.ratio} w={`calc(88cqh * ${v.ratio ?? PHONE_RATIO})`} />
         </Stage>
       );
     case "tablet":
       return (
         <Stage bare={bare}>
-          <TabletFrame src={v.src} alt={v.alt} ratio={v.ratio} w={`min(88cqw, calc(82cqh * ${v.ratio ?? TABLET_RATIO}))`} />
+          <TabletFrame bare={bare} src={v.src} alt={v.alt} ratio={v.ratio} w={`min(88cqw, calc(82cqh * ${v.ratio ?? TABLET_RATIO}))`} />
         </Stage>
       );
     case "devices":
@@ -69,6 +69,9 @@ function render(v: VisualT, bare: boolean): ReactNode {
 
 /* ───────────── shared bits ───────────── */
 
+/** `bare` visuals stand in the hero, the first thing painted: fetch them at once. Everything else waits until it is near. */
+const fetching = (bare?: boolean) => (bare ? ({ loading: "eager", fetchPriority: "high" } as const) : ({ loading: "lazy" } as const));
+
 const center: CSSProperties = { position: "absolute", inset: 0, display: "grid", placeItems: "center" };
 const Stage = ({ bare, children, bg = "#efefed" }: { bare: boolean; children: ReactNode; bg?: string }) => (
   <div style={{ ...center, background: bare ? "transparent" : `radial-gradient(120% 90% at 50% 0%, #fafaf9, ${bg})` }}>{children}</div>
@@ -82,10 +85,10 @@ const GREEN = "#1f6b45";
 
 const PHONE_RATIO = 9 / 20;
 const TABLET_RATIO = 16 / 10;
-type FrameProps = { src: string; alt: string; w: string; ratio?: number };
+type FrameProps = { src: string; alt: string; w: string; ratio?: number; bare?: boolean };
 
 /** Every measure follows the frame's width `w`, so a frame looks the same at any size. */
-function Frame({ src, alt, w, ratio, bezel, radius, camera, keys }: FrameProps & { ratio: number; bezel: number; radius: number; camera: CSSProperties; keys: CSSProperties[] }) {
+function Frame({ src, alt, w, ratio, bare, bezel, radius, camera, keys }: FrameProps & { ratio: number; bezel: number; radius: number; camera: CSSProperties; keys: CSSProperties[] }) {
   const u = (n: number) => `calc(${w} * ${n})`;
   return (
     <div style={{ position: "relative", width: w, padding: u(bezel), borderRadius: u(radius), background: "#101112", boxShadow: `inset 0 0 0 ${u(bezel * 0.28)} #55595e, 0 3cqh 7cqh -2cqh rgb(0 0 0 / .38)` }}>
@@ -93,7 +96,7 @@ function Frame({ src, alt, w, ratio, bezel, radius, camera, keys }: FrameProps &
         <i key={i} style={{ position: "absolute", borderRadius: 99, background: "#4a4d51", ...k }} />
       ))}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: ratio, objectFit: "cover", objectPosition: "top", borderRadius: u(radius - bezel) }} />
+      <img src={src} alt={alt} draggable={false} {...fetching(bare)} style={{ display: "block", width: "100%", aspectRatio: ratio, objectFit: "cover", objectPosition: "top", borderRadius: u(radius - bezel) }} />
       <i style={{ position: "absolute", borderRadius: 99, aspectRatio: "1", background: "radial-gradient(circle at 40% 38%, #2c3a4a, #08090b 55%)", ...camera }} />
     </div>
   );
@@ -181,7 +184,7 @@ function Android({ bare, src, alt, bar = "#ffffff", light = false }: { bare: boo
             </div>
             {/* the screenshot keeps the phone's own gesture bar at the bottom */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} draggable={false} loading="lazy" style={{ display: "block", width: "100%", height: `calc(100% - ${ANDROID_BAR})`, objectFit: "cover", objectPosition: "top" }} />
+            <img src={src} alt={alt} draggable={false} {...fetching(bare)} style={{ display: "block", width: "100%", height: `calc(100% - ${ANDROID_BAR})`, objectFit: "cover", objectPosition: "top" }} />
           </div>
         </div>
       </div>
