@@ -36,10 +36,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               <Experience />
             </div>
             <Skills />
-            <MapSection />
             <div className="band bg-leaf later [--h:980px]">
               <Blog />
             </div>
+            <MapSection />
             <Gallery />
           </main>
           <Footer buildYear={new Date().getFullYear()} />

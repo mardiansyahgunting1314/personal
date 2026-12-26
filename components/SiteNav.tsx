@@ -8,8 +8,8 @@ import { LangMenu } from "./LangMenu";
 import { useSite } from "./SiteProvider";
 import { SocialLinks } from "./SocialLinks";
 
-/** Sections named in the laptop's bar; the others are one click further, under "More". */
-const MAIN = ["case-study", "projects", "experience", "blog"];
+/** The menu lists the sections in the order of the page (HomePage). Sections named in the laptop's bar; the others are one click further, under "More". */
+const MAIN = ["case-study", "projects", "experience", "skills", "blog"];
 /** The bar of a phone and a tablet: three sections and the menu. */
 const TABS: Record<string, Glyph> = { "case-study": "leaf", projects: "apps", experience: "work" };
 
@@ -27,8 +27,8 @@ export function SiteNav() {
     { id: "projects", label: s.projects },
     { id: "experience", label: s.experience },
     { id: "skills", label: s.skills },
-    { id: "map", label: s.map },
     ...(posts.length ? [{ id: "blog", label: s.blog }] : []),
+    { id: "map", label: s.map },
     { id: "gallery", label: s.gallery },
   ];
   const ids = links.map((l) => l.id).join(" ");
