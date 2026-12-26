@@ -834,9 +834,9 @@ function Toolkit({ bare }: { bare: boolean }) {
 
 function ToolRun({ bare }: { bare: boolean }) {
   const runs: [string, string[]][] = [
-    ["python folder-mover/main.py", ["✓ 128 files moved · 4 already there, skipped", "✓ 9 empty folders removed"]],
-    ["python PDF-password/main.py report.pdf", ["password: ••••••••", "✓ saved → report_protected.pdf"]],
-    ["python merge-link/main.py plots.csv", ["✓ 312 plots → plot_urls.csv"]],
+    ["python -m office_toolkit move old work", ["✓ 128 files moved · 4 already there, skipped", "✓ 9 empty folders removed"]],
+    ["python -m office_toolkit protect-pdf report.pdf locked.pdf", ["password: ••••••••", "✓ saved → locked.pdf"]],
+    ["python -m office_toolkit plot-links plots.csv links.csv", ["✓ 312 plots → links.csv"]],
   ];
   return (
     <Stage bare={bare} bg="#e4e4e1">
