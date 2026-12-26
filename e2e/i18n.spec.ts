@@ -16,16 +16,16 @@ for (const p of pages) {
   });
 }
 
-test("body text is set in Kalam", async ({ page }) => {
+test("body text is set in the self-hosted reading font", async ({ page }) => {
   await page.goto("/personal/");
   const r = await page.evaluate(async () => {
     await document.fonts.ready;
     return {
       family: getComputedStyle(document.body).fontFamily,
-      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Kalam" && f.status === "loaded"),
+      loaded: [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "plusJakartaSans" && f.status === "loaded"),
     };
   });
-  expect(r.family).toMatch(/^"?Kalam/);
+  expect(r.family).toMatch(/^"?plusJakartaSans/);
   expect(r.loaded).toBe(true);
 });
 
@@ -38,7 +38,8 @@ test("a saved language choice redirects the English page", async ({ page }) => {
 test("choosing EN on the Indonesian page sticks", async ({ page }) => {
   await page.goto("/personal/id/");
   await page.evaluate(() => localStorage.setItem("lang", "id"));
-  await page.getByRole("link", { name: "EN", exact: true }).first().click();
+  await page.locator(".lang-menu:not(.is-inline) > summary").click();
+  await page.locator(".lang-menu:not(.is-inline)").getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/personal\/$/);
   await page.waitForTimeout(300);
   await expect(page).toHaveURL(/\/personal\/$/);

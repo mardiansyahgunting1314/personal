@@ -44,7 +44,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("skills: product and carbon first, five groups verbatim, then languages and strengths", () => {
       expect(site.skills).toHaveLength(8);
-      expect(site.skills[0].text).toContain("Carbon MRV");
+      expect([...site.skills[0].top, ...site.skills[0].more]).toContain("Carbon MRV");
       expect(site.skills.slice(1, 6).map((s) => s.title)).toEqual(
         ["eng", "css", "ops", "field", "log"].map((k) => J[`skills.cat.${k}`]),
       );
@@ -81,6 +81,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
         expect(p.download?.minAndroid, p.slug).toMatch(/^\d+\.\d$/);
         expect(p.features?.length, p.slug).toBe(3);
         expect(p.why, p.slug).toBeTruthy();
+        expect(existsSync(`public${p.icon!.replace("/personal", "")}`), p.slug).toBe(true);
         expect(p.gallery.slice(0, 2).map((g) => g.visual.kind), p.slug).toEqual(["phone", "tablet"]);
         for (const { visual } of p.gallery.slice(0, 2)) expect(existsSync(`public${(visual as { src: string }).src.replace(/^\/personal/, "")}`), p.slug).toBe(true);
         expect(JSON.stringify(p), p.slug).not.toMatch(/play store/i);
@@ -96,12 +97,18 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.artifacts.map((a) => a.caption)).toEqual(photos.map((p) => p.caption));
     });
 
-    test("AKAR dMRV says its source is confidential; the public app page belongs to AKAR for EUDR", () => {
+    test("AKAR dMRV says its source is confidential; both AKAR apps lead to TREEO's sign-up page, the website to itself", () => {
       const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
       expect(akar.body).toHaveLength(2);
       expect(akar.design?.items).toHaveLength(7);
-      expect(akar.cta).toBeUndefined();
-      expect(site.projects.find((p) => p.slug === "akar-eudr")!.cta?.href).toBe("https://treeo.id/app");
+      const cta = (slug: string) => site.projects.find((p) => p.slug === slug)!.cta;
+      for (const slug of ["akar-dmrv", "akar-eudr"]) {
+        expect(cta(slug)?.href).toBe("https://treeo.id/get-started/");
+        expect(cta(slug)?.label).toContain("AKAR");
+        expect(cta(slug)?.note).toContain("TREEO Indonesia");
+      }
+      expect(cta("treeo-website")).toMatchObject({ href: "https://treeo.id/" });
+      expect(cta("workflow-automation")).toBeUndefined();
     });
 
     test("case study: four steps that link to projects, one highlighted outcome", () => {

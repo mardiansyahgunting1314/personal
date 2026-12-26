@@ -8,7 +8,7 @@ const base = (size = 16, rest: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.75,
+  strokeWidth: 1.6,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -25,9 +25,46 @@ export const IconChevron = ({ size, ...p }: P) => (
     <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
   </svg>
 );
+export const IconCheck = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="m5.5 12.5 4.2 4.2 8.8-9.2" />
+  </svg>
+);
+export const IconMail = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M4 6h16v12.5H4zM4.5 6.8 12 13l7.5-6.2" />
+  </svg>
+);
+export const IconMenu = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
 export const IconArrow = ({ size, dir = "right", ...p }: P & { dir?: "left" | "right" }) => (
   <svg {...base(size, p)} style={{ transform: dir === "left" ? "scaleX(-1)" : undefined }}>
     <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+const GLYPHS = {
+  layers: "m12 4 8.5 4.5L12 13 3.5 8.5zM4 12.6l8 4.2 8-4.2M4 16.4l8 4.1 8-4.1",
+  people: "M9 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M3.2 19c.4-3.2 2.8-5 5.8-5s5.4 1.8 5.8 5M15.6 5.1a3.1 3.1 0 0 1 0 5.8M17.2 14.3c2 .6 3.3 2.2 3.6 4.7",
+  shield: "M12 3.6 5 6.2v5.3c0 4.3 2.9 7.3 7 8.9 4.1-1.6 7-4.6 7-8.9V6.2zM8.9 11.9l2.2 2.2 4-4.2",
+  leaf: "M5 19c0-8.5 4.5-13.5 14.5-14 .4 9-3.5 14-10 14-1.6 0-3-.5-4-1.5M5 20c1.5-4.5 4.5-7.8 9-9.5",
+  code: "m8.5 7.5-5 4.5 5 4.5M15.5 7.5l5 4.5-5 4.5M13.4 5.5l-2.8 13",
+  chat: "M4 5.5h16v11h-8.5L7 20v-3.5H4zM8 9.5h8M8 12.7h5",
+  board: "M5 5.5h14v15H5zM9 3.8h6v3.4H9zM8.5 13.5l2.2 2.2 4.6-4.7",
+  pin: "M12 20.5s6.5-5.3 6.5-10.5a6.5 6.5 0 0 0-13 0c0 5.2 6.5 10.5 6.5 10.5M12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6",
+  box: "m12 3.5 7.5 4v9l-7.5 4-7.5-4v-9zM4.5 7.5l7.5 4 7.5-4M12 11.5v9M8.2 5.5l7.5 4",
+  globe: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17M3.5 12h17M12 3.5c-5 5-5 12 0 17 5-5 5-12 0-17",
+  apps: "M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z",
+  work: "M4 8h16v11.5H4zM9 8V5h6v3M4 13h16",
+  star: "m12 4 2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z",
+};
+export type Glyph = keyof typeof GLYPHS;
+/** Topic icons of the Now and Skills cards and the phone's bar. */
+export const IconGlyph = ({ name, size = 20, ...p }: P & { name: Glyph }) => (
+  <svg {...base(size, p)}>
+    <path d={GLYPHS[name]} />
   </svg>
 );
 /* social — simple generic glyphs */

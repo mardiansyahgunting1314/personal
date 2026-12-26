@@ -1,6 +1,9 @@
 import { expect, test } from "vitest";
 import { getSite } from "@/content";
-import { toGroups, toUnits, WORD_BREAK, type Unit } from "@/lib/richText";
+import type { Seg } from "@/content/types";
+import { firstStatement, splitLead, toGroups, toUnits, WORD_BREAK, type Unit } from "@/lib/richText";
+
+const sites = (["en", "id", "zh"] as const).map(getSite);
 
 const text = (g: Unit[]) => g.map((u) => (u.kind === "word" ? u.text : u.kind === "link" ? u.seg.text : "")).join("");
 
@@ -45,4 +48,26 @@ test("Chinese content arrives pre-segmented, so the browser never needs Intl.Seg
   } finally {
     intl.Segmenter = real;
   }
+});
+
+test("splitLead keeps every word: the first sentence, then the rest", () => {
+  const text = (segs: Seg[]) => segs.map((s) => (typeof s === "string" ? s : s.text)).join("").replace(/[\s\u200B]/g, "");
+  for (const site of sites) {
+    for (const s of site.caseStudy.steps) {
+      const [lead, rest] = splitLead(s.body);
+      expect(text(lead)).toMatch(/[.。]$/);
+      expect(rest.length, s.title).toBeGreaterThan(0);
+      expect(text(lead) + text(rest)).toBe(text(s.body));
+    }
+  }
+});
+
+test("firstStatement gives each role a short, whole sentence", () => {
+  for (const site of sites)
+    for (const e of site.experience) {
+      const s = firstStatement(e.body[0]);
+      expect(s, e.slug).toMatch(/[.。]$/);
+      expect(s.length, e.slug).toBeLessThanOrEqual(245);
+      expect(s.split("[[").length, e.slug).toBe(s.split("]]").length);
+    }
 });

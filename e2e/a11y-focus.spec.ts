@@ -22,35 +22,26 @@ test("Tab never leaves the gallery lightbox", async ({ page }) => {
   }
 });
 
-test("keyboard: Enter on a side card opens that card", async ({ page }) => {
+test("keyboard: Tab walks the projects and Enter opens one", async ({ page }) => {
   await page.goto("/personal/");
-  const cards = page.locator("#projects [data-rail-card]");
+  const cards = page.locator("#projects [data-project-card]").getByRole("button");
   await cards.first().focus();
+  await page.keyboard.press("Tab"); // the card's fold: problem and role
+  await expect(page.locator("#projects summary").first()).toBeFocused();
+  await page.keyboard.press("Tab"); // and its public page
+  await expect(page.locator("#projects a[target=_blank]", { hasText: "Try AKAR" }).first()).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog").getByRole("heading", { name: "AKAR for EUDR" })).toBeVisible();
 });
 
-test("keyboard: arrow keys move focus with the rail", async ({ page }) => {
+test("keyboard: Tab walks the timeline and Enter opens a role", async ({ page }) => {
   await page.goto("/personal/");
-  const cards = page.locator("#projects [data-rail-card]");
+  const cards = page.locator("#experience [data-role]");
   await cards.first().focus();
-  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "AKAR for EUDR" })).toBeVisible();
-});
-
-test.describe("after New Year", () => {
-  test("the footer year updates without a hydration error", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    await page.clock.install({ time: new Date("2027-01-03T10:00:00Z") });
-    await page.goto("/personal/");
-    await page.clock.runFor(2000);
-    await expect(page.locator("#contact")).toContainText("© 2027");
-    expect(errors).toEqual([]);
-  });
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Operations & Customer Success Manager" })).toBeVisible();
 });

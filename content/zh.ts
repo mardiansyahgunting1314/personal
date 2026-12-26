@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -185,17 +185,24 @@ export const zh: SiteContent = {
   name: "马尔迪安夏",
   role: "技术与客户成功经理 · 带领产品、合作伙伴与现场运营",
   status: { label: "联系我", note: "给我发邮件" },
+  headline: "我帮助林业与碳项目获得[[值得信赖]]的树木数据。",
   hero: [
-    "我帮助林业与碳项目获得值得信赖的树木数据：培训现场团队、支持合作伙伴，并开发把每一次测量从田间带到报告的",
+    "我培训现场团队、支持合作伙伴，并开发把每一次测量从田间带到报告的",
     { text: "应用", href: "#projects" },
     "。目前在 ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     "。",
   ],
   now: {
-    lead: "目前我担任技术与客户成功经理，就职于",
+    lead: "目前我担任",
+    role: "技术与客户成功经理",
     company: "TREEO Indonesia",
-    rest: "我通过需求梳理（backlog refinement）和迭代计划参与确定产品优先级，开发 dMRV 应用和 EUDR 网页平台，实地走访合作伙伴，并确保树木与碳数据足够可靠，以支持数据驱动决策。",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "产品", text: "通过需求梳理（backlog refinement）和迭代计划参与确定优先级，并开发 dMRV 应用和 EUDR 网页平台。" },
+      { icon: "people", title: "现场合作伙伴", text: "实地走访合作伙伴，项目遍布南亚和东南亚。" },
+      { icon: "shield", title: "可靠的数据", text: "确保树木与碳数据足够可靠，以支持数据驱动决策。" },
+    ],
     about: [
       "我自 2019 年 10 月加入 Fairventures 大家庭，先在 Fairventures Worldwide 负责办公室运营，之后协调现场数据与安全工作。2023 年我转到 TREEO，从数据工作起步：清理地块数据、配置 GPS 设备、培训现场团队。之后逐步转向客户成功与数据验证，再到为客户交付碳项目，自 2026 年起又投入产品与代码。领域始终没有变——经得起核查的树木与碳数据；目标也没有变：可衡量、有用、能长久延续。",
       "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我始终乐意交流新的想法与合作。",
@@ -277,7 +284,7 @@ export const zh: SiteContent = {
           "2026 年的重建采用 Next.js 与 Wagtail CMS：我协助开发 CMS 内容区块及其渲染器、网页动画和页脚。",
           ["此外，我还开发了 ", { text: "AKAR for EUDR", project: "akar-eudr" }, "（treeo.id/app）。"],
         ],
-        captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。"],
+        captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。", "TREEO Mapper：无人机地图以图层呈现，访客可旋转和分离。", "Carbon Simulator 页面，生长曲线图叠加在树木照片上。", "Dashboard 页面：种植周期与成活率。", "Our Tech：平台如何运作，从现场数据到报告。", "博客，按主题分类。"],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -353,7 +360,8 @@ export const zh: SiteContent = {
           "Minimal Launcher 用一个安静的黑色页面替换 Android 主屏幕：时间、日期、本周日历、几个我自己挑选的应用，没有任何可以无限滑动的内容。屏幕使用时间直接显示在主屏上，可按天或按周查看，让我在打开任何应用之前就知道今天已经用了多久。",
         body: [
           "每天使用一小时以上的应用标记为 Heavy，两小时以上标记为 Addictive，容易让人上瘾的应用一眼就能看出来。其他应用上滑即可找到：键盘立即弹出，输入几个字母就能打开应用，不会陷入浏览图标的循环。适用于手机和平板。",
-          "基于 Android SDK 的纯 Java 实现，不用 Gradle 构建，约 50 KB。无广告、无追踪、无联网权限：屏幕使用时间读取自 Android 自带的使用记录（与 Digital Wellbeing 同源），数据从不离开手机。代码在 GitHub 上开源。",
+          "基于 Android SDK 的纯 Java 实现，不用 Gradle 构建，不到 60 KB。无广告、无追踪、无联网权限：屏幕使用时间读取自 Android 自带的使用记录（与 Digital Wellbeing 同源），数据从不离开手机。代码在 GitHub 上开源。",
+          "自 1.6.0 版起支持印尼语和英语。该版本使用新的签名密钥，安装前请先卸载旧版本；固定的应用和设置会重新开始。",
         ],
         features: ["主屏直接显示屏幕使用时间，可按天或按周查看，点按即可看到每个应用。", "日历显示设备上已有的日程，可按天、周或月查看。", "可选的锁屏时钟，显示接下来的三个日程；手机仍由 PIN 码或指纹保护。"],
         captions: ["手机主屏：时间、本周日历、屏幕使用时间和几个常用应用。", "平板上：整月日历与屏幕使用时间、常用应用并排显示。", "长按菜单、设置，以及键盘已弹出的应用列表。"],
@@ -435,7 +443,7 @@ export const zh: SiteContent = {
         captions: ["答错后立即显示正确答案，并附上提示和推理过程。", "按课次整理的课程要点。", "四门课程，每门 8 个课次、100 道题。"],
       },
     },
-    { github: "在 GitHub 查看", website: "访问网站" },
+    { github: "在 GitHub 查看", website: "访问网站", trial: "试用 AKAR", trialNote: "感兴趣？从 TREEO Indonesia 页面开始。" },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -512,18 +520,20 @@ export const zh: SiteContent = {
       viewLarger: "查看大图",
       countries: { indonesia: "印度尼西亚", india: "印度" },
     },
+    nav: { label: "页面导航", more: "更多", menu: "菜单" },
+    facts: { since: "开始在林业机构工作", sessions: "自 2024 年以来的数据验证会议", apps: "免费开源的 Android 应用" },
     caseStudyLabels: { lead: "管理", build: "开发" },
     readMore: "阅读更多",
     visitSite: "访问网站",
     opensNewTab: "在新标签页中打开",
-    swipeHint: { projects: "左右滑动查看更多项目", experience: "左右滑动查看更多经历", blog: "左右滑动查看更多文章" },
+    moreSkills: "另外 {n} 项",
     galleryHint: "滚动深入 · 点击细看",
+    allPhotos: "查看全部 {n} 张照片",
     close: "关闭",
     previous: "上一个",
     next: "下一个",
     downloadCv: "下载简历（PDF）",
     backToTop: "回到顶部",
-    rights: "版权所有。",
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
     projectGroups: { work: "工作项目", android: "个人项目：Android 应用", personal: "个人项目：工具与网站" },

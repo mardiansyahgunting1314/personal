@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
-import { AppLinks } from "./AppLinks";
-import { IconArrow, IconClose, IconExternal, IconPin } from "./Icons";
+import { AppIcon, AppLinks, SiteLink } from "./AppLinks";
+import { IconArrow, IconClose, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
 import { StrengthPills } from "./StrengthPills";
@@ -230,7 +230,8 @@ function ProjectSheet({ slug }: { slug: string }) {
       <div className="relative mx-auto mt-[6vh] aspect-[16/10] w-[min(1100px,92vw)] overflow-hidden rounded-xl bg-tile">
         <Visual visual={p.cover} />
       </div>
-      <div className="content-width mt-16">
+      <div className="reading-width mt-16">
+        <AppIcon project={p} className="mb-4 h-16 w-16" />
         <h3 className="text-[30px] leading-tight">{p.title}</h3>
         <p className="text-muted">{p.kind}</p>
         {p.download && (
@@ -258,6 +259,7 @@ function ProjectSheet({ slug }: { slug: string }) {
           </p>
         ))}
         {p.download && <p className="mt-4 text-muted">{ui.android.install}</p>}
+        {p.cta?.note && <p className="mt-4 text-muted">{p.cta.note}</p>}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
         {p.design && (
           <section className="mt-16">
@@ -289,18 +291,7 @@ function ProjectSheet({ slug }: { slug: string }) {
         </figure>
       ))}
       {p.download && <AppLinks project={p} className="fixed bottom-[72px] left-1/2 z-[61] -translate-x-1/2" />}
-      {p.cta && !p.download && (
-        <a
-          href={p.cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${p.cta.label} (${ui.opensNewTab})`}
-          className="fixed bottom-[72px] left-1/2 z-[61] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#181818] px-4 py-2.5 text-[16px] text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-[1.04]"
-        >
-          {p.cta.label}
-          <IconExternal size={15} />
-        </a>
-      )}
+      <SiteLink project={p} className="fixed bottom-[72px] left-1/2 z-[61] -translate-x-1/2 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)]" />
     </article>
   );
 }
@@ -316,7 +307,7 @@ function PostSheet({ slug }: { slug: string }) {
   if (!p) return null;
   return (
     <article className="pb-44 pt-[14vh]">
-      <div className="content-width">
+      <div className="reading-width">
         <p className="text-muted tabular-nums">{formatPostDate(p.date, lang)}</p>
         <h3 className="mt-2 text-[30px] leading-tight">{p.title}</h3>
         {p.summary && <p className="mt-4 text-muted">{p.summary}</p>}
@@ -327,7 +318,7 @@ function PostSheet({ slug }: { slug: string }) {
           <img src={p.cover} alt="" className="h-auto w-full" />
         </div>
       )}
-      <div className="post-body content-width mt-12" dangerouslySetInnerHTML={{ __html: p.html }} />
+      <div className="post-body reading-width mt-12" dangerouslySetInnerHTML={{ __html: p.html }} />
     </article>
   );
 }
@@ -339,7 +330,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
   const org = organizations.find((o) => o.slug === e.org);
   return (
     <article className="pb-44 pt-[14vh]">
-      <div className="content-width">
+      <div className="reading-width">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={e.logo} alt="" width={40} height={40} className="mb-6 h-10 w-10 rounded-md object-contain" />
         <h3 className="text-[30px] leading-tight">{e.role}</h3>
@@ -368,12 +359,12 @@ function ExperienceSheet({ slug }: { slug: string }) {
             <figure key={p.src} className="flex flex-col">
               <div className="flex-1 overflow-hidden rounded-xl bg-tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
+                <img src={p.src} srcSet={p.srcSet} sizes="(min-width: 640px) 490px, 92vw" alt={p.alt} width={p.w} height={p.h} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-2 text-center text-[15px] text-muted">
                 {p.caption}
                 <span className="mt-0.5 flex items-center justify-center gap-1 text-[14px]">
-                  <IconPin size={13} />
+                  <IconPin size={14} />
                   {placeLabel(p.place, lang)}
                 </span>
               </figcaption>

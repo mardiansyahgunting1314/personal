@@ -66,11 +66,14 @@ function photosFor(slug: string, captions: Record<string, string>, places: Place
     if (!place) throw new Error(`photosFor: no place for ${p.src} (content/places.ts)`);
     // square thumbnails for map pins sit next to the web copies (scripts/photos.mjs)
     const thumb = asset(p.src.replace("/images/jobs-web/", "/images/jobs-thumb/"));
-    return { ...p, src: asset(p.src), thumb, alt: caption, caption, place: { key: place, ...places[place] } };
+    // a copy at most 720 px on its long side, for phones and small slots
+    const smallW = Math.round(p.w * Math.min(1, 720 / Math.max(p.w, p.h)));
+    const srcSet = `${asset(p.src.replace("/images/jobs-web/", "/images/jobs-small/"))} ${smallW}w, ${asset(p.src)} ${p.w}w`;
+    return { ...p, src: asset(p.src), srcSet, thumb, alt: caption, caption, place: { key: place, ...places[place] } };
   });
 }
 
-/** Wraps `phrase` (must occur in `text`) in [[ ]] for the yellow highlight. */
+/** Wraps `phrase` (must occur in `text`) in [[ ]] for the highlight. */
 export function highlight(text: string, phrase: string): string {
   if (!text.includes(phrase)) throw new Error(`highlight: "${phrase}" not found in "${text}"`);
   return text.replace(phrase, `[[${phrase}]]`);
@@ -95,9 +98,16 @@ export function experience(
   });
 }
 
+/** The field photo on the "Now" card. */
+export function nowPhoto(exps: Experience[]): Photo {
+  const p = exps[0].photos.find((x) => x.src.includes("20260324_051618365_iOS"));
+  if (!p) throw new Error("nowPhoto: the photo is gone");
+  return p;
+}
+
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
-    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, alt: p.alt }, ratio: p.w / p.h })),
+    e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, srcSet: p.srcSet, sizes: "86vw", alt: p.alt }, ratio: p.w / p.h })),
   );
 }
 
@@ -109,7 +119,7 @@ export const MORE_PROJECTS = `${GITHUB}?tab=repositories`;
 
 /**
  * An Android app with a public release. To add one: put `phone.webp` and `tablet.webp` (full
- * screenshots) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
+ * screenshots) and `icon.svg` (the launcher icon) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
  * its text to the three language files. For a new release, change `tag` and `apk`.
  */
 function androidApp<const S extends string>(a: {
@@ -131,6 +141,7 @@ function androidApp<const S extends string>(a: {
     slug: a.slug,
     group: "android" as const,
     tags: a.tags,
+    icon: asset(`/images/projects/${a.slug}/icon.svg`),
     cover: { kind: "devices", phone: shot("phone"), tablet: shot("tablet"), alt: "", phoneRatio: a.phoneRatio, tabletRatio: a.tabletRatio } as Visual,
     gallery: [
       { kind: "phone", src: shot("phone"), alt: "", ratio: a.phoneRatio },
@@ -144,6 +155,8 @@ function androidApp<const S extends string>(a: {
 /** Real AKAR dMRV screenshots (720×1474, status bar cropped), shown in an Android phone frame. The map ground, land photo, e-mail and tCO₂ figure are samples. */
 const akarShot = (name: string, bar = "#f6fbf7", light = false) => ({ kind: "android" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar, light });
 const AKAR_HOME = akarShot("home");
+/** Where TREEO Indonesia lets people ask for access to AKAR. */
+const TREEO_START = "https://treeo.id/get-started/";
 /** Real AKAR EUDR screenshots (treeo.id/app) at iPad landscape size, with sample data painted over the empty states. */
 const eudrShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/akar-eudr/${name}.webp`), alt: "" });
 const EUDR_PLOTS = eudrShot("plots");
@@ -170,11 +183,11 @@ export const HCI_REFERENCES = [
   "W3C. Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.1: Use of Color.",
 ];
 
-/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three rails in this order. */
+/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three grids in this order. */
 const PROJECTS = [
-  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")] },
-  { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: "https://treeo.id/app" },
-  { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv")], website: "https://treeo.id" },
+  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")], website: TREEO_START, trial: true },
+  { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: TREEO_START, trial: true },
+  { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv"), treeoShot("mapper"), treeoShot("simulator"), treeoShot("dashboard"), treeoShot("technology"), treeoShot("blog")], website: "https://treeo.id/" },
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }] },
   { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
@@ -183,7 +196,7 @@ const PROJECTS = [
   androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
   androidApp({ slug: "dbh-meter", repo: "dbh-detector", tag: "v2.0.0", apk: "DBH-Meter-v2.0.0.apk", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
   androidApp({ slug: "bakul", repo: "Bakul", tag: "v1.3.0", apk: "Bakul-v1.3.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "MVVM", "Material Components"] }),
-  androidApp({ slug: "minimal-launcher", repo: "minimal-launcher", tag: "v1.5.0", apk: "MinimalLauncher-v1.5.0.apk", minAndroid: "8.0", tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], phoneRatio: 1080 / 2340, tabletRatio: 2160 / 1600, more: [{ kind: "image", src: asset("/images/projects/minimal-launcher/sheets.webp"), alt: "" }] }),
+  androidApp({ slug: "minimal-launcher", repo: "minimal-launcher", tag: "v1.6.0", apk: "MinimalLauncher-v1.6.0.apk", minAndroid: "8.0", tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], phoneRatio: 1080 / 2340, tabletRatio: 2160 / 1600, more: [{ kind: "image", src: asset("/images/projects/minimal-launcher/sheets.webp"), alt: "" }] }),
   androidApp({ slug: "nulis", repo: "Nulis", tag: "v2.0.0", apk: "Nulis-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Material 3"] }),
   androidApp({ slug: "tudu", repo: "TuDu", tag: "v2.0", apk: "TuDu-v2.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "Material 3", "Robolectric"], phoneRatio: 822 / 1782 }),
   androidApp({ slug: "oboy", repo: "oboy", tag: "v0.1.0", apk: "oboy-v0.1.0.apk", minAndroid: "5.0", tags: ["React Native", "JavaScript", "OpenStreetMap"] }),
@@ -194,7 +207,7 @@ const PROJECTS = [
   { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/" },
 ] as const satisfies readonly {
   slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; github?: string; portrait?: boolean; hidden?: boolean; download?: Project["download"];
+  website?: string; /** The website is where to ask for access. */ trial?: boolean; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"];
 }[];
 type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
@@ -203,17 +216,18 @@ const withAlt = (v: Visual, alt: string): Visual => ("alt" in v ? { ...v, alt } 
 
 export function projects(
   t: Record<ProjectSlug, { title: string; kind: string; summary: string; body?: (string | Seg[])[]; why?: string; features?: string[]; captions: string[]; brief?: Record<"problem" | "role" | "result", string>; design?: DesignRationale }>,
-  labels: { github: string; website: string },
+  labels: { github: string; website: string; trial: string; trialNote: string },
 ): Project[] {
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
     const tr = t[p.slug];
     if (tr.captions.length !== p.gallery.length) throw new Error(`projects: ${p.slug} needs ${p.gallery.length} captions`);
-    const cta = "website" in p ? { label: labels.website, href: p.website } : "github" in p ? { label: labels.github, href: p.github } : undefined;
+    const cta = "website" in p ? { label: "trial" in p ? labels.trial : labels.website, href: p.website, ...("trial" in p ? { note: labels.trialNote } : {}) } : "github" in p ? { label: labels.github, href: p.github } : undefined;
     return {
       slug: p.slug,
       title: tr.title,
       kind: tr.kind,
       ...("portrait" in p ? { portrait: p.portrait } : {}),
+      ...("icon" in p ? { icon: p.icon } : {}),
       cover: withAlt(p.cover, tr.title),
       summary: tr.summary,
       body: tr.body ?? [],
@@ -239,6 +253,9 @@ const SKILL_TAGS = [
   ["Logistics Management", "Procurement", "Contract & Office Administration", "Asset Management", "Facility Management", "Office Operations Coordination"],
 ];
 
+/** One per group above. */
+const SKILL_ICONS = ["leaf", "code", "chat", "board", "pin", "box"] as const;
+
 const STRENGTH_KEYS = ["communication", "fieldops", "datamonitoring", "training", "uiux", "opsmgmt"] as const;
 export type StrengthKey = (typeof STRENGTH_KEYS)[number];
 
@@ -260,20 +277,22 @@ export function skills(
   languages: { title: string; items: string[] },
   strengths: { title: string; labels: Record<StrengthKey, string>; of: (count: number, total: number) => string },
 ): SkillRow[] {
+  const row = (title: string, icon: SkillRow["icon"], items: readonly string[], shown: number): SkillRow => ({ title, icon, top: items.slice(0, shown), more: items.slice(shown) });
   return [
-    ...groupTitles.map((title, i) => ({ title, text: SKILL_TAGS[i].join(" · ") })),
-    { title: languages.title, text: languages.items.join(" · ") },
-    {
-      title: strengths.title,
-      text: [...STRENGTH_KEYS]
+    ...groupTitles.map((title, i) => row(title, SKILL_ICONS[i], SKILL_TAGS[i], 3)),
+    row(languages.title, "globe", languages.items, 3),
+    row(
+      strengths.title,
+      "star",
+      [...STRENGTH_KEYS]
         .sort((a, b) => strengthCount(b) - strengthCount(a))
-        .map((k) => `${strengths.labels[k]} — ${strengths.of(strengthCount(k), EXPERIENCE_SLUGS.length)}`)
-        .join(" · "),
-    },
+        .map((k) => `${strengths.labels[k]} — ${strengths.of(strengthCount(k), EXPERIENCE_SLUGS.length)}`),
+      2,
+    ),
   ];
 }
 
-/** One CV per language; every page offers all three (footer "Download CV" menu). */
+/** One CV per language; every page offers all three ("Download CV" in the hero and the phone menu). */
 export const CV: Record<Lang, string> = {
   en: "https://drive.google.com/file/d/1HlUWfc1PNOKL3MG3rdrqmScSkFpAb0dX/view?usp=sharing",
   id: "https://drive.google.com/file/d/1alsl42xf8bdtgx1NfzMjb0Ne_HOGY8OM/view?usp=sharing",

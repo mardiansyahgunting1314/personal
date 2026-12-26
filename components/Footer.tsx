@@ -1,97 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { asset } from "@/lib/asset";
-import { CvMenu } from "./CvMenu";
-import { IconSocial } from "./Icons";
-import { LangSwitch } from "./LangSwitch";
+import { useEffect, useState } from "react";
+import { SocialLinks } from "./SocialLinks";
 import { useSite } from "./SiteProvider";
 
-/** The signature face has Latin glyphs only, so it always writes the Latin name. */
-const SIGNATURE = "Mardiansyah Gunting";
-
-/**
- * Footer: when it scrolls into view the whole page inverts to dark
- * (`html.is-inverted` swaps the colour tokens), the portrait and links
- * stagger in, and the signature "writes" itself.
- */
+/** One small line: the year and the name, LinkedIn and GitHub. */
 export function Footer({ buildYear }: { buildYear: number }) {
-  const { name, contact, social, ui } = useSite();
-  // the static HTML carries the build year; the browser corrects it after hydration
+  const { name } = useSite();
+  // a page built last year still shows this one
   const [year, setYear] = useState(buildYear);
   useEffect(() => setYear(new Date().getFullYear()), []);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current!;
-    let timer = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        const on = e.intersectionRatio > 0.3;
-        document.documentElement.classList.toggle("is-inverted", on);
-        clearTimeout(timer);
-        // let the page finish turning dark (700ms colour transition) before the portrait and name appear
-        if (on) timer = window.setTimeout(() => el.classList.add("footer-on"), 750);
-      },
-      { threshold: [0, 0.15, 0.3, 0.45, 0.6] },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-      document.documentElement.classList.remove("is-inverted");
-    };
-  }, []);
-
-  const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` }) as CSSProperties;
-
   return (
-    <footer id="contact" ref={ref} className="relative grid min-h-[100svh] place-items-center px-5 py-32">
-      <svg width="0" height="0" className="absolute" aria-hidden>
-        <filter id="sign-rough">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" />
-          <feDisplacementMap in="SourceGraphic" scale="1.6" />
-        </filter>
-      </svg>
-
-      <div className="flex flex-col items-center text-center">
-        <div className="footer-in relative h-[200px] w-[160px] overflow-hidden rounded-lg bg-tile" style={d(0)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/images/profile.webp")} alt={SIGNATURE} width={160} height={200} loading="lazy" className="h-full w-full object-cover grayscale-[15%]" />
-        </div>
-
-        <div className="mt-10 flex h-[72px] items-center">
-          <span className="signature block whitespace-nowrap text-[clamp(34px,10vw,64px)] text-ink" lang="en">
-            {SIGNATURE}
-          </span>
-        </div>
-        {name !== SIGNATURE && <p className="sr-only">{name}</p>}
-
-        <p className="footer-in mt-6" style={d(700)}>
-          <a href={`mailto:${contact.email}`} className="hand-link text-[16px]">
-            {contact.email}
-          </a>
+    <footer className="site-footer">
+      <div className="content-width flex h-[60px] items-center justify-between gap-4">
+        <p className="text-[14px] text-muted max-[359px]:text-[13px]">
+          © {year} {name}
         </p>
-
-        <div className="footer-in mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-muted" style={d(800)}>
-          <CvMenu />
-          <a href={`mailto:${contact.email}`} className="transition-colors hover:text-ink">
-            {ui.cta.email}
-          </a>
-        </div>
-
-        <p className="footer-in mt-5 flex items-center gap-5 text-muted" style={d(900)}>
-          {social.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (${ui.opensNewTab})`} className="transition-colors hover:text-ink">
-              <IconSocial name={s.icon} size={18} />
-            </a>
-          ))}
-        </p>
-
-        <LangSwitch className="footer-in mt-6" />
-
-        <p className="footer-in mt-8 text-[14px] text-muted" style={d(1000)}>
-          © {year} {SIGNATURE} — {ui.rights}
+        <p className="-mr-3 flex">
+          <SocialLinks bare />
         </p>
       </div>
     </footer>

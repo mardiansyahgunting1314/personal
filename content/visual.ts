@@ -9,7 +9,7 @@
  * - any other kind → a built-in generative mockup (components/visuals/Visual.tsx).
  */
 export type Visual =
-  | { kind: "image"; src: string; alt: string; fit?: "cover" | "contain" }
+  | { kind: "image"; src: string; srcSet?: string; sizes?: string; alt: string; fit?: "cover" | "contain" }
   /** `ratio` is the screenshot's width / height; phones default to 9:20 and tablets to 16:10. */
   | { kind: "phone" | "tablet"; src: string; alt: string; ratio?: number }
   | { kind: "devices"; phone: string; tablet: string; alt: string; phoneRatio?: number; tabletRatio?: number }

@@ -12,7 +12,7 @@ import { IconArrow, IconClose, IconPin } from "./Icons";
 /**
  * "Dive" gallery — a pseudo-3D field of work you fly through by scrolling.
  *
- * The section is tall (N × 16vh + 120vh); a sticky 100vh stage stays pinned
+ * The section is tall (N × 5vh + 120vh); a sticky 100vh stage stays pinned
  * while scroll progress moves a virtual camera along the Z axis.
  * Each item has a depth z = index; distance d = z − camera.
  *   scale    = 1 / (1 + 0.6·d)               (perspective)
@@ -26,7 +26,7 @@ const FAR = 6.5;
 export function DiveGallery() {
   const { artifacts: items, ui } = useSite();
   const N = items.length;
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLParagraphElement>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -67,7 +67,7 @@ export function DiveGallery() {
       const total = section.offsetHeight - innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
       if (hintRef.current) hintRef.current.style.opacity = p > 0.92 ? "0" : "1";
-      return -1.5 + p * (N - 1 - 0.1 + 1.5);
+      return -1.5 + p * (N - 1 - 3.2 + 1.5); // stops with the last photos still in view, so the page does not end on an empty screen
     };
 
     let cam = target();
@@ -131,11 +131,11 @@ export function DiveGallery() {
   }, [items, N]);
 
   return (
-    <section id="gallery" ref={sectionRef} className="section-gap relative" style={{ height: `${N * 16 + 120}vh` }} aria-label={ui.sections.gallery}>
+    <div ref={sectionRef} className="relative" style={{ height: `${N * 5 + 120}vh` }}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden" style={{ isolation: "isolate" }}>
         {items.map((it, i) => (
           <button key={i} type="button" data-dive className="dive-item" aria-label={`${it.caption} — ${it.title}, ${it.kind}, ${it.place.name}`} onClick={() => setLightbox(i)}>
-            <Visual visual={it.visual} />
+            <Visual visual={{ ...it.visual, sizes: "40vw" } as typeof it.visual} />
           </button>
         ))}
         <p ref={hintRef} className="dive-hint pointer-events-none absolute inset-x-0 bottom-8 z-[1100] text-center text-[15px] text-muted transition-opacity duration-500">
@@ -143,7 +143,7 @@ export function DiveGallery() {
         </p>
       </div>
       {lightbox !== null && <Lightbox items={items} labels={ui} index={lightbox} onChange={setLightbox} onClose={() => setLightbox(null)} />}
-    </section>
+    </div>
   );
 }
 
@@ -200,10 +200,10 @@ export function Lightbox({ items, labels, index, onChange, onClose }: { items: A
           </span>
         </figcaption>
       </figure>
-      <button onClick={() => go(-1)} aria-label={labels.previous} className="absolute left-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:left-8">
+      <button onClick={() => go(-1)} aria-label={labels.previous} className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:left-8">
         <IconArrow dir="left" size={16} />
       </button>
-      <button onClick={() => go(1)} aria-label={labels.next} className="absolute right-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:right-8">
+      <button onClick={() => go(1)} aria-label={labels.next} className="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:right-8">
         <IconArrow size={16} />
       </button>
       <button onClick={onClose} aria-label={labels.close} className="sheet-close">

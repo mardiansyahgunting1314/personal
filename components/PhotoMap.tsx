@@ -7,8 +7,6 @@ import { boundsOf, clampView, cluster, easeInOut, fit, flight, placeAt, placeCar
 import { photoCount, placeLabel } from "@/lib/place";
 import { Lightbox } from "./DiveGallery";
 import { IconArrow, IconClose, IconFit, IconPin } from "./Icons";
-import { Reveal } from "./Reveal";
-import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
 const PIN_H = 56; // a pin's height: its tip sits on the place
@@ -349,12 +347,7 @@ export function PhotoMap() {
   const chips = useMemo(() => [...places].sort((a, b) => b.count - a.count || a.photos[0].place.name.localeCompare(b.photos[0].place.name)), [places]);
 
   return (
-    <section id="map" className="section-gap">
-      <div className="content-width">
-        <SectionHeader title={ui.sections.map} />
-        <p className="max-w-[480px] text-muted">{t.hint}</p>
-      </div>
-      <Reveal className="mx-auto mt-10 w-[min(1040px,94vw)]">
+    <>
         <div
           ref={stageRef}
           className={`map-stage ${ready ? "is-ready" : ""}`}
@@ -403,7 +396,7 @@ export function PhotoMap() {
               >
                 <span className="map-marker-pin" aria-hidden>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={byKey.get(g.keys[0])!.photos[0].thumb} alt="" width={38} height={38} draggable={false} />
+                  <img src={byKey.get(g.keys[0])!.photos[0].thumb} alt="" width={38} height={38} loading="lazy" draggable={false} />
                 </span>
                 {g.count > 1 && (
                   <span className="map-marker-count" aria-hidden>
@@ -422,26 +415,26 @@ export function PhotoMap() {
               <div className="relative">
                 <button type="button" className="map-card-photo" onClick={() => setBig(open.index)} aria-label={`${t.viewLarger}: ${current.caption}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img key={current.thumb} src={current.visual.kind === "image" ? current.visual.src : current.thumb} alt="" draggable={false} />
+                  <img key={current.thumb} {...(current.visual.kind === "image" ? { src: current.visual.src, srcSet: current.visual.srcSet, sizes: "360px" } : { src: current.thumb })} alt="" draggable={false} />
                 </button>
                 {cardPhotos.length > 1 && (
                   <>
                     <button type="button" className="map-card-nav left-2" aria-label={ui.previous} onClick={() => setOpen({ ...open, index: (open.index - 1 + cardPhotos.length) % cardPhotos.length })}>
-                      <IconArrow dir="left" size={14} />
+                      <IconArrow dir="left" size={16} />
                     </button>
                     <button type="button" className="map-card-nav right-2" aria-label={ui.next} onClick={() => setOpen({ ...open, index: (open.index + 1) % cardPhotos.length })}>
-                      <IconArrow size={14} />
+                      <IconArrow size={16} />
                     </button>
                   </>
                 )}
                 <button type="button" className="map-card-close" aria-label={ui.close} onClick={closeCard}>
-                  <IconClose size={14} />
+                  <IconClose size={16} />
                 </button>
               </div>
               <div className="px-4 pb-3.5 pt-3">
                 <p className="text-[16px] leading-snug">{current.caption}</p>
                 <p className="mt-1.5 flex items-center gap-1 text-[14px] text-muted">
-                  <IconPin size={13} className="shrink-0" />
+                  <IconPin size={14} className="shrink-0" />
                   {placeLabel(current.place, lang)}
                 </p>
                 <p className="flex items-baseline justify-between gap-3 text-[14px] text-muted">
@@ -471,7 +464,7 @@ export function PhotoMap() {
           </div>
         </div>
 
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.sections.map}>
+        <ul className="map-chips" aria-label={ui.sections.map}>
           {chips.map((p) => (
             <li key={p.key}>
               <button
@@ -494,7 +487,6 @@ export function PhotoMap() {
             </li>
           ))}
         </ul>
-      </Reveal>
       {open && big !== null && (
         <Lightbox
           items={cardPhotos}
@@ -510,7 +502,7 @@ export function PhotoMap() {
           }}
         />
       )}
-    </section>
+    </>
   );
 }
 

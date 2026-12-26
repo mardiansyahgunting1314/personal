@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -206,17 +206,24 @@ export const id: SiteContent = {
   name: "Mardiansyah Gunting",
   role: "Technology & Customer Success Manager · Memimpin produk, mitra & operasi lapangan",
   status: { label: "Hubungi saya", note: "Kirim email ke saya" },
+  headline: "Saya membantu proyek kehutanan dan karbon mendapatkan data pohon [[yang bisa dipercaya]].",
   hero: [
-    "Saya membantu proyek kehutanan dan karbon mendapatkan data pohon yang bisa dipercaya: melatih tim lapangan, mendampingi mitra, dan membangun ",
+    "Saya melatih tim lapangan, mendampingi mitra, dan membangun ",
     { text: "aplikasi", href: "#projects" },
     " yang membawa setiap pengukuran dari lapangan hingga laporan. Kini di ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
   now: {
-    lead: "Saat ini saya menjabat sebagai Technology & Customer Success Manager di",
+    lead: "Saat ini saya menjabat sebagai",
+    role: "Technology & Customer Success Manager",
     company: "TREEO Indonesia",
-    rest: "Saya ikut menentukan prioritas produk melalui backlog refinement dan sprint planning, membuat aplikasi dMRV dan platform web EUDR, mengunjungi mitra di lapangan, serta menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data.",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "Produk", text: "Ikut menentukan prioritas lewat backlog refinement dan sprint planning, serta membuat aplikasi dMRV dan platform web EUDR." },
+      { icon: "people", title: "Mitra di lapangan", text: "Mengunjungi mitra di lapangan, dengan proyek di Asia Selatan dan Asia Tenggara." },
+      { icon: "shield", title: "Data tepercaya", text: "Menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data." },
+    ],
     about: [
       "Saya bergabung dengan keluarga Fairventures sejak Oktober 2019, awalnya di Fairventures Worldwide mengelola operasional kantor, lalu mengoordinasikan data dan keselamatan kerja di lapangan. Pada 2023 saya pindah ke TREEO, dimulai dari sisi data: membersihkan data plot, menyiapkan perangkat GPS, dan melatih tim lapangan. Peran itu berkembang ke customer success dan validasi data, lalu ke delivery proyek karbon untuk klien, dan sejak 2026 ke produk dan kode. Bidangnya tidak pernah berubah — data pohon dan karbon yang tetap benar saat diperiksa — begitu pula tujuannya: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
       "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya selalu senang berdiskusi tentang ide dan kolaborasi baru.",
@@ -301,7 +308,7 @@ export const id: SiteContent = {
           "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya membantu mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
           ["Saya juga membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
-        captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman."],
+        captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman.", "TREEO Mapper: peta drone berupa lapisan yang bisa diputar dan dipisahkan.", "Halaman Carbon Simulator, dengan grafik pertumbuhan di atas foto pepohonan.", "Halaman Dashboard: siklus tanam dan tingkat hidup pohon.", "Our Tech: cara kerja platform, dari data lapangan sampai laporan.", "Blog, dikelompokkan menurut topik."],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -378,7 +385,8 @@ export const id: SiteContent = {
           "Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
         body: [
           "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
-          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 50 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, di bawah 60 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+          "Sejak versi 1.6.0 tersedia dalam bahasa Indonesia dan Inggris. Versi ini memakai kunci tanda tangan baru, jadi hapus dulu versi lama sebelum memasangnya; aplikasi pilihan dan pengaturan dimulai dari awal.",
         ],
         features: ["Screen time di Home, per hari atau per minggu; ketuk untuk melihat semua aplikasi.", "Kalender dengan acara yang sudah ada di perangkat, per hari, minggu, atau bulan.", "Jam di layar kunci (opsional) dengan tiga acara berikutnya; PIN atau sidik jari tetap melindungi HP."],
         captions: ["Home di HP: jam, kalender minggu ini, screen time, dan beberapa aplikasi.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka."],
@@ -461,7 +469,7 @@ export const id: SiteContent = {
         captions: ["Jawaban salah langsung menampilkan jawaban yang benar, lengkap dengan hint dan logikanya.", "Ringkasan materi kuliah per sesi.", "Empat mata kuliah, masing-masing 8 sesi dan 100 soal."],
       },
     },
-    { github: "Lihat di GitHub", website: "Kunjungi website" },
+    { github: "Lihat di GitHub", website: "Kunjungi website", trial: "Coba AKAR", trialNote: "Berminat? Mulai lewat halaman TREEO Indonesia." },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -527,7 +535,7 @@ export const id: SiteContent = {
       gallery: "Catatan Lapangan",
     },
     map: {
-      hint: "Tempat foto-foto lapangan diambil. Klik pin untuk melihat fotonya; geser, cubit, atau pakai + dan − untuk menjelajah.",
+      hint: "Tempat foto-foto lapangan diambil. Klik pin untuk melihat fotonya; geser, cubit, atau pakai + dan − untuk menjelajah.",
       label: "Peta lokasi pengambilan foto",
       photo: "{n} foto",
       photos: "{n} foto",
@@ -538,18 +546,20 @@ export const id: SiteContent = {
       viewLarger: "Lihat lebih besar",
       countries: { indonesia: "Indonesia", india: "India" },
     },
+    nav: { label: "Bagian", more: "Lainnya", menu: "Menu" },
+    facts: { since: "Mulai bekerja di organisasi kehutanan", sessions: "Sesi validasi data sejak 2024", apps: "Aplikasi Android gratis dan open source" },
     caseStudyLabels: { lead: "Memimpin", build: "Membangun" },
     readMore: "Selengkapnya",
     visitSite: "Kunjungi website",
     opensNewTab: "terbuka di tab baru",
-    swipeHint: { projects: "Geser untuk melihat proyek lainnya", experience: "Geser untuk melihat pengalaman lainnya", blog: "Geser untuk melihat tulisan lainnya" },
+    moreSkills: "{n} lainnya",
     galleryHint: "Gulir untuk menjelajah · Pilih untuk melihat lebih dekat",
+    allPhotos: "Lihat semua {n} foto",
     close: "Tutup",
     previous: "Sebelumnya",
     next: "Berikutnya",
     downloadCv: "Unduh CV (PDF)",
     backToTop: "Kembali ke atas",
-    rights: "Hak cipta dilindungi undang-undang.",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
     projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },

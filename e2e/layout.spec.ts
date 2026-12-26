@@ -7,8 +7,11 @@ const LANGS = [
 ];
 const VIEWPORTS = [
   { width: 1440, height: 900 },
+  { width: 844, height: 390 },
+  { width: 768, height: 1024 },
+  { width: 430, height: 932 },
   { width: 390, height: 844 },
-  { width: 375, height: 667 },
+  { width: 360, height: 740 },
 ];
 
 for (const { lang, path } of LANGS) {
@@ -30,13 +33,6 @@ for (const { lang, path } of LANGS) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow).toBeLessThanOrEqual(1);
       expect(failures).toEqual([]);
-      // single-line pieces must not wrap on narrow screens
-      const lineHeights = await page.evaluate(() => ({
-        signature: document.querySelector("#contact .signature")!.getBoundingClientRect().height,
-        langSwitch: document.querySelector("#about nav")!.getBoundingClientRect().height,
-      }));
-      expect(lineHeights.signature).toBeLessThanOrEqual(90);
-      expect(lineHeights.langSwitch).toBeLessThanOrEqual(32);
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(900);
       await page.screenshot({ path: `test-results/screens/${lang}-${vp.width}x${vp.height}.png`, fullPage: true });
@@ -44,7 +40,7 @@ for (const { lang, path } of LANGS) {
   }
 
   test(`${lang}: longest experience sheet reads at phone width`, async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
+    await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(`${path}#/experience/hpps-coordinator-assistant`);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();

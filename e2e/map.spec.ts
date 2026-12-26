@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the map sits between skills and the blog, before the field notes", async ({ page }) => {
-  const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((el) => el.id));
+  const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((el) => el.id));
   expect(ids.indexOf("map")).toBe(ids.indexOf("skills") + 1);
   expect(ids.indexOf("gallery")).toBeGreaterThan(ids.indexOf("map"));
 });
@@ -116,6 +116,7 @@ test.describe("small screen", () => {
 test("translated in Indonesian", async ({ page }) => {
   await page.goto("/personal/id/");
   await expect(page.locator("#map h2")).toHaveText("Lokasi");
+  await page.locator("#map .map-stage").scrollIntoViewIfNeeded(); // the map loads when it is near
   await expect(page.getByRole("button", { name: "Perbesar" })).toBeVisible();
   await page.locator("#map .map-chip", { hasText: "Palangka Raya" }).click();
   await expect(page.locator("#map .map-card")).toContainText("Palangka Raya, Kalimantan Tengah");

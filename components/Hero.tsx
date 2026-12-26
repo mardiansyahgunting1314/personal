@@ -1,66 +1,124 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "@/lib/asset";
-import { IconClose } from "./Icons";
-import { LangSwitch } from "./LangSwitch";
+import type { Project } from "@/content/types";
+import { CvMenu } from "./CvMenu";
+import { IconArrow, IconClose } from "./Icons";
 import { RichText } from "./RichText";
+import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
+import { SocialLinks } from "./SocialLinks";
 import { useModal } from "./useModal";
+import { Visual } from "./visuals/Visual";
 
-/** Name, photo and the one-line offer up top, with the two next steps: the case study, or an email. */
+/** Who, for whom, what to click; three numbers; and two real apps beside them. */
 export function Hero() {
-  const { name, role, status, hero, contact, ui } = useSite();
-  const mailto = `mailto:${contact.email}`;
+  const { name, role, headline, hero, contact, projects, ui } = useSite();
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [title, work] = role.split(" · ");
+  const facts = [
+    { label: ui.facts.since, value: "2019" },
+    { label: ui.facts.sessions, value: "50+" }, // the case study's figure
+    { label: ui.facts.apps, value: String(projects.filter((p) => p.group === "android").length) },
+  ];
 
   return (
-    <section id="about" className="content-width pt-24 sm:pt-32">
-      <div className="flex items-start justify-between gap-6">
-        <div className="stagger-in flex items-center gap-3">
-          <button type="button" onClick={() => setPhotoOpen(true)} aria-label={name} className="shrink-0 cursor-zoom-in rounded-full transition-transform duration-300 hover:scale-105">
+    <section id="about" className="content-width grid items-center gap-x-12 gap-y-7 tablet:gap-x-8 tablet:gap-y-7 tablet:pt-7 pt-7 sm:gap-y-10 sm:pt-10 roomy:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+      <div>
+        <div className="rise-in flex items-center gap-4">
+          <button type="button" onClick={() => setPhotoOpen(true)} aria-label={name} className="shrink-0 cursor-zoom-in rounded-2xl transition-transform duration-200 hover:scale-[1.03]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/profile.webp")} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover grayscale-[15%]" />
+            <img src={asset("/images/profile.webp")} alt="" width={320} height={400} className="h-[100px] w-[80px] rounded-2xl object-cover sm:h-[120px] sm:w-[96px]" />
           </button>
           <div>
-            <h1 className="text-[18px] leading-[1.35]">{name}</h1>
-            <span className="block leading-[1.35] text-muted">{role}</span>
+            <h1 className="text-[20px] leading-[1.3] sm:text-[22px]">{name}</h1>
+            {/* title and what it means: one line each where there is room */}
+            <p className="mt-1 text-[15px] leading-[1.45] text-muted">
+              <span className="sm:block">{title}</span>
+              <span className="sm:hidden"> · </span>
+              <span className="sm:block">{work}</span>
+            </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-col items-end gap-2">
-          <a
-            href={mailto}
-            className="group stagger-in relative flex items-center gap-2 text-[16px] leading-[1.35]"
-            style={{ animationDelay: "80ms" }}
-            aria-label={`${status.label} — ${status.note}`}
-          >
-            <span className="status-dot" />
-            <span className="whitespace-nowrap">{status.label}</span>
-            <span className="pointer-events-none absolute right-0 top-[calc(100%+10px)] z-10 translate-y-1 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[14px] text-bg opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-              {status.note}
-            </span>
+        <p className="rise-in mt-7 text-pretty text-[clamp(28px,3.4vw,43px)] font-bold leading-[1.14] tracking-[-0.018em] [word-spacing:0.08em]" style={{ animationDelay: "60ms" }}>
+          <Headline text={headline} />
+        </p>
+        <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
+          <RichText segs={hero} />
+        </p>
+        {/* phone and tablet: two full rows, the case study with the two icons, then email and CV; laptop: one row, as the bar has the email */}
+        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-2 min-[640px]:max-[1239px]:max-w-[440px]" style={{ animationDelay: "180ms" }}>
+          <a href="#case-study" className="btn btn-primary max-[1239px]:grow max-[1239px]:!px-4 min-[768px]:max-[819px]:!px-2">
+            {ui.cta.caseStudy}
+            <IconArrow size={16} className="rotate-90" />
           </a>
-          <LangSwitch className="stagger-in" />
+          <a href={`mailto:${contact.email}`} className="btn btn-quiet order-1 w-[calc(50%-4px)] !px-2 laptop:hidden">
+            {ui.cta.email}
+          </a>
+          <CvMenu className="max-[1239px]:order-1 max-[1239px]:w-[calc(50%-4px)]" />
+          <div className="flex gap-2">
+            <SocialLinks />
+          </div>
         </div>
       </div>
 
-      <div className="hero-fog mt-20 sm:mt-24">
-        <p className="max-w-[540px] text-[26px] leading-[1.25] sm:text-[30px]">
-          <RichText segs={hero} animate />
-        </p>
-        <p className="stagger-in mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[17px]" style={{ animationDelay: "240ms" }}>
-          <a href="#case-study" className="hand-link">
-            {ui.cta.caseStudy}
-          </a>
-          <a href={mailto} className="hand-link">
-            {ui.cta.email}
-          </a>
-        </p>
-      </div>
+      <HeroDevices />
+
+      <dl className="rise-in grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:gap-x-12 roomy:col-span-2" style={{ animationDelay: "240ms" }}>
+        {facts.map((f) => (
+          <div key={f.label} className="flex flex-col-reverse justify-end">
+            <dt className="mt-1 max-w-[26ch] text-[13px] leading-[1.4] text-muted sm:text-[15px]">{f.label}</dt>
+            <dd className="text-[28px] font-bold leading-[1.1] tabular-nums tracking-[-0.02em] sm:text-[36px]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
       {photoOpen && <PhotoViewer name={name} closeLabel={ui.close} onClose={() => setPhotoOpen(false)} />}
     </section>
+  );
+}
+
+/** [[ ]] sets a few words in handwriting: the page's one flourish. */
+function Headline({ text }: { text: string }) {
+  const [before, hand, after] = text.split(/\[\[|\]\]/);
+  return (
+    <>
+      {before}
+      <span className="whitespace-nowrap font-hand font-normal tracking-normal text-accent">{hand}</span>
+      {after}
+    </>
+  );
+}
+
+/** A work app on a phone in front of a personal one on a tablet; the names below open their sheets. */
+function HeroDevices() {
+  const { projects } = useSite();
+  const { open } = useSheet();
+  const phone = projects.find((p) => p.slug === "akar-dmrv");
+  const tablet = projects.find((p) => p.slug === "polybag-counter");
+  if (!phone || tablet?.cover.kind !== "devices") return null;
+  const label = (p: Project) => (
+    <button type="button" className="hand-link inline-flex min-h-11 items-center" onClick={(e) => open({ type: "project", slug: p.slug }, e.currentTarget)}>
+      {p.title}
+    </button>
+  );
+  const drift = (y: string) => ({ ["--drift" as string]: y }) as CSSProperties;
+  return (
+    <div className="rise-in" style={{ animationDelay: "120ms" }}>
+      <div className="relative mx-auto aspect-[11/10] w-full max-w-[540px]">
+        <div className="drift absolute left-0 top-[6%] aspect-[16/11] w-[90%]" style={drift("-14px")}>
+          <Visual bare visual={{ kind: "tablet", src: tablet.cover.tablet, alt: tablet.title, ratio: tablet.cover.tabletRatio }} />
+        </div>
+        <div className="drift absolute bottom-0 right-0 aspect-[1/2] h-[84%]" style={drift("18px")}>
+          <Visual bare visual={phone.cover} />
+        </div>
+      </div>
+      <p className="mt-2 flex items-center justify-center gap-3 text-[14px] text-muted">
+        {label(tablet)} <span aria-hidden>·</span> {label(phone)}
+      </p>
+    </div>
   );
 }
 

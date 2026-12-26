@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, type HTMLAttributes, type CSSProperties } from "react";
 
-/** Fades + lifts its children in the first time they scroll into view. */
+/**
+ * Lifts its children into place the first time they scroll into view. They are never invisible:
+ * only position moves, and only for what is still below the screen once the page is ready.
+ */
 export function Reveal({
   delay = 0,
   className = "",
@@ -13,16 +16,15 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const el = ref.current!;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("is-visible");
+          el.classList.remove("is-waiting");
           io.disconnect();
-        }
+        } else if (entry.boundingClientRect.top > 0) el.classList.add("is-waiting");
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

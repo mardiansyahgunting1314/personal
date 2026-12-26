@@ -1,45 +1,51 @@
 "use client";
 
-import { useState } from "react";
-import { IconChevron } from "./Icons";
-import { Reveal } from "./Reveal";
+import type { SkillRow } from "@/content/types";
+import { IconChevron, IconGlyph } from "./Icons";
 import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
-/** Numbered accordion: skill groups, languages, and how often each strength shows up. */
+/** Skill groups as cards: an icon and the first skills; a tap opens the rest. */
 export function Skills() {
   const { skills, ui } = useSite();
-  const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="skills" className="content-width section-gap">
+    <section id="skills" className="content-width section-gap later [--h:680px]">
       <SectionHeader title={ui.sections.skills} />
-      <div className="services border-b border-line">
-        {skills.map((s, i) => {
-          const isOpen = open === i;
-          return (
-            <Reveal key={s.title} delay={i * 70}>
-              <div className={`service-row border-t border-line ${isOpen ? "is-open" : ""}`}>
-                <button
-                  type="button"
-                  className="grid w-full grid-cols-[54px_1fr_20px] items-center py-4 text-left"
-                  aria-expanded={isOpen}
-                  aria-controls={`skill-${i}`}
-                  onClick={() => setOpen(isOpen ? null : i)}
-                >
-                  <span className="text-[15px] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="text-[18px] leading-[1.3]">{s.title}</h3>
-                  <IconChevron size={16} className="service-chevron text-muted" />
-                </button>
-                <div id={`skill-${i}`} className="service-panel" role="region" aria-label={s.title}>
-                  <div className="overflow-hidden">
-                    <p className="max-w-[440px] pb-5 pl-[54px] text-muted">{s.text}</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          );
-        })}
+      <div className="grid items-start gap-3 min-[640px]:grid-cols-2 min-[640px]:gap-4 min-[1100px]:grid-cols-4">
+        {skills.map((s) =>
+          s.more.length ? (
+            <details key={s.title} data-skill className="fold skill-card">
+              <summary>
+                <Head s={s} more={ui.moreSkills.replace("{n}", String(s.more.length))} />
+              </summary>
+              <p className="fold-body pt-1 text-[15px] leading-[1.55] text-muted">{s.more.join(" · ")}</p>
+            </details>
+          ) : (
+            <div key={s.title} data-skill className="skill-card">
+              <Head s={s} />
+            </div>
+          ),
+        )}
       </div>
     </section>
+  );
+}
+
+function Head({ s, more }: { s: SkillRow; more?: string }) {
+  return (
+    <div className="skill-head">
+      <span className="glyph">
+        <IconGlyph name={s.icon} />
+      </span>
+      <div className="min-w-0">
+        <h3 className="text-[17px] leading-[1.3]">{s.title}</h3>
+        {/* phones: one line of skills and a chevron; the open card shows them all */}
+        <p className="skill-top text-[15px] font-normal leading-[1.5] text-muted">
+          {s.top.join(" · ")}{" "}
+          {more && <span className="whitespace-nowrap font-semibold text-accent max-[639px]:hidden">{more}</span>}
+        </p>
+      </div>
+      {more && <IconChevron size={16} className="fold-chevron self-center text-accent min-[640px]:self-start" />}
+    </div>
   );
 }

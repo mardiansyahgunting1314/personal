@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -206,17 +206,24 @@ export const en: SiteContent = {
   name: "Mardiansyah Gunting",
   role: "Technology & Customer Success Manager · Leading product, partners & field operations",
   status: { label: "Get in touch", note: "Send me an email" },
+  headline: "I help forest and carbon projects get tree data [[they can trust]].",
   hero: [
-    "I help forest and carbon projects get tree data they can trust: I train field teams, support partners and build the ",
+    "I train field teams, support partners and build the ",
     { text: "apps", href: "#projects" },
     " that carry every measurement from the field to the report. Today at ",
     { text: "TREEO Indonesia", href: "https://treeo.id/" },
     ".",
   ],
   now: {
-    lead: "Right now I'm Technology & Customer Success Manager at",
+    lead: "Right now I'm",
+    role: "Technology & Customer Success Manager",
     company: "TREEO Indonesia",
-    rest: "I help set product priorities through backlog refinement and sprint planning, build the dMRV app and the EUDR web platform, visit partners in the field, and keep tree and carbon data reliable enough to support data-driven decisions.",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "Products", text: "I help set priorities through backlog refinement and sprint planning, and build the dMRV app and the EUDR web platform." },
+      { icon: "people", title: "Partners in the field", text: "I visit partners in the field, with projects across South and Southeast Asia." },
+      { icon: "shield", title: "Reliable data", text: "I keep tree and carbon data reliable enough to support data-driven decisions." },
+    ],
     about: [
       "I joined the Fairventures family in October 2019, first at Fairventures Worldwide running office operations and then coordinating field data and safety. In 2023 I moved to TREEO, starting on the data side: cleaning plot data, setting up GPS devices and training field teams. That grew into customer success and data validation, then into delivering carbon projects for clients, and since 2026 into product and code. The domain has stayed the same throughout — tree and carbon data that holds up when someone checks it — and so has the aim: something measurable, useful, and built to last.",
       "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
@@ -301,7 +308,7 @@ export const en: SiteContent = {
           "The 2026 rebuild runs on Next.js with a Wagtail CMS: I helped with the CMS content blocks and their renderer, the web animations and the footer.",
           ["I also built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
-        captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through."],
+        captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through.", "TREEO Mapper: drone maps shown as layers a visitor can turn and separate.", "The Carbon Simulator page, with a growth chart over photos of the trees.", "The Dashboard page: planting cycles and survival rates.", "Our Tech: how the platform works, from field data to report.", "The blog, sorted by topic."],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -378,7 +385,8 @@ export const en: SiteContent = {
           "Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
         body: [
           "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
-          "Written in plain Java on the Android SDK and built without Gradle, about 50 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
+          "Written in plain Java on the Android SDK and built without Gradle, under 60 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
+          "In Indonesian and English since version 1.6.0. That version has a new signing key, so uninstall an older one before installing it; pinned apps and settings start fresh.",
         ],
         features: ["Screen time on Home, by day or by week; tap it to see every app.", "A calendar with the events already on the device, by day, week or month.", "An optional lock-screen clock with your next three events; your PIN or fingerprint still protects the phone."],
         captions: ["Home on a phone: the time, this week's calendar, screen time and a few apps.", "On a tablet: the whole month beside screen time and the pinned apps.", "Long-press menus, settings and the app list with the keyboard already open."],
@@ -461,7 +469,7 @@ export const en: SiteContent = {
         captions: ["A wrong answer shows the right one straight away, with a hint and the reasoning.", "Course material summarised session by session.", "Four courses, each with 8 sessions and 100 questions."],
       },
     },
-    { github: "View on GitHub", website: "Visit website" },
+    { github: "View on GitHub", website: "Visit website", trial: "Try AKAR", trialNote: "Interested? Start on the TREEO Indonesia page." },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -527,7 +535,7 @@ export const en: SiteContent = {
       gallery: "Field notes",
     },
     map: {
-      hint: "Where the field notes were taken. Click a pin to see the photos; drag, pinch or use + and − to explore.",
+      hint: "Where the field notes were taken. Click a pin to see the photos; drag, pinch or use + and − to explore.",
       label: "Map of where the photos were taken",
       photo: "{n} photo",
       photos: "{n} photos",
@@ -538,18 +546,20 @@ export const en: SiteContent = {
       viewLarger: "View larger",
       countries: { indonesia: "Indonesia", india: "India" },
     },
+    nav: { label: "Sections", more: "More", menu: "Menu" },
+    facts: { since: "First joined a forestry organisation", sessions: "Data validation sessions since 2024", apps: "Free, open-source Android apps" },
     caseStudyLabels: { lead: "Lead", build: "Build" },
     readMore: "Read more",
     visitSite: "Visit website",
     opensNewTab: "opens in a new tab",
-    swipeHint: { projects: "Swipe or drag to see more projects", experience: "Swipe or drag to see more roles", blog: "Swipe or drag to see more posts" },
+    moreSkills: "{n} more",
     galleryHint: "Scroll to dive · Select to look closer",
+    allPhotos: "Show all {n} photos",
     close: "Close",
     previous: "Previous",
     next: "Next",
     downloadCv: "Download CV (PDF)",
     backToTop: "Back to top",
-    rights: "All rights reserved.",
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
     projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },

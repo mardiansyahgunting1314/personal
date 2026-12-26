@@ -2,62 +2,84 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { LANG_NAME, LANGS } from "@/lib/lang";
-import { IconChevron } from "./Icons";
+import { IconCheck, IconChevron, IconDownload } from "./Icons";
+import { Flag } from "./Flag";
 import { useSite } from "./SiteProvider";
 
 /**
- * "Download CV" disclosure: one CV per language, each opening in a new tab.
- * The page's own language is drawn in ink. Closes on Escape, an outside click,
- * focus leaving the menu, or picking a CV.
+ * "Download CV" disclosure: one CV per language, each opening in a new tab; the page's own language
+ * is marked. Escape closes it.
+ * By default the list floats, upwards where there is no room below, and also closes on an outside
+ * click, focus leaving it, or picking a CV.
+ * `inline` (the phone menu's grid) opens the list in place, as a full row under the buttons. It closes
+ * only on its button: closing on a tap elsewhere would move the button being tapped.
  */
-export function CvMenu() {
+export function CvMenu({ inline = false, className = "" }: { inline?: boolean; className?: string }) {
   const { lang, contact, ui } = useSite();
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const listId = useId();
 
   useEffect(() => {
     if (!open) return;
+    const close = () => setOpen(false);
     const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
+      if (!inline && !root.current?.contains(e.target as Node)) close();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen(false);
+      close();
       button.current?.focus();
     };
+    const menu = root.current?.closest("details"); // closed with its list open, it starts closed next time
+    if (inline) list.current?.scrollIntoView({ block: "nearest" });
+    menu?.addEventListener("toggle", close);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      menu?.removeEventListener("toggle", close);
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, inline]);
 
+  const label = ui.downloadCv.replace(/\s*[(（].*$/, ""); // the spoken name keeps "(PDF)"
   return (
     <div
       ref={root}
-      className="relative inline-flex"
+      className={`${inline ? "contents" : "relative inline-flex"} ${className}`}
       onBlur={(e) => {
-        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+        if (!inline && !root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
       <button
         ref={button}
         type="button"
+        aria-label={ui.downloadCv}
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-1 transition-colors hover:text-ink ${open ? "text-ink" : ""}`}
+        onClick={(e) => {
+          setUp(innerHeight - e.currentTarget.getBoundingClientRect().bottom < 170);
+          setOpen((o) => !o);
+        }}
+        className="btn btn-quiet w-full max-sm:!px-2"
       >
-        {ui.downloadCv}
-        <IconChevron size={14} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <IconDownload size={16} className="shrink-0 max-[379px]:hidden" />
+        {label}
+        <IconChevron size={16} className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <ul
+        ref={list}
         id={listId}
         hidden={!open}
-        className="absolute left-1/2 top-full z-10 mt-2 min-w-[11rem] -translate-x-1/2 rounded-lg border border-line bg-tile py-1.5 text-left shadow-[var(--shadow-float)]"
+        className={
+          inline
+            ? "menu-box col-span-2"
+            : `glass-list absolute left-0 z-10 min-w-full text-left text-[16px] max-sm:left-auto max-sm:right-0 ${up ? "bottom-full mb-2" : "top-full mt-2"}`
+        }
       >
         {LANGS.map((l) => (
           <li key={l}>
@@ -68,9 +90,11 @@ export function CvMenu() {
               lang={l}
               aria-label={`${LANG_NAME[l]} (${ui.opensNewTab})`}
               onClick={() => setOpen(false)}
-              className={`block whitespace-nowrap px-4 py-1.5 transition-colors hover:bg-tile hover:text-ink ${l === lang ? "text-ink" : ""}`}
+              className={`list-row whitespace-nowrap ${l === lang ? "is-own" : ""}`}
             >
+              <Flag lang={l} />
               {LANG_NAME[l]}
+              {l === lang && <IconCheck size={16} className="ml-auto" />}
             </a>
           </li>
         ))}
