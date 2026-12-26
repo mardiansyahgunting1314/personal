@@ -46,7 +46,7 @@ export function Projects() {
             <FeaturedApp project={firstApp} />
           </Reveal>
         )}
-        <div className="mt-9 grid gap-x-7 gap-y-5 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
+        <div className="mt-9 grid gap-x-7 gap-y-5 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
           {apps.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
               <SmallCard project={p} />
@@ -56,7 +56,7 @@ export function Projects() {
       </Group>
 
       <Group title={ui.projectGroups.personal} h="520px">
-        <div className="grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
+        <div className="grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
           {personal.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
               <SmallCard project={p} />
@@ -159,16 +159,19 @@ function WorkCard({ project: p, size }: { project: Project; size: "large" | "wid
   );
 }
 
-/** What the app runs on. `short`: phones see only the Android version; the section already says these are Android apps. */
+/** What the app runs on, and the version the button downloads. `short`: phones and tablets see it without the devices; the section already says these are Android apps. */
 function Runs({ project: p, short }: { project: Project; short?: boolean }) {
   const { ui } = useSite();
   if (!p.download) return null;
   return (
-    <p className="text-[13px] leading-[1.5] text-muted sm:text-[14px]">
-      <span className={short ? "max-[639px]:hidden" : ""}>
+    <p className={`text-[13px] leading-[1.5] text-muted ${short ? "min-[768px]:max-[819px]:text-[12px]" : "min-[1024px]:text-[14px]"}`}>
+      <span className={short ? "max-[1239px]:hidden" : ""}>
         <span className="inline-block">{ui.android.devices}</span> <span aria-hidden>·</span>{" "}
       </span>
-      <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>
+      <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>{" "}
+      <span className="inline-block">
+        <span aria-hidden>·</span> {p.download.version}
+      </span>
     </p>
   );
 }
@@ -177,7 +180,7 @@ function Runs({ project: p, short }: { project: Project; short?: boolean }) {
 function FeaturedApp({ project: p }: { project: Project }) {
   const { ui } = useSite();
   return (
-    <article data-project-card className="project-card grid items-center gap-x-10 gap-y-6 min-[900px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <article data-project-card className="project-card grid items-center gap-x-10 gap-y-6 roomy:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] max-[1023px]:roomy:grid-cols-2 max-[1023px]:gap-x-6">
       <div data-card-media className="project-media aspect-[3/2]">
         <Visual visual={p.cover} />
       </div>
@@ -185,7 +188,7 @@ function FeaturedApp({ project: p }: { project: Project }) {
         <div className="flex items-center gap-4">
           <AppIcon project={p} className="h-14 w-14" />
           <div>
-            <OpenTitle project={p} className="text-[24px] leading-[1.25] sm:text-[28px]" />
+            <OpenTitle project={p} className="text-[24px] leading-[1.25] min-[1024px]:text-[28px]" />
             <p className="text-muted">{p.kind}</p>
           </div>
         </div>
@@ -216,7 +219,7 @@ function SmallCard({ project: p }: { project: Project }) {
       <div className="flex min-w-0 items-center gap-3.5 min-[640px]:mt-4">
         <AppIcon project={p} className="h-[52px] w-[52px] min-[640px]:h-11 min-[640px]:w-11" />
         <div className="min-w-0">
-          <OpenTitle project={p} className="text-[17px] leading-[1.3] sm:text-[18px]" />
+          <OpenTitle project={p} className="text-[17px] leading-[1.3] min-[1024px]:text-[18px]" />
           <p className="text-[14px] leading-[1.4] text-muted sm:text-[15px]">{p.kind}</p>
         </div>
       </div>

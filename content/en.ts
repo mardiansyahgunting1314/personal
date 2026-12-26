@@ -535,7 +535,7 @@ export const en: SiteContent = {
       gallery: "Field notes",
     },
     map: {
-      hint: "Where the field notes were taken. Click a pin to see the photos; drag, pinch or use + and − to explore.",
+      hint: "Where the field notes were taken. Click a pin to see the photos; drag, pinch or use + and − to explore.",
       label: "Map of where the photos were taken",
       photo: "{n} photo",
       photos: "{n} photos",

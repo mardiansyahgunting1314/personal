@@ -23,7 +23,7 @@ export function SiteLink({ project: p, className = "" }: { project: Project; cla
   );
 }
 
-/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` is just "APK" on phones, so the name beside it has room. */
+/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact`: a phone shows just "APK", so the name beside it has room, and GitHub waits in the sheet up to an upright tablet. */
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
   if (!p.download) return null;
@@ -40,7 +40,7 @@ export function AppLinks({ project: p, compact = false, className = "" }: { proj
         )}
       </a>
       {p.cta && (
-        <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-sm:hidden" : ""}`}>
+        <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-[1023px]:hidden" : ""}`}>
           <IconSocial name="github" size={16} />
           GitHub
         </a>

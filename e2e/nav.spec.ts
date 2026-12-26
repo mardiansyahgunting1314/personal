@@ -55,7 +55,7 @@ test("phone: the bar goes to a section and marks it, and leaves the screen to an
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Experience" }).click();
   await expect(page).toHaveURL(/#experience$/);
   await expect(page.locator(".nav-tab[aria-current]")).toHaveText("Experience");
-  await expect.poll(async () => Math.round((await page.locator("#experience").boundingBox())!.y)).toBe(20);
+  await expect.poll(async () => Math.round((await page.locator("#experience").boundingBox())!.y)).toBe(24);
   await page.locator("#experience [data-role]").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(bar).toBeHidden();
@@ -174,7 +174,7 @@ for (const [width, height] of [[360, 640], [390, 844], [844, 390], [768, 1024]])
     const clear = async (l: ReturnType<typeof page.locator>) => {
       await expect(l).toBeInViewport({ ratio: 1 });
       const [r, bar] = [(await l.boundingBox())!, (await page.locator(".nav-bar").boundingBox())!];
-      return r.y + r.height <= bar.y || r.y >= bar.y + bar.height; // not under the bar
+      return r.y + r.height <= bar.y || r.y >= bar.y + bar.height || r.x >= bar.x + bar.width; // not under the bar
     };
     for (const cv of await cvs.all()) await expect.poll(() => clear(cv)).toBe(true);
     const github = panel.getByRole("link", { name: /GitHub/ });
@@ -224,7 +224,7 @@ test("laptop: the language button opens a list; Escape and a click elsewhere clo
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(button).toBeFocused();
-  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(88); // using the bar does not move the page
+  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(92); // using the bar does not move the page
   await button.click();
   await page.mouse.click(300, 600);
   await expect(list).toBeHidden();

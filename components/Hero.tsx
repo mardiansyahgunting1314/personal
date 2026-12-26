@@ -25,7 +25,7 @@ export function Hero() {
   ];
 
   return (
-    <section id="about" className="content-width grid items-center gap-x-12 gap-y-7 pt-7 sm:gap-y-10 sm:pt-10 min-[1024px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+    <section id="about" className="content-width grid items-center gap-x-12 gap-y-7 tablet:gap-x-8 tablet:gap-y-7 tablet:pt-7 pt-7 sm:gap-y-10 sm:pt-10 roomy:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
       <div>
         <div className="rise-in flex items-center gap-4">
           <button type="button" onClick={() => setPhotoOpen(true)} aria-label={name} className="shrink-0 cursor-zoom-in rounded-2xl transition-transform duration-200 hover:scale-[1.03]">
@@ -49,16 +49,16 @@ export function Hero() {
         <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
           <RichText segs={hero} />
         </p>
-        {/* phone: two full rows, the case study with the two icons, then email and CV; from a tablet up one row, as the bar has the email */}
-        <div className="hero-cta rise-in relative z-10 mt-7 flex flex-wrap gap-2 sm:max-md:max-w-[440px]" style={{ animationDelay: "180ms" }}>
-          <a href="#case-study" className="btn btn-primary max-sm:grow max-sm:!px-4">
+        {/* phone and tablet: two full rows, the case study with the two icons, then email and CV; laptop: one row, as the bar has the email */}
+        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-2 min-[640px]:max-[1239px]:max-w-[440px]" style={{ animationDelay: "180ms" }}>
+          <a href="#case-study" className="btn btn-primary max-[1239px]:grow max-[1239px]:!px-4 min-[768px]:max-[819px]:!px-2">
             {ui.cta.caseStudy}
             <IconArrow size={16} className="rotate-90" />
           </a>
-          <a href={`mailto:${contact.email}`} className="btn btn-quiet max-sm:order-1 max-sm:w-[calc(50%-4px)] md:hidden phone:inline-flex">
+          <a href={`mailto:${contact.email}`} className="btn btn-quiet order-1 w-[calc(50%-4px)] !px-2 laptop:hidden">
             {ui.cta.email}
           </a>
-          <CvMenu className="max-sm:order-1 max-sm:w-[calc(50%-4px)]" />
+          <CvMenu className="max-[1239px]:order-1 max-[1239px]:w-[calc(50%-4px)]" />
           <div className="flex gap-2">
             <SocialLinks />
           </div>
@@ -67,7 +67,7 @@ export function Hero() {
 
       <HeroDevices />
 
-      <dl className="rise-in grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:gap-x-12 min-[1024px]:col-span-2" style={{ animationDelay: "240ms" }}>
+      <dl className="rise-in grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:gap-x-12 roomy:col-span-2" style={{ animationDelay: "240ms" }}>
         {facts.map((f) => (
           <div key={f.label} className="flex flex-col-reverse justify-end">
             <dt className="mt-1 max-w-[26ch] text-[13px] leading-[1.4] text-muted sm:text-[15px]">{f.label}</dt>

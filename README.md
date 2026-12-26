@@ -2,7 +2,7 @@
 
 Mardiansyah Gunting's one-page portfolio, live at <https://mardiansyahgunting1314.github.io/personal/> in English, Indonesian (`/id/`) and Chinese (`/zh/`).
 
-The page opens with who it is for and two real apps, then the case study, project grids, experience, skills, a photo map, the blog and a 3D "dive" photo gallery; cards grow into detail sheets, and one small line closes the page. A floating glass bar marks the section being read: at the top on a laptop, at the bottom on a phone. Text is set in **Plus Jakarta Sans** (self-hosted; Chinese uses the system's sans-serif), with **Kalam** handwriting for a few words in the hero. One accent colour, green. Contact is email-only — the email buttons and links are plain `mailto:` links; there is no phone number or contact form.
+The page opens with who it is for and two real apps, then the case study, project grids, experience, skills, a photo map, the blog and a 3D "dive" photo gallery; cards grow into detail sheets, and one small line closes the page. A floating glass bar marks the section being read: at the top on a laptop, upright at the left on a tablet, at the bottom on a phone. Text is set in **Plus Jakarta Sans** (self-hosted; Chinese uses the system's sans-serif), with **Kalam** handwriting for a few words in the hero. One accent colour, green. Contact is email-only — the email buttons and links are plain `mailto:` links; there is no phone number or contact form.
 
 ## Stack
 

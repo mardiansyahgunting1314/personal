@@ -26,11 +26,11 @@ test("the footer is one small white line: the year and name, LinkedIn and GitHub
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
-test("email (on phones), LinkedIn and GitHub are in the hero, and a contact block follows the case study", async ({ page }) => {
+test("email (on phones and tablets), LinkedIn and GitHub are in the hero, and a contact block follows the case study", async ({ page }) => {
   await page.goto("/personal/");
   const hero = page.locator("#about");
-  // from a tablet up the bar has the email, and the hero's buttons are one line
-  for (const width of [768, 1024, 1280]) {
+  // on a laptop the bar has the email, and the hero's buttons are one line
+  for (const width of [1240, 1280, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(hero.getByRole("link", { name: "Email me" })).toBeHidden();
     const tops = await hero.locator(".btn:visible").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));

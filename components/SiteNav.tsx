@@ -10,14 +10,14 @@ import { SocialLinks } from "./SocialLinks";
 
 /** Sections named in the laptop's bar; the others are one click further, under "More". */
 const MAIN = ["case-study", "projects", "experience", "blog"];
-/** The phone's bar: three sections and the menu. */
+/** The bar of a phone and a tablet: three sections and the menu. */
 const TABS: Record<string, Glyph> = { "case-study": "leaf", projects: "apps", experience: "work" };
 
 /**
- * A small floating bar of glass. Laptop: at the top, with the main sections, the language and contact.
- * Tablet: at the top, with the name, contact and a menu. Phone (`phone:`): at the bottom, as icons; only
- * the section being read shows its name. The menu fills the screen behind the bar: every section,
- * language, CV and contact. It is a <details>, so it opens without JavaScript.
+ * A small floating bar of glass, with the same sections in the same order everywhere. Laptop
+ * (`laptop:`): at the top, with the language and contact. Tablet (`tablet:`): upright at the left.
+ * Phone (`phone:`): at the bottom. The menu has every section, language, CV and contact; it fills a
+ * phone's screen and is a panel beside a tablet's bar. It is a <details>, so it opens without JavaScript.
  */
 export function SiteNav() {
   const { name, status, contact, posts, ui } = useSite();
@@ -93,7 +93,7 @@ export function SiteNav() {
         stops[to].focus();
       }
     };
-    const wide = matchMedia("(min-width: 1024px)"); // the menu does not exist there
+    const wide = matchMedia("(min-width: 1240px)"); // the menu does not exist there
     wide.addEventListener("change", close);
     el.addEventListener("toggle", onToggle);
     addEventListener("popstate", onPop);
@@ -125,11 +125,11 @@ export function SiteNav() {
   return (
     <header className="site-nav" onClick={onPick}>
       <div className="nav-bar">
-        <a href="#about" className="nav-name flex items-center phone:hidden">
+        <a href="#about" className="nav-name hidden items-center laptop:flex">
           <span className="truncate">{name}</span>
         </a>
 
-        <nav aria-label={ui.nav.label} className="mx-auto hidden items-center min-[1024px]:flex">
+        <nav aria-label={ui.nav.label} className="mx-auto hidden items-center laptop:flex">
           {links
             .filter((l) => MAIN.includes(l.id))
             .map((l) => (
@@ -150,7 +150,7 @@ export function SiteNav() {
             ))}
           </BarMenu>
         </nav>
-        <nav aria-label={ui.nav.label} className="hidden phone:flex">
+        <nav aria-label={ui.nav.label} className="flex gap-1 tablet:flex-col tablet:gap-2 laptop:hidden">
           {links.map(
             (l) =>
               TABS[l.id] && (
@@ -162,17 +162,19 @@ export function SiteNav() {
           )}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 max-[1023px]:ml-auto">
-          <LangMenu section={active} className="max-[1023px]:hidden" />
-          <a href={mailto} aria-label={`${status.label} — ${status.note}`} className="btn btn-sm btn-primary phone:hidden">
+        <div className="flex shrink-0 items-center gap-1">
+          <LangMenu section={active} className="hidden laptop:block" />
+          <a href={mailto} aria-label={`${status.label} — ${status.note}`} className="btn btn-sm btn-primary hidden laptop:inline-flex">
             {status.label}
           </a>
-          <details ref={menu} className="nav-menu min-[1024px]:hidden">
-            <summary className="nav-tab">
-              <IconMenu size={20} className="nav-burger" />
-              <IconClose size={20} className="nav-x" />
-              <span>{ui.nav.menu}</span>
+          <details ref={menu} className="nav-menu laptop:hidden">
+            <summary className={`nav-tab ${active && !TABS[active] ? "is-here" : ""}`}>
+              <IconMenu size={20} className="when-closed" />
+              <IconClose size={20} className="when-open" />
+              <span className="when-closed">{ui.nav.menu}</span>
+              <span className="when-open">{ui.close}</span>
             </summary>
+            <div className="nav-scrim" onClick={() => menu.current?.removeAttribute("open")} />
             <div className="nav-panel">
               <div className="menu-body">
                 <nav aria-label={ui.nav.menu}>

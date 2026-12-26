@@ -8,7 +8,7 @@ const photos = () => import("./DiveGallery");
 const DiveGallery = lazy(() => photos().then((m) => ({ default: m.DiveGallery })));
 const Lightbox = lazy(() => photos().then((m) => ({ default: m.Lightbox })));
 
-const WIDE = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+const WIDE = "(min-width: 1240px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * Field photos. The page ships a short mosaic with a "show all" button, which phones, tablets and

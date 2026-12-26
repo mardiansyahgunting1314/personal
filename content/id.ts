@@ -535,7 +535,7 @@ export const id: SiteContent = {
       gallery: "Catatan Lapangan",
     },
     map: {
-      hint: "Tempat foto-foto lapangan diambil. Klik pin untuk melihat fotonya; geser, cubit, atau pakai + dan − untuk menjelajah.",
+      hint: "Tempat foto-foto lapangan diambil. Klik pin untuk melihat fotonya; geser, cubit, atau pakai + dan − untuk menjelajah.",
       label: "Peta lokasi pengambilan foto",
       photo: "{n} foto",
       photos: "{n} foto",

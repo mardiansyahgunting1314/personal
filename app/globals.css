@@ -27,6 +27,7 @@
   --clear-bottom: 20px; /* and at the bottom */
   --clear-foot: 0px; /* room under the footer for it */
   --gutter: 2.5rem;
+  --start: var(--gutter); /* the content's left edge */
   --space-between: clamp(5rem, 10vw, 8.5rem);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -41,6 +42,33 @@
 @custom-variant phone {
   @media (max-width: 767px), ((max-width: 1023px) and (max-height: 500px)) {
     @slot;
+  }
+}
+/* a tablet, upright or on its side, and a narrow laptop window: the bar stands at the left */
+@custom-variant tablet {
+  @media (min-width: 1024px) and (max-width: 1239px), (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+    @slot;
+  }
+}
+@custom-variant laptop {
+  @media (min-width: 1240px) {
+    @slot;
+  }
+}
+/* everything but a phone */
+@custom-variant roomy {
+  @media (min-width: 1024px), (min-width: 768px) and (min-height: 501px) {
+    @slot;
+  }
+}
+@variant tablet {
+  :root {
+    --content: 100%;
+    --gutter: 2rem;
+    --rail-x: calc(16px + env(safe-area-inset-left));
+    --rail-w: 76px;
+    --start: calc(var(--rail-x) + var(--rail-w) + 20px);
+    --clear-top: 0px;
   }
 }
 @variant phone {
@@ -69,7 +97,7 @@
 
   --radius-2xl: 14px; /* cards */
   --radius-xl: 10px; /* what is inside them */
-  --radius-lg: 10px; /* every card has the same corners */
+  --radius-lg: 10px;
 
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
@@ -135,7 +163,7 @@ button {
   width: 100%;
   max-width: var(--content);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: var(--start) var(--gutter);
 }
 .reading-width {
   width: 100%;
@@ -178,6 +206,12 @@ button {
     inset: auto 0 calc(12px + env(safe-area-inset-bottom));
     padding-inline: 12px;
   }
+  /* a little below the middle, where the thumb of a hand holding the tablet rests */
+  @variant tablet {
+    inset: 0 auto 0 var(--rail-x);
+    align-items: center;
+    padding: 8vh 0 0;
+  }
 }
 .nav-bar {
   position: relative;
@@ -193,9 +227,18 @@ button {
   color: #2c332f; /* dark enough on the glass over a black footer or a photo */
   pointer-events: auto;
   @variant phone {
-    gap: 0;
+    gap: 4px;
     width: auto;
     padding-inline: 4px;
+  }
+  @variant tablet {
+    flex-direction: column;
+    gap: 8px;
+    width: var(--rail-w);
+    max-width: none;
+    height: auto;
+    padding: 4px;
+    border-radius: 22px;
   }
 }
 .nav-bar::before {
@@ -234,6 +277,7 @@ button {
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav-bar::before,
+  .nav-panel,
   .glass-list {
     background: #fff;
     -webkit-backdrop-filter: none;
@@ -272,47 +316,47 @@ button {
   background: rgb(28 122 72 / 0.12);
   color: #0f4d2e;
 }
-/* the phone's bar: icons, and a name on the section being read; elsewhere only the menu button uses it */
+/* phone and tablet: an icon with its name under it, always, so no icon has to be guessed */
 .nav-tab {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  height: 44px;
+  gap: 3px;
+  min-width: 64px;
+  height: 48px;
+  padding-inline: 4px;
   border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  word-spacing: 0;
+  white-space: nowrap;
   transition: background-color 200ms var(--ease-out);
+  @variant tablet {
+    width: calc(var(--rail-w) - 8px);
+    height: 58px;
+    padding-inline: 0;
+    border-radius: 18px;
+  }
 }
-.nav-tab > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+html:not(.has-menu) .nav-tab:is([aria-current], .is-here),
+.nav-menu[open] > .nav-tab {
+  background: var(--highlight);
+  color: #14613a;
 }
-@variant phone {
-  .nav-tab {
-    min-width: 48px;
-    height: 48px;
+@media (hover: hover) {
+  .nav-tab:hover {
+    background: rgb(0 0 0 / 0.05);
   }
-  .nav-tab[aria-current] {
-    gap: 8px;
-    padding-inline: 14px 16px;
-  }
-  .nav-tab[aria-current] > span {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    font-size: 14px;
-    font-weight: 650;
-    white-space: nowrap;
-  }
-  html:not(.has-menu) .nav-tab[aria-current],
-  .nav-menu[open] > .nav-tab {
-    background: var(--highlight);
-    color: #14613a;
-  }
+}
+/* a press shows at once */
+:is(.nav-tab, .nav-link, .menu-link, .list-row):active {
+  background: var(--highlight);
+}
+:is(.btn, .nav-tab, .nav-link):active {
+  transition-duration: 60ms;
 }
 .nav-menu > summary {
   list-style: none;
@@ -324,8 +368,8 @@ button {
 .nav-menu > summary::marker {
   content: none;
 }
-.nav-menu:not([open]) .nav-x,
-.nav-menu[open] .nav-burger {
+.nav-menu:not([open]) .when-open,
+.nav-menu[open] .when-closed {
   display: none;
 }
 /* fills the screen, behind the bar */
@@ -338,6 +382,31 @@ button {
   background: var(--bg);
   color: var(--ink);
   animation: menuIn 220ms var(--ease-out);
+  /* a panel beside the bar */
+  @variant tablet {
+    inset: 16px auto 16px calc(var(--rail-x) + var(--rail-w) + 8px);
+    width: 380px;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin-block: auto;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: var(--shadow-float);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+}
+/* the page behind the panel, dimmed; a tap closes the menu */
+.nav-scrim {
+  display: none;
+  @variant tablet {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: rgb(12 24 17 / 0.32);
+    animation: lightboxFade 200ms var(--ease-out);
+  }
 }
 /* One column, no wider than a phone turned sideways needs. */
 .menu-body {
@@ -347,6 +416,10 @@ button {
   max-width: calc(480px + 2 * var(--gutter));
   margin-inline: auto;
   padding: calc(var(--clear-top) + 20px) var(--gutter) var(--clear-bottom);
+  @variant tablet {
+    min-height: 0;
+    padding: 14px 24px 12px;
+  }
 }
 .menu-link {
   display: flex;
@@ -359,6 +432,10 @@ button {
   font-weight: 650;
   letter-spacing: -0.01em;
   animation: menuIn 240ms var(--ease-out) calc(var(--i) * 22ms) both;
+  @variant tablet {
+    min-height: 48px;
+    font-size: 18px;
+  }
 }
 .menu-link[aria-current] {
   background: var(--highlight);
@@ -368,6 +445,9 @@ button {
 .menu-foot {
   margin-top: auto;
   padding-top: 28px;
+  @variant tablet {
+    padding-top: 16px;
+  }
 }
 @media (min-width: 600px) {
   .menu-foot {
@@ -533,7 +613,7 @@ html.has-sheet .site-nav {
 }
 .project-open:focus-visible::after {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: -2px; /* inside: the group around the cards cuts off what reaches past it */
 }
 .project-links {
   position: relative;
@@ -765,7 +845,7 @@ mark.hl {
 }
 /* Room for the bar around whatever is jumped to or focused. */
 main :is(section, a, button, summary, [tabindex]) {
-  scroll-margin-top: calc(var(--clear-top) + 20px);
+  scroll-margin-top: calc(var(--clear-top) + 24px);
   scroll-margin-bottom: var(--clear-bottom);
 }
 /* Lower parts of the page are laid out and painted when the reader comes near; `--h` is a first guess at the height. */
@@ -810,17 +890,6 @@ main :is(section, a, button, summary, [tabindex]) {
   }
   .btn-outline-light:hover {
     background: rgb(255 255 255 / 0.12);
-  }
-}
-/* a small laptop: the hero's buttons stay on one line */
-@media (min-width: 1024px) and (max-width: 1239px) {
-  .hero-cta .btn:not(.w-12) {
-    padding-inline: 14px;
-    font-size: 15px;
-  }
-  .hero-cta summary > svg:first-child,
-  .hero-cta .btn-quiet:not(.w-12) > svg:first-child {
-    display: none;
   }
 }
 .site-footer {
@@ -985,8 +1054,10 @@ main :is(section, a, button, summary, [tabindex]) {
     order: 1;
     grid-column: 1 / -1;
   }
+}
+@media (min-width: 640px) {
   .skill-card:not([open]) {
-    min-height: 100%;
+    min-height: 100%; /* as tall as its neighbours */
   }
 }
 
@@ -1597,7 +1668,7 @@ html:not(.js) .mosaic-more {
     align-items: center;
   }
 }
-@media (max-width: 1023px), (pointer: coarse) {
+@media (max-width: 1239px), (pointer: coarse) {
   .btn-sm {
     min-height: 44px;
   }

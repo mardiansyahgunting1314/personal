@@ -3,11 +3,14 @@
 import { Fragment, type ReactNode } from "react";
 import type { Seg } from "@/content/types";
 import { toGroups, toUnits, type Unit } from "@/lib/richText";
+import { IconExternal } from "./Icons";
 import { useSheet } from "./SheetProvider";
+import { useSite } from "./SiteProvider";
 
 /** Renders rich text. Links never get separated from trailing punctuation (wrapped in nowrap groups). */
 export function RichText({ segs }: { segs: Seg[] }) {
   const { open } = useSheet();
+  const { ui } = useSite();
   const groups = toGroups(toUnits(segs));
 
   const renderUnit = (u: Unit, key: number): ReactNode => {
@@ -27,9 +30,16 @@ export function RichText({ segs }: { segs: Seg[] }) {
         </button>
       );
     }
+    const out = seg.href?.startsWith("http");
     return (
-      <a key={key} href={seg.href} className="hand-link" {...(seg.href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a key={key} href={seg.href} className="hand-link" {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {seg.text}
+        {out && (
+          <>
+            <IconExternal size={13} className="ml-0.5 inline" />
+            <span className="sr-only"> ({ui.opensNewTab})</span>
+          </>
+        )}
       </a>
     );
   };
@@ -41,7 +51,7 @@ export function RichText({ segs }: { segs: Seg[] }) {
           <Fragment key={gi}>{renderUnit(g[0], gi)}</Fragment>
         ) : (
           <span key={gi} className="whitespace-nowrap">
-            {g.map((u, ui) => renderUnit(u, ui))}
+            {g.map((u, i) => renderUnit(u, i))}
           </span>
         ),
       )}
