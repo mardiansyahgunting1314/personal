@@ -53,7 +53,7 @@ export function LangMenu({ section, inline = false, className = "" }: { section?
         {SHORT[lang]}
         <IconChevron size={15} className="lang-chevron" />
       </summary>
-      <nav aria-label={ui.language} className={`whitespace-nowrap text-[15px] ${inline ? "menu-box mt-2" : "lang-panel"}`}>
+      <nav aria-label={ui.language} className={`whitespace-nowrap text-[15px] ${inline ? "menu-box mt-2" : "glass-list lang-panel"}`}>
         {LANGS.map((l) => (
           <a
             key={l}

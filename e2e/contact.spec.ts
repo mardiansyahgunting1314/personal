@@ -7,20 +7,24 @@ const CV = {
 };
 const MAIL = "mailto:mardiansyahgunting1314@gmail.com";
 
-test("the footer has the sections, contact, all CVs and the year, and no second language choice", async ({ page }) => {
+test("the footer is a signature, email, two icons and the year", async ({ page }) => {
   await page.goto("/personal/");
   await expect(page.locator("main > :last-child")).toHaveAttribute("id", "gallery");
   const footer = page.getByRole("contentinfo");
-  const links = footer.getByRole("navigation").getByRole("link");
-  await expect(links).toHaveCount(7);
-  for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")!))) await expect(page.locator(`section${href}`)).toHaveCount(1);
-  await expect(footer.getByRole("link", { name: "Email me" })).toHaveAttribute("href", MAIL);
+  await expect(footer.getByRole("link")).toHaveCount(3);
+  await expect(footer.getByRole("link", { name: "mardiansyahgunting1314@gmail.com" })).toHaveAttribute("href", MAIL);
   await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
   await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
   await expect(footer).toContainText(`© ${new Date().getFullYear()} Mardiansyah Gunting`);
-  await expect(footer.getByRole("navigation", { name: "Language" })).toHaveCount(0);
-  await footer.getByRole("button", { name: "Download CV" }).click();
-  for (const [name, href] of Object.entries(CV)) await expect(footer.getByRole("link", { name: new RegExp(`^${name} \\(`) })).toHaveAttribute("href", href);
+  const sign = footer.getByRole("img", { name: "Mardiansyah Gunting" });
+  // the page grows on the way down, as its lower parts are laid out
+  const width = () =>
+    sign.evaluate((el: HTMLImageElement) => {
+      scrollTo(0, document.body.scrollHeight);
+      return el.naturalWidth;
+    });
+  await expect.poll(width).toBeGreaterThan(0);
+  await expect(sign).toHaveClass(/is-on/);
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
@@ -62,15 +66,19 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }
   });
 }
 
-test("phone: the footer is short, and the back-to-top button stays off it", async ({ page }) => {
+test("phone: the end of the page clears the bar, and the back-to-top button stays off the footer", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/personal/");
   const footer = page.getByRole("contentinfo");
   await footer.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(450);
-  await page.mouse.wheel(0, 2000);
-  await page.waitForTimeout(300);
+  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(370);
+  for (let i = 0; i < 4; i++) {
+    await page.mouse.wheel(0, 3000);
+    await page.waitForTimeout(300);
+  }
+  const [last, bar] = [(await footer.locator("p").last().boundingBox())!, (await page.locator(".nav-bar").boundingBox())!];
+  expect(last.y + last.height).toBeLessThan(bar.y);
   await page.mouse.wheel(0, -60); // scrolling up is what brings the button
   await page.waitForTimeout(500);
   await expect(page.locator(".to-top")).not.toHaveClass(/is-on/);

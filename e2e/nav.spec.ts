@@ -1,10 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** A real click on the menu button: locator.click() first scrolls to where a sticky element would sit, which moves the page. */
-const tapMenu = async (page: Page) => {
-  const box = (await page.locator(".nav-menu > summary").boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-};
+const tapMenu = (page: Page) => page.locator(".nav-menu > summary").click();
 
 test("the section bar stays on screen and marks the section being read", async ({ page }) => {
   await page.goto("/personal/id/");
@@ -14,14 +10,64 @@ test("the section bar stays on screen and marks the section being read", async (
   await expect(nav.locator("[aria-current]")).toHaveText("Keahlian");
   // the heading is not hidden under the bar
   const [bar, heading] = await Promise.all([page.locator(".site-nav").boundingBox(), page.locator("#skills h2").boundingBox()]);
-  expect(bar!.y).toBe(0);
-  expect(heading!.y).toBeGreaterThanOrEqual(bar!.height);
+  expect(bar!.y).toBe(14);
+  expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
+});
+
+for (const lang of ["", "id/", "zh/"])
+  test(`phone: a bar at the bottom with four sections and the menu, nothing cut off (${lang || "en/"})`, async ({ page }) => {
+    for (const [width, height] of [[320, 640], [360, 740], [390, 844], [844, 390]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/personal/${lang}`);
+      const bar = (await page.locator(".nav-bar").boundingBox())!;
+      expect(bar.y + bar.height).toBe(height - 12);
+      const tabs = await page.locator(".nav-tab").evaluateAll((els) =>
+        els.map((e) => {
+          const r = e.getBoundingClientRect();
+          return { left: r.left, right: r.right, big: r.width >= 44 && r.height >= 44, over: e.scrollWidth - e.clientWidth };
+        }),
+      );
+      expect(tabs).toHaveLength(5);
+      for (const t of tabs) expect(t).toMatchObject({ big: true, over: 0 });
+      expect(tabs[0].left).toBeGreaterThanOrEqual(bar.x);
+      expect(tabs[4].right).toBeLessThanOrEqual(bar.x + bar.width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  });
+
+test("phone: the bar goes to a section and marks it, and leaves the screen to an open project", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/personal/");
+  const bar = page.locator(".nav-bar");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Experience" }).click();
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.locator(".nav-tab[aria-current]")).toHaveText("Experience");
+  await expect.poll(async () => Math.round((await page.locator("#experience").boundingBox())!.y)).toBe(20);
+  await page.locator("#experience [data-role]").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(bar).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(bar).toBeVisible();
+});
+
+test("the bar is glass, and solid white for readers who asked for less transparency", async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  const look = async (value: string) => {
+    await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value }] });
+    return page.locator(".nav-bar").evaluate((el) => {
+      const c = getComputedStyle(el, "::before");
+      return { blur: c.backdropFilter.includes("blur"), white: c.backgroundImage === "none" && c.backgroundColor === "rgb(255, 255, 255)" };
+    });
+  };
+  await page.goto("/personal/");
+  expect(await look("no-preference")).toEqual({ blur: true, white: false });
+  expect(await look("reduce")).toEqual({ blur: false, white: true });
 });
 
 test("phone: the menu fills the screen, and closes on Escape, Back, X and after a choice", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/personal/");
-  const nav = page.getByRole("navigation", { name: "Sections" });
+  const nav = page.getByRole("navigation", { name: "Menu" });
   const burger = page.locator(".nav-menu > summary");
   await expect(nav).toBeHidden();
   await tapMenu(page);
@@ -44,7 +90,7 @@ test("phone: the menu fills the screen, and closes on Escape, Back, X and after 
   await nav.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(nav).toBeHidden();
-  await expect(page.locator(".site-nav")).toContainText("Projects");
+  await expect(page.locator(".nav-tab[aria-current]")).toHaveText("Projects");
   await expect(page.locator("#projects h2")).toBeInViewport();
 });
 
@@ -52,7 +98,7 @@ for (const height of [640, 844])
   test(`phone, ${height} high: the menu's language button opens three links in place, and keeps the section`, async ({ page }) => {
     await page.setViewportSize({ width: height === 640 ? 360 : 390, height });
     await page.goto("/personal/#skills");
-    await expect(page.locator(".site-nav")).toContainText("Skills");
+    await expect(page.locator(".menu-link[aria-current]")).toHaveText("Skills");
     const button = page.locator(".lang-menu.is-inline > summary");
     await expect(button).toBeHidden(); // not in the bar
     await tapMenu(page);
@@ -85,7 +131,7 @@ test("phone: Tab stays inside the open menu, and the page behind does not scroll
   await tapMenu(page);
   for (let i = 0; i < 20; i++) {
     await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => !!document.activeElement?.closest(".nav-menu"))).toBe(true);
+    expect(await page.evaluate(() => !!document.activeElement?.closest(".site-nav"))).toBe(true);
   }
   await page.mouse.move(200, 500);
   await page.mouse.wheel(0, 600);
@@ -108,15 +154,20 @@ for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1024, 768]])
     );
     expect(boxes).toHaveLength(4);
     for (const b of boxes) expect(b).toEqual({ w: boxes[0].w, h: 48, over: 0 });
-    expect((await panel.getByRole("navigation", { name: "Sections" }).boundingBox())!.width).toBeLessThanOrEqual(480);
+    expect((await panel.getByRole("navigation", { name: "Menu" }).boundingBox())!.width).toBeLessThanOrEqual(480);
     await panel.getByRole("button", { name: "Download CV" }).click();
     const cvs = panel.locator(".menu-box a[target=_blank]");
     await expect(cvs).toHaveCount(3);
-    for (const cv of await cvs.all()) await expect(cv).toBeInViewport({ ratio: 1 });
+    const clear = async (l: ReturnType<typeof page.locator>) => {
+      await expect(l).toBeInViewport({ ratio: 1 });
+      const [r, bar] = [(await l.boundingBox())!, (await page.locator(".nav-bar").boundingBox())!];
+      return r.y + r.height <= bar.y || r.y >= bar.y + bar.height; // not under the bar
+    };
+    for (const cv of await cvs.all()) await expect.poll(() => clear(cv)).toBe(true);
     const github = panel.getByRole("link", { name: /GitHub/ });
     await page.mouse.move(width / 2, height / 2);
     await page.mouse.wheel(0, 2000);
-    await expect(github).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => clear(github)).toBe(true);
     expect(await page.evaluate(() => scrollY)).toBe(0);
     await page.keyboard.press("Escape"); // first the list, then the menu
     await expect(cvs.first()).toBeHidden();
@@ -160,7 +211,7 @@ test("laptop: the language button opens a list; Escape and a click elsewhere clo
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(button).toBeFocused();
-  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(80); // using the bar does not move the page
+  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(94); // using the bar does not move the page
   await button.click();
   await page.mouse.click(300, 600);
   await expect(list).toBeHidden();

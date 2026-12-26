@@ -10,11 +10,11 @@ import { useSite } from "./SiteProvider";
  * "Download CV" disclosure: one CV per language, each opening in a new tab; the page's own language
  * is marked. Escape closes it.
  * By default the list floats, upwards where there is no room below, and also closes on an outside
- * click, focus leaving it, or picking a CV. `plain` does the same from a text link among the footer's.
+ * click, focus leaving it, or picking a CV.
  * `inline` (the phone menu's grid) opens the list in place, as a full row under the buttons. It closes
  * only on its button: closing on a tap elsewhere would move the button being tapped.
  */
-export function CvMenu({ variant = "button", className = "" }: { variant?: "button" | "plain" | "inline"; className?: string }) {
+export function CvMenu({ inline = false, className = "" }: { inline?: boolean; className?: string }) {
   const { lang, contact, ui } = useSite();
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
@@ -22,8 +22,6 @@ export function CvMenu({ variant = "button", className = "" }: { variant?: "butt
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const listId = useId();
-  const plain = variant === "plain";
-  const inline = variant === "inline";
 
   useEffect(() => {
     if (!open) return;
@@ -67,13 +65,13 @@ export function CvMenu({ variant = "button", className = "" }: { variant?: "butt
           setUp(innerHeight - e.currentTarget.getBoundingClientRect().bottom < 170);
           setOpen((o) => !o);
         }}
-        className={plain ? "footer-link" : "btn btn-quiet w-full max-sm:!px-2"}
+        className="btn btn-quiet w-full max-sm:!px-2"
       >
-        <IconDownload size={16} className={`shrink-0 ${plain ? "" : "max-[379px]:hidden"}`} />
+        <IconDownload size={16} className="shrink-0 max-[379px]:hidden" />
         <span>
           {label}
           {/* two buttons share a phone's width */}
-          <span className={plain ? "" : "max-sm:hidden"}>{format}</span>
+          <span className="max-sm:hidden">{format}</span>
         </span>
         <IconChevron size={14} className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
@@ -84,7 +82,7 @@ export function CvMenu({ variant = "button", className = "" }: { variant?: "butt
         className={
           inline
             ? "menu-box col-span-2"
-            : `absolute z-10 min-w-full rounded-[14px] bg-bg p-1.5 text-left text-[16px] shadow-[var(--shadow-float)] ${plain ? "right-0" : "left-0 max-sm:left-auto max-sm:right-0"} ${up ? "bottom-full mb-2" : "top-full mt-2"}`
+            : `glass-list absolute left-0 z-10 min-w-full text-left text-[16px] max-sm:left-auto max-sm:right-0 ${up ? "bottom-full mb-2" : "top-full mt-2"}`
         }
       >
         {LANGS.map((l) => (
