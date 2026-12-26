@@ -7,7 +7,7 @@ import { ContactCta } from "./ContactCta";
 import { Experience } from "./Experience";
 import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
-import { PhotoMap } from "./PhotoMap";
+import { MapSection } from "./MapSection";
 import { Intro } from "./Intro";
 import { Projects } from "./Projects";
 import { SheetProvider } from "./SheetProvider";
@@ -26,13 +26,19 @@ export function HomePage({ lang }: { lang: Lang }) {
           <main className="relative pb-20 sm:pb-28">
             <Hero />
             <Intro />
-            <CaseStudy />
+            <div className="band bg-leaf">
+              <CaseStudy />
+            </div>
             <ContactCta />
             <Projects />
-            <Experience />
+            <div className="band bg-tile later [--h:950px]">
+              <Experience />
+            </div>
             <Skills />
-            <PhotoMap />
-            <Blog />
+            <MapSection />
+            <div className="band bg-leaf later [--h:980px]">
+              <Blog />
+            </div>
             <Gallery />
           </main>
         </div>

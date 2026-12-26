@@ -98,6 +98,13 @@ export function experience(
   });
 }
 
+/** The field photo on the "Now" card. */
+export function nowPhoto(exps: Experience[]): Photo {
+  const p = exps[0].photos.find((x) => x.src.includes("20260324_051618365_iOS"));
+  if (!p) throw new Error("nowPhoto: the photo is gone");
+  return p;
+}
+
 export function toArtifacts(exps: Experience[]): Artifact[] {
   return exps.flatMap((e) =>
     e.photos.map((p) => ({ title: e.role, kind: e.company, caption: p.caption, place: p.place, thumb: p.thumb, visual: { kind: "image" as const, src: p.src, srcSet: p.srcSet, sizes: "86vw", alt: p.alt }, ratio: p.w / p.h })),
@@ -246,6 +253,9 @@ const SKILL_TAGS = [
   ["Logistics Management", "Procurement", "Contract & Office Administration", "Asset Management", "Facility Management", "Office Operations Coordination"],
 ];
 
+/** One per group above. */
+const SKILL_ICONS = ["leaf", "code", "chat", "board", "pin", "box"] as const;
+
 const STRENGTH_KEYS = ["communication", "fieldops", "datamonitoring", "training", "uiux", "opsmgmt"] as const;
 export type StrengthKey = (typeof STRENGTH_KEYS)[number];
 
@@ -267,20 +277,22 @@ export function skills(
   languages: { title: string; items: string[] },
   strengths: { title: string; labels: Record<StrengthKey, string>; of: (count: number, total: number) => string },
 ): SkillRow[] {
+  const row = (title: string, icon: SkillRow["icon"], items: readonly string[], shown: number): SkillRow => ({ title, icon, top: items.slice(0, shown), more: items.slice(shown) });
   return [
-    ...groupTitles.map((title, i) => ({ title, text: SKILL_TAGS[i].join(" · ") })),
-    { title: languages.title, text: languages.items.join(" · ") },
-    {
-      title: strengths.title,
-      text: [...STRENGTH_KEYS]
+    ...groupTitles.map((title, i) => row(title, SKILL_ICONS[i], SKILL_TAGS[i], 3)),
+    row(languages.title, "globe", languages.items, 3),
+    row(
+      strengths.title,
+      "star",
+      [...STRENGTH_KEYS]
         .sort((a, b) => strengthCount(b) - strengthCount(a))
-        .map((k) => `${strengths.labels[k]} — ${strengths.of(strengthCount(k), EXPERIENCE_SLUGS.length)}`)
-        .join(" · "),
-    },
+        .map((k) => `${strengths.labels[k]} — ${strengths.of(strengthCount(k), EXPERIENCE_SLUGS.length)}`),
+      2,
+    ),
   ];
 }
 
-/** One CV per language; every page offers all three (footer "Download CV" menu). */
+/** One CV per language; every page offers all three ("Download CV" in the hero and the phone menu). */
 export const CV: Record<Lang, string> = {
   en: "https://drive.google.com/file/d/1HlUWfc1PNOKL3MG3rdrqmScSkFpAb0dX/view?usp=sharing",
   id: "https://drive.google.com/file/d/1alsl42xf8bdtgx1NfzMjb0Ne_HOGY8OM/view?usp=sharing",

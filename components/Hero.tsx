@@ -51,8 +51,8 @@ export function Hero() {
           <a href={`mailto:${contact.email}`} className="btn btn-quiet">
             {ui.cta.email}
           </a>
-          <div className="flex items-center gap-x-1">
-            <CvMenu className="mr-1.5" />
+          <div className="flex items-center min-[380px]:gap-x-1">
+            <CvMenu className="min-[380px]:mr-1.5" />
             <SocialLinks />
           </div>
         </div>

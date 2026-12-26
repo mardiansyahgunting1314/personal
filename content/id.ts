@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -215,9 +215,15 @@ export const id: SiteContent = {
     ".",
   ],
   now: {
-    lead: "Saat ini saya menjabat sebagai Technology & Customer Success Manager di",
+    lead: "Saat ini saya menjabat sebagai",
+    role: "Technology & Customer Success Manager",
     company: "TREEO Indonesia",
-    rest: "Saya ikut menentukan prioritas produk melalui backlog refinement dan sprint planning, membuat aplikasi dMRV dan platform web EUDR, mengunjungi mitra di lapangan, serta menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data.",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "Produk", text: "Ikut menentukan prioritas lewat backlog refinement dan sprint planning, serta membuat aplikasi dMRV dan platform web EUDR." },
+      { icon: "people", title: "Mitra di lapangan", text: "Mengunjungi mitra di lapangan, dengan proyek di Asia Selatan dan Asia Tenggara." },
+      { icon: "shield", title: "Data tepercaya", text: "Menjaga data pohon dan karbon cukup andal untuk mendukung keputusan berbasis data." },
+    ],
     about: [
       "Saya bergabung dengan keluarga Fairventures sejak Oktober 2019, awalnya di Fairventures Worldwide mengelola operasional kantor, lalu mengoordinasikan data dan keselamatan kerja di lapangan. Pada 2023 saya pindah ke TREEO, dimulai dari sisi data: membersihkan data plot, menyiapkan perangkat GPS, dan melatih tim lapangan. Peran itu berkembang ke customer success dan validasi data, lalu ke delivery proyek karbon untuk klien, dan sejak 2026 ke produk dan kode. Bidangnya tidak pernah berubah — data pohon dan karbon yang tetap benar saat diperiksa — begitu pula tujuannya: menghasilkan sesuatu yang terukur, bermanfaat, dan berkelanjutan.",
       "Pengalaman bekerja bersama startup, LSM internasional, dan lembaga pemerintah telah mengajarkan saya untuk cepat beradaptasi dan berkomunikasi lintas budaya — sekaligus meyakinkan saya bahwa hasil terbaik lahir dari perpaduan antara pemahaman mendalam di bidangnya dan teknologi yang tepat. Saya selalu senang berdiskusi tentang ide dan kolaborasi baru.",
@@ -546,7 +552,7 @@ export const id: SiteContent = {
     readMore: "Selengkapnya",
     visitSite: "Kunjungi website",
     opensNewTab: "terbuka di tab baru",
-    swipeHint: { experience: "Geser untuk melihat pengalaman lainnya", blog: "Geser untuk melihat tulisan lainnya" },
+    moreSkills: "{n} lainnya",
     galleryHint: "Gulir untuk menjelajah · Pilih untuk melihat lebih dekat",
     allPhotos: "Lihat semua {n} foto",
     close: "Tutup",

@@ -13,6 +13,7 @@
   --faint: #a3a3a3;
   --line: #f0f0f0;
   --tile: #f5f5f3;
+  --leaf: #f0f7f1; /* very light green, for section backgrounds */
   --paper: #ffffff;
   --paper-edge: rgb(0 0 0 / 0.06);
   --accent: #1c7a48; /* the one colour: buttons, active states, marks (5.4:1 on white) */
@@ -43,6 +44,7 @@
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-tile: var(--tile);
+  --color-leaf: var(--leaf);
   --color-paper: var(--paper);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
@@ -131,6 +133,7 @@ button {
 @media (max-width: 640px) {
   :root {
     --gutter: 1.25rem;
+    --space-between: 3.9rem;
   }
 }
 .section-gap {
@@ -145,11 +148,17 @@ button {
   top: 0;
   z-index: 50; /* below sheets (60) */
   height: var(--nav-h);
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
   border-bottom: 1px solid var(--line);
   transition: border-color 300ms var(--ease-out);
+}
+/* phones skip the blur: it is redrawn on every frame of a scroll */
+@media (min-width: 1240px) {
+  .site-nav {
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
 }
 .nav-link {
   position: relative;
@@ -418,18 +427,6 @@ html.has-menu .to-top {
     opacity: 0;
   }
 }
-.fold-row > summary {
-  display: flex;
-  justify-content: space-between;
-  min-height: 56px;
-  color: var(--ink);
-}
-@media (hover: hover) {
-  .fold-row > summary:hover {
-    color: var(--accent);
-  }
-}
-
 /* the case study's steps on a line */
 .flow {
   position: relative;
@@ -566,57 +563,244 @@ mark.hl {
 ------------------------------------------------------------------- */
 /* hidden-until-visible only when JS runs (html.js is set inline), so the page reads without JS */
 .reveal {
-  transition:
-    opacity 500ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 500ms var(--ease-out) var(--reveal-delay, 0ms);
+  transition: transform 500ms var(--ease-out) var(--reveal-delay, 0ms);
 }
-html.js .reveal:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(12px);
+.reveal.is-waiting {
+  transform: translateY(18px);
 }
 
 /* ------------------------------------------------------------------
-   7. CARD RAIL (carousel)
+   7. BANDS, TIMELINE, SKILL CARDS, POSTS
 ------------------------------------------------------------------- */
-.rail {
-  --edge: max(var(--gutter), calc((100vw - var(--content)) / 2 + var(--gutter)));
-  display: flex;
-  gap: var(--rail-gap, 24px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--edge);
-  scrollbar-width: none;
-  padding-inline: var(--edge);
-  padding-block: 12px 32px;
-  /* break out of the content column; the first card lines up with it */
-  margin-inline: calc(50% - 50vw);
-  cursor: grab;
-  -webkit-tap-highlight-color: transparent;
+/* Lower parts of the page are laid out and painted when the reader comes near; `--h` is a first guess at the height. */
+.later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--h, 900px);
 }
-.rail::-webkit-scrollbar {
-  display: none;
+/* a section on its own background; neighbours stay white */
+.band {
+  margin-top: var(--space-between);
+  padding-block: calc(var(--space-between) * 0.72);
 }
-.rail.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  user-select: none;
+.band > .section-gap {
+  margin-top: 0;
 }
-.rail.is-dragging * {
-  pointer-events: none;
+.band .flow-dot {
+  box-shadow: 0 0 0 6px var(--leaf);
 }
-.rail-card {
-  flex: 0 0 var(--card-w);
-  scroll-snap-align: start;
+.contact-band {
+  background: #155c37;
+  color: #fff;
+}
+.contact-band a:focus-visible {
+  outline-color: #fff;
+}
+.btn-light {
+  background: #fff;
+  color: #14532f;
+}
+.btn-outline-light {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+@media (hover: hover) {
+  .btn-light:hover {
+    background: var(--highlight);
+  }
+  .btn-outline-light:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+/* an icon on a soft green tile */
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--highlight);
+  color: #14613a;
+}
+
+.timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  column-gap: 2.5rem;
+}
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: calc(3.6rem + 1.1rem - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.timeline > li:first-child::before {
+  top: 2rem;
+}
+.timeline > li:last-child::before {
+  bottom: calc(100% - 2rem);
+}
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  left: calc(3.6rem + 1.1rem - 6px);
+  top: 1.65rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--tile);
+}
+.timeline > .is-now::after {
+  background: var(--accent);
+}
+.timeline > .is-now {
+  padding-bottom: 1rem;
+}
+.timeline-year {
+  padding-top: 1.2rem;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.is-now .timeline-year {
+  color: var(--accent);
+}
+.timeline-row,
+.timeline-now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 14px;
+  width: 100%;
   text-align: left;
-  border-radius: 14px;
 }
-.rail-card .doc-page {
+.timeline-now {
+  height: auto;
+  padding: 1.4rem 1.3rem 0.8rem;
+}
+.timeline-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 72px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.timeline > li:last-child .timeline-row {
+  border-bottom: 0;
+}
+.timeline-arrow {
+  color: var(--accent);
+  transition: transform 200ms var(--ease-out);
+}
+@media (max-width: 639px) {
+  .timeline > li {
+    grid-template-columns: 2.7rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+  .timeline > li::before {
+    left: calc(2.7rem + 0.75rem - 1px);
+  }
+  .timeline > li::after {
+    left: calc(2.7rem + 0.75rem - 6px);
+  }
+  .timeline-year {
+    font-size: 18px;
+  }
+  .timeline-row > img {
+    display: none;
+  }
+  .timeline-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 60px;
+    padding-block: 9px;
+  }
+  .timeline-year {
+    padding-top: 0.75rem;
+  }
+  .timeline > li::after {
+    top: 1.15rem;
+  }
+  .timeline > .is-now .timeline-year {
+    padding-top: 1.2rem;
+  }
+  .timeline > .is-now::after {
+    top: 1.6rem;
+  }
+  .timeline-now {
+    padding: 1.1rem 1rem 0.4rem;
+  }
+}
+
+.skill-card {
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (max-width: 639px) {
+  .skill-card {
+    padding: 0.75rem 0.9rem;
+  }
+  details.skill-card:not([open]) .skill-top {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.skill-card > summary {
+  display: block;
+  color: inherit;
+}
+.skill-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+}
+@media (min-width: 1100px) {
+  .skill-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .skill-head > div {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+  .skill-card:not([open]) {
+    min-height: 100%;
+  }
+}
+
+.post-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-block: 16px;
+  text-align: left;
+}
+.is-link {
+  display: block;
+  width: 100%;
   transition: transform 250ms var(--ease-out);
 }
 @media (hover: hover) {
-  .rail-card:hover .doc-page {
+  .is-link:hover,
+  .timeline-now:hover {
     transform: translateY(-3px);
+  }
+  .timeline-now {
+    transition: transform 250ms var(--ease-out);
+  }
+  .timeline-row:hover .timeline-arrow {
+    transform: translateX(4px);
+  }
+  .timeline-row:hover,
+  .post-row:hover,
+  .skill-card > summary:hover h3 {
+    color: var(--accent);
   }
 }
 .card-more {
@@ -1229,8 +1413,7 @@ html:not(.js) .mosaic-more {
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
-  html.js .reveal:not(.is-visible) {
-    opacity: 1;
+  .reveal.is-waiting {
     transform: none;
   }
 }

@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -194,9 +194,15 @@ export const zh: SiteContent = {
     "。",
   ],
   now: {
-    lead: "目前我担任技术与客户成功经理，就职于",
+    lead: "目前我担任",
+    role: "技术与客户成功经理",
     company: "TREEO Indonesia",
-    rest: "我通过需求梳理（backlog refinement）和迭代计划参与确定产品优先级，开发 dMRV 应用和 EUDR 网页平台，实地走访合作伙伴，并确保树木与碳数据足够可靠，以支持数据驱动决策。",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "产品", text: "通过需求梳理（backlog refinement）和迭代计划参与确定优先级，并开发 dMRV 应用和 EUDR 网页平台。" },
+      { icon: "people", title: "现场合作伙伴", text: "实地走访合作伙伴，项目遍布南亚和东南亚。" },
+      { icon: "shield", title: "可靠的数据", text: "确保树木与碳数据足够可靠，以支持数据驱动决策。" },
+    ],
     about: [
       "我自 2019 年 10 月加入 Fairventures 大家庭，先在 Fairventures Worldwide 负责办公室运营，之后协调现场数据与安全工作。2023 年我转到 TREEO，从数据工作起步：清理地块数据、配置 GPS 设备、培训现场团队。之后逐步转向客户成功与数据验证，再到为客户交付碳项目，自 2026 年起又投入产品与代码。领域始终没有变——经得起核查的树木与碳数据；目标也没有变：可衡量、有用、能长久延续。",
       "与初创公司、国际非政府组织和政府机构共事的经历，让我学会了快速适应并跨文化沟通，也让我更加确信：真正出色的成果，来自扎实的领域理解与恰当技术的结合。我始终乐意交流新的想法与合作。",
@@ -520,7 +526,7 @@ export const zh: SiteContent = {
     readMore: "阅读更多",
     visitSite: "访问网站",
     opensNewTab: "在新标签页中打开",
-    swipeHint: { experience: "左右滑动查看更多经历", blog: "左右滑动查看更多文章" },
+    moreSkills: "另外 {n} 项",
     galleryHint: "滚动深入 · 点击细看",
     allPhotos: "查看全部 {n} 张照片",
     close: "关闭",

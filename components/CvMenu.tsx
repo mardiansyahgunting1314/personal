@@ -55,7 +55,7 @@ export function CvMenu({ className = "" }: { className?: string }) {
           setUp(innerHeight - e.currentTarget.getBoundingClientRect().bottom < 170);
           setOpen((o) => !o);
         }}
-        className="btn btn-quiet w-full !px-[1.1em]"
+        className="btn btn-quiet w-full !px-[1.1em] max-[379px]:!px-[0.85em]"
       >
         <IconDownload size={16} />
         {ui.downloadCv}

@@ -44,7 +44,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
 
     test("skills: product and carbon first, five groups verbatim, then languages and strengths", () => {
       expect(site.skills).toHaveLength(8);
-      expect(site.skills[0].text).toContain("Carbon MRV");
+      expect([...site.skills[0].top, ...site.skills[0].more]).toContain("Carbon MRV");
       expect(site.skills.slice(1, 6).map((s) => s.title)).toEqual(
         ["eng", "css", "ops", "field", "log"].map((k) => J[`skills.cat.${k}`]),
       );

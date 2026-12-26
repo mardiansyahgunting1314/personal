@@ -1,3 +1,4 @@
+import type { Glyph } from "@/components/Icons";
 import type { PlaceKey } from "./places";
 import type { Visual } from "./visual";
 
@@ -41,7 +42,8 @@ export type Project = {
   design?: DesignRationale;
   gallery: { visual: Visual; caption: string }[];
 };
-export type SkillRow = { title: string; text: string };
+/** `top` shows on the card, `more` opens on a tap. */
+export type SkillRow = { title: string; icon: Glyph; top: string[]; more: string[] };
 /** `org` is an Organization.slug; body paragraphs may wrap one phrase in [[double brackets]] to highlight it. */
 export type Experience = { slug: string; role: string; company: string; org?: string; period: string; logo: string; body: string[]; /** Strength labels this role drew on. */ strengths: string[]; photos: Photo[] };
 /** A field photo in the gallery and on the map; `thumb` is a small square for map pins. */
@@ -76,7 +78,8 @@ type UiStrings = {
   visitSite: string;
   opensNewTab: string;
   /** Under the experience and blog rails: tells visitors the cards scroll sideways. */
-  swipeHint: Record<"experience" | "blog", string>;
+  /** Skills behind a tap; holds "{n}". */
+  moreSkills: string;
   galleryHint: string;
   /** Opens the whole gallery; holds "{n}", the number of photos. */
   allPhotos: string;
@@ -109,7 +112,7 @@ export type Site = {
   /** The hero's main sentence; [[ ]] marks the few words set in handwriting. */
   headline: string;
   hero: Seg[];
-  now: { lead: string; company: string; rest: string; about: string[] };
+  now: { lead: string; role: string; company: string; photo: Photo; focus: { icon: Glyph; title: string; text: string }[]; about: string[] };
   organizations: Organization[];
   productsLine: Seg[];
   projects: Project[];

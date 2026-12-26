@@ -389,50 +389,39 @@ const Sheet = ({ name, tone }: { name: string; tone: string }) => (
   </span>
 );
 
+/** Drawn on a 300 × 200 board that fills the stage, large enough to read as a thumbnail. */
+const Board = ({ children }: { children: ReactNode }) => (
+  <svg viewBox="0 0 300 200" aria-hidden style={{ width: "100%", height: "100%" }} fill="none" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+);
+
+/** Raw files → a script on a schedule → one clean report. */
 function Pipeline({ bare }: { bare: boolean }) {
-  const steps = [
-    ["Extract", "read raw files"],
-    ["Transform", "clean · validate · reformat"],
-    ["Load", "write the report"],
-  ];
   return (
-    <Stage bare={bare} bg="#e9efe6">
-      <div style={{ width: "90cqw", height: "80cqh", display: "grid", gridTemplateRows: "1fr auto", gap: "2.4cqmin" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1.3fr auto 1fr", alignItems: "center", gap: "1.6cqmin", minHeight: 0 }}>
-          <Card>
-            <span style={{ fontSize: "2cqmin", color: "#8a8a86" }}>Input</span>
-            <Sheet name="field_data.csv" tone="#d5e4d8" />
-            <Sheet name="partners.xlsx" tone="#c4d9c9" />
-            <Sheet name="export_raw.csv" tone="#d5e4d8" />
-          </Card>
-          <Arrow />
-          <Card style={{ background: "#161616", color: "#e9e9e7" }}>
-            <span style={{ fontSize: "2cqmin", color: "#8b8b88" }}>python main.py</span>
-            {steps.map(([t, d], i) => (
-              <span key={t} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "1.2cqmin", alignItems: "baseline" }}>
-                <span style={{ color: "#7fc79a", fontSize: "2.2cqmin" }}>{i + 1}</span>
-                <span style={{ fontSize: "2.4cqmin" }}>
-                  {t}
-                  <span style={{ display: "block", color: "#8b8b88", fontSize: "1.9cqmin" }}>{d}</span>
-                </span>
-              </span>
-            ))}
-          </Card>
-          <Arrow />
-          <Card>
-            <span style={{ fontSize: "2cqmin", color: "#8a8a86" }}>Output</span>
-            <span style={{ fontSize: "2.6cqmin", fontWeight: 700, color: GREEN }}>report.xlsx</span>
-            {[80, 64, 72, 50].map((w, i) => (
-              <Line key={i} w={`${w}%`} h={1.1} c={i === 0 ? "#181818" : "#e3e3e0"} />
-            ))}
-            <span style={{ alignSelf: "flex-start", background: "#e4ede1", color: "#36603a", borderRadius: 99, padding: "0.4cqmin 1.4cqmin", fontSize: "1.8cqmin" }}>✓ ready</span>
-          </Card>
-        </div>
-        <div style={{ display: "flex", justifyContent: "center", gap: "2cqmin", fontSize: "2cqmin", color: "#6f6f6c" }}>
-          <span style={{ background: "#fff", borderRadius: 99, padding: "0.6cqmin 1.8cqmin" }}>⏱ schedule · every morning</span>
-          <span style={{ background: "#fff", borderRadius: 99, padding: "0.6cqmin 1.8cqmin" }}>logging · run.log</span>
-        </div>
-      </div>
+    <Stage bare={bare} bg="#e3eee5">
+      <Board>
+        <g stroke="#1f6b45" strokeOpacity=".22" strokeWidth="1.5">
+          <rect x="24" y="48" width="58" height="76" rx="7" fill="#fff" transform="rotate(-9 53 86)" />
+          <rect x="30" y="54" width="58" height="76" rx="7" fill="#fff" transform="rotate(-2 59 92)" />
+          <rect x="36" y="62" width="58" height="76" rx="7" fill="#fff" transform="rotate(5 65 100)" />
+        </g>
+        <g transform="rotate(5 65 100)" strokeWidth="5">
+          <path stroke="#e0a43a" d="M46 77h20" />
+          <path stroke="#cfd6d0" d="M46 91h38M46 104h24M46 117h32" />
+        </g>
+        <path stroke="#1f6b45" strokeWidth="5" d="M105 100h13m-6-7 7 7-7 7M186 100h13m-6-7 7 7-7 7" />
+        <rect x="127" y="75" width="50" height="50" rx="14" fill="#14251b" />
+        <path stroke="#8fd6a8" strokeWidth="5" d="m142 92 8 8-8 8M154 109h9" />
+        <circle cx="177" cy="75" r="13" fill="#e0a43a" stroke="#e3eee5" strokeWidth="4" />
+        <path stroke="#fff" strokeWidth="3.5" d="M177 68.5V75l4.5 3" />
+        <rect x="209" y="50" width="70" height="96" rx="8" fill="#fff" stroke="#1f6b45" strokeOpacity=".22" strokeWidth="1.5" />
+        <path stroke="#1f6b45" strokeWidth="6" d="M222 67h30" />
+        <path stroke="#cfd6d0" strokeWidth="4" d="M222 80h44" />
+        <path stroke="#7fc79a" strokeWidth="9" strokeLinecap="butt" d="M227 130v-14M240 130v-24M253 130v-18M266 130v-34" />
+        <circle cx="277" cy="146" r="15" fill="#1f6b45" stroke="#e3eee5" strokeWidth="4" />
+        <path stroke="#fff" strokeWidth="4" d="m270.5 146 4.5 4.5 8.5-9" />
+      </Board>
     </Stage>
   );
 }
@@ -816,33 +805,27 @@ function Clinometer({ bare }: { bare: boolean }) {
 
 /* ───────────── toolkit: five small tools, one per chore ───────────── */
 
+/** x, y, tile colour, line colour, icon on a 24 × 24 grid: compress, move, lock, link, send. */
 const TOOLS = [
-  ["folder-compress", "only the files a backup needs", "#d5e4d8", "⇣"],
-  ["folder-mover", "merge folders, never overwrite", "#ece3cc", "⇄"],
-  ["PDF-password", "lock a copy with a password", "#e2dcef", "✱"],
-  ["merge-link", "plot ID → TREEO Cloud link", "#d4e2ee", "↗"],
-  ["wa-broadcast", "one message, many contacts", "#d9ecd9", "✉"],
+  [42, 24, "#d3e8d8", "#1f6b45", "M5 9.5V19h14V9.5M4 5h16v4.5H4zM12 11.5v4.5m-2.2-2 2.2 2.2 2.2-2.2"],
+  [117, 24, "#f3e4bf", "#8a5a0c", "M3.5 6h6l2 2.5h9V18h-17zM8.5 13.3h7m-2.6-2.6 2.6 2.6-2.6 2.6"],
+  [192, 24, "#e2dcef", "#5b4691", "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"],
+  [79.5, 103, "#d4e2ee", "#275c86", "M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"],
+  [154.5, 103, "#14251b", "#8fd6a8", "M20 4 3.5 10.5l6.5 3 3 6.5zM10 13.5 20 4"],
 ] as const;
 
+/** Five small tools, one tile each; the text beside the picture names them. */
 function Toolkit({ bare }: { bare: boolean }) {
   return (
     <Stage bare={bare} bg="#ecebe7">
-      <div style={{ width: "90cqw", height: "80cqh", display: "grid", gridTemplateRows: "auto 1fr 1fr", gap: "2.4cqmin" }}>
-        <span style={{ justifySelf: "center", background: "#161616", color: "#e9e9e7", borderRadius: 99, padding: "0.8cqmin 2.4cqmin", fontSize: "2.1cqmin" }}>
-          python · 5 tools · one chore each
-        </span>
-        {[TOOLS.slice(0, 3), TOOLS.slice(3)].map((row, r) => (
-          <div key={r} style={{ display: "flex", justifyContent: "center", gap: "2.4cqmin", minHeight: 0 }}>
-            {row.map(([name, what, tone, glyph]) => (
-              <Card key={name} style={{ width: "27cqw", justifyContent: "center" }}>
-                <span style={{ width: "6cqmin", height: "6cqmin", borderRadius: "1.4cqmin", background: tone, display: "grid", placeItems: "center", fontSize: "3cqmin" }}>{glyph}</span>
-                <span style={{ fontSize: "2.5cqmin", fontWeight: 700 }}>{name}</span>
-                <span style={{ fontSize: "2cqmin", color: "#6f6f6c", lineHeight: 1.3 }}>{what}</span>
-              </Card>
-            ))}
-          </div>
+      <Board>
+        {TOOLS.map(([x, y, tile, line, d]) => (
+          <g key={d} transform={`translate(${x} ${y})`}>
+            <rect width="66" height="66" rx="17" fill={tile} />
+            <path d={d} stroke={line} strokeWidth="1.9" transform="translate(12 12) scale(1.75)" />
+          </g>
         ))}
-      </div>
+      </Board>
     </Stage>
   );
 }

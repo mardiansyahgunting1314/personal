@@ -1,4 +1,4 @@
-import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
+import { CONTACT, HCI_REFERENCES, HERY_HANIPAN, MORE_PROJECTS, SOCIAL, experience, highlight, organizations, projects, skills, nowPhoto, toArtifacts, type PlaceNames, type StrengthKey } from "./shared";
 import type { SiteContent } from "./types";
 
 /** What each field photo shows, keyed by file name (content/photos.json). */
@@ -215,9 +215,15 @@ export const en: SiteContent = {
     ".",
   ],
   now: {
-    lead: "Right now I'm Technology & Customer Success Manager at",
+    lead: "Right now I'm",
+    role: "Technology & Customer Success Manager",
     company: "TREEO Indonesia",
-    rest: "I help set product priorities through backlog refinement and sprint planning, build the dMRV app and the EUDR web platform, visit partners in the field, and keep tree and carbon data reliable enough to support data-driven decisions.",
+    photo: nowPhoto(exps),
+    focus: [
+      { icon: "layers", title: "Products", text: "I help set priorities through backlog refinement and sprint planning, and build the dMRV app and the EUDR web platform." },
+      { icon: "people", title: "Partners in the field", text: "I visit partners in the field, with projects across South and Southeast Asia." },
+      { icon: "shield", title: "Reliable data", text: "I keep tree and carbon data reliable enough to support data-driven decisions." },
+    ],
     about: [
       "I joined the Fairventures family in October 2019, first at Fairventures Worldwide running office operations and then coordinating field data and safety. In 2023 I moved to TREEO, starting on the data side: cleaning plot data, setting up GPS devices and training field teams. That grew into customer success and data validation, then into delivering carbon projects for clients, and since 2026 into product and code. The domain has stayed the same throughout — tree and carbon data that holds up when someone checks it — and so has the aim: something measurable, useful, and built to last.",
       "Working alongside startups, international NGOs, and government institutions has taught me to adapt quickly and communicate across cultures — and convinced me that the best outcomes come from pairing real domain knowledge with the right technology. I'm always happy to talk about new ideas and collaborations.",
@@ -546,7 +552,7 @@ export const en: SiteContent = {
     readMore: "Read more",
     visitSite: "Visit website",
     opensNewTab: "opens in a new tab",
-    swipeHint: { experience: "Swipe or drag to see more roles", blog: "Swipe or drag to see more posts" },
+    moreSkills: "{n} more",
     galleryHint: "Scroll to dive · Select to look closer",
     allPhotos: "Show all {n} photos",
     close: "Close",

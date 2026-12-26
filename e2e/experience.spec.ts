@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const photos: Record<string, unknown[]> = JSON.parse(readFileSync("content/photos.json", "utf8"));
-const cards = "#experience [data-rail-card]";
+const cards = "#experience [data-role]";
 
 test("eight roles, newest first", async ({ page }) => {
   await page.goto("/personal/");

@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { DiveGallery, Lightbox } from "./DiveGallery";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
+
+const photos = () => import("./DiveGallery");
+const DiveGallery = lazy(() => photos().then((m) => ({ default: m.DiveGallery })));
+const Lightbox = lazy(() => photos().then((m) => ({ default: m.Lightbox })));
 
 const WIDE = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
@@ -16,7 +19,8 @@ export function Gallery() {
   const [wide, setWide] = useState(false);
   useEffect(() => {
     const mq = matchMedia(WIDE);
-    const update = () => setWide(mq.matches);
+    // the code first, then the swap: the mosaic stands until the dive can take its place
+    const update = () => (mq.matches ? photos().then(() => setWide(mq.matches), () => {}) : setWide(false));
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -27,7 +31,11 @@ export function Gallery() {
         <SectionHeader title={ui.sections.gallery} />
         {!wide && <Mosaic />}
       </div>
-      {wide && <DiveGallery />}
+      {wide && (
+        <Suspense>
+          <DiveGallery />
+        </Suspense>
+      )}
     </section>
   );
 }
@@ -60,7 +68,11 @@ function Mosaic() {
           {ui.allPhotos.replace("{n}", String(items.length))}
         </button>
       )}
-      {lightbox !== null && <Lightbox items={items} labels={ui} index={lightbox} onChange={setLightbox} onClose={() => setLightbox(null)} />}
+      {lightbox !== null && (
+        <Suspense>
+          <Lightbox items={items} labels={ui} index={lightbox} onChange={setLightbox} onClose={() => setLightbox(null)} />
+        </Suspense>
+      )}
     </>
   );
 }

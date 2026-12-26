@@ -7,8 +7,6 @@ import { boundsOf, clampView, cluster, easeInOut, fit, flight, placeAt, placeCar
 import { photoCount, placeLabel } from "@/lib/place";
 import { Lightbox } from "./DiveGallery";
 import { IconArrow, IconClose, IconFit, IconPin } from "./Icons";
-import { Reveal } from "./Reveal";
-import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteProvider";
 
 const PIN_H = 56; // a pin's height: its tip sits on the place
@@ -349,12 +347,7 @@ export function PhotoMap() {
   const chips = useMemo(() => [...places].sort((a, b) => b.count - a.count || a.photos[0].place.name.localeCompare(b.photos[0].place.name)), [places]);
 
   return (
-    <section id="map" className="section-gap">
-      <div className="content-width">
-        <SectionHeader title={ui.sections.map} />
-        <p className="max-w-[62ch] text-muted">{t.hint}</p>
-      </div>
-      <Reveal className="content-width mt-6">
+    <>
         <div
           ref={stageRef}
           className={`map-stage ${ready ? "is-ready" : ""}`}
@@ -494,7 +487,6 @@ export function PhotoMap() {
             </li>
           ))}
         </ul>
-      </Reveal>
       {open && big !== null && (
         <Lightbox
           items={cardPhotos}
@@ -510,7 +502,7 @@ export function PhotoMap() {
           }}
         />
       )}
-    </section>
+    </>
   );
 }
 

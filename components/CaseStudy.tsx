@@ -55,7 +55,7 @@ export function CaseStudy() {
           })}
         </ol>
 
-        <p className="mt-8 rounded-2xl bg-tile px-5 py-5 sm:px-7">
+        <p className="mt-8 rounded-2xl bg-bg px-5 py-5 sm:px-7">
           <Highlighted text={caseStudy.outcome} />
         </p>
         <Fold label={ui.glossaryTitle} className="mt-3">

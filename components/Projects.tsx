@@ -29,18 +29,18 @@ export function Projects() {
         </p>
       </Reveal>
 
-      <Group title={ui.projectGroups.work}>
-        {/* the two main products large, the rest three to a row */}
-        <div className="grid gap-x-7 gap-y-9 min-[720px]:grid-cols-2 min-[720px]:gap-y-12 min-[1024px]:grid-cols-6">
+      <Group title={ui.projectGroups.work} h="2000px">
+        {/* the two apps side by side, the website across the full width, then the two internal tools */}
+        <div className="grid gap-x-7 gap-y-9 min-[720px]:grid-cols-2 min-[720px]:gap-y-14">
           {work.map((p, i) => (
-            <Reveal key={p.slug} delay={stagger(i)} className={i < 2 ? "min-[1024px]:col-span-3" : "min-[1024px]:col-span-2"}>
-              <WorkCard project={p} small={i > 1} />
+            <Reveal key={p.slug} delay={stagger(i)} className={i === 2 ? "min-[720px]:col-span-2" : ""}>
+              <WorkCard project={p} size={i < 2 ? "large" : i === 2 ? "wide" : "small"} />
             </Reveal>
           ))}
         </div>
       </Group>
 
-      <Group title={ui.projectGroups.android} intro={ui.android.intro}>
+      <Group title={ui.projectGroups.android} intro={ui.android.intro} h="1800px">
         {firstApp && (
           <Reveal>
             <FeaturedApp project={firstApp} />
@@ -55,7 +55,7 @@ export function Projects() {
         </div>
       </Group>
 
-      <Group title={ui.projectGroups.personal}>
+      <Group title={ui.projectGroups.personal} h="520px">
         <div className="grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 min-[1024px]:grid-cols-3">
           {personal.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
@@ -72,9 +72,9 @@ export function Projects() {
   );
 }
 
-function Group({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+function Group({ title, intro, h, children }: { title: string; intro?: string; /** Its rough height, until it is drawn. */ h: string; children: ReactNode }) {
   return (
-    <div className="mt-12 sm:mt-20">
+    <div className="later mt-12 sm:mt-20" style={{ ["--h" as string]: h }}>
       <h3 className="text-[22px] leading-[1.25] sm:text-[24px]">{title}</h3>
       {intro && <p className="mt-3 max-w-[62ch] text-muted">{intro}</p>}
       <div className="mt-7">{children}</div>
@@ -99,49 +99,66 @@ function OpenTitle({ project: p, className = "" }: { project: Project; className
   );
 }
 
-/** Picture, name and result; the problem and my role open on a tap. `small`: on phones the picture sits beside the name. */
-function WorkCard({ project: p, small }: { project: Project; small: boolean }) {
+/**
+ * Picture, name and result; the problem and my role open on a tap. `small`: on phones the picture
+ * sits beside the name. `wide`: on laptops the text stands beside a large picture.
+ */
+function WorkCard({ project: p, size }: { project: Project; size: "large" | "wide" | "small" }) {
   const { ui } = useSite();
+  const layout = {
+    large: { card: "", media: "aspect-[3/2]", head: "mt-4", title: "text-[20px] sm:text-[22px]", rest: "" },
+    wide: {
+      card: "min-[900px]:grid min-[900px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] min-[900px]:gap-x-10",
+      media: "aspect-[3/2] min-[900px]:row-span-2 min-[900px]:aspect-[16/10]",
+      head: "mt-4 min-[900px]:self-end",
+      title: "text-[20px] sm:text-[24px]",
+      rest: "",
+    },
+    small: {
+      card: "max-[719px]:grid max-[719px]:grid-cols-[112px_minmax(0,1fr)] max-[719px]:items-center max-[719px]:gap-x-3.5",
+      media: "aspect-[3/2] max-[719px]:aspect-[4/3]",
+      head: "min-[720px]:mt-4",
+      title: "text-[17px] min-[720px]:text-[20px]",
+      rest: "max-[719px]:col-span-2",
+    },
+  }[size];
   return (
-    <article data-project-card className="project-card">
-      <div className={small ? "max-[719px]:grid max-[719px]:grid-cols-[112px_minmax(0,1fr)] max-[719px]:items-center max-[719px]:gap-x-3.5" : ""}>
-        <div data-card-media className={`project-media aspect-[3/2] ${small ? "max-[719px]:aspect-[4/3]" : ""}`}>
-          <Visual visual={p.cover} />
-        </div>
-        <div className={small ? "min-[720px]:mt-4" : "mt-4"}>
-          <OpenTitle project={p} className={`leading-[1.3] ${small ? "text-[17px] min-[720px]:text-[19px]" : "text-[19px]"}`} />
-          <p className="text-[15px] text-muted">{p.kind}</p>
-        </div>
+    <article data-project-card className={`project-card ${layout.card}`}>
+      <div data-card-media className={`project-media ${layout.media}`}>
+        <Visual visual={p.cover} />
       </div>
-      {p.brief && (
-        <>
-          <p className="mt-2 text-[15px] leading-[1.55]">{p.brief.result}</p>
-          <Fold label={`${ui.briefLabels.problem} · ${ui.briefLabels.role}`} about={p.title} className="project-links text-[15px]">
-            <dl className="space-y-2 leading-[1.5]">
-              {(["problem", "role"] as const).map((k) => (
-                <div key={k}>
-                  <dt className="font-semibold">{ui.briefLabels[k]}</dt>
-                  <dd className="text-muted">{p.brief![k]}</dd>
-                </div>
-              ))}
-            </dl>
-          </Fold>
-        </>
-      )}
-      {/* only pages a visitor can open: internal tools have none */}
-      {p.group === "work" && p.cta?.href.startsWith("https://treeo.id/") && (
-        <div className="project-links mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <SiteLink project={p} />
-          {p.cta.note && <p className="text-[13px] leading-[1.4] text-muted">{p.cta.note}</p>}
-        </div>
-      )}
+      <div className={layout.head}>
+        <OpenTitle project={p} className={`leading-[1.3] ${layout.title}`} />
+        <p className="text-[15px] text-muted">{p.kind}</p>
+      </div>
+      <div className={layout.rest}>
+        {p.brief && (
+          <>
+            <p className="mt-2 text-[15px] leading-[1.55]">{p.brief.result}</p>
+            <Fold label={`${ui.briefLabels.problem} · ${ui.briefLabels.role}`} about={p.title} className="project-links text-[15px]">
+              <dl className="space-y-2 leading-[1.5]">
+                {(["problem", "role"] as const).map((k) => (
+                  <div key={k}>
+                    <dt className="font-semibold">{ui.briefLabels[k]}</dt>
+                    <dd className="text-muted">{p.brief![k]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Fold>
+          </>
+        )}
+        {/* only pages a visitor can open: internal tools have none */}
+        {p.cta?.href.startsWith("https://treeo.id/") && (
+          <div className="project-links mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <SiteLink project={p} />
+            {p.cta.note && <p className="text-[13px] leading-[1.4] text-muted">{p.cta.note}</p>}
+          </div>
+        )}
+      </div>
     </article>
   );
 }
 
-
-
-/** "Android phone & tablet · Android 6.0 or newer" */
 /** What the app runs on. `short`: phones see only the Android version; the section already says these are Android apps. */
 function Runs({ project: p, short }: { project: Project; short?: boolean }) {
   const { ui } = useSite();

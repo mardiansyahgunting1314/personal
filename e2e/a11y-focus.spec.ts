@@ -36,11 +36,11 @@ test("keyboard: Tab walks the projects and Enter opens one", async ({ page }) =>
   await expect(page.getByRole("dialog").getByRole("heading", { name: "AKAR for EUDR" })).toBeVisible();
 });
 
-test("keyboard: arrow keys move focus with the rail", async ({ page }) => {
+test("keyboard: Tab walks the timeline and Enter opens a role", async ({ page }) => {
   await page.goto("/personal/");
-  const cards = page.locator("#experience [data-rail-card]");
+  const cards = page.locator("#experience [data-role]");
   await cards.first().focus();
-  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Operations & Customer Success Manager" })).toBeVisible();
