@@ -11,10 +11,13 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("#map .map-stage")).toHaveClass(/is-ready/);
 });
 
-test("the map sits between skills and the blog, before the field notes", async ({ page }) => {
+test("the page follows the order of the menu: skills, then the blog, the map and the field notes", async ({ page }) => {
   const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((el) => el.id));
-  expect(ids.indexOf("map")).toBe(ids.indexOf("skills") + 1);
-  expect(ids.indexOf("gallery")).toBeGreaterThan(ids.indexOf("map"));
+  expect(ids.slice(ids.indexOf("projects"))).toEqual(["projects", "experience", "skills", "blog", "map", "gallery"]);
+  // the menu names each section once, in this order (the bar repeats some of them)
+  const hrefs = await page.locator("header a[href^='#'], nav a[href^='#']").evaluateAll((els) => els.map((el) => el.getAttribute("href")!.slice(1)));
+  const menu = [...new Set(hrefs)].filter((id) => ids.includes(id) && !["about", "contact"].includes(id));
+  expect(menu).toEqual(ids.filter((id) => !["about", "contact"].includes(id)));
 });
 
 test("on a wide screen the opening view pins every photo; every place is in the list", async ({ page }) => {

@@ -11,16 +11,16 @@ test("the section bar stays on screen and marks the section being read", async (
   const more = nav.locator(".bar-menu > summary");
   await more.focus();
   await page.keyboard.press("Enter");
-  await expect(nav.locator(".bar-list a")).toHaveText(["Keahlian", "Lokasi", "Catatan Lapangan"]);
+  await expect(nav.locator(".bar-list a")).toHaveText(["Lokasi", "Catatan Lapangan"]);
   await page.keyboard.press("Escape");
   await expect(more).toBeFocused();
   await more.click();
-  await nav.getByRole("link", { name: "Keahlian" }).click();
-  await expect(page).toHaveURL(/#skills$/);
+  await nav.getByRole("link", { name: "Catatan Lapangan" }).click();
+  await expect(page).toHaveURL(/#gallery$/);
   await expect(nav.locator(".bar-list")).toBeHidden();
   await expect(more).toHaveClass(/is-here/);
   // the heading is not hidden under the bar
-  const [bar, heading] = await Promise.all([page.locator(".site-nav").boundingBox(), page.locator("#skills h2").boundingBox()]);
+  const [bar, heading] = await Promise.all([page.locator(".site-nav").boundingBox(), page.locator("#gallery h2").boundingBox()]);
   expect(bar!.y).toBe(14);
   expect(heading!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
 });
