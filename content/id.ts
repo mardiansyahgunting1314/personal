@@ -546,7 +546,7 @@ export const id: SiteContent = {
       viewLarger: "Lihat lebih besar",
       countries: { indonesia: "Indonesia", india: "India" },
     },
-    nav: { label: "Bagian", menu: "Menu" },
+    nav: { label: "Bagian", more: "Lainnya", menu: "Menu" },
     facts: { since: "Mulai bekerja di organisasi kehutanan", sessions: "Sesi validasi data sejak 2024", apps: "Aplikasi Android gratis dan open source" },
     caseStudyLabels: { lead: "Memimpin", build: "Membangun" },
     readMore: "Selengkapnya",

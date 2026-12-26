@@ -18,12 +18,12 @@ export function SiteLink({ project: p, className = "" }: { project: Project; cla
   return (
     <a href={p.cta.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.cta.label}: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-primary ${className}`}>
       {p.cta.label}
-      <IconExternal size={15} />
+      <IconExternal size={16} />
     </a>
   );
 }
 
-/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` leaves out GitHub on phones. */
+/** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` is just "APK" on phones, so the name beside it has room. */
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
   if (!p.download) return null;
@@ -31,7 +31,13 @@ export function AppLinks({ project: p, compact = false, className = "" }: { proj
     <div className={`flex items-center gap-2 ${className}`}>
       <a href={p.download.href} draggable={false} aria-label={`${ui.android.download}: ${p.title} ${p.download.version}`} className="btn btn-sm btn-primary">
         <IconDownload size={16} />
-        {ui.android.download}
+        {compact ? (
+          <span>
+            <span className="max-sm:hidden">{ui.android.download.replace("APK", "")}</span>APK
+          </span>
+        ) : (
+          ui.android.download
+        )}
       </a>
       {p.cta && (
         <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-sm:hidden" : ""}`}>

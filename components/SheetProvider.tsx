@@ -364,7 +364,7 @@ function ExperienceSheet({ slug }: { slug: string }) {
               <figcaption className="mt-2 text-center text-[15px] text-muted">
                 {p.caption}
                 <span className="mt-0.5 flex items-center justify-center gap-1 text-[14px]">
-                  <IconPin size={13} />
+                  <IconPin size={14} />
                   {placeLabel(p.place, lang)}
                 </span>
               </figcaption>

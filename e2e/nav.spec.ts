@@ -5,9 +5,20 @@ const tapMenu = (page: Page) => page.locator(".nav-menu > summary").click();
 test("the section bar stays on screen and marks the section being read", async ({ page }) => {
   await page.goto("/personal/id/");
   const nav = page.getByRole("navigation", { name: "Bagian" });
+  await nav.getByRole("link", { name: "Pengalaman" }).click();
+  await expect(nav.locator("[aria-current]")).toHaveText("Pengalaman");
+  // the other sections are under "Lainnya", which is marked while one of them is read
+  const more = nav.locator(".bar-menu > summary");
+  await more.focus();
+  await page.keyboard.press("Enter");
+  await expect(nav.locator(".bar-list a")).toHaveText(["Keahlian", "Lokasi", "Catatan Lapangan"]);
+  await page.keyboard.press("Escape");
+  await expect(more).toBeFocused();
+  await more.click();
   await nav.getByRole("link", { name: "Keahlian" }).click();
   await expect(page).toHaveURL(/#skills$/);
-  await expect(nav.locator("[aria-current]")).toHaveText("Keahlian");
+  await expect(nav.locator(".bar-list")).toBeHidden();
+  await expect(more).toHaveClass(/is-here/);
   // the heading is not hidden under the bar
   const [bar, heading] = await Promise.all([page.locator(".site-nav").boundingBox(), page.locator("#skills h2").boundingBox()]);
   expect(bar!.y).toBe(14);
@@ -15,22 +26,24 @@ test("the section bar stays on screen and marks the section being read", async (
 });
 
 for (const lang of ["", "id/", "zh/"])
-  test(`phone: a bar at the bottom with four sections and the menu, nothing cut off (${lang || "en/"})`, async ({ page }) => {
+  test(`phone: a small bar in the middle of the bottom with three sections and the menu, nothing cut off (${lang || "en/"})`, async ({ page }) => {
     for (const [width, height] of [[320, 640], [360, 740], [390, 844], [844, 390]]) {
       await page.setViewportSize({ width, height });
       await page.goto(`/personal/${lang}`);
       const bar = (await page.locator(".nav-bar").boundingBox())!;
       expect(bar.y + bar.height).toBe(height - 12);
+      expect(bar.height).toBe(56);
+      expect(Math.abs(bar.x * 2 + bar.width - width)).toBeLessThanOrEqual(1);
       const tabs = await page.locator(".nav-tab").evaluateAll((els) =>
         els.map((e) => {
           const r = e.getBoundingClientRect();
-          return { left: r.left, right: r.right, big: r.width >= 44 && r.height >= 44, over: e.scrollWidth - e.clientWidth };
+          return { left: r.left, right: r.right, big: r.width >= 48 && r.height >= 48, over: e.scrollWidth - e.clientWidth };
         }),
       );
-      expect(tabs).toHaveLength(5);
+      expect(tabs).toHaveLength(4);
       for (const t of tabs) expect(t).toMatchObject({ big: true, over: 0 });
       expect(tabs[0].left).toBeGreaterThanOrEqual(bar.x);
-      expect(tabs[4].right).toBeLessThanOrEqual(bar.x + bar.width);
+      expect(tabs[3].right).toBeLessThanOrEqual(bar.x + bar.width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }
   });
@@ -139,7 +152,7 @@ test("phone: Tab stays inside the open menu, and the page behind does not scroll
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
-for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1024, 768]]) {
+for (const [width, height] of [[360, 640], [390, 844], [844, 390], [768, 1024]]) {
   test(`${width}x${height}: the menu's buttons are even, nothing is cut off, and the CV list opens in place`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/personal/");
@@ -152,7 +165,7 @@ for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1024, 768]])
         return { w: Math.round(r.width), h: Math.round(r.height), over: e.scrollWidth - e.clientWidth };
       }),
     );
-    expect(boxes).toHaveLength(4);
+    expect(boxes).toHaveLength(2);
     for (const b of boxes) expect(b).toEqual({ w: boxes[0].w, h: 48, over: 0 });
     expect((await panel.getByRole("navigation", { name: "Menu" }).boundingBox())!.width).toBeLessThanOrEqual(480);
     await panel.getByRole("button", { name: "Download CV" }).click();
@@ -200,7 +213,7 @@ test("laptop: the language button opens a list; Escape and a click elsewhere clo
   await page.goto("/personal/#skills");
   const button = page.locator(".lang-menu:not(.is-inline) > summary");
   const list = page.locator(".lang-menu:not(.is-inline)").getByRole("navigation", { name: "Language" });
-  await expect(button).toHaveText("Language: English");
+  await expect(button).toHaveText("Language: EN");
   expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(40);
   await expect(list).toBeHidden();
   await button.focus();
@@ -211,14 +224,14 @@ test("laptop: the language button opens a list; Escape and a click elsewhere clo
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(button).toBeFocused();
-  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(94); // using the bar does not move the page
+  expect(Math.round((await page.locator("#skills").boundingBox())!.y)).toBe(88); // using the bar does not move the page
   await button.click();
   await page.mouse.click(300, 600);
   await expect(list).toBeHidden();
   await button.click();
   await list.getByRole("link", { name: "Bahasa Indonesia" }).click();
   await expect(page).toHaveURL(/\/personal\/id\/#skills$/);
-  await expect(button).toContainText("Indonesia");
+  await expect(button).toHaveText("Bahasa: ID");
 });
 
 test.describe("without JavaScript", () => {

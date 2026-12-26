@@ -42,7 +42,7 @@ function Head({ s, more }: { s: SkillRow; more?: string }) {
         {/* phones: one line of skills and a chevron; the open card shows them all */}
         <p className="skill-top text-[15px] font-normal leading-[1.5] text-muted">
           {s.top.join(" · ")}{" "}
-          {more && <span className="ml-1 whitespace-nowrap font-semibold text-accent max-[639px]:hidden">{more}</span>}
+          {more && <span className="whitespace-nowrap font-semibold text-accent max-[639px]:hidden">{more}</span>}
         </p>
       </div>
       {more && <IconChevron size={16} className="fold-chevron self-center text-accent min-[640px]:self-start" />}

@@ -520,7 +520,7 @@ export const zh: SiteContent = {
       viewLarger: "查看大图",
       countries: { indonesia: "印度尼西亚", india: "印度" },
     },
-    nav: { label: "页面导航", menu: "菜单" },
+    nav: { label: "页面导航", more: "更多", menu: "菜单" },
     facts: { since: "开始在林业机构工作", sessions: "自 2024 年以来的数据验证会议", apps: "免费开源的 Android 应用" },
     caseStudyLabels: { lead: "管理", build: "开发" },
     readMore: "阅读更多",

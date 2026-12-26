@@ -65,7 +65,7 @@ export function Projects() {
         </div>
         <a href={moreProjectsHref} target="_blank" rel="noopener noreferrer" aria-label={`${ui.moreProjects} (${ui.opensNewTab})`} className="btn btn-quiet mt-9 max-sm:w-full max-sm:whitespace-normal">
           {ui.moreProjects}
-          <IconExternal size={15} className="shrink-0" />
+          <IconExternal size={16} className="shrink-0" />
         </a>
       </Group>
     </section>

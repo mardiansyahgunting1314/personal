@@ -32,7 +32,9 @@ export function Experience() {
               <span className="min-w-0">
                 <span className={`block font-semibold leading-[1.3] ${i ? "text-[17px]" : "text-[20px] sm:text-[23px]"}`}>{e.role}</span>
                 <span className="mt-0.5 block text-[14px] leading-[1.45] text-muted">
-                  {e.company} · {e.period}
+                  {e.company}
+                  <span className="max-sm:hidden"> · </span>
+                  <span className="whitespace-nowrap max-sm:block">{e.period}</span>
                 </span>
               </span>
               {i ? (
@@ -50,7 +52,7 @@ export function Experience() {
                   </span>
                   <span className="card-more col-span-full">
                     {ui.readMore}
-                    <IconArrow size={14} />
+                    <IconArrow size={16} />
                   </span>
                 </>
               )}

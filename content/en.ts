@@ -546,7 +546,7 @@ export const en: SiteContent = {
       viewLarger: "View larger",
       countries: { indonesia: "Indonesia", india: "India" },
     },
-    nav: { label: "Sections", menu: "Menu" },
+    nav: { label: "Sections", more: "More", menu: "Menu" },
     facts: { since: "First joined a forestry organisation", sessions: "Data validation sessions since 2024", apps: "Free, open-source Android apps" },
     caseStudyLabels: { lead: "Lead", build: "Build" },
     readMore: "Read more",

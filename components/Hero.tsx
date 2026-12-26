@@ -17,6 +17,7 @@ import { Visual } from "./visuals/Visual";
 export function Hero() {
   const { name, role, headline, hero, contact, projects, ui } = useSite();
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [title, work] = role.split(" · ");
   const facts = [
     { label: ui.facts.since, value: "2019" },
     { label: ui.facts.sessions, value: "50+" }, // the case study's figure
@@ -33,23 +34,28 @@ export function Hero() {
           </button>
           <div>
             <h1 className="text-[20px] leading-[1.3] sm:text-[22px]">{name}</h1>
-            <p className="mt-1 max-w-[30ch] text-[15px] leading-[1.45] text-muted">{role}</p>
+            {/* title and what it means: one line each where there is room */}
+            <p className="mt-1 text-[15px] leading-[1.45] text-muted">
+              <span className="sm:block">{title}</span>
+              <span className="sm:hidden"> · </span>
+              <span className="sm:block">{work}</span>
+            </p>
           </div>
         </div>
 
-        <p className="rise-in mt-7 text-pretty text-[clamp(30px,3.4vw,43px)] font-bold leading-[1.14] tracking-[-0.018em] [word-spacing:0.08em]" style={{ animationDelay: "60ms" }}>
+        <p className="rise-in mt-7 text-pretty text-[clamp(28px,3.4vw,43px)] font-bold leading-[1.14] tracking-[-0.018em] [word-spacing:0.08em]" style={{ animationDelay: "60ms" }}>
           <Headline text={headline} />
         </p>
         <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
           <RichText segs={hero} />
         </p>
-        {/* phone: two full rows, the case study with the two icons, then email and CV; laptop: two and two */}
-        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-2 sm:gap-2.5 min-[1024px]:max-w-[440px]" style={{ animationDelay: "180ms" }}>
+        {/* phone: two full rows, the case study with the two icons, then email and CV; from a tablet up one row, as the bar has the email */}
+        <div className="hero-cta rise-in relative z-10 mt-7 flex flex-wrap gap-2 sm:max-md:max-w-[440px]" style={{ animationDelay: "180ms" }}>
           <a href="#case-study" className="btn btn-primary max-sm:grow max-sm:!px-4">
             {ui.cta.caseStudy}
             <IconArrow size={16} className="rotate-90" />
           </a>
-          <a href={`mailto:${contact.email}`} className="btn btn-quiet max-sm:order-1 max-sm:w-[calc(50%-4px)]">
+          <a href={`mailto:${contact.email}`} className="btn btn-quiet max-sm:order-1 max-sm:w-[calc(50%-4px)] md:hidden phone:inline-flex">
             {ui.cta.email}
           </a>
           <CvMenu className="max-sm:order-1 max-sm:w-[calc(50%-4px)]" />
@@ -74,7 +80,7 @@ export function Hero() {
   );
 }
 
-/** [[ ]] sets a few words in handwriting: the page's one flourish next to the footer signature. */
+/** [[ ]] sets a few words in handwriting: the page's one flourish. */
 function Headline({ text }: { text: string }) {
   const [before, hand, after] = text.split(/\[\[|\]\]/);
   return (

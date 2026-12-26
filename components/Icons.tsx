@@ -8,7 +8,7 @@ const base = (size = 16, rest: SVGProps<SVGSVGElement>) => ({
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.75,
+  strokeWidth: 1.6,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -58,12 +58,11 @@ const GLYPHS = {
   globe: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17M3.5 12h17M12 3.5c-5 5-5 12 0 17 5-5 5-12 0-17",
   apps: "M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z",
   work: "M4 8h16v11.5H4zM9 8V5h6v3M4 13h16",
-  post: "M6 4h12v16H6zM9 8.5h6M9 12h6M9 15.5h3.5",
   star: "m12 4 2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z",
 };
 export type Glyph = keyof typeof GLYPHS;
 /** Topic icons of the Now and Skills cards and the phone's bar. */
-export const IconGlyph = ({ name, size = 22, ...p }: P & { name: Glyph }) => (
+export const IconGlyph = ({ name, size = 20, ...p }: P & { name: Glyph }) => (
   <svg {...base(size, p)}>
     <path d={GLYPHS[name]} />
   </svg>

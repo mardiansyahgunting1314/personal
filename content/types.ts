@@ -69,7 +69,7 @@ type UiStrings = {
     countries: Record<"indonesia" | "india", string>;
   };
   /** Names of the section menu and of its button on small screens. */
-  nav: Record<"label" | "menu", string>;
+  nav: Record<"label" | "more" | "menu", string>;
   /** Labels of the three numbers under the hero (components/Hero.tsx). */
   facts: Record<"since" | "sessions" | "apps", string>;
   /** Case study step labels: the management side and the engineering side of each step. */

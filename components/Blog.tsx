@@ -35,7 +35,7 @@ export function Blog() {
               <span className="mt-3 line-clamp-2 text-muted sm:line-clamp-3">{first.excerpt}</span>
               <span className="card-more">
                 {ui.readMore}
-                <IconArrow size={14} />
+                <IconArrow size={16} />
               </span>
             </span>
           </button>

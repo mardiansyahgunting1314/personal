@@ -420,21 +420,21 @@ export function PhotoMap() {
                 {cardPhotos.length > 1 && (
                   <>
                     <button type="button" className="map-card-nav left-2" aria-label={ui.previous} onClick={() => setOpen({ ...open, index: (open.index - 1 + cardPhotos.length) % cardPhotos.length })}>
-                      <IconArrow dir="left" size={14} />
+                      <IconArrow dir="left" size={16} />
                     </button>
                     <button type="button" className="map-card-nav right-2" aria-label={ui.next} onClick={() => setOpen({ ...open, index: (open.index + 1) % cardPhotos.length })}>
-                      <IconArrow size={14} />
+                      <IconArrow size={16} />
                     </button>
                   </>
                 )}
                 <button type="button" className="map-card-close" aria-label={ui.close} onClick={closeCard}>
-                  <IconClose size={14} />
+                  <IconClose size={16} />
                 </button>
               </div>
               <div className="px-4 pb-3.5 pt-3">
                 <p className="text-[16px] leading-snug">{current.caption}</p>
                 <p className="mt-1.5 flex items-center gap-1 text-[14px] text-muted">
-                  <IconPin size={13} className="shrink-0" />
+                  <IconPin size={14} className="shrink-0" />
                   {placeLabel(current.place, lang)}
                 </p>
                 <p className="flex items-baseline justify-between gap-3 text-[14px] text-muted">

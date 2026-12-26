@@ -1,20 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { BarMenu } from "./BarMenu";
 import { CvMenu } from "./CvMenu";
 import { IconChevron, IconClose, IconGlyph, IconMail, IconMenu, type Glyph } from "./Icons";
 import { LangMenu } from "./LangMenu";
 import { useSite } from "./SiteProvider";
 import { SocialLinks } from "./SocialLinks";
 
-/** The four sections on the phone's bar; the fifth place is the menu. */
-const TABS: Record<string, Glyph> = { "case-study": "leaf", projects: "apps", experience: "work", blog: "post" };
+/** Sections named in the laptop's bar; the others are one click further, under "More". */
+const MAIN = ["case-study", "projects", "experience", "blog"];
+/** The phone's bar: three sections and the menu. */
+const TABS: Record<string, Glyph> = { "case-study": "leaf", projects: "apps", experience: "work" };
 
 /**
- * A floating bar of glass. Laptop: at the top, with every section, the language and contact.
- * Tablet: at the top, with the name and a menu. Phone (`phone:`): at the bottom, four sections and the menu.
- * The menu fills the screen behind the bar: sections, language, CV and contact. It is a <details>, so it
- * opens without JavaScript.
+ * A small floating bar of glass. Laptop: at the top, with the main sections, the language and contact.
+ * Tablet: at the top, with the name, contact and a menu. Phone (`phone:`): at the bottom, as icons; only
+ * the section being read shows its name. The menu fills the screen behind the bar: every section,
+ * language, CV and contact. It is a <details>, so it opens without JavaScript.
  */
 export function SiteNav() {
   const { name, status, contact, posts, ui } = useSite();
@@ -90,7 +93,7 @@ export function SiteNav() {
         stops[to].focus();
       }
     };
-    const wide = matchMedia("(min-width: 1240px)"); // the menu does not exist there
+    const wide = matchMedia("(min-width: 1024px)"); // the menu does not exist there
     wide.addEventListener("change", close);
     el.addEventListener("toggle", onToggle);
     addEventListener("popstate", onPop);
@@ -116,61 +119,66 @@ export function SiteNav() {
   };
 
   const mailto = `mailto:${contact.email}`;
-  const current = links.find((l) => l.id === active)?.label;
+  const more = links.filter((l) => !MAIN.includes(l.id));
   const item = (l: { id: string; label: string }) => ({ href: `#${l.id}`, "aria-current": l.id === active ? ("location" as const) : undefined, children: l.label });
 
   return (
     <header className="site-nav" onClick={onPick}>
       <div className="nav-bar">
-        <a href="#about" className="nav-name flex flex-col justify-center phone:hidden">
-          <span className="block truncate text-[15px] font-bold tracking-[-0.01em] sm:text-[16px]">{name}</span>
-          {current && (
-            <span className="block truncate text-[13px] min-[1240px]:hidden" aria-hidden>
-              {current}
-            </span>
-          )}
+        <a href="#about" className="nav-name flex items-center phone:hidden">
+          <span className="truncate">{name}</span>
         </a>
 
-        <nav aria-label={ui.nav.label} className="hidden text-[15px] min-[1240px]:flex">
-          {links.map((l) => (
-            <a key={l.id} className="nav-link" {...item(l)} />
-          ))}
+        <nav aria-label={ui.nav.label} className="mx-auto hidden items-center min-[1024px]:flex">
+          {links
+            .filter((l) => MAIN.includes(l.id))
+            .map((l) => (
+              <a key={l.id} className="nav-link" {...item(l)} />
+            ))}
+          <BarMenu
+            label={ui.nav.more}
+            buttonClass={`nav-link ${more.some((l) => l.id === active) ? "is-here" : ""}`}
+            button={
+              <>
+                {ui.nav.more}
+                <IconChevron size={16} className="bar-chevron" />
+              </>
+            }
+          >
+            {more.map((l) => (
+              <a key={l.id} className="list-row" {...item(l)} />
+            ))}
+          </BarMenu>
         </nav>
-        <nav aria-label={ui.nav.label} className="hidden flex-1 phone:flex">
+        <nav aria-label={ui.nav.label} className="hidden phone:flex">
           {links.map(
             (l) =>
               TABS[l.id] && (
                 <a key={l.id} href={`#${l.id}`} aria-current={l.id === active ? "location" : undefined} className="nav-tab">
-                  <IconGlyph name={TABS[l.id]} size={21} />
+                  <IconGlyph name={TABS[l.id]} />
                   <span>{l.label}</span>
                 </a>
               ),
           )}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          <LangMenu section={active} className="max-[1239px]:hidden" />
+        <div className="flex shrink-0 items-center gap-1 max-[1023px]:ml-auto">
+          <LangMenu section={active} className="max-[1023px]:hidden" />
           <a href={mailto} aria-label={`${status.label} — ${status.note}`} className="btn btn-sm btn-primary phone:hidden">
             {status.label}
           </a>
-          <details ref={menu} className="nav-menu min-[1240px]:hidden">
+          <details ref={menu} className="nav-menu min-[1024px]:hidden">
             <summary className="nav-tab">
-              <IconMenu size={21} className="nav-burger" />
-              <IconClose size={21} className="nav-x" />
+              <IconMenu size={20} className="nav-burger" />
+              <IconClose size={20} className="nav-x" />
               <span>{ui.nav.menu}</span>
             </summary>
             <div className="nav-panel">
               <div className="menu-body">
                 <nav aria-label={ui.nav.menu}>
-                  {links.map((l, i) => {
-                    const { children, ...a } = item(l);
-                    return (
-                      <a key={l.id} className="menu-link" style={{ ["--i" as string]: i }} {...a}>
-                        {children}
-                        <IconChevron size={18} className="-rotate-90" />
-                      </a>
-                    );
-                  })}
+                  {links.map((l, i) => (
+                    <a key={l.id} className="menu-link" style={{ ["--i" as string]: i }} {...item(l)} />
+                  ))}
                 </nav>
                 <div className="menu-foot">
                   <p className="mb-2 text-[14px] font-semibold text-muted" aria-hidden>
@@ -179,12 +187,14 @@ export function SiteNav() {
                   <LangMenu inline section={active} />
                   <div className="mt-6 grid grid-cols-2 gap-2">
                     <a href={mailto} className="btn btn-primary">
-                      <IconMail size={17} />
+                      <IconMail size={16} />
                       {ui.cta.email}
                     </a>
                     <CvMenu inline />
-                    <SocialLinks labels />
                   </div>
+                  <p className="mt-2 flex justify-center gap-4">
+                    <SocialLinks plain />
+                  </p>
                 </div>
               </div>
             </div>

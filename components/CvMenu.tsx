@@ -46,7 +46,7 @@ export function CvMenu({ inline = false, className = "" }: { inline?: boolean; c
     };
   }, [open, inline]);
 
-  const [, label, format] = ui.downloadCv.match(/^(.*?)(\s*[(（].*)?$/)!; // "Download CV" + " (PDF)"
+  const label = ui.downloadCv.replace(/\s*[(（].*$/, ""); // the spoken name keeps "(PDF)"
   return (
     <div
       ref={root}
@@ -68,12 +68,8 @@ export function CvMenu({ inline = false, className = "" }: { inline?: boolean; c
         className="btn btn-quiet w-full max-sm:!px-2"
       >
         <IconDownload size={16} className="shrink-0 max-[379px]:hidden" />
-        <span>
-          {label}
-          {/* two buttons share a phone's width */}
-          <span className="max-sm:hidden">{format}</span>
-        </span>
-        <IconChevron size={14} className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        {label}
+        <IconChevron size={16} className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <ul
         ref={list}
@@ -94,7 +90,7 @@ export function CvMenu({ inline = false, className = "" }: { inline?: boolean; c
               lang={l}
               aria-label={`${LANG_NAME[l]} (${ui.opensNewTab})`}
               onClick={() => setOpen(false)}
-              className={`lang-row whitespace-nowrap ${l === lang ? "is-own" : ""}`}
+              className={`list-row whitespace-nowrap ${l === lang ? "is-own" : ""}`}
             >
               <Flag lang={l} />
               {LANG_NAME[l]}

@@ -7,30 +7,36 @@ const CV = {
 };
 const MAIL = "mailto:mardiansyahgunting1314@gmail.com";
 
-test("the footer is a signature, email, two icons and the year", async ({ page }) => {
-  await page.goto("/personal/");
-  await expect(page.locator("main > :last-child")).toHaveAttribute("id", "gallery");
-  const footer = page.getByRole("contentinfo");
-  await expect(footer.getByRole("link")).toHaveCount(3);
-  await expect(footer.getByRole("link", { name: "mardiansyahgunting1314@gmail.com" })).toHaveAttribute("href", MAIL);
-  await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
-  await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Mardiansyah Gunting`);
-  const sign = footer.getByRole("img", { name: "Mardiansyah Gunting" });
-  // the page grows on the way down, as its lower parts are laid out
-  const width = () =>
-    sign.evaluate((el: HTMLImageElement) => {
-      scrollTo(0, document.body.scrollHeight);
-      return el.naturalWidth;
-    });
-  await expect.poll(width).toBeGreaterThan(0);
-  await expect(sign).toHaveClass(/is-on/);
+test("the footer is one small white line: the year and name, LinkedIn and GitHub", async ({ page }) => {
+  for (const width of [360, 768, 1280])
+    for (const path of ["/personal/", "/personal/id/", "/personal/zh/"]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await expect(page.locator("main > :last-child")).toHaveAttribute("id", "gallery");
+      const footer = page.getByRole("contentinfo");
+      await expect(footer.getByRole("link")).toHaveCount(2);
+      await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
+      await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
+      const text = footer.locator("p").first();
+      await expect(text).toHaveText(`© ${new Date().getFullYear()} ${path.includes("zh") ? "马尔迪安夏" : "Mardiansyah Gunting"}`);
+      expect((await text.boundingBox())!.height).toBeLessThan(26); // one line
+      expect((await footer.locator(":scope > div").boundingBox())!.height).toBe(60);
+      await expect(footer).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    }
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
-test("email, LinkedIn and GitHub are in the hero, and a contact block follows the case study", async ({ page }) => {
+test("email (on phones), LinkedIn and GitHub are in the hero, and a contact block follows the case study", async ({ page }) => {
   await page.goto("/personal/");
   const hero = page.locator("#about");
+  // from a tablet up the bar has the email, and the hero's buttons are one line
+  for (const width of [768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(hero.getByRole("link", { name: "Email me" })).toBeHidden();
+    const tops = await hero.locator(".btn:visible").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await expect(hero.getByRole("link", { name: "Email me" })).toHaveAttribute("href", MAIL);
   await expect(hero.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
   await expect(hero.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
@@ -72,7 +78,7 @@ test("phone: the end of the page clears the bar, and the back-to-top button stay
   const footer = page.getByRole("contentinfo");
   await footer.scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(370);
+  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(150);
   for (let i = 0; i < 4; i++) {
     await page.mouse.wheel(0, 3000);
     await page.waitForTimeout(300);
