@@ -30,16 +30,14 @@ test("opening a card shows its sheet and deep link; Escape closes it", async ({ 
   await expect(page).not.toHaveURL(/#\/work/);
 });
 
-test("work with a public page has a button to it; internal tools have none", async ({ page }) => {
+test("every work card has a button to its public page: the website or the GitHub repository", async ({ page }) => {
   await page.goto("/personal/id/");
   const link = (title: string) => page.locator(cards).filter({ has: page.getByRole("button", { name: new RegExp(`^${title}`) }) }).locator("a[target=_blank]");
-  for (const [title, label, href] of [["AKAR dMRV", "Coba AKAR", "https://treeo.id/get-started/"], ["AKAR untuk EUDR", "Coba AKAR", "https://treeo.id/get-started/"], ["Website TREEO Indonesia", "Kunjungi website", "https://treeo.id/"]]) {
+  for (const [title, label, href] of [["AKAR dMRV", "Coba AKAR", "https://treeo.id/get-started/"], ["AKAR untuk EUDR", "Coba AKAR", "https://treeo.id/get-started/"], ["Website TREEO Indonesia", "Kunjungi website", "https://treeo.id/"], ["Otomatisasi Alur Kerja", "Lihat di GitHub", "https://github.com/mardiansyahgunting1314/workflow-automation"], ["Alat Otomatisasi Kantor", "Lihat di GitHub", "https://github.com/mardiansyahgunting1314/office-automation-toolkit"]]) {
     await expect(link(title)).toHaveAttribute("href", href);
     await expect(link(title)).toHaveAttribute("rel", /noopener/);
     await expect(link(title)).toHaveAccessibleName(`${label}: ${title} (terbuka di tab baru)`);
   }
-  await expect(link("Otomatisasi Alur Kerja")).toHaveCount(0);
-  await expect(link("Alat Otomatisasi Kantor")).toHaveCount(0);
 });
 
 test("keyboard: Enter opens, Escape closes and returns focus to the card", async ({ page }) => {
