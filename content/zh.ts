@@ -305,11 +305,11 @@ export const zh: SiteContent = {
         summary:
           "一组小巧的 Python 工具，专门处理那些悄悄占用一整天的行政杂务：只备份真正需要的文档、安全合并文件夹而不覆盖任何文件、为 PDF 加密码、根据地块 ID 生成 TREEO Cloud 链接，以及一次把消息发给整个联系人列表。",
         body: [
-          "folder-compress — 只归档你选定的文件类型（zip、tar.xz 或 7z）。",
-          "folder-mover — 安全合并文件夹，绝不覆盖文件，并清理空文件夹。",
-          "PDF-password — 生成带密码保护的 PDF 副本。",
-          "merge-link — 为 CSV 中的每个地块 ID 添加 TREEO Cloud 链接。",
-          "wa-broadcast — 把一条 WhatsApp 消息发给整个联系人列表。",
+          "compress — 只归档你选定的文件类型（zip、tar.xz 或 7z）。",
+          "move — 安全合并文件夹，绝不覆盖文件，并清理空文件夹。",
+          "protect-pdf — 生成带密码保护的 PDF 副本。",
+          "plot-links — 为 CSV 中的每个地块 ID 添加 TREEO Cloud 链接。",
+          "broadcast — 把一条 WhatsApp 消息发给整个联系人列表。",
         ],
         captions: ["五个小工具，各管一项重复性杂务。", "在终端运行一次，重复的部分就完成了。"],
       },

@@ -190,7 +190,7 @@ const PROJECTS = [
   { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv"), treeoShot("mapper"), treeoShot("simulator"), treeoShot("dashboard"), treeoShot("technology"), treeoShot("blog")], website: "https://treeo.id/" },
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }], github: `${GITHUB}/workflow-automation` },
-  { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: MORE_PROJECTS },
+  { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: `${GITHUB}/office-automation-toolkit` },
   // Android apps, most useful first
   androidApp({ slug: "polybag-counter", repo: "Counter", tag: "v2.1.0", apk: "PolybagCounter-v2.1.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Excel export", "Material Components"] }),
   androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
@@ -204,7 +204,7 @@ const PROJECTS = [
   androidApp({ slug: "kalkula", repo: "Kalkulator", tag: "v1.1.0", apk: "Kalkula-v1.1.0.apk", minAndroid: "7.0", tags: ["Kotlin", "exp4j", "Material Components"] }),
   { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: `${GITHUB}/audio_transkript` },
   { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: `${GITHUB}/CAD-converter` },
-  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/" },
+  { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/", github: `${GITHUB}/practice-test` },
 ] as const satisfies readonly {
   slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
   website?: string; /** The website is where to ask for access. */ trial?: boolean; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"];
@@ -236,6 +236,7 @@ export function projects(
       ...(tr.why ? { why: tr.why } : {}),
       ...(tr.features ? { features: tr.features } : {}),
       ...("download" in p ? { download: p.download } : {}),
+      ...("website" in p && "github" in p ? { repo: p.github } : {}),
       ...(tr.design ? { design: tr.design } : {}),
       tags: [...p.tags],
       cta,

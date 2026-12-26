@@ -330,11 +330,11 @@ export const id: SiteContent = {
         summary:
           "Kumpulan alat Python kecil untuk pekerjaan administrasi yang diam-diam menyita waktu: mencadangkan hanya dokumen yang penting, menggabungkan folder tanpa menimpa file, mengunci PDF dengan kata sandi, membuat tautan TREEO Cloud dari ID plot, dan mengirim satu pesan ke banyak kontak sekaligus.",
         body: [
-          "folder-compress — mengarsipkan hanya jenis file yang dipilih (zip, tar.xz, atau 7z).",
-          "folder-mover — menggabungkan folder dengan aman, tidak pernah menimpa file, lalu membersihkan folder yang kosong.",
-          "PDF-password — membuat salinan PDF yang terkunci kata sandi.",
-          "merge-link — menambahkan tautan TREEO Cloud untuk setiap ID plot dalam file CSV.",
-          "wa-broadcast — mengirim satu pesan WhatsApp ke daftar kontak.",
+          "compress — mengarsipkan hanya jenis file yang dipilih (zip, tar.xz, atau 7z).",
+          "move — menggabungkan folder dengan aman, tidak pernah menimpa file, lalu membersihkan folder yang kosong.",
+          "protect-pdf — membuat salinan PDF yang terkunci kata sandi.",
+          "plot-links — menambahkan tautan TREEO Cloud untuk setiap ID plot dalam file CSV.",
+          "broadcast — mengirim satu pesan WhatsApp ke daftar kontak.",
         ],
         captions: ["Lima alat kecil, satu untuk setiap pekerjaan rutin.", "Cukup dijalankan sekali dari terminal; bagian yang berulang sudah beres."],
       },

@@ -330,11 +330,11 @@ export const en: SiteContent = {
         summary:
           "Small Python tools for the admin chores that quietly eat up a day: backing up only the documents that matter, merging folders without overwriting anything, password-protecting PDFs, turning plot IDs into TREEO Cloud links, and sending one message to a whole contact list.",
         body: [
-          "folder-compress — archives only the file types you choose (zip, tar.xz or 7z).",
-          "folder-mover — merges folders safely, never overwrites a file, then clears out the empty ones.",
-          "PDF-password — makes a password-protected copy of a PDF.",
-          "merge-link — adds a TREEO Cloud link for every plot ID in a CSV.",
-          "wa-broadcast — sends one WhatsApp message to a list of contacts.",
+          "compress — archives only the file types you choose (zip, tar.xz or 7z).",
+          "move — merges folders safely, never overwrites a file, then clears out the empty ones.",
+          "protect-pdf — makes a password-protected copy of a PDF.",
+          "plot-links — adds a TREEO Cloud link for every plot ID in a CSV.",
+          "broadcast — sends one WhatsApp message to a list of contacts.",
         ],
         captions: ["Five small tools, one for each repetitive chore.", "Run it once from the terminal; the repetitive part is done."],
       },
