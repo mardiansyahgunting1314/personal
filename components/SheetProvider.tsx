@@ -200,15 +200,15 @@ export function SheetProvider({ children }: { children: ReactNode }) {
               {current.type === "post" && <PostSheet slug={current.slug} />}
             </div>
             {prev && (
-              <button className="sheet-close sheet-step is-prev" onClick={() => step(-1)} aria-label={`${site.ui.previous}: ${titleFor(prev, site)}`} title={titleFor(prev, site)}>
+              <button className="glass-btn sheet-close sheet-step is-prev" onClick={() => step(-1)} aria-label={`${site.ui.previous}: ${titleFor(prev, site)}`} title={titleFor(prev, site)}>
                 <IconArrow dir="left" size={16} />
               </button>
             )}
-            <button className="sheet-close" onClick={close} aria-label={site.ui.close}>
+            <button className="glass-btn sheet-close" onClick={close} aria-label={site.ui.close}>
               <IconClose size={16} />
             </button>
             {next && (
-              <button className="sheet-close sheet-step is-next" onClick={() => step(1)} aria-label={`${site.ui.next}: ${titleFor(next, site)}`} title={titleFor(next, site)}>
+              <button className="glass-btn sheet-close sheet-step is-next" onClick={() => step(1)} aria-label={`${site.ui.next}: ${titleFor(next, site)}`} title={titleFor(next, site)}>
                 <IconArrow size={16} />
               </button>
             )}

@@ -157,7 +157,7 @@ function PhotoViewer({ name, closeLabel, onClose }: { name: string; closeLabel: 
         className="h-auto w-[min(86vw,72vh)] rounded-xl bg-tile object-cover shadow-[var(--shadow-float)]"
         style={{ animation: "lightboxIn 450ms var(--ease-out)" }}
       />
-      <button onClick={onClose} aria-label={closeLabel} className="sheet-close">
+      <button onClick={onClose} aria-label={closeLabel} className="glass-btn sheet-close">
         <IconClose size={16} />
       </button>
     </div>,
