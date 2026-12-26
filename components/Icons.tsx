@@ -30,6 +30,11 @@ export const IconCheck = ({ size, ...p }: P) => (
     <path d="m5.5 12.5 4.2 4.2 8.8-9.2" />
   </svg>
 );
+export const IconMail = ({ size, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M4 6h16v12.5H4zM4.5 6.8 12 13l7.5-6.2" />
+  </svg>
+);
 export const IconMenu = ({ size, ...p }: P) => (
   <svg {...base(size, p)}>
     <path d="M4 7h16M4 12h16M4 17h16" />

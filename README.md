@@ -2,7 +2,7 @@
 
 Mardiansyah Gunting's one-page portfolio, live at <https://mardiansyahgunting1314.github.io/personal/> in English, Indonesian (`/id/`) and Chinese (`/zh/`).
 
-The page opens with who it is for and two real apps, then the case study, project grids, experience, skills, a photo map, the blog and a 3D "dive" photo gallery; cards grow into detail sheets, and the footer turns the page dark. A sticky bar names the section being read. Text is set in **Plus Jakarta Sans** (self-hosted; Chinese uses the system's sans-serif), with **Kalam** handwriting for a few words in the hero and **Mrs Saint Delafield** for the signature. One accent colour, green. Contact is email-only — the Available badge and footer email are plain `mailto:` links; there is no phone number or contact form.
+The page opens with who it is for and two real apps, then the case study, project grids, experience, skills, a photo map, the blog and a 3D "dive" photo gallery; cards grow into detail sheets, and a short footer closes the page. A sticky bar names the section being read. Text is set in **Plus Jakarta Sans** (self-hosted; Chinese uses the system's sans-serif), with **Kalam** handwriting for a few words in the hero. One accent colour, green. Contact is email-only — the email buttons and links are plain `mailto:` links; there is no phone number or contact form.
 
 ## Stack
 
@@ -39,7 +39,7 @@ content/
 app/
   (en)/           English root layout + page at /
   (intl)/[lang]/  Indonesian and Chinese pages at /id/ and /zh/
-  globals.css     design tokens and component CSS (fonts, rails, accordion, sheets, gallery, footer)
+  globals.css     design tokens and component CSS (fonts, menus, cards, timeline, sheets, gallery, footer)
 components/       Hero, Intro (Now + products line), Projects, Skills, Experience, CaseStudy,
                   PhotoMap, DiveGallery, Footer, SheetProvider (project / experience sheets)
 lib/              asset() base-path helper, language routes, metadata, sheet deep links, rich-text tokenizer

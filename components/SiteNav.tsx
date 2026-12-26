@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { sectionLinks } from "@/lib/sections";
 import { CvMenu } from "./CvMenu";
 import { IconClose, IconMenu } from "./Icons";
 import { LangMenu, LangSwitch } from "./LangSwitch";
@@ -13,17 +14,9 @@ import { SocialLinks } from "./SocialLinks";
  * so it opens without JavaScript.
  */
 export function SiteNav() {
-  const { name, status, contact, posts, ui } = useSite();
-  const s = ui.sections;
-  const links: { id: string; label: string }[] = [
-    { id: "case-study", label: s.caseStudy },
-    { id: "projects", label: s.projects },
-    { id: "experience", label: s.experience },
-    { id: "skills", label: s.skills },
-    { id: "map", label: s.map },
-    ...(posts.length ? [{ id: "blog", label: s.blog }] : []),
-    { id: "gallery", label: s.gallery },
-  ];
+  const site = useSite();
+  const { name, status, contact, ui } = site;
+  const links = sectionLinks(site);
   const ids = links.map((l) => l.id).join(" ");
   const [active, setActive] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
@@ -57,7 +50,7 @@ export function SiteNav() {
     let leaving = false; // our own back() is under way; it finishes later, with a popstate
     const onToggle = () => {
       document.documentElement.classList.toggle("has-menu", el.open); // the page behind does not scroll
-      document.querySelector("main")?.toggleAttribute("inert", el.open);
+      document.querySelectorAll("main, footer").forEach((x) => x.toggleAttribute("inert", el.open));
       if (leaving) return;
       if (el.open) push();
       else if (history.state?.menu) {

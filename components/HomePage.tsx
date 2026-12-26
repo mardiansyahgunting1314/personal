@@ -5,6 +5,7 @@ import { Blog } from "./Blog";
 import { CaseStudy } from "./CaseStudy";
 import { ContactCta } from "./ContactCta";
 import { Experience } from "./Experience";
+import { Footer } from "./Footer";
 import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
 import { MapSection } from "./MapSection";
@@ -23,7 +24,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* #page is everything behind an open sheet (useModal makes it inert) */}
         <div id="page">
           <SiteNav />
-          <main className="relative pb-20 sm:pb-28">
+          <main className="relative pb-16 sm:pb-20 min-[1024px]:pb-8">
             <Hero />
             <Intro />
             <div className="band bg-leaf">
@@ -41,6 +42,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <Gallery />
           </main>
+          <Footer buildYear={new Date().getFullYear()} />
         </div>
         <BackToTop />
       </SheetProvider>

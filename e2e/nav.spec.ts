@@ -119,6 +119,6 @@ test.describe("without JavaScript", () => {
   test("the menu still opens", async ({ page }) => {
     await page.goto("/personal/");
     await page.locator(".nav-menu > summary").click();
-    await expect(page.getByRole("link", { name: "Case study", exact: true })).toBeVisible();
+    await expect(page.locator(".nav-panel").getByRole("link", { name: "Case study", exact: true })).toBeVisible();
   });
 });

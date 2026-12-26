@@ -9,10 +9,10 @@ import { useSite } from "./SiteProvider";
 /**
  * "Download CV" disclosure: one CV per language, each opening in a new tab.
  * The page's own language is drawn in ink. Closes on Escape, an outside click,
- * focus leaving the menu, or picking a CV. It opens
- * upwards where there is no room below.
+ * focus leaving the menu, or picking a CV. It opens upwards where there is no room below.
+ * `plain`: a text link among the footer's, not a button shape.
  */
-export function CvMenu({ className = "" }: { className?: string }) {
+export function CvMenu({ plain = false, className = "" }: { plain?: boolean; className?: string }) {
   const { lang, contact, ui } = useSite();
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
@@ -55,7 +55,7 @@ export function CvMenu({ className = "" }: { className?: string }) {
           setUp(innerHeight - e.currentTarget.getBoundingClientRect().bottom < 170);
           setOpen((o) => !o);
         }}
-        className="btn btn-quiet w-full !px-[1.1em] max-[379px]:!px-[0.85em]"
+        className={plain ? "footer-link" : "btn btn-quiet w-full !px-[1.1em] max-[379px]:!px-[0.85em]"}
       >
         <IconDownload size={16} />
         {ui.downloadCv}
@@ -64,7 +64,7 @@ export function CvMenu({ className = "" }: { className?: string }) {
       <ul
         id={listId}
         hidden={!open}
-        className={`absolute left-0 z-10 min-w-full rounded-xl border border-line bg-bg py-1.5 text-left text-[16px] text-muted shadow-[var(--shadow-float)] ${up ? "bottom-full mb-2" : "top-full mt-2"}`}
+        className={`absolute z-10 min-w-full ${plain ? "right-0" : "left-0"} rounded-xl border border-line bg-bg py-1.5 text-left text-[16px] text-muted shadow-[var(--shadow-float)] ${up ? "bottom-full mb-2" : "top-full mt-2"}`}
       >
         {LANGS.map((l) => (
           <li key={l}>

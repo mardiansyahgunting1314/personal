@@ -7,10 +7,20 @@ const CV = {
 };
 const MAIL = "mailto:mardiansyahgunting1314@gmail.com";
 
-test("the page ends after the field photos, with no closing block", async ({ page }) => {
+test("the footer has the sections, contact, all CVs and the year, and no second language choice", async ({ page }) => {
   await page.goto("/personal/");
   await expect(page.locator("main > :last-child")).toHaveAttribute("id", "gallery");
-  await expect(page.locator("footer")).toHaveCount(0);
+  const footer = page.getByRole("contentinfo");
+  const links = footer.getByRole("navigation").getByRole("link");
+  await expect(links).toHaveCount(7);
+  for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")!))) await expect(page.locator(`section${href}`)).toHaveCount(1);
+  await expect(footer.getByRole("link", { name: "Email me" })).toHaveAttribute("href", MAIL);
+  await expect(footer.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/in/mardiansyahgunting168/");
+  await expect(footer.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314");
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Mardiansyah Gunting`);
+  await expect(footer.getByRole("navigation", { name: "Language" })).toHaveCount(0);
+  await footer.getByRole("button", { name: "Download CV" }).click();
+  for (const [name, href] of Object.entries(CV)) await expect(footer.getByRole("link", { name: new RegExp(`^${name} \\(`) })).toHaveAttribute("href", href);
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 });
 
@@ -51,3 +61,30 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
     }
   });
 }
+
+test("phone: the footer is short, and the back-to-top button stays off it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/personal/");
+  const footer = page.getByRole("contentinfo");
+  await footer.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(450);
+  await page.mouse.wheel(0, 2000);
+  await page.waitForTimeout(300);
+  await page.mouse.wheel(0, -60); // scrolling up is what brings the button
+  await page.waitForTimeout(500);
+  await expect(page.locator(".to-top")).not.toHaveClass(/is-on/);
+});
+
+test.describe("after New Year", () => {
+  test("the footer year updates without a hydration error", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.clock.install({ time: new Date("2027-01-03T10:00:00Z") });
+    await page.goto("/personal/");
+    await page.clock.runFor(2000);
+    await expect(page.getByRole("contentinfo")).toContainText("© 2027");
+    expect(errors).toEqual([]);
+  });
+});
