@@ -269,8 +269,20 @@ button {
   -webkit-backdrop-filter: blur(18px) saturate(170%);
   backdrop-filter: blur(18px) saturate(170%);
 }
+/* round buttons that float over text and photos: the bar's glass, a little clearer */
+.glass-btn {
+  color: #181818;
+  background: linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.56));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 8px 22px -10px rgb(0 0 0 / 0.3);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav-bar::before,
+  .glass-btn,
   .glass-list {
     background: #fff;
   }
@@ -278,6 +290,7 @@ button {
 @media (prefers-reduced-transparency: reduce) {
   .nav-bar::before,
   .nav-panel,
+  .glass-btn,
   .glass-list {
     background: #fff;
     -webkit-backdrop-filter: none;
@@ -1180,11 +1193,7 @@ html:not(.js) .mosaic-more {
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: var(--paper);
   color: #181818;
-  box-shadow:
-    0 0 0 1px var(--paper-edge),
-    var(--shadow-card);
   transition: transform 300ms var(--ease-out);
 }
 .sheet-close:hover {
@@ -1289,11 +1298,6 @@ html:not(.js) .mosaic-more {
   border-radius: 999px;
   display: grid;
   place-items: center;
-  background: var(--paper);
-  color: #181818;
-  box-shadow:
-    0 0 0 1px var(--paper-edge),
-    var(--shadow-card);
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;

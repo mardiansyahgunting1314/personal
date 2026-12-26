@@ -200,13 +200,13 @@ export function Lightbox({ items, labels, index, onChange, onClose }: { items: A
           </span>
         </figcaption>
       </figure>
-      <button onClick={() => go(-1)} aria-label={labels.previous} className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:left-8">
+      <button onClick={() => go(-1)} aria-label={labels.previous} className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full glass-btn sm:left-8">
         <IconArrow dir="left" size={16} />
       </button>
-      <button onClick={() => go(1)} aria-label={labels.next} className="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-[#181818] shadow-[var(--shadow-card)] sm:right-8">
+      <button onClick={() => go(1)} aria-label={labels.next} className="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full glass-btn sm:right-8">
         <IconArrow size={16} />
       </button>
-      <button onClick={onClose} aria-label={labels.close} className="sheet-close">
+      <button onClick={onClose} aria-label={labels.close} className="glass-btn sheet-close">
         <IconClose size={16} />
       </button>
     </div>,

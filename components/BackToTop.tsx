@@ -44,7 +44,7 @@ export function BackToTop() {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
-      className={`to-top ${shown ? "is-on" : ""}`}
+      className={`glass-btn to-top ${shown ? "is-on" : ""}`}
     >
       <IconArrow size={16} className="-rotate-90" />
     </button>
