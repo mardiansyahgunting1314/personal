@@ -26,7 +26,8 @@ export type Project = {
   /** Paragraphs; a Seg[] paragraph may carry links. */
   body: (string | Seg[])[];
   tags: string[];
-  cta?: { label: string; href: string };
+  /** Its public page; `note` says where the button leads when that is not the product itself. */
+  cta?: { label: string; href: string; note?: string };
   /** Work for an employer, a personal Android app, or another personal project: the three grids of the Projects section. */
   group: "work" | "android" | "personal";
   /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. */
@@ -84,7 +85,6 @@ type UiStrings = {
   next: string;
   downloadCv: string;
   backToTop: string;
-  rights: string;
   language: string;
   moreProjects: string;
   projectGroups: Record<Project["group"], string>;

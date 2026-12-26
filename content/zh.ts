@@ -278,7 +278,7 @@ export const zh: SiteContent = {
           "2026 年的重建采用 Next.js 与 Wagtail CMS：我协助开发 CMS 内容区块及其渲染器、网页动画和页脚。",
           ["此外，我还开发了 ", { text: "AKAR for EUDR", project: "akar-eudr" }, "（treeo.id/app）。"],
         ],
-        captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。"],
+        captions: ["平板上的首页，插画动画随滚动而变化。", "基于自然的解决方案：造林、农林复合、再生农业和生物炭。", "TREEO dMRV，访客滚动页面时经过的板块之一。", "TREEO Mapper：无人机地图以图层呈现，访客可旋转和分离。", "Carbon Simulator 页面，生长曲线图叠加在树木照片上。", "Dashboard 页面：种植周期与成活率。", "Our Tech：平台如何运作，从现场数据到报告。", "博客，按主题分类。"],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -354,7 +354,8 @@ export const zh: SiteContent = {
           "Minimal Launcher 用一个安静的黑色页面替换 Android 主屏幕：时间、日期、本周日历、几个我自己挑选的应用，没有任何可以无限滑动的内容。屏幕使用时间直接显示在主屏上，可按天或按周查看，让我在打开任何应用之前就知道今天已经用了多久。",
         body: [
           "每天使用一小时以上的应用标记为 Heavy，两小时以上标记为 Addictive，容易让人上瘾的应用一眼就能看出来。其他应用上滑即可找到：键盘立即弹出，输入几个字母就能打开应用，不会陷入浏览图标的循环。适用于手机和平板。",
-          "基于 Android SDK 的纯 Java 实现，不用 Gradle 构建，约 50 KB。无广告、无追踪、无联网权限：屏幕使用时间读取自 Android 自带的使用记录（与 Digital Wellbeing 同源），数据从不离开手机。代码在 GitHub 上开源。",
+          "基于 Android SDK 的纯 Java 实现，不用 Gradle 构建，不到 60 KB。无广告、无追踪、无联网权限：屏幕使用时间读取自 Android 自带的使用记录（与 Digital Wellbeing 同源），数据从不离开手机。代码在 GitHub 上开源。",
+          "自 1.6.0 版起支持印尼语和英语。该版本使用新的签名密钥，安装前请先卸载旧版本；固定的应用和设置会重新开始。",
         ],
         features: ["主屏直接显示屏幕使用时间，可按天或按周查看，点按即可看到每个应用。", "日历显示设备上已有的日程，可按天、周或月查看。", "可选的锁屏时钟，显示接下来的三个日程；手机仍由 PIN 码或指纹保护。"],
         captions: ["手机主屏：时间、本周日历、屏幕使用时间和几个常用应用。", "平板上：整月日历与屏幕使用时间、常用应用并排显示。", "长按菜单、设置，以及键盘已弹出的应用列表。"],
@@ -436,7 +437,7 @@ export const zh: SiteContent = {
         captions: ["答错后立即显示正确答案，并附上提示和推理过程。", "按课次整理的课程要点。", "四门课程，每门 8 个课次、100 道题。"],
       },
     },
-    { github: "在 GitHub 查看", website: "访问网站" },
+    { github: "在 GitHub 查看", website: "访问网站", trial: "试用 AKAR", trialNote: "感兴趣？从 TREEO Indonesia 页面开始。" },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -527,7 +528,6 @@ export const zh: SiteContent = {
     next: "下一个",
     downloadCv: "下载简历（PDF）",
     backToTop: "回到顶部",
-    rights: "版权所有。",
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
     projectGroups: { work: "工作项目", android: "个人项目：Android 应用", personal: "个人项目：工具与网站" },

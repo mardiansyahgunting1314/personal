@@ -97,12 +97,18 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.artifacts.map((a) => a.caption)).toEqual(photos.map((p) => p.caption));
     });
 
-    test("AKAR dMRV says its source is confidential; the public app page belongs to AKAR for EUDR", () => {
+    test("AKAR dMRV says its source is confidential; both AKAR apps lead to TREEO's sign-up page, the website to itself", () => {
       const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
       expect(akar.body).toHaveLength(2);
       expect(akar.design?.items).toHaveLength(7);
-      expect(akar.cta).toBeUndefined();
-      expect(site.projects.find((p) => p.slug === "akar-eudr")!.cta?.href).toBe("https://treeo.id/app");
+      const cta = (slug: string) => site.projects.find((p) => p.slug === slug)!.cta;
+      for (const slug of ["akar-dmrv", "akar-eudr"]) {
+        expect(cta(slug)?.href).toBe("https://treeo.id/get-started/");
+        expect(cta(slug)?.label).toContain("AKAR");
+        expect(cta(slug)?.note).toContain("TREEO Indonesia");
+      }
+      expect(cta("treeo-website")).toMatchObject({ href: "https://treeo.id/" });
+      expect(cta("workflow-automation")).toBeUndefined();
     });
 
     test("case study: four steps that link to projects, one highlighted outcome", () => {

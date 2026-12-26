@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** A real click on the menu button: locator.click() first scrolls to where a sticky element would sit, which moves the page. */
+const tapMenu = async (page: Page) => {
+  const box = (await page.locator(".site-nav summary").boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+};
 
 test("the section bar stays on screen and marks the section being read", async ({ page }) => {
   await page.goto("/personal/id/");
@@ -12,26 +18,65 @@ test("the section bar stays on screen and marks the section being read", async (
   expect(heading!.y).toBeGreaterThanOrEqual(bar!.height);
 });
 
-test("phone: the menu lists the sections, closes on Escape and after a choice", async ({ page }) => {
+test("phone: the menu fills the screen, and closes on Escape, Back, X and after a choice", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/personal/");
   const nav = page.getByRole("navigation", { name: "Sections" });
+  const burger = page.locator(".site-nav summary");
   await expect(nav).toBeHidden();
-  await page.locator(".site-nav summary").click();
-  await expect(nav.getByRole("link")).toHaveCount(8);
+  await tapMenu(page);
+  await expect(nav.getByRole("link")).toHaveCount(7);
+  const panel = await page.locator(".nav-panel").evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(Math.round(panel)).toBe(844);
   await page.keyboard.press("Escape");
   await expect(nav).toBeHidden();
-  await page.locator(".site-nav summary").click();
-  await expect(nav).toBeVisible();
+  await expect(burger).toBeFocused();
+  await tapMenu(page);
   await page.waitForFunction(() => history.state?.menu);
   await page.goBack(); // the phone's Back button closes the menu and stays on the page
   await expect(nav).toBeHidden();
   await expect(page).toHaveURL(/\/personal\/$/);
-  await page.locator(".site-nav summary").click();
+  await tapMenu(page);
+  await expect(nav).toBeVisible();
+  await tapMenu(page);
+  await expect(nav).toBeHidden();
+  await tapMenu(page);
   await nav.getByRole("link", { name: "Projects" }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(nav).toBeHidden();
   await expect(page.locator(".site-nav")).toContainText("Projects");
+  await expect(page.locator("#projects h2")).toBeInViewport();
+});
+
+test("phone: languages with flags are in the menu, on one screen, and keep the section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/personal/#skills");
+  await expect(page.locator(".site-nav")).toContainText("Skills");
+  await expect(page.getByRole("navigation", { name: "Language" })).toBeHidden(); // not in the bar
+  await tapMenu(page);
+  const langs = page.getByRole("navigation", { name: "Language" }).getByRole("link");
+  await expect(langs).toHaveCount(3);
+  for (const l of await langs.all()) {
+    await expect(l).toBeInViewport({ ratio: 1 });
+    await expect(l.locator("svg.flag")).toBeVisible();
+  }
+  await expect(langs.first()).toHaveAttribute("aria-current", "true");
+  await page.getByRole("link", { name: "Bahasa Indonesia" }).click();
+  await expect(page).toHaveURL(/\/personal\/id\/#skills$/);
+});
+
+test("phone: Tab stays inside the open menu, and the page behind does not scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/personal/");
+  await tapMenu(page);
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => !!document.activeElement?.closest(".nav-menu"))).toBe(true);
+  }
+  await page.mouse.move(200, 500);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
 test.describe("without JavaScript", () => {

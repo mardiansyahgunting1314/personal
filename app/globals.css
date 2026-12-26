@@ -2,8 +2,7 @@
 
 /* ------------------------------------------------------------------
    1. DESIGN TOKENS
-   Runtime tokens live on :root so they can be swapped at runtime
-   (footer inversion, dark mode). Tailwind reads them via @theme inline,
+   Runtime tokens live on :root. Tailwind reads them via @theme inline,
    so utilities like `bg-bg`, `text-ink`, `text-muted`, `bg-tile`,
    `border-line` always follow the current theme.
 ------------------------------------------------------------------- */
@@ -34,23 +33,9 @@
   --shadow-float: 0 2px 4px rgb(0 0 0 / 0.04), 0 18px 48px -12px rgb(0 0 0 / 0.22);
 }
 
-/* Footer (and anything else) can flip the whole page dark */
-:root.is-inverted {
-  --bg: #111111;
-  --ink: #f2f2f2;
-  --muted: #9a9f9c;
-  --accent: #62cf93;
-  --on-accent: #10241a;
-  --highlight: #1f4a33;
-  --faint: #5c5c5c;
-  --line: #262626;
-  --tile: #1b1b1b;
-}
-
 @theme inline {
   --font-sans: var(--font-jakarta), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-hand: var(--font-kalam), "Kaiti SC", "STKaiti", "KaiTi", cursive; /* accents only: a word or two */
-  --font-sign: "Mrs Saint Delafield", cursive;
 
   --color-bg: var(--bg);
   --color-ink: var(--ink);
@@ -73,7 +58,6 @@
 html {
   background: var(--bg);
   color: var(--ink);
-  transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + 20px);
 }
@@ -88,11 +72,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background: var(--bg);
-  transition: background-color 700ms var(--ease-out);
   overflow-x: clip;
 }
 html.has-sheet,
-html.has-sheet body {
+html.has-sheet body,
+html.has-menu {
   overflow: hidden;
 }
 /* even line lengths, so no heading ends on a lone word */
@@ -199,8 +183,95 @@ button {
 .nav-menu > summary::-webkit-details-marker {
   display: none;
 }
+.nav-menu > summary::marker {
+  content: none;
+}
+.nav-menu:not([open]) .nav-x,
+.nav-menu[open] .nav-burger {
+  display: none;
+}
+/* fills the screen below the bar */
 .nav-panel {
-  animation: staggerFadeIn 220ms var(--ease-out);
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto; /* below the bar's hairline */
+  height: calc(100vh - var(--nav-h));
+  height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  animation: menuIn 220ms var(--ease-out);
+}
+.menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  animation: menuIn 240ms var(--ease-out) calc(var(--i) * 22ms) both;
+}
+.menu-link[aria-current] {
+  color: var(--accent);
+}
+.menu-link[aria-current]::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+html.has-menu .site-nav {
+  background: var(--bg);
+}
+html.has-menu .to-top {
+  visibility: hidden;
+}
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  transition: color 200ms var(--ease-out);
+}
+.lang-link:hover {
+  color: var(--ink);
+}
+.lang-link[aria-current] {
+  font-weight: 650;
+  color: var(--accent);
+}
+.lang-link.is-menu {
+  min-height: 48px;
+  padding-inline: 4px;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+@media (max-width: 379px) {
+  .lang-link.is-menu {
+    gap: 5px;
+    font-size: 14px;
+  }
+}
+.lang-link.is-menu[aria-current] {
+  background: var(--highlight);
+  color: #14613a;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+/* a thin edge, so the white of Indonesia's flag shows on white */
+.flag {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.16);
 }
 
 /* in a layer, so utilities such as `hidden` still win */
@@ -444,16 +515,6 @@ html.js .no-js-only {
   color: var(--accent);
   text-decoration-thickness: 2.5px;
 }
-@keyframes staggerFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 /* the hero slides up a little but is never transparent, so it can be read from the first paint
    (and counts as the page's largest paint) */
 .rise-in {
@@ -463,9 +524,6 @@ html.js .no-js-only {
   from {
     transform: translateY(10px);
   }
-}
-.stagger-in {
-  animation: staggerFadeIn 0.5s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 /* Status dot pulse */
@@ -827,12 +885,6 @@ html:not(.js) .mosaic-more {
   --map-home: #e3f1e7;
   --map-coast: #cbd0cc;
 }
-:root.is-inverted {
-  --map-sea: #15191b;
-  --map-land: #1c1c1c;
-  --map-home: #1b2a20;
-  --map-coast: #3a3a3a;
-}
 .map-stage {
   position: relative;
   height: clamp(420px, 66vh, 600px);
@@ -1141,7 +1193,7 @@ html:not(.js) .mosaic-more {
     align-items: center;
   }
 }
-@media (max-width: 1099px), (pointer: coarse) {
+@media (max-width: 1239px), (pointer: coarse) {
   .btn-sm {
     min-height: 44px;
   }
@@ -1163,52 +1215,6 @@ html:not(.js) .mosaic-more {
   .section-gap {
     margin-top: 3.5rem;
   }
-}
-
-/* ------------------------------------------------------------------
-   11. FOOTER SIGNATURE
-------------------------------------------------------------------- */
-.signature {
-  font-family: var(--font-sign);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-  clip-path: inset(-20% 100% -20% 0);
-  filter: url(#sign-rough);
-}
-.footer-on .signature {
-  animation: signWrite 2.2s var(--ease-in-out) 0.5s forwards;
-}
-@keyframes signWrite {
-  to {
-    clip-path: inset(-20% -5% -20% 0);
-  }
-}
-html.js .footer-in {
-  opacity: 0;
-  transform: translateY(14px);
-}
-.footer-in {
-  transition:
-    opacity 900ms var(--ease-out) var(--d, 0ms),
-    transform 900ms var(--ease-out) var(--d, 0ms);
-}
-html.js .footer-on .footer-in {
-  opacity: 1;
-  transform: none;
-}
-html:not(.js) .signature {
-  clip-path: none;
-}
-/* gallery → fully dark → footer: photos fade out as the page inverts */
-.dive-item,
-.dive-hint {
-  transition: opacity 500ms var(--ease-out);
-}
-html.is-inverted .dive-item,
-html.is-inverted .dive-hint {
-  opacity: 0 !important;
-  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------

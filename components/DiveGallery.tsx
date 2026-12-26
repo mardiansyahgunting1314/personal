@@ -67,7 +67,7 @@ export function DiveGallery() {
       const total = section.offsetHeight - innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
       if (hintRef.current) hintRef.current.style.opacity = p > 0.92 ? "0" : "1";
-      return -1.5 + p * (N - 1 - 0.1 + 1.5);
+      return -1.5 + p * (N - 1 - 3.2 + 1.5); // stops with the last photos still in view, so the page does not end on an empty screen
     };
 
     let cam = target();

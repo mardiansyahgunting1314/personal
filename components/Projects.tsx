@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
-import { AppIcon, AppLinks } from "./AppLinks";
+import { AppIcon, AppLinks, SiteLink } from "./AppLinks";
 import { Fold } from "./Fold";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -127,6 +127,13 @@ function WorkCard({ project: p, small }: { project: Project; small: boolean }) {
             </dl>
           </Fold>
         </>
+      )}
+      {/* only pages a visitor can open: internal tools have none */}
+      {p.group === "work" && p.cta?.href.startsWith("https://treeo.id/") && (
+        <div className="project-links mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <SiteLink project={p} />
+          {p.cta.note && <p className="text-[13px] leading-[1.4] text-muted">{p.cta.note}</p>}
+        </div>
       )}
     </article>
   );

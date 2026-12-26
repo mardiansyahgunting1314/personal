@@ -4,10 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "@/lib/asset";
 import type { Project } from "@/content/types";
+import { CvMenu } from "./CvMenu";
 import { IconArrow, IconClose } from "./Icons";
 import { RichText } from "./RichText";
 import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
+import { SocialLinks } from "./SocialLinks";
 import { useModal } from "./useModal";
 import { Visual } from "./visuals/Visual";
 
@@ -41,7 +43,7 @@ export function Hero() {
         <p className="rise-in mt-5 max-w-[58ch] text-[17px] text-muted sm:text-[18px]" style={{ animationDelay: "120ms" }}>
           <RichText segs={hero} />
         </p>
-        <p className="rise-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
+        <div className="rise-in relative z-10 mt-7 flex flex-wrap gap-x-2.5 gap-y-3" style={{ animationDelay: "180ms" }}>
           <a href="#case-study" className="btn btn-primary">
             {ui.cta.caseStudy}
             <IconArrow size={16} className="rotate-90" />
@@ -49,7 +51,11 @@ export function Hero() {
           <a href={`mailto:${contact.email}`} className="btn btn-quiet">
             {ui.cta.email}
           </a>
-        </p>
+          <div className="flex items-center gap-x-1">
+            <CvMenu className="mr-1.5" />
+            <SocialLinks />
+          </div>
+        </div>
       </div>
 
       <HeroDevices />

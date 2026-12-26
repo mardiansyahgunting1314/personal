@@ -2,17 +2,20 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { LANG_NAME, LANGS } from "@/lib/lang";
-import { IconChevron } from "./Icons";
+import { IconChevron, IconDownload } from "./Icons";
+import { Flag } from "./Flag";
 import { useSite } from "./SiteProvider";
 
 /**
  * "Download CV" disclosure: one CV per language, each opening in a new tab.
  * The page's own language is drawn in ink. Closes on Escape, an outside click,
- * focus leaving the menu, or picking a CV.
+ * focus leaving the menu, or picking a CV. It opens
+ * upwards where there is no room below.
  */
-export function CvMenu() {
+export function CvMenu({ className = "" }: { className?: string }) {
   const { lang, contact, ui } = useSite();
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const listId = useId();
@@ -38,7 +41,7 @@ export function CvMenu() {
   return (
     <div
       ref={root}
-      className="relative inline-flex"
+      className={`relative inline-flex ${className}`}
       onBlur={(e) => {
         if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
@@ -48,16 +51,20 @@ export function CvMenu() {
         type="button"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((o) => !o)}
-        className={`inline-flex min-h-11 items-center gap-1 transition-colors hover:text-ink ${open ? "text-ink" : ""}`}
+        onClick={(e) => {
+          setUp(innerHeight - e.currentTarget.getBoundingClientRect().bottom < 170);
+          setOpen((o) => !o);
+        }}
+        className="btn btn-quiet w-full !px-[1.1em]"
       >
+        <IconDownload size={16} />
         {ui.downloadCv}
         <IconChevron size={14} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <ul
         id={listId}
         hidden={!open}
-        className="absolute left-1/2 top-full z-10 mt-2 min-w-[11rem] -translate-x-1/2 rounded-lg border border-line bg-tile py-1.5 text-left shadow-[var(--shadow-float)]"
+        className={`absolute left-0 z-10 min-w-full rounded-xl border border-line bg-bg py-1.5 text-left text-[16px] text-muted shadow-[var(--shadow-float)] ${up ? "bottom-full mb-2" : "top-full mt-2"}`}
       >
         {LANGS.map((l) => (
           <li key={l}>
@@ -68,8 +75,9 @@ export function CvMenu() {
               lang={l}
               aria-label={`${LANG_NAME[l]} (${ui.opensNewTab})`}
               onClick={() => setOpen(false)}
-              className={`block whitespace-nowrap px-4 py-2.5 transition-colors hover:bg-tile hover:text-ink ${l === lang ? "text-ink" : ""}`}
+              className={`flex items-center gap-2.5 whitespace-nowrap px-4 py-2.5 transition-colors hover:bg-tile hover:text-ink ${l === lang ? "text-ink" : ""}`}
             >
+              <Flag lang={l} />
               {LANG_NAME[l]}
             </a>
           </li>

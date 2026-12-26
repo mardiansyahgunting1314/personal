@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
-import { AppIcon, AppLinks } from "./AppLinks";
-import { IconArrow, IconClose, IconExternal, IconPin } from "./Icons";
+import { AppIcon, AppLinks, SiteLink } from "./AppLinks";
+import { IconArrow, IconClose, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
 import { StrengthPills } from "./StrengthPills";
@@ -259,6 +259,7 @@ function ProjectSheet({ slug }: { slug: string }) {
           </p>
         ))}
         {p.download && <p className="mt-4 text-muted">{ui.android.install}</p>}
+        {p.cta?.note && <p className="mt-4 text-muted">{p.cta.note}</p>}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
         {p.design && (
           <section className="mt-16">
@@ -290,18 +291,7 @@ function ProjectSheet({ slug }: { slug: string }) {
         </figure>
       ))}
       {p.download && <AppLinks project={p} className="fixed bottom-[72px] left-1/2 z-[61] -translate-x-1/2" />}
-      {p.cta && !p.download && (
-        <a
-          href={p.cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${p.cta.label} (${ui.opensNewTab})`}
-          className="fixed bottom-[72px] left-1/2 z-[61] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#181818] px-4 py-2.5 text-[16px] text-white shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-[1.04]"
-        >
-          {p.cta.label}
-          <IconExternal size={15} />
-        </a>
-      )}
+      <SiteLink project={p} className="fixed bottom-[72px] left-1/2 z-[61] -translate-x-1/2 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)]" />
     </article>
   );
 }

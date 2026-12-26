@@ -28,6 +28,8 @@ test("keyboard: Tab walks the projects and Enter opens one", async ({ page }) =>
   await cards.first().focus();
   await page.keyboard.press("Tab"); // the card's fold: problem and role
   await expect(page.locator("#projects summary").first()).toBeFocused();
+  await page.keyboard.press("Tab"); // and its public page
+  await expect(page.locator("#projects a[target=_blank]", { hasText: "Try AKAR" }).first()).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
@@ -42,17 +44,4 @@ test("keyboard: arrow keys move focus with the rail", async ({ page }) => {
   await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Operations & Customer Success Manager" })).toBeVisible();
-});
-
-test.describe("after New Year", () => {
-  test("the footer year updates without a hydration error", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    await page.clock.install({ time: new Date("2027-01-03T10:00:00Z") });
-    await page.goto("/personal/");
-    await page.clock.runFor(2000);
-    await expect(page.locator("#contact")).toContainText("© 2027");
-    expect(errors).toEqual([]);
-  });
 });

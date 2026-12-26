@@ -302,7 +302,7 @@ export const en: SiteContent = {
           "The 2026 rebuild runs on Next.js with a Wagtail CMS: I helped with the CMS content blocks and their renderer, the web animations and the footer.",
           ["I also built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
-        captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through."],
+        captions: ["The home page on a tablet, with its illustrated, scroll-driven animation.", "Nature-based solutions: reforestation, agroforestry, regenerative agriculture and biochar.", "TREEO dMRV, one of the sections the visitor scrolls through.", "TREEO Mapper: drone maps shown as layers a visitor can turn and separate.", "The Carbon Simulator page, with a growth chart over photos of the trees.", "The Dashboard page: planting cycles and survival rates.", "Our Tech: how the platform works, from field data to report.", "The blog, sorted by topic."],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -379,7 +379,8 @@ export const en: SiteContent = {
           "Minimal Launcher replaces the Android home screen with a calm black page: the time, the date, this week's calendar, a few apps I choose, and nothing to scroll. Screen time sits right there on Home, per day or per week, so I see how much I have used the phone before I open anything else.",
         body: [
           "Apps used an hour or more a day are tagged Heavy, two hours or more Addictive, so the habit-forming ones stand out. Everything else is a swipe up away: the keyboard opens at once, and typing a few letters starts an app, so there is no grid of icons to drift into. It works on phones and tablets.",
-          "Written in plain Java on the Android SDK and built without Gradle, about 50 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
+          "Written in plain Java on the Android SDK and built without Gradle, under 60 KB. No ads, no tracking and no internet permission: screen time is read from Android's own usage records, the same source as Digital Wellbeing, and never leaves the phone. Open source on GitHub.",
+          "In Indonesian and English since version 1.6.0. That version has a new signing key, so uninstall an older one before installing it; pinned apps and settings start fresh.",
         ],
         features: ["Screen time on Home, by day or by week; tap it to see every app.", "A calendar with the events already on the device, by day, week or month.", "An optional lock-screen clock with your next three events; your PIN or fingerprint still protects the phone."],
         captions: ["Home on a phone: the time, this week's calendar, screen time and a few apps.", "On a tablet: the whole month beside screen time and the pinned apps.", "Long-press menus, settings and the app list with the keyboard already open."],
@@ -462,7 +463,7 @@ export const en: SiteContent = {
         captions: ["A wrong answer shows the right one straight away, with a hint and the reasoning.", "Course material summarised session by session.", "Four courses, each with 8 sessions and 100 questions."],
       },
     },
-    { github: "View on GitHub", website: "Visit website" },
+    { github: "View on GitHub", website: "Visit website", trial: "Try AKAR", trialNote: "Interested? Start on the TREEO Indonesia page." },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -553,7 +554,6 @@ export const en: SiteContent = {
     next: "Next",
     downloadCv: "Download CV (PDF)",
     backToTop: "Back to top",
-    rights: "All rights reserved.",
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
     projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },

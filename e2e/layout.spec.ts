@@ -33,13 +33,6 @@ for (const { lang, path } of LANGS) {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow).toBeLessThanOrEqual(1);
       expect(failures).toEqual([]);
-      // single-line pieces must not wrap on narrow screens
-      const lineHeights = await page.evaluate(() => ({
-        signature: document.querySelector("#contact .signature")!.getBoundingClientRect().height,
-        langSwitch: document.querySelector(".site-nav nav[aria-label] a[lang]")!.parentElement!.getBoundingClientRect().height,
-      }));
-      expect(lineHeights.signature).toBeLessThanOrEqual(90);
-      expect(lineHeights.langSwitch).toBeLessThanOrEqual(46);
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(900);
       await page.screenshot({ path: `test-results/screens/${lang}-${vp.width}x${vp.height}.png`, fullPage: true });

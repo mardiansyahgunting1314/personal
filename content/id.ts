@@ -302,7 +302,7 @@ export const id: SiteContent = {
           "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya membantu mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
           ["Saya juga membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
         ],
-        captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman."],
+        captions: ["Beranda di tablet, dengan animasi ilustrasi yang bergerak saat di-scroll.", "Solusi berbasis alam: reforestasi, agroforestri, pertanian regeneratif, dan biochar.", "TREEO dMRV, salah satu bagian yang dilalui pengunjung saat menggulir halaman.", "TREEO Mapper: peta drone berupa lapisan yang bisa diputar dan dipisahkan.", "Halaman Carbon Simulator, dengan grafik pertumbuhan di atas foto pepohonan.", "Halaman Dashboard: siklus tanam dan tingkat hidup pohon.", "Our Tech: cara kerja platform, dari data lapangan sampai laporan.", "Blog, dikelompokkan menurut topik."],
       },
       "sam": {
         title: "SAM — Simplified Agroforestry Model",
@@ -379,7 +379,8 @@ export const id: SiteContent = {
           "Minimal Launcher mengganti layar utama Android dengan halaman hitam yang tenang: jam, tanggal, kalender minggu ini, beberapa aplikasi pilihan, dan tidak ada yang bisa di-scroll. Screen time langsung tampil di Home, per hari atau per minggu, jadi saya tahu seberapa lama sudah memakai HP sebelum membuka apa pun.",
         body: [
           "Aplikasi yang dipakai satu jam atau lebih per hari ditandai Heavy, dua jam atau lebih Addictive, sehingga aplikasi yang bikin kecanduan langsung terlihat. Aplikasi lain cukup digeser ke atas: keyboard langsung terbuka, dan beberapa huruf sudah cukup untuk membuka aplikasi, jadi tidak mudah terjebak menjelajahi deretan ikon. Berjalan di HP dan tablet.",
-          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, sekitar 50 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+          "Ditulis dengan Java murni di Android SDK dan dibangun tanpa Gradle, di bawah 60 KB. Tanpa iklan, tanpa pelacakan, dan tanpa izin internet: screen time dibaca dari catatan pemakaian bawaan Android, sumber yang sama dengan Digital Wellbeing, dan datanya tidak pernah keluar dari HP. Kode sumbernya terbuka di GitHub.",
+          "Sejak versi 1.6.0 tersedia dalam bahasa Indonesia dan Inggris. Versi ini memakai kunci tanda tangan baru, jadi hapus dulu versi lama sebelum memasangnya; aplikasi pilihan dan pengaturan dimulai dari awal.",
         ],
         features: ["Screen time di Home, per hari atau per minggu; ketuk untuk melihat semua aplikasi.", "Kalender dengan acara yang sudah ada di perangkat, per hari, minggu, atau bulan.", "Jam di layar kunci (opsional) dengan tiga acara berikutnya; PIN atau sidik jari tetap melindungi HP."],
         captions: ["Home di HP: jam, kalender minggu ini, screen time, dan beberapa aplikasi.", "Di tablet: kalender sebulan penuh di samping screen time dan aplikasi pilihan.", "Menu tekan lama, pengaturan, dan daftar aplikasi dengan keyboard yang langsung terbuka."],
@@ -462,7 +463,7 @@ export const id: SiteContent = {
         captions: ["Jawaban salah langsung menampilkan jawaban yang benar, lengkap dengan hint dan logikanya.", "Ringkasan materi kuliah per sesi.", "Empat mata kuliah, masing-masing 8 sesi dan 100 soal."],
       },
     },
-    { github: "Lihat di GitHub", website: "Kunjungi website" },
+    { github: "Lihat di GitHub", website: "Kunjungi website", trial: "Coba AKAR", trialNote: "Berminat? Mulai lewat halaman TREEO Indonesia." },
   ),
   moreProjectsHref: MORE_PROJECTS,
   skills: skills(
@@ -553,7 +554,6 @@ export const id: SiteContent = {
     next: "Berikutnya",
     downloadCv: "Unduh CV (PDF)",
     backToTop: "Kembali ke atas",
-    rights: "Hak cipta dilindungi undang-undang.",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
     projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },

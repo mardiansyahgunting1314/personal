@@ -5,7 +5,6 @@ import { Blog } from "./Blog";
 import { CaseStudy } from "./CaseStudy";
 import { ContactCta } from "./ContactCta";
 import { Experience } from "./Experience";
-import { Footer } from "./Footer";
 import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
 import { PhotoMap } from "./PhotoMap";
@@ -23,20 +22,19 @@ export function HomePage({ lang }: { lang: Lang }) {
       <SheetProvider>
         {/* #page is everything behind an open sheet (useModal makes it inert) */}
         <div id="page">
-        <SiteNav />
-        <main className="relative">
-          <Hero />
-          <Intro />
-          <CaseStudy />
-          <ContactCta />
-          <Projects />
-          <Experience />
-          <Skills />
-          <PhotoMap />
-          <Blog />
-          <Gallery />
-          <Footer buildYear={new Date().getFullYear()} />
-        </main>
+          <SiteNav />
+          <main className="relative pb-20 sm:pb-28">
+            <Hero />
+            <Intro />
+            <CaseStudy />
+            <ContactCta />
+            <Projects />
+            <Experience />
+            <Skills />
+            <PhotoMap />
+            <Blog />
+            <Gallery />
+          </main>
         </div>
         <BackToTop />
       </SheetProvider>

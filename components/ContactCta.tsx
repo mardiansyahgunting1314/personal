@@ -9,7 +9,7 @@ export function ContactCta() {
   const { contactCta, contact, social, ui } = useSite();
   const linkedin = social.find((s) => s.icon === "linkedin");
   return (
-    <section aria-labelledby="contact-cta" className="content-width section-gap">
+    <section id="contact" aria-labelledby="contact-cta" className="content-width section-gap">
       <Reveal className="rounded-2xl bg-tile px-6 py-8 sm:px-10">
         <h2 id="contact-cta" className="text-[24px] leading-[1.3] sm:text-[26px]">
           {contactCta.title}

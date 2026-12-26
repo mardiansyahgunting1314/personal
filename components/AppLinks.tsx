@@ -1,7 +1,7 @@
 "use client";
 
 import type { Project } from "@/content/types";
-import { IconDownload, IconSocial } from "./Icons";
+import { IconDownload, IconExternal, IconSocial } from "./Icons";
 import { useSite } from "./SiteProvider";
 
 /** An app's launcher icon, beside its name. */
@@ -9,6 +9,18 @@ export function AppIcon({ project: p, className }: { project: Project; className
   if (!p.icon) return null;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={p.icon} alt="" width={72} height={72} loading="lazy" className={`shrink-0 rounded-[23%] ${className}`} />;
+}
+
+/** A work project's public page, in a new tab, with a line on where it leads. */
+export function SiteLink({ project: p, className = "" }: { project: Project; className?: string }) {
+  const { ui } = useSite();
+  if (!p.cta || p.download) return null;
+  return (
+    <a href={p.cta.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.cta.label}: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-primary ${className}`}>
+      {p.cta.label}
+      <IconExternal size={15} />
+    </a>
+  );
 }
 
 /** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact` leaves out GitHub on phones. */

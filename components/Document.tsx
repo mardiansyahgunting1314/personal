@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "@fontsource/mrs-saint-delafield/400.css";
 import "@/app/globals.css";
 import type { Lang } from "@/content/types";
 import { fontVariables } from "@/lib/fonts";
