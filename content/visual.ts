@@ -12,7 +12,7 @@ export type Visual =
   | { kind: "image"; src: string; srcSet?: string; sizes?: string; alt: string; fit?: "cover" | "contain" }
   /** `ratio` is the screenshot's width / height; phones default to 9:20 and tablets to 16:10. */
   | { kind: "phone" | "tablet"; src: string; alt: string; ratio?: number }
-  | { kind: "devices"; phone: string; tablet: string; alt: string; phoneRatio?: number; tabletRatio?: number }
+  | { kind: "devices"; phone: string; tablet: string; alt: string; phoneRatio?: number; tabletRatio?: number; /** The phone screenshot is cropped below its status bar: leave room for one in this colour. */ phoneBar?: string }
   /** A real phone screenshot cropped below its status bar; `bar` is the status bar colour (the app's top colour), `light` draws white icons on it. */
   | { kind: "android"; src: string; alt: string; bar?: string; light?: boolean }
   /** A real landscape screenshot (1180×820) in an iPad frame. */

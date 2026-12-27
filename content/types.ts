@@ -33,8 +33,8 @@ export type Project = {
   repo?: string;
   /** Work for an employer, a personal Android app, or another personal project: the three grids of the Projects section. */
   group: "work" | "android" | "personal";
-  /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. */
-  download?: { href: string; version: string; minAndroid: string };
+  /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. A private app has no `href`: its button writes to me instead. */
+  download?: { href?: string; version: string; minAndroid: string };
   /** Android apps: the one-line reason it exists. */
   why?: string;
   /** Android apps: two or three things the app does. */
@@ -93,8 +93,8 @@ type UiStrings = {
   language: string;
   moreProjects: string;
   projectGroups: Record<Project["group"], string>;
-  /** Android apps: `intro` opens their grid, the rest is for cards and sheets; `min` holds "{v}", the oldest Android version. */
-  android: Record<"intro" | "why" | "devices" | "min" | "download" | "install", string>;
+  /** Android apps: `intro` opens their grid, the rest is for cards and sheets; `min` holds "{v}", the oldest Android version. `private`, `ask`, `askNote` and `askSubject` ("{app}") are for an app without a public download. */
+  android: Record<"intro" | "why" | "devices" | "min" | "download" | "install" | "private" | "ask" | "askNote" | "askSubject", string>;
   briefLabels: Record<"problem" | "role" | "result", string>;
   glossaryTitle: string;
   /** Under the hero and in the contact block. */
