@@ -9,7 +9,8 @@ test("three grids: work for TREEO first, then Android apps, then other projects 
   await expect(page.locator(cards).nth(1)).toContainText("AKAR for EUDR");
   await expect(page.locator(cards).nth(2)).toContainText("TREEO Indonesia Website");
   await expect(page.locator("#projects a").last()).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314?tab=repositories");
-  // every app is on the page at once: Polybag Counter first, Kalkula last
+  // every app is on the page at once: DBH Meter first and large, then Polybag Counter, Kalkula last
+  await expect(page.locator(cards).nth(5)).toContainText("DBH Meter");
   const apps = page.locator(cards).filter({ hasText: "Download APK" });
   await expect(apps).toHaveCount(9); // DBH Meter is private
   await expect(apps.first()).toContainText("Polybag Counter");
