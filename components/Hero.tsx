@@ -21,7 +21,7 @@ export function Hero() {
   const facts = [
     { label: ui.facts.since, value: "2019" },
     { label: ui.facts.sessions, value: "50+" }, // the case study's figure
-    { label: ui.facts.apps, value: String(projects.filter((p) => p.group === "android").length) },
+    { label: ui.facts.apps, value: String(projects.filter((p) => p.download?.href).length) },
   ];
 
   return (
@@ -112,7 +112,7 @@ function HeroDevices() {
           <Visual bare visual={{ kind: "tablet", src: tablet.cover.tablet, alt: tablet.title, ratio: tablet.cover.tabletRatio }} />
         </div>
         <div className="drift absolute bottom-0 right-0 aspect-[1/2] h-[84%]" style={drift("18px")}>
-          <Visual bare visual={phone.cover} />
+          <Visual bare visual={phone.gallery[0].visual} />
         </div>
       </div>
       <p className="mt-2 flex items-center justify-center gap-3 text-[14px] text-muted">

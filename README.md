@@ -51,7 +51,7 @@ e2e/              Playwright specs
 ### Editing content
 
 - Change wording in `content/en.ts`, `content/id.ts` and `content/zh.ts`. `npm test` checks that the three languages keep the same structure and that job titles, periods, descriptions and education stay identical to `tests/fixtures/i18n/`.
-- Android apps: each is one `androidApp({...})` line in `content/shared.ts` (repository, release tag, APK name, oldest Android version), two screenshots in `public/images/projects/<slug>/` and its text in the three language files. After a new release, change `tag` and `apk`.
+- Android apps: each is one `androidApp({...})` line in `content/shared.ts` (repository, release tag, APK name, oldest Android version), two screenshots in `public/images/projects/<slug>/` and its text in the three language files. After a new release, change `tag` and `apk`. Leave out `repo` and `apk` for a private app (DBH Meter): its buttons then lead to my email and LinkedIn.
 - Organisation websites, project links and the CV links are in `content/shared.ts`.
 - Working hours and client names are deliberately left off the site.
 - New job photos: add them to `public/images/jobs/<role-slug>/`, run `npm run photos`, give each new photo a caption in `PHOTO_CAPTIONS` in `content/en.ts`, `id.ts` and `zh.ts` and a place in `PHOTO_PLACES` in `content/places.ts` (the build stops on a photo without either), then commit the generated files. A new place also needs coordinates in `PLACES` and a name in each `PLACE_NAMES`.

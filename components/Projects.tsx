@@ -171,7 +171,12 @@ function Runs({ project: p, short }: { project: Project; short?: boolean }) {
       <span className="inline-block">{ui.android.min.replace("{v}", p.download.minAndroid)}</span>{" "}
       <span className="inline-block">
         <span aria-hidden>·</span> {p.download.version}
-      </span>
+      </span>{" "}
+      {!p.download.href && (
+        <span className="inline-block">
+          <span aria-hidden>·</span> {ui.android.private}
+        </span>
+      )}
     </p>
   );
 }

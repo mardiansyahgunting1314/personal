@@ -250,7 +250,7 @@ export const en: SiteContent = {
         summary:
           "AKAR dMRV is TREEO Indonesia's mobile app for digital Measurement, Reporting & Verification (dMRV). In field measurement, the interface is part of the instrument: a mistake made while recording a plot or a tree carries through to the carbon estimate. The app therefore treats data quality as a Human-Computer Interaction (HCI) problem as well as a technical one. One app serves both carbon projects and EUDR compliance: plot mapping, tree measurement, DBH and species detection from photos with an estimate of the carbon stored (tCO₂), socio-economic surveys, and deforestation checks. I built this app in Flutter.",
         body: [
-          "What I built includes app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR.",
+          "What I built includes app routing, the local database, the dashboard, carbon plot detail, land plotting by GPS walk, and the plot map for EUDR. The app runs on Android phones and tablets; on a tablet every page works both sideways and upright, and turning it does not lose what was filled in.",
           "The source code is confidential and belongs to TREEO Indonesia. The screens follow the real app in its demo project, with some wording and tasks adapted; the map, the land photo's background, the e-mail address and the tCO₂ figure are samples, so no real plots or contact details are shown.",
         ],
         design: {
@@ -270,6 +270,8 @@ export const en: SiteContent = {
         },
         captions: [
           "Home: the active project, my tasks, and the modules, from EUDR Readiness to Tree Monitoring.",
+          "On an Android tablet, held sideways: modules on the left, tasks on the right, and the main buttons along the left edge.",
+          "The same tablet held upright: one column from top to bottom, with the main buttons at the bottom.",
           "Map with satellite imagery: plots, a search for plots or producers, and the GPS accuracy.",
           "One button to start recording: land survey, tree measurement, questionnaire or task evidence.",
           "EUDR Readiness: every kind of field task in one list, from plot mapping and land photos to documents, interviews and deforestation checks.",
@@ -564,7 +566,7 @@ export const en: SiteContent = {
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
     projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },
-    android: { intro: "These apps started with small problems I ran into in the field and in everyday life. I built them to learn, then shared them free and open source so other people can use them too. Almost all of them work without internet, because in the field there is often no signal.", why: "Why I built it", devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks." },
+    android: { intro: "These apps started with small problems I ran into in the field and in everyday life. I built them to learn, then shared most of them free and open source so other people can use them too. Almost all of them work without internet, because in the field there is often no signal.", why: "Why I built it", devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks.", private: "Private app", ask: "Contact me", askNote: "This app is private, so there is no public download. If you are interested, contact me by email or on LinkedIn.", askSubject: "Interested in {app}" },
     briefLabels: { problem: "Problem", role: "My role", result: "Result" },
     glossaryTitle: "Terms in plain words",
     cta: { caseStudy: "See the case study", email: "Email me" },

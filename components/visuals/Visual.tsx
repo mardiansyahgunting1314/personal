@@ -85,10 +85,10 @@ const GREEN = "#1f6b45";
 
 const PHONE_RATIO = 9 / 20;
 const TABLET_RATIO = 16 / 10;
-type FrameProps = { src: string; alt: string; w: string; ratio?: number; bare?: boolean };
+type FrameProps = { src: string; alt: string; w: string; ratio?: number; bare?: boolean; /** Room for a status bar in this colour, above a screenshot cropped below its own. */ bar?: string };
 
 /** Every measure follows the frame's width `w`, so a frame looks the same at any size. */
-function Frame({ src, alt, w, ratio, bare, bezel, radius, camera, keys }: FrameProps & { ratio: number; bezel: number; radius: number; camera: CSSProperties; keys: CSSProperties[] }) {
+function Frame({ src, alt, w, ratio, bare, bar, bezel, radius, camera, keys }: FrameProps & { ratio: number; bezel: number; radius: number; camera: CSSProperties; keys: CSSProperties[] }) {
   const u = (n: number) => `calc(${w} * ${n})`;
   return (
     <div style={{ position: "relative", width: w, padding: u(bezel), borderRadius: u(radius), background: "#101112", boxShadow: `inset 0 0 0 ${u(bezel * 0.28)} #55595e, 0 3cqh 7cqh -2cqh rgb(0 0 0 / .38)` }}>
@@ -96,7 +96,7 @@ function Frame({ src, alt, w, ratio, bare, bezel, radius, camera, keys }: FrameP
         <i key={i} style={{ position: "absolute", borderRadius: 99, background: "#4a4d51", ...k }} />
       ))}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} draggable={false} {...fetching(bare)} style={{ display: "block", width: "100%", aspectRatio: ratio, objectFit: "cover", objectPosition: "top", borderRadius: u(radius - bezel) }} />
+      <img src={src} alt={alt} draggable={false} {...fetching(bare)} style={{ display: "block", width: "100%", aspectRatio: ratio, objectFit: "cover", objectPosition: "top", borderRadius: u(radius - bezel), ...(bar ? { boxSizing: "border-box", paddingTop: "11.9%", background: bar } : {}) }} />
       <i style={{ position: "absolute", borderRadius: 99, aspectRatio: "1", background: "radial-gradient(circle at 40% 38%, #2c3a4a, #08090b 55%)", ...camera }} />
     </div>
   );
@@ -119,9 +119,10 @@ const TabletFrame = ({ ratio = TABLET_RATIO, ...p }: FrameProps) => (
   <Frame
     {...p}
     ratio={ratio}
-    bezel={0.022}
-    radius={0.04}
-    camera={{ top: "1.1%", left: "50%", translate: "-50% 0", width: "0.9%" }}
+    // held upright, the frame is narrower: the same bezel is a larger share of its width
+    bezel={ratio < 1 ? 0.035 : 0.022}
+    radius={ratio < 1 ? 0.06 : 0.04}
+    camera={ratio < 1 ? { top: "0.9%", left: "50%", translate: "-50% 0", width: "1.4%" } : { top: "1.1%", left: "50%", translate: "-50% 0", width: "0.9%" }}
     keys={[
       { top: "-0.6%", left: "8%", width: "5%", height: "0.9%" },
       { top: "-0.6%", left: "15%", width: "9%", height: "0.9%" },
@@ -139,7 +140,7 @@ function Devices({ bare, v }: { bare: boolean; v: Extract<VisualT, { kind: "devi
           <TabletFrame src={v.tablet} alt={v.alt} ratio={v.tabletRatio} w={`calc(${W} * ${v.tabletRatio && v.tabletRatio < 1.5 ? 0.74 : 0.82})`} />
         </div>
         <div style={{ position: "absolute", right: 0, bottom: 0 }}>
-          <PhoneFrame src={v.phone} alt="" ratio={v.phoneRatio} w={`calc(${W} * 0.235)`} />
+          <PhoneFrame src={v.phone} alt="" ratio={v.phoneRatio} bar={v.phoneBar} w={`calc(${W} * 0.235)`} />
         </div>
       </div>
     </Stage>

@@ -250,7 +250,7 @@ export const id: SiteContent = {
         summary:
           "AKAR dMRV adalah aplikasi seluler TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV). Dalam pengukuran lapangan, antarmuka adalah bagian dari alat ukur: kesalahan saat mencatat petak atau pohon akan terbawa hingga ke estimasi karbon. Karena itu, aplikasi ini memandang kualitas data sebagai persoalan Human-Computer Interaction (HCI), bukan hanya persoalan teknis. Satu aplikasi melayani proyek karbon sekaligus kepatuhan EUDR: pemetaan petak, pengukuran pohon, deteksi DBH dan spesies dari foto beserta estimasi karbon tersimpan (tCO₂), survei sosial ekonomi, dan cek deforestasi. Saya yang membuat aplikasi ini dengan Flutter.",
         body: [
-          "Yang saya buat antara lain routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR.",
+          "Yang saya buat antara lain routing aplikasi, database lokal, dashboard, detail plot karbon, pemetaan lahan dengan GPS walk, dan peta plot untuk EUDR. Aplikasi ini berjalan di HP dan tablet Android; di tablet, semua halaman bisa dipakai mendatar maupun tegak, dan isian tidak hilang saat tablet diputar.",
           "Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tampilan di sini mengikuti aplikasi aslinya pada proyek demo, dengan beberapa teks dan tugas yang disesuaikan; peta, latar foto lahan, alamat email, dan angka tCO₂ adalah contoh sehingga tidak ada petak atau kontak yang sebenarnya.",
         ],
         design: {
@@ -270,6 +270,8 @@ export const id: SiteContent = {
         },
         captions: [
           "Beranda: proyek aktif, tugas saya, dan modul-modul, dari EUDR Readiness hingga Tree Monitoring.",
+          "Di tablet Android, posisi mendatar: modul di kiri, tugas di kanan, dan tombol utama di sisi kiri layar.",
+          "Tablet yang sama dalam posisi tegak: isi tersusun dari atas ke bawah, dengan tombol utama di bagian bawah.",
           "Peta dengan citra satelit: petak, pencarian petak atau produsen, dan akurasi GPS.",
           "Satu tombol untuk mulai mencatat: survei lahan, pengukuran pohon, kuesioner, atau bukti tugas.",
           "EUDR Readiness: semua jenis tugas lapangan dalam satu daftar, dari pemetaan petak dan foto lahan hingga dokumen, wawancara, dan cek deforestasi.",
@@ -564,7 +566,7 @@ export const id: SiteContent = {
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
     projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },
-    android: { intro: "Aplikasi-aplikasi ini berawal dari masalah kecil yang saya temui di lapangan dan sehari-hari. Saya membuatnya untuk belajar, lalu membagikannya gratis dan open source supaya orang lain juga bisa memakainya. Hampir semuanya bekerja tanpa internet, karena di lapangan sinyal sering tidak ada.", why: "Kenapa saya membuatnya", devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya." },
+    android: { intro: "Aplikasi-aplikasi ini berawal dari masalah kecil yang saya temui di lapangan dan sehari-hari. Saya membuatnya untuk belajar, lalu membagikan sebagian besar di antaranya secara gratis dan open source supaya orang lain juga bisa memakainya. Hampir semuanya bekerja tanpa internet, karena di lapangan sinyal sering tidak ada.", why: "Kenapa saya membuatnya", devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya.", private: "Aplikasi privat", ask: "Hubungi saya", askNote: "Aplikasi ini privat, jadi tidak ada unduhan publik. Jika Anda berminat, hubungi saya lewat email atau LinkedIn.", askSubject: "Berminat dengan {app}" },
     briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
     glossaryTitle: "Istilah dalam bahasa sederhana",
     cta: { caseStudy: "Lihat studi kasus", email: "Kirim email" },

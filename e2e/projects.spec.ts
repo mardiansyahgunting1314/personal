@@ -11,7 +11,7 @@ test("three grids: work for TREEO first, then Android apps, then other projects 
   await expect(page.locator("#projects a").last()).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314?tab=repositories");
   // every app is on the page at once: Polybag Counter first, Kalkula last
   const apps = page.locator(cards).filter({ hasText: "Download APK" });
-  await expect(apps).toHaveCount(10);
+  await expect(apps).toHaveCount(9); // DBH Meter is private
   await expect(apps.first()).toContainText("Polybag Counter");
   await expect(apps.last()).toContainText("Kalkula");
 });
@@ -105,6 +105,20 @@ test("an Android app card offers its APK and repository, and opens its story", a
   await card.click({ position: { x: 40, y: 40 } }); // the picture opens it too
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Bakul" })).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText("Why I built it");
+});
+
+test("DBH Meter is private: its card and sheet offer to contact me, with no download or repository", async ({ page }) => {
+  await page.goto("/personal/id/");
+  const card = page.locator(cards).filter({ hasText: "DBH Meter" });
+  await expect(card).toContainText("Aplikasi privat");
+  const ask = /^mailto:[^?]+\?subject=Berminat%20dengan%20DBH%20Meter$/;
+  await expect(card.getByRole("link", { name: "Hubungi saya: DBH Meter" })).toHaveAttribute("href", ask);
+  await card.click({ position: { x: 40, y: 40 } });
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("tidak ada unduhan publik");
+  await expect(dialog.getByRole("link", { name: "Hubungi saya: DBH Meter" })).toHaveAttribute("href", ask);
+  await expect(dialog.getByRole("link", { name: /^LinkedIn: DBH Meter/ })).toBeVisible();
+  await expect(page.locator('a[href*="dbh-detector"]')).toHaveCount(0);
 });
 
 test("Oboy says in every language that it is a simulation", async ({ page }) => {

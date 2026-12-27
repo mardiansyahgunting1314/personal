@@ -121,13 +121,14 @@ export const MORE_PROJECTS = `${GITHUB}?tab=repositories`;
  * An Android app with a public release. To add one: put `phone.webp` and `tablet.webp` (full
  * screenshots) and `icon.svg` (the launcher icon) in public/images/projects/<slug>/, add an `androidApp({...})` line to PROJECTS and
  * its text to the three language files. For a new release, change `tag` and `apk`.
+ * An app whose repository is private has no `repo` and `apk`: the page then offers to contact me.
  */
 function androidApp<const S extends string>(a: {
   slug: S;
-  /** Repository under GITHUB, then the release tag and its APK file name. */
-  repo: string;
+  /** The release tag, then the repository under GITHUB and the APK file name (both left out for a private app). */
   tag: string;
-  apk: string;
+  repo?: string;
+  apk?: string;
   minAndroid: string;
   tags: readonly string[];
   /** Width / height of the screenshots when they are not 9:20 and 16:10. */
@@ -136,7 +137,7 @@ function androidApp<const S extends string>(a: {
   more?: readonly Visual[];
 }) {
   const shot = (name: string) => asset(`/images/projects/${a.slug}/${name}.webp`);
-  const github = `${GITHUB}/${a.repo}`;
+  const github = a.repo && `${GITHUB}/${a.repo}`;
   return {
     slug: a.slug,
     group: "android" as const,
@@ -148,13 +149,17 @@ function androidApp<const S extends string>(a: {
       { kind: "tablet", src: shot("tablet"), alt: "", ratio: a.tabletRatio },
       ...(a.more ?? []),
     ] as readonly Visual[],
-    github,
-    download: { href: `${github}/releases/download/${a.tag}/${a.apk}`, version: a.tag, minAndroid: a.minAndroid },
+    ...(github ? { github } : {}),
+    download: { ...(github && a.apk ? { href: `${github}/releases/download/${a.tag}/${a.apk}` } : {}), version: a.tag, minAndroid: a.minAndroid },
   };
 }
 /** Real AKAR dMRV screenshots (720×1474, status bar cropped), shown in an Android phone frame. The map ground, land photo, e-mail and tCO₂ figure are samples. */
 const akarShot = (name: string, bar = "#f6fbf7", light = false) => ({ kind: "android" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", bar, light });
 const AKAR_HOME = akarShot("home");
+/** The same app on an Android tablet, from the covers of its user manual (AKAR Field 1.8.0), with sample data. */
+const akarTablet = (name: string, ratio: number) => ({ kind: "tablet" as const, src: asset(`/images/projects/akar-dmrv/${name}.webp`), alt: "", ratio });
+const AKAR_TABLET = akarTablet("tablet", 1248 / 780);
+const AKAR_COVER = { kind: "devices" as const, phone: AKAR_HOME.src, tablet: AKAR_TABLET.src, alt: "", phoneRatio: 1280 / 2772, phoneBar: AKAR_HOME.bar };
 /** Where TREEO Indonesia lets people ask for access to AKAR. */
 const TREEO_START = "https://treeo.id/get-started/";
 /** Real AKAR EUDR screenshots (treeo.id/app) at iPad landscape size, with sample data painted over the empty states. */
@@ -185,7 +190,7 @@ export const HCI_REFERENCES = [
 
 /** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three grids in this order. */
 const PROJECTS = [
-  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_HOME, gallery: [AKAR_HOME, akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")], website: TREEO_START, trial: true },
+  { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_COVER, gallery: [AKAR_HOME, AKAR_TABLET, akarTablet("tablet-upright", 468 / 748), akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")], website: TREEO_START, trial: true },
   { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: TREEO_START, trial: true },
   { slug: "treeo-website", group: "work", tags: ["Next.js", "Wagtail CMS", "Animation", "Responsive Design"], cover: TREEO_HERO, gallery: [TREEO_HERO, treeoShot("nbs"), treeoShot("dmrv"), treeoShot("mapper"), treeoShot("simulator"), treeoShot("dashboard"), treeoShot("technology"), treeoShot("blog")], website: "https://treeo.id/" },
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
@@ -194,7 +199,7 @@ const PROJECTS = [
   // Android apps, most useful first
   androidApp({ slug: "polybag-counter", repo: "Counter", tag: "v2.1.0", apk: "PolybagCounter-v2.1.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Excel export", "Material Components"] }),
   androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
-  androidApp({ slug: "dbh-meter", repo: "dbh-detector", tag: "v2.0.0", apk: "DBH-Meter-v2.0.0.apk", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
+  androidApp({ slug: "dbh-meter", tag: "v2.0.0", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
   androidApp({ slug: "bakul", repo: "Bakul", tag: "v1.3.0", apk: "Bakul-v1.3.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "MVVM", "Material Components"] }),
   androidApp({ slug: "minimal-launcher", repo: "minimal-launcher", tag: "v1.6.0", apk: "MinimalLauncher-v1.6.0.apk", minAndroid: "8.0", tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], phoneRatio: 1080 / 2340, tabletRatio: 2160 / 1600, more: [{ kind: "image", src: asset("/images/projects/minimal-launcher/sheets.webp"), alt: "" }] }),
   androidApp({ slug: "nulis", repo: "Nulis", tag: "v2.0.0", apk: "Nulis-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Material 3"] }),
@@ -221,7 +226,7 @@ export function projects(
   return PROJECTS.filter((p) => !("hidden" in p && p.hidden)).map((p) => {
     const tr = t[p.slug];
     if (tr.captions.length !== p.gallery.length) throw new Error(`projects: ${p.slug} needs ${p.gallery.length} captions`);
-    const cta = "website" in p ? { label: "trial" in p ? labels.trial : labels.website, href: p.website, ...("trial" in p ? { note: labels.trialNote } : {}) } : "github" in p ? { label: labels.github, href: p.github } : undefined;
+    const cta = "website" in p ? { label: "trial" in p ? labels.trial : labels.website, href: p.website, ...("trial" in p ? { note: labels.trialNote } : {}) } : "github" in p && p.github ? { label: labels.github, href: p.github } : undefined;
     return {
       slug: p.slug,
       title: tr.title,

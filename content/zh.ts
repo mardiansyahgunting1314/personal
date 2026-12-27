@@ -229,7 +229,7 @@ export const zh: SiteContent = {
         summary:
           "AKAR dMRV 是 TREEO Indonesia 用于数字化测量、报告与核查（dMRV）的移动应用。在现场测量中，界面本身就是测量工具的一部分：记录地块或树木时出现的错误，会一直传递到碳估算结果。因此，这款应用不仅把数据质量视为技术问题，也将其视为人机交互（HCI）问题。同一款应用既服务于碳项目，也支持 EUDR 合规：地块测绘、树木测量、通过照片检测胸径（DBH）与树种并估算碳储量（tCO₂）、社会经济调查以及毁林检查。这款应用由我使用 Flutter 开发。",
         body: [
-          "我开发的内容包括：应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。",
+          "我开发的内容包括：应用路由、本地数据库、仪表盘、碳地块详情、GPS 步测土地测绘，以及用于 EUDR 的地块地图。应用可在 Android 手机和平板上运行；在平板上，所有页面横屏竖屏均可使用，旋转屏幕也不会丢失已填写的内容。",
           "源代码属于 TREEO Indonesia 且保密。界面依照真实应用的演示项目，部分文字和任务有所调整；地图、土地照片背景、电子邮箱和 tCO₂ 数值均为示例，不显示真实地块或联系方式。",
         ],
         design: {
@@ -249,6 +249,8 @@ export const zh: SiteContent = {
         },
         captions: [
           "首页：当前项目、我的任务以及各个模块，从 EUDR Readiness 到 Tree Monitoring。",
+          "Android 平板横屏：模块在左，任务在右，主要按钮位于屏幕左侧。",
+          "同一台平板竖屏：内容从上到下排列，主要按钮位于底部。",
           "卫星影像地图：地块、地块或生产者搜索，以及 GPS 精度。",
           "一个按钮即可开始记录：土地调查、树木测量、问卷或任务凭证。",
           "EUDR Readiness：一个列表涵盖各类现场任务，从地块测绘、土地照片到文件、访谈和毁林检查。",
@@ -538,7 +540,7 @@ export const zh: SiteContent = {
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
     projectGroups: { work: "工作项目", android: "个人项目：Android 应用", personal: "个人项目：工具与网站" },
-    android: { intro: "这些应用源于我在野外和日常生活中遇到的小问题。我为了学习而开发它们，然后免费开源分享，让其他人也能使用。几乎所有应用都可以在没有网络的情况下运行，因为野外常常没有信号。", why: "我为什么做它", devices: "Android 手机和平板", min: "Android {v} 或更高版本", download: "下载 APK", install: "APK 直接来自该应用的 GitHub 发布页：在设备上打开文件，如果 Android 询问，请允许从此来源安装。" },
+    android: { intro: "这些应用源于我在野外和日常生活中遇到的小问题。我为了学习而开发它们，然后将其中大部分免费开源分享，让其他人也能使用。几乎所有应用都可以在没有网络的情况下运行，因为野外常常没有信号。", why: "我为什么做它", devices: "Android 手机和平板", min: "Android {v} 或更高版本", download: "下载 APK", install: "APK 直接来自该应用的 GitHub 发布页：在设备上打开文件，如果 Android 询问，请允许从此来源安装。", private: "私有应用", ask: "联系我", askNote: "这款应用为私有，不提供公开下载。如果您感兴趣，请通过电子邮件或 LinkedIn 联系我。", askSubject: "对 {app} 感兴趣" },
     briefLabels: { problem: "问题", role: "我的角色", result: "成果" },
     glossaryTitle: "术语简释",
     cta: { caseStudy: "查看案例", email: "发邮件给我" },

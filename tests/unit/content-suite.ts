@@ -72,11 +72,11 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     });
 
     test("Android apps: an APK of a GitHub release, a minimum Android version, features and both screenshots", () => {
-      const apps = site.projects.filter((p) => p.group === "android");
+      const apps = site.projects.filter((p) => p.group === "android" && p.slug !== "dbh-meter");
       expect(apps.length).toBeGreaterThan(0);
       for (const p of apps) {
         expect(p.cta?.href, p.slug).toMatch(/^https:\/\/github\.com\/mardiansyahgunting1314\/[\w-]+$/);
-        expect(p.download?.href, p.slug).toBe(`${p.cta!.href}/releases/download/${p.download!.version}/${p.download!.href.split("/").pop()}`);
+        expect(p.download?.href, p.slug).toBe(`${p.cta!.href}/releases/download/${p.download!.version}/${p.download!.href!.split("/").pop()}`);
         expect(p.download?.href, p.slug).toMatch(new RegExp(`${p.download!.version.replace(/\./g, "\\.")}\\.apk$`));
         expect(p.download?.minAndroid, p.slug).toMatch(/^\d+\.\d$/);
         expect(p.features?.length, p.slug).toBe(3);
@@ -87,6 +87,23 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
         expect(JSON.stringify(p), p.slug).not.toMatch(/play store/i);
       }
       expect(site.projects.filter((p) => p.group !== "android").some((p) => p.download)).toBe(false);
+    });
+
+    test("DBH Meter is private: no link to its repository or APK, and a text that says how to ask for it", () => {
+      const dbh = site.projects.find((p) => p.slug === "dbh-meter")!;
+      expect(dbh.download).toEqual({ version: "v2.0.0", minAndroid: "7.0" });
+      expect(dbh.cta).toBeUndefined();
+      expect(JSON.stringify(dbh)).not.toMatch(/github|\.apk/i);
+      expect(site.ui.android.askSubject).toContain("{app}");
+      expect(site.ui.android.askNote).toContain("LinkedIn");
+    });
+
+    test("AKAR dMRV shows its tablet layout, sideways and upright", () => {
+      const akar = site.projects.find((p) => p.slug === "akar-dmrv")!;
+      expect(akar.cover.kind).toBe("devices");
+      const tablets = akar.gallery.map((g) => g.visual).flatMap((v) => (v.kind === "tablet" ? [v as { src: string; ratio?: number }] : []));
+      expect(tablets.map((v) => (v.ratio ?? 1) > 1)).toEqual([true, false]);
+      for (const v of tablets) expect(existsSync(`public${v.src.replace(/^\/personal/, "")}`), v.src).toBe(true);
     });
 
     test("every field photo has its own caption, used as alt text", () => {

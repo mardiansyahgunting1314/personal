@@ -237,6 +237,7 @@ function ProjectSheet({ slug }: { slug: string }) {
         {p.download && (
           <p className="text-muted">
             {ui.android.devices} · {ui.android.min.replace("{v}", p.download.minAndroid)} · {p.download.version}
+            {!p.download.href && ` · ${ui.android.private}`}
           </p>
         )}
         {p.why && (
@@ -258,7 +259,7 @@ function ProjectSheet({ slug }: { slug: string }) {
             {typeof b === "string" ? b : <RichText segs={b} />}
           </p>
         ))}
-        {p.download && <p className="mt-4 text-muted">{ui.android.install}</p>}
+        {p.download && <p className="mt-4 text-muted">{p.download.href ? ui.android.install : ui.android.askNote}</p>}
         {p.cta?.note && <p className="mt-4 text-muted">{p.cta.note}</p>}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
         {p.design && (

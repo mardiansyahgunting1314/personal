@@ -39,6 +39,7 @@ export function RepoLink({ project: p }: { project: Project }) {
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
   if (!p.download) return null;
+  if (!p.download.href) return <AskLinks project={p} compact={compact} className={className} />;
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <a href={p.download.href} draggable={false} aria-label={`${ui.android.download}: ${p.title} ${p.download.version}`} className="btn btn-sm btn-primary">
@@ -55,6 +56,25 @@ export function AppLinks({ project: p, compact = false, className = "" }: { proj
         <a href={p.cta.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`GitHub: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-[1023px]:hidden" : ""}`}>
           <IconSocial name="github" size={16} />
           GitHub
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** A private app has nothing to download: an email to me with the app as its subject, or LinkedIn. */
+function AskLinks({ project: p, compact, className }: { project: Project; compact: boolean; className: string }) {
+  const { ui, contact, social } = useSite();
+  const linkedin = social.find((s) => s.icon === "linkedin");
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <a href={`mailto:${contact.email}?subject=${encodeURIComponent(ui.android.askSubject.replace("{app}", p.title))}`} draggable={false} aria-label={`${ui.android.ask}: ${p.title}`} className="btn btn-sm btn-primary">
+        {ui.android.ask}
+      </a>
+      {linkedin && (
+        <a href={linkedin.href} target="_blank" rel="noopener noreferrer" draggable={false} aria-label={`${linkedin.label}: ${p.title} (${ui.opensNewTab})`} className={`btn btn-sm btn-quiet ${compact ? "max-[1023px]:hidden" : ""}`}>
+          <IconSocial name="linkedin" size={16} />
+          {linkedin.label}
         </a>
       )}
     </div>
