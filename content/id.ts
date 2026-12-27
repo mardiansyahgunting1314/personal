@@ -246,7 +246,7 @@ export const id: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Aplikasi seluler · Flutter",
-        brief: { problem: "Tim lapangan harus mengumpulkan hasil ukur yang dapat diverifikasi, sering kali di luar ruangan, dengan waktu terbatas, dan tanpa sinyal.", role: "Membuat aplikasi ini dengan Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Antarmuka yang menjaga kualitas data sejak saat pencatatan, sehingga laporan karbon bertumpu pada data lapangan yang kuat." },
+        brief: { problem: "Data lapangan rawan salah dan sulit diverifikasi: tim bekerja di luar ruangan dengan waktu terbatas dan sering kali tanpa sinyal, spesies pohon kerap salah diidentifikasi, dan datanya tersebar, tidak tersentralisasi.", role: "Membuat aplikasi ini dengan Flutter: routing, database lokal, dashboard, pemetaan GPS walk, dan peta plot EUDR.", result: "Antarmuka yang menjaga kualitas data sejak saat pencatatan, sehingga laporan karbon bertumpu pada data lapangan yang kuat." },
         summary:
           "AKAR dMRV adalah aplikasi seluler TREEO Indonesia untuk digital Measurement, Reporting & Verification (dMRV). Dalam pengukuran lapangan, antarmuka adalah bagian dari alat ukur: kesalahan saat mencatat petak atau pohon akan terbawa hingga ke estimasi karbon. Karena itu, aplikasi ini memandang kualitas data sebagai persoalan Human-Computer Interaction (HCI), bukan hanya persoalan teknis. Satu aplikasi melayani proyek karbon sekaligus kepatuhan EUDR: pemetaan petak, pengukuran pohon, deteksi DBH dan spesies dari foto beserta estimasi karbon tersimpan (tCO₂), survei sosial ekonomi, dan cek deforestasi. Saya yang membuat aplikasi ini dengan Flutter.",
         body: [
@@ -286,7 +286,7 @@ export const id: SiteContent = {
       "akar-eudr": {
         title: "AKAR untuk EUDR",
         kind: "Aplikasi web · Next.js",
-        brief: { problem: "Rantai pasok yang menjual ke Uni Eropa harus membuktikan petaknya bebas deforestasi setelah 31 Des 2020.", role: "Membuat aplikasi web ini dengan Next.js.", result: "Lima langkah terpandu dari petak hingga due diligence statement, dengan cek geometri dan citra satelit otomatis." },
+        brief: { problem: "Membuktikan ke Uni Eropa bahwa setiap petak dalam rantai pasok bebas deforestasi setelah 31 Des 2020 memakan waktu dan rawan salah jika dikerjakan manual.", role: "Membuat aplikasi web ini dengan Next.js.", result: "Lima langkah terpandu dari petak hingga due diligence statement, dengan cek geometri dan citra satelit otomatis." },
         summary:
           "Aplikasi web AKAR milik TREEO Indonesia untuk EU Deforestation Regulation (EUDR), dapat diakses di treeo.id/app. Aplikasi ini memandu satu basis pasokan melalui lima langkah — setup, petak, legalitas, risiko, dan due diligence statement (DDS) — dengan otomasi geospasial yang memeriksa geometri setiap petak dan menyaringnya terhadap batas 31 Des 2020 di citra satelit. Saya yang membuat aplikasi ini dengan Next.js.",
         body: ["Kode sumbernya bersifat rahasia dan milik TREEO Indonesia. Tangkapan layar diambil dari aplikasi aslinya; basis pasokan, petak, produsen, dan konsinyasi diisi data contoh sehingga tidak ada nama atau lokasi yang sebenarnya."],
@@ -304,9 +304,9 @@ export const id: SiteContent = {
       "treeo-website": {
         title: "Website TREEO Indonesia",
         kind: "Website · Next.js",
-        brief: { problem: "Website perusahaan harus cepat dan nyaman dibaca di HP.", role: "Membantu membangun website ini: blok konten CMS beserta renderer-nya, animasi web, dan footer (Next.js, Wagtail CMS).", result: "Animasi lebih mulus dan tata letak seluler yang responsif." },
+        brief: { problem: "Animasi yang berat dan tata letak yang tidak menyesuaikan layar membuat website lambat dan sulit dibaca di semua perangkat: HP, tablet, maupun laptop.", role: "Membantu membangun website ini: blok konten CMS beserta renderer-nya, animasi web, dan footer (Next.js, Wagtail CMS).", result: "Animasi lebih mulus dan tata letak yang responsif di semua perangkat." },
         summary:
-          "Membantu membangun website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak seluler yang responsif untuk meningkatkan performa dan pengalaman pengguna di perangkat seluler.",
+          "Membantu membangun website TREEO Indonesia, mengoptimalkan animasi serta merancang tata letak yang responsif untuk meningkatkan performa dan pengalaman pengguna di semua perangkat, dari HP hingga laptop.",
         body: [
           "Pembangunan ulang tahun 2026 memakai Next.js dengan Wagtail CMS: saya membantu mengerjakan blok konten CMS beserta renderer-nya, animasi web, dan footer.",
           ["Saya juga membuat ", { text: "AKAR untuk EUDR", project: "akar-eudr" }, " (treeo.id/app)."],

@@ -196,10 +196,10 @@ const PROJECTS = [
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }], github: `${GITHUB}/workflow-automation` },
   { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: `${GITHUB}/office-automation-toolkit` },
-  // Android apps, most useful first
+  // Android apps: the first one gets the large card, then most useful first
+  androidApp({ slug: "dbh-meter", tag: "v2.0.0", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
   androidApp({ slug: "polybag-counter", repo: "Counter", tag: "v2.1.0", apk: "PolybagCounter-v2.1.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Excel export", "Material Components"] }),
   androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
-  androidApp({ slug: "dbh-meter", tag: "v2.0.0", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
   androidApp({ slug: "bakul", repo: "Bakul", tag: "v1.3.0", apk: "Bakul-v1.3.0.apk", minAndroid: "6.0", tags: ["Kotlin", "Room", "MVVM", "Material Components"] }),
   androidApp({ slug: "minimal-launcher", repo: "minimal-launcher", tag: "v1.6.0", apk: "MinimalLauncher-v1.6.0.apk", minAndroid: "8.0", tags: ["Java", "Android SDK", "UsageStatsManager", "No ads", "No tracking"], phoneRatio: 1080 / 2340, tabletRatio: 2160 / 1600, more: [{ kind: "image", src: asset("/images/projects/minimal-launcher/sheets.webp"), alt: "" }] }),
   androidApp({ slug: "nulis", repo: "Nulis", tag: "v2.0.0", apk: "Nulis-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Material 3"] }),

@@ -246,7 +246,7 @@ export const en: SiteContent = {
       "akar-dmrv": {
         title: "AKAR dMRV",
         kind: "Mobile app · Flutter",
-        brief: { problem: "Field teams must collect measurements that can be verified, often outdoors, under time pressure and without signal.", role: "Built the app in Flutter: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "An interface that guards data quality at the moment of capture, so carbon reports rest on sound field data." },
+        brief: { problem: "Field data is easy to get wrong and hard to verify: teams work outdoors, short of time and often without signal, tree species get misidentified, and records are scattered instead of kept in one central place.", role: "Built the app in Flutter: routing, local database, dashboard, GPS walk mapping and the EUDR plot map.", result: "An interface that guards data quality at the moment of capture, so carbon reports rest on sound field data." },
         summary:
           "AKAR dMRV is TREEO Indonesia's mobile app for digital Measurement, Reporting & Verification (dMRV). In field measurement, the interface is part of the instrument: a mistake made while recording a plot or a tree carries through to the carbon estimate. The app therefore treats data quality as a Human-Computer Interaction (HCI) problem as well as a technical one. One app serves both carbon projects and EUDR compliance: plot mapping, tree measurement, DBH and species detection from photos with an estimate of the carbon stored (tCO₂), socio-economic surveys, and deforestation checks. I built this app in Flutter.",
         body: [
@@ -286,7 +286,7 @@ export const en: SiteContent = {
       "akar-eudr": {
         title: "AKAR for EUDR",
         kind: "Web app · Next.js",
-        brief: { problem: "Supply chains selling into the EU must show their plots are free of deforestation after 31 Dec 2020.", role: "Built the web app in Next.js.", result: "Five guided steps from plots to a due diligence statement, with automatic geometry and satellite checks." },
+        brief: { problem: "Proving to the EU that every plot in a supply chain is free of deforestation after 31 Dec 2020 is slow and easy to get wrong by hand.", role: "Built the web app in Next.js.", result: "Five guided steps from plots to a due diligence statement, with automatic geometry and satellite checks." },
         summary:
           "TREEO Indonesia's AKAR web app for the EU Deforestation Regulation (EUDR), live at treeo.id/app. It walks a supply base through five steps — setup, plots, legality, risk and the due diligence statement (DDS) — with geospatial automation that checks every plot's geometry and screens it against the 31 Dec 2020 cut-off on satellite imagery. I built this app in Next.js.",
         body: ["The source code is confidential and belongs to TREEO Indonesia. The screenshots are of the real app; supply bases, plots, producers and consignments are sample data, so no real names or locations are shown."],
@@ -304,9 +304,9 @@ export const en: SiteContent = {
       "treeo-website": {
         title: "TREEO Indonesia Website",
         kind: "Website · Next.js",
-        brief: { problem: "The company site had to load fast and read well on phones.", role: "Helped build the site: CMS content blocks and their renderers, web animations and the footer (Next.js, Wagtail CMS).", result: "Smoother animations and a responsive mobile layout." },
+        brief: { problem: "Heavy animations and a layout that does not adapt make a website slow and hard to read on any device: phone, tablet or laptop.", role: "Helped build the site: CMS content blocks and their renderers, web animations and the footer (Next.js, Wagtail CMS).", result: "Smoother animations and a responsive layout on every device." },
         summary:
-          "Helped build the TREEO Indonesia website, optimizing its animations and designing a responsive mobile layout to improve performance and user experience on mobile devices.",
+          "Helped build the TREEO Indonesia website, optimizing its animations and designing a responsive layout to improve performance and user experience on every device, from phones to laptops.",
         body: [
           "The 2026 rebuild runs on Next.js with a Wagtail CMS: I helped with the CMS content blocks and their renderer, the web animations and the footer.",
           ["I also built ", { text: "AKAR for EUDR", project: "akar-eudr" }, " (treeo.id/app)."],
