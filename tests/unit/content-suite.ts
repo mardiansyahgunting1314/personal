@@ -72,7 +72,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     });
 
     test("Android apps: an APK of a GitHub release, a minimum Android version, features and both screenshots", () => {
-      const apps = site.projects.filter((p) => p.download && p.slug !== "dbh-meter");
+      const apps = site.projects.filter((p) => p.download);
       expect(apps.length).toBeGreaterThan(0);
       for (const p of apps) {
         expect(p.cta?.href, p.slug).toMatch(/^https:\/\/github\.com\/mardiansyahgunting1314\/[\w-]+$/);
@@ -89,13 +89,10 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.projects.filter((p) => p.group === "work").some((p) => p.download)).toBe(false);
     });
 
-    test("DBH Meter is private: no link to its repository or APK, and a text that says how to ask for it", () => {
+    test("DBH Meter is public: its repository and APK are linked", () => {
       const dbh = site.projects.find((p) => p.slug === "dbh-meter")!;
-      expect(dbh.download).toEqual({ version: "v2.0.0", minAndroid: "7.0" });
-      expect(dbh.cta).toBeUndefined();
-      expect(JSON.stringify(dbh)).not.toMatch(/github|\.apk/i);
-      expect(site.ui.android.askSubject).toContain("{app}");
-      expect(site.ui.android.askNote).toContain("LinkedIn");
+      expect(dbh.cta?.href).toBe("https://github.com/mardiansyahgunting1314/dbh-detector");
+      expect(dbh.download).toEqual({ href: "https://github.com/mardiansyahgunting1314/dbh-detector/releases/download/v2.0.0/DBH-Meter-v2.0.0.apk", version: "v2.0.0", minAndroid: "7.0" });
     });
 
     test("NANDUR links its live demo and public repository, says it is a demo, and has every screenshot", () => {

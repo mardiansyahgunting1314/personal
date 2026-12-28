@@ -13,7 +13,7 @@ test("two groups: work for TREEO first, then every personal project and a link t
   await expect(page.locator("#projects h3")).toHaveText(["Professional work", "Personal projects"]);
   for (const [i, name] of ["NANDUR", "DBH Meter", "Polybag Counter", "Clino-Converter"].entries()) await expect(page.locator(cards).nth(5 + i)).toContainText(name);
   const apps = page.locator(cards).filter({ hasText: "Download APK" });
-  await expect(apps).toHaveCount(10); // nine Android apps and NANDUR; DBH Meter is private
+  await expect(apps).toHaveCount(11); // ten Android apps and NANDUR
   await expect(apps.first()).toContainText("NANDUR");
   await expect(apps.last()).toContainText("Kalkula");
 });
@@ -109,18 +109,15 @@ test("an Android app card offers its APK and repository, and opens its story", a
   await expect(page.getByRole("dialog")).toContainText("Why I built it");
 });
 
-test("DBH Meter is private: its card and sheet offer to contact me, with no download or repository", async ({ page }) => {
+test("DBH Meter is public: its card and sheet offer the APK and the repository", async ({ page }) => {
   await page.goto("/personal/id/");
   const card = page.locator(cards).filter({ hasText: "DBH Meter" });
-  await expect(card).toContainText("Aplikasi privat");
-  const ask = /^mailto:[^?]+\?subject=Berminat%20dengan%20DBH%20Meter$/;
-  await expect(card.getByRole("link", { name: "Hubungi saya: DBH Meter" })).toHaveAttribute("href", ask);
+  const apk = "https://github.com/mardiansyahgunting1314/dbh-detector/releases/download/v2.0.0/DBH-Meter-v2.0.0.apk";
+  await expect(card).not.toContainText("Aplikasi privat");
+  await expect(card.getByRole("link", { name: /^Unduh APK: DBH Meter/ })).toHaveAttribute("href", apk);
+  await expect(card.getByRole("link", { name: /^GitHub: DBH Meter/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314/dbh-detector");
   await card.click({ position: { x: 40, y: 40 } });
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("tidak ada unduhan publik");
-  await expect(dialog.getByRole("link", { name: "Hubungi saya: DBH Meter" })).toHaveAttribute("href", ask);
-  await expect(dialog.getByRole("link", { name: /^LinkedIn: DBH Meter/ })).toBeVisible();
-  await expect(page.locator('a[href*="dbh-detector"]')).toHaveCount(0);
+  await expect(page.getByRole("dialog").getByRole("link", { name: /^Unduh APK: DBH Meter/ })).toHaveAttribute("href", apk);
 });
 
 test("the hero shows NANDUR on the tablet behind AKAR on the phone, and its name opens the sheet", async ({ page }) => {
