@@ -103,7 +103,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(JSON.stringify(nandur.body)).toContain("MIT");
       for (const repo of ["nandur-web", "nandur-mobile", "nandur-api"]) expect(JSON.stringify(nandur.body)).toContain(`https://github.com/mardiansyahgunting1314/${repo}"`);
       expect(nandur.kind).toContain("Android");
-      expect(nandur.apk?.href).toBe(`${nandur.repo}/releases/download/aplikasi-${nandur.apk!.version}/nandur-${nandur.apk!.version}.apk`);
+      expect(nandur.apk?.href).toBe(`https://github.com/mardiansyahgunting1314/nandur-mobile/releases/download/${nandur.apk!.version}/nandur-${nandur.apk!.version}.apk`);
       expect(nandur.cover.kind).toBe("devices");
       for (const src of [nandur.icon!, ...nandur.gallery.map((g) => (g.visual as { src: string }).src)]) expect(existsSync(`public${src.replace(/^\/personal/, "")}`), src).toBe(true);
     });

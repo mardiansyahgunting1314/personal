@@ -128,7 +128,7 @@ test("the hero shows NANDUR on the tablet behind AKAR on the phone, and its name
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "NANDUR" })).toBeVisible();
   await expect(dialog).toContainText("no real money moves");
-  await expect(dialog.getByRole("link", { name: /^Download APK: NANDUR/ })).toHaveAttribute("href", /nandur-web\/releases\/download\/aplikasi-v[\d.]+\/nandur-v[\d.]+\.apk$/);
+  await expect(dialog.getByRole("link", { name: /^Download APK: NANDUR/ })).toHaveAttribute("href", /nandur-mobile\/releases\/download\/v[\d.]+\/nandur-v[\d.]+\.apk$/);
   await expect(dialog.getByRole("link", { name: /^GitHub: NANDUR/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314/nandur-web");
   await expect(dialog.getByRole("link", { name: /^Visit website/ })).toHaveAttribute("href", "https://mardiansyahgunting1314.github.io/nandur-web/");
 });
