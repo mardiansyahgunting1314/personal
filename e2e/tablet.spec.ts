@@ -86,7 +86,7 @@ test("no card is left alone in its row, skill cards of a row are even, and photo
         return Object.values(by);
       }),
     );
-    expect(rows).toEqual([[3, 3, 3], [3]]);
+    expect(rows).toEqual([[3, 3, 3, 3]]);
     const skills = await page.locator("[data-skill]").evaluateAll((els) => {
       const by: Record<number, Set<number>> = {};
       for (const r of els.map((e) => e.getBoundingClientRect())) (by[Math.round(r.top)] ??= new Set()).add(Math.round(r.height));
