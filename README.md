@@ -51,7 +51,7 @@ e2e/              Playwright specs
 ### Editing content
 
 - Change wording in `content/en.ts`, `content/id.ts` and `content/zh.ts`. `npm test` checks that the three languages keep the same structure and that job titles, periods, descriptions and education stay identical to `tests/fixtures/i18n/`.
-- Android apps: each is one `androidApp({...})` line in `content/shared.ts` (repository, release tag, APK name, oldest Android version), two screenshots in `public/images/projects/<slug>/` and its text in the three language files. After a new release, change `tag` and `apk`. Leave out `repo` and `apk` for a private app (DBH Meter): its buttons then lead to my email and LinkedIn.
+- Android apps: each is one `androidApp({...})` line in `content/shared.ts` (repository, release tag, APK name, oldest Android version), two screenshots in `public/images/projects/<slug>/` and its text in the three language files. After a new release, change `tag` and `apk`. Leave out `repo` and `apk` for a private app (none at the moment): its buttons then lead to my email and LinkedIn.
 - NANDUR is a web project with an Android app: its APK is the `apk` of its entry in `content/shared.ts`. The APK sits in a release of the `nandur-web` repository, the same file its website offers.
 - Organisation websites, project links and the CV links are in `content/shared.ts`.
 - Working hours and client names are deliberately left off the site.

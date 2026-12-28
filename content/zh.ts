@@ -553,7 +553,7 @@ export const zh: SiteContent = {
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
     projectGroups: { work: "工作项目", personal: "个人项目" },
-    android: { intro: "这些项目源于我在野外和日常生活中遇到的问题。我为了学习而开发它们，然后将其中大部分免费开源分享，让其他人也能使用。几乎所有 Android 应用都可以在没有网络的情况下运行，因为野外常常没有信号。", why: "我为什么做它", devices: "Android 手机和平板", min: "Android {v} 或更高版本", download: "下载 APK", install: "APK 直接来自该应用的 GitHub 发布页：在设备上打开文件，如果 Android 询问，请允许从此来源安装。", private: "私有应用", ask: "联系我", askNote: "这款应用为私有，不提供公开下载。如果您感兴趣，请通过电子邮件或 LinkedIn 联系我。", askSubject: "对 {app} 感兴趣" },
+    android: { intro: "这些项目源于我在野外和日常生活中遇到的问题。我为了学习而开发它们，然后免费开源分享，让其他人也能使用。几乎所有 Android 应用都可以在没有网络的情况下运行，因为野外常常没有信号。", why: "我为什么做它", devices: "Android 手机和平板", min: "Android {v} 或更高版本", download: "下载 APK", install: "APK 直接来自该应用的 GitHub 发布页：在设备上打开文件，如果 Android 询问，请允许从此来源安装。", private: "私有应用", ask: "联系我", askNote: "这款应用为私有，不提供公开下载。如果您感兴趣，请通过电子邮件或 LinkedIn 联系我。", askSubject: "对 {app} 感兴趣" },
     briefLabels: { problem: "问题", role: "我的角色", result: "成果" },
     glossaryTitle: "术语简释",
     cta: { caseStudy: "查看案例", email: "发邮件给我" },
