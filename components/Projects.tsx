@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { Project } from "@/content/types";
-import { AppIcon, AppLinks, RepoLink, SiteLink } from "./AppLinks";
+import { ApkLink, AppIcon, AppLinks, RepoLink, SiteLink } from "./AppLinks";
 import { Fold } from "./Fold";
 import { IconExternal } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -17,7 +17,7 @@ export function Projects() {
   const { projects, productsLine, moreProjectsHref, ui } = useSite();
   const work = projects.filter((p) => p.group === "work");
   const [firstApp, ...apps] = projects.filter((p) => p.group === "android");
-  const personal = projects.filter((p) => p.group === "personal");
+  const [firstPersonal, ...personal] = projects.filter((p) => p.group === "personal");
   const stagger = (i: number) => (i % 3) * 60;
 
   return (
@@ -55,8 +55,14 @@ export function Projects() {
         </div>
       </Group>
 
-      <Group title={ui.projectGroups.personal} h="520px">
-        <div className="grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
+      <Group title={ui.projectGroups.personal} h="1000px">
+        {/* the platform (web and Android) across the full width, then three smaller projects in a row */}
+        {firstPersonal && (
+          <Reveal>
+            <WorkCard project={firstPersonal} size="wide" />
+          </Reveal>
+        )}
+        <div className="mt-10 grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
           {personal.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
               <SmallCard project={p} />
@@ -151,6 +157,8 @@ function WorkCard({ project: p, size }: { project: Project; size: "large" | "wid
         {p.cta && (
           <div className="project-links mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <SiteLink project={p} />
+            <ApkLink project={p} />
+            <RepoLink project={p} />
             {p.cta.note && <p className="text-[13px] leading-[1.4] text-muted">{p.cta.note}</p>}
           </div>
         )}

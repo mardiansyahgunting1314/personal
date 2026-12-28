@@ -169,6 +169,13 @@ const EUDR_PLOTS = eudrShot("plots");
 const treeoShot = (name: string) => ({ kind: "ipad" as const, src: asset(`/images/projects/treeo-website/${name}.webp`), alt: "" });
 const TREEO_HERO = treeoShot("hero");
 
+/** Real NANDUR screens with sample data: the web demo at tablet size (1280×800) and the Flutter app on a phone (780×1688). */
+const nandurTablet = (name: string) => ({ kind: "tablet" as const, src: asset(`/images/projects/nandur/${name}.webp`), alt: "" });
+const NANDUR_DETAIL = nandurTablet("detail");
+const nandurPhone = (name: string) => ({ kind: "android" as const, src: asset(`/images/projects/nandur/${name}.webp`), alt: "", bar: "#f4f6f3" });
+const NANDUR_TREES = nandurPhone("trees");
+const NANDUR_COVER = { kind: "devices" as const, phone: NANDUR_TREES.src, tablet: NANDUR_DETAIL.src, alt: "", phoneRatio: 1280 / 2772, phoneBar: NANDUR_TREES.bar };
+
 /**
  * Screens of SAM, an internal TREEO Indonesia desktop app, shown as a window on a MacBook.
  * SAM is hidden for now: its images wait in drafts/projects/sam (outside public/, so the
@@ -207,12 +214,13 @@ const PROJECTS = [
   androidApp({ slug: "oboy", repo: "oboy", tag: "v0.1.0", apk: "oboy-v0.1.0.apk", minAndroid: "5.0", tags: ["React Native", "JavaScript", "OpenStreetMap"] }),
   androidApp({ slug: "kertas-gunting-batu", repo: "kertas-batu-gunting", tag: "v2.0.0", apk: "KertasGuntingBatu-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "JUnit", "Robolectric", "Material Components"] }),
   androidApp({ slug: "kalkula", repo: "Kalkulator", tag: "v1.1.0", apk: "Kalkula-v1.1.0.apk", minAndroid: "7.0", tags: ["Kotlin", "exp4j", "Material Components"] }),
+  { slug: "nandur", group: "personal", icon: asset("/images/projects/nandur/icon.svg"), tags: ["Next.js", "TypeScript", "Flutter", "Fastify", "PostgreSQL", "Open source (MIT)"], cover: NANDUR_COVER, gallery: [NANDUR_DETAIL, NANDUR_TREES, nandurTablet("home"), nandurTablet("packages"), nandurPhone("tasks"), nandurPhone("report"), nandurTablet("admin"), nandurTablet("market")], website: "https://mardiansyahgunting1314.github.io/nandur-web/", github: `${GITHUB}/nandur-web`, apk: { href: `${GITHUB}/nandur-web/releases/download/aplikasi-v0.3.2/nandur-v0.3.2.apk`, version: "v0.3.2", minAndroid: "7.0" } },
   { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: `${GITHUB}/audio_transkript` },
   { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: `${GITHUB}/CAD-converter` },
   { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/", github: `${GITHUB}/practice-test` },
 ] as const satisfies readonly {
   slug: string; group: Project["group"]; tags: readonly string[]; cover: Visual; gallery: readonly Visual[];
-  website?: string; /** The website is where to ask for access. */ trial?: boolean; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"];
+  website?: string; /** The website is where to ask for access. */ trial?: boolean; github?: string; portrait?: boolean; hidden?: boolean; icon?: string; download?: Project["download"]; apk?: Project["apk"];
 }[];
 type ProjectSlug = (typeof PROJECTS)[number]["slug"];
 
@@ -241,6 +249,7 @@ export function projects(
       ...(tr.why ? { why: tr.why } : {}),
       ...(tr.features ? { features: tr.features } : {}),
       ...("download" in p ? { download: p.download } : {}),
+      ...("apk" in p ? { apk: p.apk } : {}),
       ...("website" in p && "github" in p ? { repo: p.github } : {}),
       ...(tr.design ? { design: tr.design } : {}),
       tags: [...p.tags],

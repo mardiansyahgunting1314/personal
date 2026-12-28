@@ -419,6 +419,19 @@ export const zh: SiteContent = {
         body: ["离线运行，无需登录。支持印尼语和英语、浅色和深色主题。"],
         captions: ["手机上：算式、实时结果和按键。", "横屏平板上：左侧显示算式，右侧是按键。"],
       },
+      "nandur": {
+        title: "NANDUR",
+        kind: "植树平台 · 网站与 Android 应用",
+        brief: { problem: "想出资种树的人往往没有土地或时间，而有土地和技术的农民却缺少资金和稳定的市场。", role: "开发了网站（Next.js）、Android 应用（Flutter）和 API（Fastify、PostgreSQL）。", result: "可在网页和 Android 上运行的演示：选择种植套餐，通过田间报告跟踪每棵树，再出售收获并分成。" },
+        summary:
+          "“Nandur”在爪哇语中意为“种植”。许多人愿意出资种树，却没有土地或时间；农民有土地和技术，却缺少资金和稳定的市场。NANDUR 把他们连接起来：出资人选择树种和地点，种植者负责种植并从田间汇报，收获出售后由各方分成。",
+        body: [
+          "每棵树都有自己的编号和 GPS 位置。种植者用手机提交照片和测量数据，管理员审核每份报告，报告通过后才会发放下一阶段的托管资金。出资人通过“年轮”了解进展，每一圈代表一个阶段：资金、种植、生长、收获和收益。",
+          ["我开发了三个部分：用 Next.js 构建的", { text: "网站", href: "https://github.com/mardiansyahgunting1314/nandur-web" }, "、用 Flutter 构建的", { text: "Android 应用", href: "https://github.com/mardiansyahgunting1314/nandur-mobile" }, "，以及用 Fastify 和 PostgreSQL 构建的 ", { text: "API", href: "https://github.com/mardiansyahgunting1314/nandur-api" }, "。三者均以 MIT 许可证开源，任何人都可以使用、修改和分享代码。"],
+          "目前这是一个演示版本：所有数据均为虚构，付款为模拟，不涉及真实资金。界面为印尼语。想体验的话，请打开网站，选择“Masuk”（登录），再选择“Coba tanpa mendaftar”（免注册试用）。",
+        ],
+        captions: ["平板上的一个种植项目：年轮显示当前阶段，旁边是详细信息（示例数据）。", "手机应用中的“我的树”：所有园地及其阶段。", "首页，展示每个树种适宜的海拔范围。", "种植套餐：树种、土地和种植者，并列出价格和周期。", "手机上的种植者任务列表。", "田间报告，每步一个问题，此处为拍摄树木照片。", "管理员待办：等待审核的报告、种植者和土地。", "市场：收获的产品以固定价格出售。"],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Python 工具",
@@ -539,7 +552,7 @@ export const zh: SiteContent = {
     backToTop: "回到顶部",
     language: "语言",
     moreProjects: "想了解更多？在 GitHub 查看我的全部项目",
-    projectGroups: { work: "工作项目", android: "个人项目：Android 应用", personal: "个人项目：工具与网站" },
+    projectGroups: { work: "工作项目", android: "个人项目：Android 应用", personal: "个人项目：平台、网站与工具" },
     android: { intro: "这些应用源于我在野外和日常生活中遇到的小问题。我为了学习而开发它们，然后将其中大部分免费开源分享，让其他人也能使用。几乎所有应用都可以在没有网络的情况下运行，因为野外常常没有信号。", why: "我为什么做它", devices: "Android 手机和平板", min: "Android {v} 或更高版本", download: "下载 APK", install: "APK 直接来自该应用的 GitHub 发布页：在设备上打开文件，如果 Android 询问，请允许从此来源安装。", private: "私有应用", ask: "联系我", askNote: "这款应用为私有，不提供公开下载。如果您感兴趣，请通过电子邮件或 LinkedIn 联系我。", askSubject: "对 {app} 感兴趣" },
     briefLabels: { problem: "问题", role: "我的角色", result: "成果" },
     glossaryTitle: "术语简释",

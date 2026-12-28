@@ -92,12 +92,12 @@ function Headline({ text }: { text: string }) {
   );
 }
 
-/** A work app on a phone in front of a personal one on a tablet; the names below open their sheets. */
+/** A work app (AKAR) on a phone in front of a personal one (NANDUR) on a tablet; the names below open their sheets. */
 function HeroDevices() {
   const { projects } = useSite();
   const { open } = useSheet();
   const phone = projects.find((p) => p.slug === "akar-dmrv");
-  const tablet = projects.find((p) => p.slug === "polybag-counter");
+  const tablet = projects.find((p) => p.slug === "nandur");
   if (!phone || tablet?.cover.kind !== "devices") return null;
   const label = (p: Project) => (
     <button type="button" className="hand-link inline-flex min-h-11 items-center" onClick={(e) => open({ type: "project", slug: p.slug }, e.currentTarget)}>

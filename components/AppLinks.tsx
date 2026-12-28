@@ -35,6 +35,18 @@ export function RepoLink({ project: p }: { project: Project }) {
   );
 }
 
+/** The Android app of a web project, beside its website button. */
+export function ApkLink({ project: p }: { project: Project }) {
+  const { ui } = useSite();
+  if (!p.apk) return null;
+  return (
+    <a href={p.apk.href} aria-label={`${ui.android.download}: ${p.title} ${p.apk.version}`} className="btn btn-sm btn-quiet">
+      <IconDownload size={16} />
+      {ui.android.download}
+    </a>
+  );
+}
+
 /** "Download APK" (the release file itself) and "GitHub" (the repository) of an Android app; `compact`: a phone shows just "APK", so the name beside it has room, and GitHub waits in the sheet up to an upright tablet. */
 export function AppLinks({ project: p, compact = false, className = "" }: { project: Project; compact?: boolean; className?: string }) {
   const { ui } = useSite();
