@@ -140,7 +140,7 @@ function androidApp<const S extends string>(a: {
   const github = a.repo && `${GITHUB}/${a.repo}`;
   return {
     slug: a.slug,
-    group: "android" as const,
+    group: "personal" as const,
     tags: a.tags,
     icon: asset(`/images/projects/${a.slug}/icon.svg`),
     cover: { kind: "devices", phone: shot("phone"), tablet: shot("tablet"), alt: "", phoneRatio: a.phoneRatio, tabletRatio: a.tabletRatio } as Visual,
@@ -195,7 +195,7 @@ export const HCI_REFERENCES = [
   "W3C. Web Content Accessibility Guidelines (WCAG) 2.2, Success Criterion 1.4.1: Use of Color.",
 ];
 
-/** Work for TREEO first, then Android apps, then other personal projects; the Projects section shows them as three grids in this order. */
+/** Work for TREEO first, then personal projects; the Projects section shows them as two groups in this order. */
 const PROJECTS = [
   { slug: "akar-dmrv", group: "work", portrait: true, tags: ["Flutter", "Dart", "Local database", "GPS mapping", "Carbon dMRV", "Tree monitoring", "DBH & species detection", "EUDR", "HCI"], cover: AKAR_COVER, gallery: [AKAR_HOME, AKAR_TABLET, akarTablet("tablet-upright", 468 / 748), akarShot("map"), akarShot("record", "#717370"), akarShot("eudr"), akarShot("land-photo", "#000000", true), akarShot("dbh"), akarShot("species"), akarShot("survey"), akarShot("dashboard"), akarShot("profile")], website: TREEO_START, trial: true },
   { slug: "akar-eudr", group: "work", tags: ["Next.js", "Geospatial Automation", "EUDR"], cover: EUDR_PLOTS, gallery: [eudrShot("overview"), EUDR_PLOTS, eudrShot("plot-detail"), eudrShot("legality"), eudrShot("risk"), eudrShot("dds"), eudrShot("submitted"), eudrShot("report"), eudrShot("report-evidence"), eudrShot("report-legality")], website: TREEO_START, trial: true },
@@ -203,7 +203,8 @@ const PROJECTS = [
   { slug: "sam", group: "work", hidden: true, tags: ["Rust", "Tauri", "Desktop app", "Offline", "macOS · Windows · Linux"], cover: samShot("scenario"), gallery: [samShot("scenario"), samShot("results"), samShot("compare")] },
   { slug: "workflow-automation", group: "work", tags: ["Python", "pandas", "openpyxl", "python-dotenv", "schedule", "logging"], cover: { kind: "pipeline" }, gallery: [{ kind: "pipeline" }, { kind: "flow" }], github: `${GITHUB}/workflow-automation` },
   { slug: "ops-toolkit", group: "work", tags: ["Python", "pandas", "pypdf", "Selenium", "zipfile"], cover: { kind: "toolkit" }, gallery: [{ kind: "toolkit" }, { kind: "toolrun" }], github: `${GITHUB}/office-automation-toolkit` },
-  // Android apps: the first one gets the large card, then most useful first
+  // personal projects: NANDUR and the first app get large cards, then the other apps, most useful first, then the tools
+  { slug: "nandur", group: "personal", icon: asset("/images/projects/nandur/icon.svg"), tags: ["Next.js", "TypeScript", "Flutter", "Fastify", "PostgreSQL", "Open source (MIT)"], cover: NANDUR_COVER, gallery: [NANDUR_DETAIL, NANDUR_TREES, nandurTablet("home"), nandurTablet("packages"), nandurPhone("tasks"), nandurPhone("report"), nandurTablet("admin"), nandurTablet("market")], website: "https://mardiansyahgunting1314.github.io/nandur-web/", github: `${GITHUB}/nandur-web`, apk: { href: `${GITHUB}/nandur-web/releases/download/aplikasi-v0.3.2/nandur-v0.3.2.apk`, version: "v0.3.2", minAndroid: "7.0" } },
   androidApp({ slug: "dbh-meter", tag: "v2.0.0", minAndroid: "7.0", tags: ["Kotlin", "Jetpack Compose", "CameraX", "Offline"] }),
   androidApp({ slug: "polybag-counter", repo: "Counter", tag: "v2.1.0", apk: "PolybagCounter-v2.1.0.apk", minAndroid: "5.0", tags: ["Kotlin", "SQLite", "Excel export", "Material Components"] }),
   androidApp({ slug: "clino-converter", repo: "clino-converter", tag: "v1.1.0", apk: "Clino-converter-v1.1.0.apk", minAndroid: "8.0", tags: ["Kotlin", "Android", "View Binding", "Material 3"], more: [{ kind: "clinometer" }] }),
@@ -214,7 +215,6 @@ const PROJECTS = [
   androidApp({ slug: "oboy", repo: "oboy", tag: "v0.1.0", apk: "oboy-v0.1.0.apk", minAndroid: "5.0", tags: ["React Native", "JavaScript", "OpenStreetMap"] }),
   androidApp({ slug: "kertas-gunting-batu", repo: "kertas-batu-gunting", tag: "v2.0.0", apk: "KertasGuntingBatu-v2.0.0.apk", minAndroid: "5.0", tags: ["Kotlin", "JUnit", "Robolectric", "Material Components"] }),
   androidApp({ slug: "kalkula", repo: "Kalkulator", tag: "v1.1.0", apk: "Kalkula-v1.1.0.apk", minAndroid: "7.0", tags: ["Kotlin", "exp4j", "Material Components"] }),
-  { slug: "nandur", group: "personal", icon: asset("/images/projects/nandur/icon.svg"), tags: ["Next.js", "TypeScript", "Flutter", "Fastify", "PostgreSQL", "Open source (MIT)"], cover: NANDUR_COVER, gallery: [NANDUR_DETAIL, NANDUR_TREES, nandurTablet("home"), nandurTablet("packages"), nandurPhone("tasks"), nandurPhone("report"), nandurTablet("admin"), nandurTablet("market")], website: "https://mardiansyahgunting1314.github.io/nandur-web/", github: `${GITHUB}/nandur-web`, apk: { href: `${GITHUB}/nandur-web/releases/download/aplikasi-v0.3.2/nandur-v0.3.2.apk`, version: "v0.3.2", minAndroid: "7.0" } },
   { slug: "audio-transkript", group: "personal", tags: ["Python", "SpeechRecognition", "pydub", "python-docx"], cover: { kind: "transcript" }, gallery: [{ kind: "transcript" }, { kind: "notebook" }], github: `${GITHUB}/audio_transkript` },
   { slug: "cad-converter", group: "personal", tags: ["Python", "GDAL", "GeoPandas", "GIS"], cover: { kind: "darkapp" }, gallery: [{ kind: "darkapp" }, { kind: "map" }], github: `${GITHUB}/CAD-converter` },
   { slug: "practice-test", group: "personal", tags: ["Astro", "TypeScript", "JSON", "GitHub Actions", "GitHub Pages"], cover: { kind: "examquiz" }, gallery: [{ kind: "examquiz" }, { kind: "examcourse" }, { kind: "examcourses" }], website: "https://mardiansyahgunting1314.github.io/practice-test/", github: `${GITHUB}/practice-test` },

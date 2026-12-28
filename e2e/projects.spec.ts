@@ -2,20 +2,20 @@ import { expect, test } from "@playwright/test";
 
 const cards = "#projects [data-project-card]";
 
-test("three grids: work for TREEO first, then Android apps, then other projects and a link to all of them", async ({ page }) => {
+test("two groups: work for TREEO first, then every personal project and a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
   await expect(page.locator(cards)).toHaveCount(19);
   await expect(page.locator(cards).first()).toContainText("AKAR dMRV");
   await expect(page.locator(cards).nth(1)).toContainText("AKAR for EUDR");
   await expect(page.locator(cards).nth(2)).toContainText("TREEO Indonesia Website");
   await expect(page.locator("#projects a").last()).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314?tab=repositories");
-  // every app is on the page at once: DBH Meter first and large, then Polybag Counter, Kalkula last
-  await expect(page.locator(cards).nth(5)).toContainText("DBH Meter");
+  // personal projects: NANDUR first, then DBH Meter, Polybag Counter and Clino-Converter; the tools come after the last app
+  await expect(page.locator("#projects h3")).toHaveText(["Professional work", "Personal projects"]);
+  for (const [i, name] of ["NANDUR", "DBH Meter", "Polybag Counter", "Clino-Converter"].entries()) await expect(page.locator(cards).nth(5 + i)).toContainText(name);
   const apps = page.locator(cards).filter({ hasText: "Download APK" });
   await expect(apps).toHaveCount(10); // nine Android apps and NANDUR; DBH Meter is private
-  await expect(apps.first()).toContainText("Polybag Counter");
-  await expect(apps.nth(8)).toContainText("Kalkula");
-  await expect(apps.last()).toContainText("NANDUR");
+  await expect(apps.first()).toContainText("NANDUR");
+  await expect(apps.last()).toContainText("Kalkula");
 });
 
 test("opening a card shows its sheet and deep link; Escape closes it", async ({ page }) => {

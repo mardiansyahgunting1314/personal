@@ -31,8 +31,8 @@ export type Project = {
   cta?: { label: string; href: string; note?: string };
   /** The GitHub repository, when `cta` leads to a website instead. */
   repo?: string;
-  /** Work for an employer, a personal Android app, or another personal project: the three grids of the Projects section. */
-  group: "work" | "android" | "personal";
+  /** Work for an employer or a personal project: the two groups of the Projects section. */
+  group: "work" | "personal";
   /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. A private app has no `href`: its button writes to me instead. */
   download?: { href?: string; version: string; minAndroid: string };
   /** The Android app of a web project (NANDUR): its APK, beside the website button. */
@@ -95,7 +95,7 @@ type UiStrings = {
   language: string;
   moreProjects: string;
   projectGroups: Record<Project["group"], string>;
-  /** Android apps: `intro` opens their grid, the rest is for cards and sheets; `min` holds "{v}", the oldest Android version. `private`, `ask`, `askNote` and `askSubject` ("{app}") are for an app without a public download. */
+  /** Android apps: `intro` opens the personal projects, the rest is for cards and sheets; `min` holds "{v}", the oldest Android version. `private`, `ask`, `askNote` and `askSubject` ("{app}") are for an app without a public download. */
   android: Record<"intro" | "why" | "devices" | "min" | "download" | "install" | "private" | "ask" | "askNote" | "askSubject", string>;
   briefLabels: Record<"problem" | "role" | "result", string>;
   glossaryTitle: string;

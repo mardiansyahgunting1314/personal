@@ -56,11 +56,11 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     test("projects keep their titles and order", () => {
       expect(site.projects.map((p) => p.slug)).toEqual([
         "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "ops-toolkit",
-        "dbh-meter", "polybag-counter", "clino-converter", "bakul", "minimal-launcher", "nulis", "tudu", "oboy", "kertas-gunting-batu", "kalkula",
-        "nandur", "audio-transkript", "cad-converter", "practice-test",
+        "nandur", "dbh-meter", "polybag-counter", "clino-converter", "bakul", "minimal-launcher", "nulis", "tudu", "oboy", "kertas-gunting-batu", "kalkula",
+        "audio-transkript", "cad-converter", "practice-test",
       ]);
       expect(site.projects.filter((p) => p.group === "work").every((p) => p.brief)).toBe(true);
-      expect([...new Set(site.projects.map((p) => p.group))]).toEqual(["work", "android", "personal"]);
+      expect([...new Set(site.projects.map((p) => p.group))]).toEqual(["work", "personal"]);
       const title = (slug: string) => site.projects.find((p) => p.slug === slug)!.title;
       expect(title("workflow-automation")).toBe(J["projects.automation.title"]);
       expect(title("treeo-website")).toBe(J["projects.1.title"]);
@@ -72,7 +72,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
     });
 
     test("Android apps: an APK of a GitHub release, a minimum Android version, features and both screenshots", () => {
-      const apps = site.projects.filter((p) => p.group === "android" && p.slug !== "dbh-meter");
+      const apps = site.projects.filter((p) => p.download && p.slug !== "dbh-meter");
       expect(apps.length).toBeGreaterThan(0);
       for (const p of apps) {
         expect(p.cta?.href, p.slug).toMatch(/^https:\/\/github\.com\/mardiansyahgunting1314\/[\w-]+$/);
@@ -86,7 +86,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
         for (const { visual } of p.gallery.slice(0, 2)) expect(existsSync(`public${(visual as { src: string }).src.replace(/^\/personal/, "")}`), p.slug).toBe(true);
         expect(JSON.stringify(p), p.slug).not.toMatch(/play store/i);
       }
-      expect(site.projects.filter((p) => p.group !== "android").some((p) => p.download)).toBe(false);
+      expect(site.projects.filter((p) => p.group === "work").some((p) => p.download)).toBe(false);
     });
 
     test("DBH Meter is private: no link to its repository or APK, and a text that says how to ask for it", () => {

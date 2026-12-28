@@ -12,12 +12,11 @@ import { useSheet } from "./SheetProvider";
 import { useSite } from "./SiteProvider";
 import { Visual } from "./visuals/Visual";
 
-/** Three grids: professional work (problem, my role, result), Android apps with their APK, then other personal projects and a link to all repositories. */
+/** Two groups: professional work (problem, my role, result), then every personal project (NANDUR, the Android apps with their APK, the tools) and a link to all repositories. */
 export function Projects() {
   const { projects, productsLine, moreProjectsHref, ui } = useSite();
   const work = projects.filter((p) => p.group === "work");
-  const [firstApp, ...apps] = projects.filter((p) => p.group === "android");
-  const [firstPersonal, ...personal] = projects.filter((p) => p.group === "personal");
+  const [platform, firstApp, ...others] = projects.filter((p) => p.group === "personal");
   const stagger = (i: number) => (i % 3) * 60;
 
   return (
@@ -40,30 +39,20 @@ export function Projects() {
         </div>
       </Group>
 
-      <Group title={ui.projectGroups.android} intro={ui.android.intro} h="1800px">
-        {firstApp && (
+      <Group title={ui.projectGroups.personal} intro={ui.android.intro} h="3200px">
+        {/* the platform (web and Android) and the first app are large; the other apps, then the tools, follow in one grid */}
+        {platform && (
           <Reveal>
+            <WorkCard project={platform} size="wide" />
+          </Reveal>
+        )}
+        {firstApp && (
+          <Reveal className="mt-10 min-[640px]:mt-14">
             <FeaturedApp project={firstApp} />
           </Reveal>
         )}
         <div className="mt-9 grid gap-x-7 gap-y-5 min-[640px]:mt-10 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
-          {apps.map((p, i) => (
-            <Reveal key={p.slug} delay={stagger(i)}>
-              <SmallCard project={p} />
-            </Reveal>
-          ))}
-        </div>
-      </Group>
-
-      <Group title={ui.projectGroups.personal} h="1000px">
-        {/* the platform (web and Android) across the full width, then three smaller projects in a row */}
-        {firstPersonal && (
-          <Reveal>
-            <WorkCard project={firstPersonal} size="wide" />
-          </Reveal>
-        )}
-        <div className="mt-10 grid gap-x-7 gap-y-8 min-[640px]:grid-cols-2 min-[640px]:gap-y-12 roomy:grid-cols-3 tablet:gap-x-5">
-          {personal.map((p, i) => (
+          {others.map((p, i) => (
             <Reveal key={p.slug} delay={stagger(i)}>
               <SmallCard project={p} />
             </Reveal>
@@ -167,7 +156,7 @@ function WorkCard({ project: p, size }: { project: Project; size: "large" | "wid
   );
 }
 
-/** What the app runs on, and the version the button downloads. `short`: phones and tablets see it without the devices; the section already says these are Android apps. */
+/** What the app runs on, and the version the button downloads. `short`: phones and tablets see it without the devices; the line starts with the Android version anyway. */
 function Runs({ project: p, short }: { project: Project; short?: boolean }) {
   const { ui } = useSite();
   if (!p.download) return null;
