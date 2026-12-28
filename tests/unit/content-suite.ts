@@ -57,7 +57,7 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(site.projects.map((p) => p.slug)).toEqual([
         "akar-dmrv", "akar-eudr", "treeo-website", "workflow-automation", "ops-toolkit",
         "dbh-meter", "polybag-counter", "clino-converter", "bakul", "minimal-launcher", "nulis", "tudu", "oboy", "kertas-gunting-batu", "kalkula",
-        "audio-transkript", "cad-converter", "practice-test",
+        "nandur", "audio-transkript", "cad-converter", "practice-test",
       ]);
       expect(site.projects.filter((p) => p.group === "work").every((p) => p.brief)).toBe(true);
       expect([...new Set(site.projects.map((p) => p.group))]).toEqual(["work", "android", "personal"]);
@@ -96,6 +96,19 @@ export function verbatimSuite(lang: "en" | "id" | "zh") {
       expect(JSON.stringify(dbh)).not.toMatch(/github|\.apk/i);
       expect(site.ui.android.askSubject).toContain("{app}");
       expect(site.ui.android.askNote).toContain("LinkedIn");
+    });
+
+    test("NANDUR links its live demo and public repository, says it is a demo, and has every screenshot", () => {
+      const nandur = site.projects.find((p) => p.slug === "nandur")!;
+      expect(nandur.cta?.href).toBe("https://mardiansyahgunting1314.github.io/nandur-web/");
+      expect(nandur.repo).toBe("https://github.com/mardiansyahgunting1314/nandur-web");
+      expect(JSON.stringify(nandur.body)).toMatch(/demo|演示/);
+      expect(JSON.stringify(nandur.body)).toContain("MIT");
+      for (const repo of ["nandur-web", "nandur-mobile", "nandur-api"]) expect(JSON.stringify(nandur.body)).toContain(`https://github.com/mardiansyahgunting1314/${repo}"`);
+      expect(nandur.kind).toContain("Android");
+      expect(nandur.apk?.href).toBe(`${nandur.repo}/releases/download/aplikasi-${nandur.apk!.version}/nandur-${nandur.apk!.version}.apk`);
+      expect(nandur.cover.kind).toBe("devices");
+      for (const src of [nandur.icon!, ...nandur.gallery.map((g) => (g.visual as { src: string }).src)]) expect(existsSync(`public${src.replace(/^\/personal/, "")}`), src).toBe(true);
     });
 
     test("AKAR dMRV shows its tablet layout, sideways and upright", () => {

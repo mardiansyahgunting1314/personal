@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import type { Site } from "@/content/types";
 import { hashFor, listFor, parseHash, type SheetTarget } from "@/lib/sheet";
 import { placeLabel } from "@/lib/place";
-import { AppIcon, AppLinks, SiteLink } from "./AppLinks";
+import { ApkLink, AppIcon, AppLinks, RepoLink, SiteLink } from "./AppLinks";
 import { IconArrow, IconClose, IconPin } from "./Icons";
 import { useSite } from "./SiteProvider";
 import { RichText } from "./RichText";
@@ -240,6 +240,17 @@ function ProjectSheet({ slug }: { slug: string }) {
             {!p.download.href && ` · ${ui.android.private}`}
           </p>
         )}
+        {p.apk && (
+          <>
+            <p className="text-muted">
+              {ui.android.min.replace("{v}", p.apk.minAndroid)} · {p.apk.version}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <ApkLink project={p} />
+              <RepoLink project={p} />
+            </div>
+          </>
+        )}
         {p.why && (
           <p className="mt-8">
             <span className="block text-[16px] text-muted">{ui.android.why}</span>
@@ -260,6 +271,7 @@ function ProjectSheet({ slug }: { slug: string }) {
           </p>
         ))}
         {p.download && <p className="mt-4 text-muted">{p.download.href ? ui.android.install : ui.android.askNote}</p>}
+        {p.apk && <p className="mt-4 text-muted">{ui.android.install}</p>}
         {p.cta?.note && <p className="mt-4 text-muted">{p.cta.note}</p>}
         <p className="mt-6 text-[16px] text-muted">{p.tags.join(" · ")}</p>
         {p.design && (

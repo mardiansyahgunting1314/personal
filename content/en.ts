@@ -444,6 +444,19 @@ export const en: SiteContent = {
         body: ["Works offline, with no login. In Indonesian and English, light and dark."],
         captions: ["On a phone: the sum, its live result and the keys.", "On a tablet in landscape: the display on the left, the keys on the right."],
       },
+      "nandur": {
+        title: "NANDUR",
+        kind: "Tree-planting platform · Web & Android app",
+        brief: { problem: "People who want to fund trees often have no land or time, while farmers with land and skills lack capital and a sure market.", role: "Built the website (Next.js), the Android app (Flutter) and the API (Fastify, PostgreSQL).", result: "A working demo on the web and on Android: pick a planting package, follow every tree through reports from the field, then sell and share the harvest." },
+        summary:
+          "“Nandur” is Javanese for planting. Many people want to fund trees but have no land or time, while farmers have land and skills but lack capital and a sure market. NANDUR brings them together: a planter picks a tree and a place, a cultivator plants it and reports from the field, and the harvest is sold and shared.",
+        body: [
+          "Every tree gets its own ID and GPS point. Cultivators send photos and measurements from their phones, an admin reviews each report, and only an approved report releases the next part of the money held for them. Planters follow it all as tree rings, one ring per stage: funds, planting, growth, harvest and proceeds.",
+          ["I built three parts: the ", { text: "website", href: "https://github.com/mardiansyahgunting1314/nandur-web" }, " in Next.js, the ", { text: "Android app", href: "https://github.com/mardiansyahgunting1314/nandur-mobile" }, " in Flutter, and the ", { text: "API", href: "https://github.com/mardiansyahgunting1314/nandur-api" }, " in Fastify and PostgreSQL. All three are open source under the MIT License, so anyone can use, change and share the code."],
+          "This is a demo. All data is made up, payments are simulated and no real money moves. The interface is in Indonesian. To look around, open the website, choose “Masuk”, then “Coba tanpa mendaftar” (try without signing up).",
+        ],
+        captions: ["One planting on a tablet: the tree rings show the stage it has reached, with its details beside them (sample data).", "My trees in the phone app: every garden and its stage.", "The home page, with the altitude range that suits each tree.", "Planting packages: the tree, the land and the cultivator, with price and duration.", "A cultivator's tasks on the phone.", "A field report, one question per step, here the photo of the tree.", "The admin's queue: reports, cultivators and land waiting for a check.", "The market, where the harvest is sold at a fixed price."],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Python tool",
@@ -565,7 +578,7 @@ export const en: SiteContent = {
     backToTop: "Back to top",
     language: "Language",
     moreProjects: "Want to see more? View all my projects on GitHub",
-    projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: tools and web" },
+    projectGroups: { work: "Professional work", android: "Personal projects: Android apps", personal: "Personal projects: platform, web and tools" },
     android: { intro: "These apps started with small problems I ran into in the field and in everyday life. I built them to learn, then shared most of them free and open source so other people can use them too. Almost all of them work without internet, because in the field there is often no signal.", why: "Why I built it", devices: "Android phone & tablet", min: "Android {v} or newer", download: "Download APK", install: "The APK comes straight from the app's GitHub release: open it on the device and allow installs from this source if Android asks.", private: "Private app", ask: "Contact me", askNote: "This app is private, so there is no public download. If you are interested, contact me by email or on LinkedIn.", askSubject: "Interested in {app}" },
     briefLabels: { problem: "Problem", role: "My role", result: "Result" },
     glossaryTitle: "Terms in plain words",

@@ -444,6 +444,19 @@ export const id: SiteContent = {
         body: ["Berjalan offline, tanpa login. Tersedia dalam bahasa Indonesia dan Inggris, tema terang dan gelap."],
         captions: ["Di HP: hitungan, hasil langsungnya, dan tombol-tombolnya.", "Di tablet posisi mendatar: layar hitung di kiri, tombol di kanan."],
       },
+      "nandur": {
+        title: "NANDUR",
+        kind: "Platform tanam pohon · Web & aplikasi Android",
+        brief: { problem: "Orang yang ingin mendanai penanaman pohon sering tidak punya lahan atau waktu, sedangkan petani yang punya lahan dan keahlian kekurangan modal dan kepastian pasar.", role: "Membangun website (Next.js), aplikasi Android (Flutter), dan API (Fastify, PostgreSQL).", result: "Demo yang sudah berjalan di web dan Android: pilih paket tanam, pantau setiap pohon lewat laporan dari kebun, lalu jual dan bagi hasil panennya." },
+        summary:
+          "“Nandur” berarti menanam dalam bahasa Jawa. Banyak orang ingin mendanai penanaman pohon tetapi tidak punya lahan atau waktu, sedangkan petani punya lahan dan keahlian tetapi kekurangan modal dan kepastian pasar. NANDUR mempertemukan mereka: penanam memilih jenis pohon dan lokasinya, kultivator menanam dan melapor dari kebun, lalu hasil panennya dijual dan dibagi.",
+        body: [
+          "Setiap pohon punya ID dan titik GPS sendiri. Kultivator mengirim foto dan ukuran dari HP, admin meninjau setiap laporan, dan dana titipan tahap berikutnya baru cair setelah laporannya disetujui. Penanam memantau semuanya lewat lingkar tahun, satu cincin untuk tiap tahap: dana, tanam, tumbuh, panen, dan hasil.",
+          ["Saya membangun tiga bagian: ", { text: "website", href: "https://github.com/mardiansyahgunting1314/nandur-web" }, " dengan Next.js, ", { text: "aplikasi Android", href: "https://github.com/mardiansyahgunting1314/nandur-mobile" }, " dengan Flutter, dan ", { text: "API", href: "https://github.com/mardiansyahgunting1314/nandur-api" }, " dengan Fastify dan PostgreSQL. Ketiganya open source dengan lisensi MIT, jadi siapa pun boleh memakai, mengubah, dan membagikan kodenya."],
+          "Ini masih demo. Semua datanya fiktif, pembayarannya simulasi, dan tidak ada uang sungguhan yang berpindah. Untuk mencobanya, buka website, pilih “Masuk”, lalu “Coba tanpa mendaftar”.",
+        ],
+        captions: ["Satu penanaman di tablet: lingkar tahun menunjukkan tahap yang sudah dicapai, dengan rinciannya di samping (data contoh).", "Pohon saya di aplikasi HP: semua kebun beserta tahapnya.", "Beranda, dengan rentang ketinggian yang cocok untuk tiap jenis pohon.", "Paket tanam: jenis pohon, lahan, dan kultivatornya, lengkap dengan harga dan lama tanam.", "Daftar tugas kultivator di HP.", "Laporan dari kebun, satu pertanyaan per langkah, di sini foto pohonnya.", "Antrean admin: laporan, kultivator, dan lahan yang menunggu pemeriksaan.", "Pasar, tempat hasil panen dijual dengan harga tetap."],
+      },
       "audio-transkript": {
         title: "Audio Transkript",
         kind: "Alat Python",
@@ -565,7 +578,7 @@ export const id: SiteContent = {
     backToTop: "Kembali ke atas",
     language: "Bahasa",
     moreProjects: "Ingin melihat lebih banyak? Lihat semua proyek saya di GitHub",
-    projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: alat dan web" },
+    projectGroups: { work: "Pekerjaan profesional", android: "Proyek pribadi: aplikasi Android", personal: "Proyek pribadi: platform, web, dan alat" },
     android: { intro: "Aplikasi-aplikasi ini berawal dari masalah kecil yang saya temui di lapangan dan sehari-hari. Saya membuatnya untuk belajar, lalu membagikan sebagian besar di antaranya secara gratis dan open source supaya orang lain juga bisa memakainya. Hampir semuanya bekerja tanpa internet, karena di lapangan sinyal sering tidak ada.", why: "Kenapa saya membuatnya", devices: "HP & tablet Android", min: "Android {v} atau lebih baru", download: "Unduh APK", install: "APK diunduh langsung dari rilis GitHub aplikasi ini: buka filenya di perangkat, lalu izinkan pemasangan dari sumber ini jika Android memintanya.", private: "Aplikasi privat", ask: "Hubungi saya", askNote: "Aplikasi ini privat, jadi tidak ada unduhan publik. Jika Anda berminat, hubungi saya lewat email atau LinkedIn.", askSubject: "Berminat dengan {app}" },
     briefLabels: { problem: "Masalah", role: "Peran saya", result: "Hasil" },
     glossaryTitle: "Istilah dalam bahasa sederhana",

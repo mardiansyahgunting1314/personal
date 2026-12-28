@@ -4,7 +4,7 @@ const cards = "#projects [data-project-card]";
 
 test("three grids: work for TREEO first, then Android apps, then other projects and a link to all of them", async ({ page }) => {
   await page.goto("/personal/");
-  await expect(page.locator(cards)).toHaveCount(18);
+  await expect(page.locator(cards)).toHaveCount(19);
   await expect(page.locator(cards).first()).toContainText("AKAR dMRV");
   await expect(page.locator(cards).nth(1)).toContainText("AKAR for EUDR");
   await expect(page.locator(cards).nth(2)).toContainText("TREEO Indonesia Website");
@@ -12,9 +12,10 @@ test("three grids: work for TREEO first, then Android apps, then other projects 
   // every app is on the page at once: DBH Meter first and large, then Polybag Counter, Kalkula last
   await expect(page.locator(cards).nth(5)).toContainText("DBH Meter");
   const apps = page.locator(cards).filter({ hasText: "Download APK" });
-  await expect(apps).toHaveCount(9); // DBH Meter is private
+  await expect(apps).toHaveCount(10); // nine Android apps and NANDUR; DBH Meter is private
   await expect(apps.first()).toContainText("Polybag Counter");
-  await expect(apps.last()).toContainText("Kalkula");
+  await expect(apps.nth(8)).toContainText("Kalkula");
+  await expect(apps.last()).toContainText("NANDUR");
 });
 
 test("opening a card shows its sheet and deep link; Escape closes it", async ({ page }) => {
@@ -120,6 +121,19 @@ test("DBH Meter is private: its card and sheet offer to contact me, with no down
   await expect(dialog.getByRole("link", { name: "Hubungi saya: DBH Meter" })).toHaveAttribute("href", ask);
   await expect(dialog.getByRole("link", { name: /^LinkedIn: DBH Meter/ })).toBeVisible();
   await expect(page.locator('a[href*="dbh-detector"]')).toHaveCount(0);
+});
+
+test("the hero shows NANDUR on the tablet behind AKAR on the phone, and its name opens the sheet", async ({ page }) => {
+  await page.goto("/personal/");
+  await expect(page.locator('#about img[src*="/nandur/detail.webp"]')).toBeVisible();
+  await expect(page.locator('#about img[src*="/akar-dmrv/home.webp"]')).toBeVisible();
+  await page.locator("#about").getByRole("button", { name: "NANDUR" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "NANDUR" })).toBeVisible();
+  await expect(dialog).toContainText("no real money moves");
+  await expect(dialog.getByRole("link", { name: /^Download APK: NANDUR/ })).toHaveAttribute("href", /nandur-web\/releases\/download\/aplikasi-v[\d.]+\/nandur-v[\d.]+\.apk$/);
+  await expect(dialog.getByRole("link", { name: /^GitHub: NANDUR/ })).toHaveAttribute("href", "https://github.com/mardiansyahgunting1314/nandur-web");
+  await expect(dialog.getByRole("link", { name: /^Visit website/ })).toHaveAttribute("href", "https://mardiansyahgunting1314.github.io/nandur-web/");
 });
 
 test("Oboy says in every language that it is a simulation", async ({ page }) => {

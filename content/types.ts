@@ -35,6 +35,8 @@ export type Project = {
   group: "work" | "android" | "personal";
   /** Android apps: the APK of a GitHub release and the oldest Android version it runs on. A private app has no `href`: its button writes to me instead. */
   download?: { href?: string; version: string; minAndroid: string };
+  /** The Android app of a web project (NANDUR): its APK, beside the website button. */
+  apk?: { href: string; version: string; minAndroid: string };
   /** Android apps: the one-line reason it exists. */
   why?: string;
   /** Android apps: two or three things the app does. */
